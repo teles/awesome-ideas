@@ -7,7 +7,7 @@ const site = new URL('https://exemplo.dev');
 const dia = (n: number) => Date.UTC(2026, 11, n);
 
 describe('imagem de compartilhamento', () => {
-  it.each([['com desenho', desenhadas[0]], ['sem desenho', recentes.find((i) => !i.doodle)!]])('%s sai em PNG de 1200 x 630', async (_, ideia) => {
+  it.each([['com desenho', desenhadas[0]], ['sem desenho', { ...desenhadas[0], doodle: undefined }]])('%s sai em PNG de 1200 x 630', async (_, ideia) => {
     const b = Buffer.from(await (await imagemDaIdeia(ideia, 'pt')).arrayBuffer());
     expect(b.subarray(1, 4).toString()).toBe('PNG');
     expect([b.readUInt32BE(16), b.readUInt32BE(20)]).toEqual([1200, 630]);

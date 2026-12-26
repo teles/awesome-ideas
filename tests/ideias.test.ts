@@ -9,7 +9,7 @@ describe('dados', () => {
   it('não repete endereço e mostra todas, com as desenhadas primeiro', () => {
     expect(new Set(recentes.map((i) => i.id)).size).toBe(recentes.length);
     expect(noMural).toHaveLength(recentes.length);
-    expect(noMural.findIndex((i) => !temDesenho(i))).toBe(ideias.length);
+    expect(noMural.slice(0, ideias.length).every(temDesenho)).toBe(true);
   });
   it.each(ideias)('$id tem status coerente', (i) => {
     if (i.status === 'arquivada') expect(i.motivo?.pt && i.motivo.en).toBeTruthy();

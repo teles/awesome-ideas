@@ -3,5 +3,5 @@ dist/
 .astro/
 .DS_Store
 .wrangler/
-lista/
+/lista/
 .dev.vars

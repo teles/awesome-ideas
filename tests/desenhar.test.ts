@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -59,8 +59,9 @@ describe('combinações', () => {
 describe('salvar', () => {
   let raiz: string;
   const json = () => readFileSync(join(raiz, 'src/data/ideias.json'), 'utf8');
-  const original = readFileSync('src/data/ideias.json', 'utf8');
-  const livre = lista.find((i) => !dados.some((d) => d.slug === i.slug))!;
+  // Uma ideia sai dos dados para o teste ter o que acrescentar, mesmo com todas desenhadas.
+  const livre = lista.find((i) => i.slug === 'gridiota')!;
+  const original = escreverIdeias(dados.filter((d) => d.slug !== livre.slug));
   const pedido: Pedido = {
     slug: livre.slug, tamanho: 1, texto: 'Texto curto', textoEn: 'Short text', formas: [{ tipo: 'traco', d: 'M10 10L90 90' }],
     wada: { combinacao: 164, fundo: 'Orange Yellow', traco: 'Violet', detalhe: 'Red Orange' },
@@ -68,11 +69,12 @@ describe('salvar', () => {
   beforeEach(() => {
     raiz = mkdtempSync(join(tmpdir(), 'desenhar-'));
     for (const p of ['src/data', 'src/doodles', 'lista']) mkdirSync(join(raiz, p), { recursive: true });
-    for (const f of ['src/data/ideias.json', 'src/doodles/meow.svg', 'lista/ideias.json']) cpSync(f, join(raiz, f));
+    for (const f of ['src/doodles/meow.svg', 'lista/ideias.json']) cpSync(f, join(raiz, f));
+    writeFileSync(join(raiz, 'src/data/ideias.json'), original);
   });
   afterEach(() => rmSync(raiz, { recursive: true }));
 
-  it('mantém o formato do arquivo', () => expect(escreverIdeias(JSON.parse(original))).toBe(original));
+  it('mantém o formato do arquivo', () => expect(escreverIdeias(dados)).toBe(readFileSync('src/data/ideias.json', 'utf8')));
   it('acrescenta uma ideia sem mexer nas outras', () => {
     const { slug } = salvar(pedido, raiz);
     expect(slug).toBe(livre.slug);
@@ -95,7 +97,7 @@ describe('salvar', () => {
     const antes = dados.find((d) => d.slug === 'pairmodoro')!;
     salvar({ ...pedido, slug: antes.slug }, raiz);
     const depois = JSON.parse(json());
-    expect(depois).toHaveLength(dados.length);
+    expect(depois).toHaveLength(JSON.parse(original).length);
     expect(depois.find((d: { slug: string }) => d.slug === 'pairmodoro')).toMatchObject({ status: 'existe', projeto: antes.projeto, wada: pedido.wada });
   });
   it.each([

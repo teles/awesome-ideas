@@ -1,6 +1,6 @@
 # O nome do arquivo precisa ser igual ao endereço da categoria "Novas ideias".
-# A página "Mandar ideia" do site preenche os campos de texto pelo id. Listas de
-# opções não aceitam esse preenchimento, por isso tipo e cores também são texto.
+# Serve a quem abre a conversa direto no GitHub. A página "Mandar ideia" do site
+# cria a conversa sozinha, com os mesmos campos.
 body:
   - type: markdown
     attributes:

@@ -9,16 +9,15 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  discussions: write # cria a conversa de cada ideia nova
 concurrency:
-  group: pages
+  group: site
 jobs:
   publicar:
     runs-on: ubuntu-latest
     environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+      name: site
+      url: https://awesome-ideas.pages.dev
     steps:
       - uses: actions/checkout@v7
         with: { ref: site }
@@ -29,9 +28,10 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: npm run conversas
         env:
-          PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
-      - uses: actions/upload-pages-artifact@v5
-        with: { path: dist }
-      - id: pages
-        uses: actions/deploy-pages@v5
+          GH_TOKEN: ${{ github.token }}
+      - run: npx wrangler pages deploy --branch main
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -7,7 +7,6 @@ import './estilo.css';
 import { textos } from '../../src/lib/i18n';
 import { lerFormas } from './formas';
 import type { ItemDaLista } from '../../src/lib/lista';
-import { adivinharTipo } from './lista';
 
 // Lê do disco, porque logo depois de salvar o Vite ainda não conhece o arquivo novo.
 const ler = (caminho: string) => readFileSync(caminho, 'utf8');
@@ -16,7 +15,7 @@ const lista: ItemDaLista[] = JSON.parse(ler('lista/ideias.json'));
 const ideias = lista.map((i) => {
   const d = dados.find((r) => r.slug === i.slug);
   return {
-    slug: i.slug, discussao: i.discussao, nome: i.pt.nome, noSite: !!d, arquivada: d?.status === 'arquivada', tamanho: d?.tamanho ?? 1, tipo: d?.tipo ?? adivinharTipo(`${i.pt.nome} ${i.pt.texto}`),
+    slug: i.slug, discussao: i.discussao, nome: i.pt.nome, noSite: !!d, arquivada: d?.status === 'arquivada', tamanho: d?.tamanho ?? 1, tipo: i.tipo,
     texto: d?.resumo?.pt ?? i.pt.texto, textoEn: d?.resumo?.en ?? i.en.texto, wada: d?.wada,
     formas: d ? lerFormas(ler(`src/doodles/${d.slug}.svg`)) : [],
   };
@@ -86,7 +85,6 @@ const grupos = [['Sem desenho', ideias.filter((i) => !i.noSite)], ['Já no site'
             </div>
           ))}
         </div>
-        <div class="campo"><label for="tipo">Tipo</label><select id="tipo" data-tipo>{Object.entries(textos.pt.tipos).map(([v, n]) => <option value={v}>{n}</option>)}</select></div>
         <div class="campo"><label for="tamanho">Tamanho</label><select id="tamanho" data-tamanho>{Object.entries(textos.pt.tamanhos).map(([v, n]) => <option value={v}>{n}</option>)}</select></div>
         <div class="campo"><label for="texto">Texto no site</label><textarea id="texto" rows="3" maxlength="200" data-texto></textarea></div>
         <div class="campo"><label for="texto-en">Texto em inglês</label><textarea id="texto-en" rows="3" maxlength="200" lang="en" data-texto-en></textarea></div>
@@ -95,7 +93,7 @@ const grupos = [['Sem desenho', ideias.filter((i) => !i.noSite)], ['Já no site'
         <p role="status" data-aviso></p>
       </section>
     </main>
-    <script type="application/json" id="dados" set:html={JSON.stringify(ideias).replace(/</g, '\\u003c')} />
+    <script type="application/json" id="dados" data-tipos={JSON.stringify(textos.pt.tipos)} set:html={JSON.stringify(ideias).replace(/</g, '\\u003c')} />
     <script>import './cliente.ts';</script>
   </body>
 </html>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { doEndereco, paraEndereco } from '../src/lib/filtros';
 import { rotas } from '../src/lib/i18n';
-import { ideias, TAMANHOS } from '../src/lib/ideias';
+import { recentes as ideias, TAMANHOS } from '../src/lib/ideias';
 
 describe('endereços', () => {
   it('usa o mesmo caminho em inglês nos dois idiomas', () => {
@@ -10,7 +10,7 @@ describe('endereços', () => {
     expect([rotas.ideia('en', miau), rotas.ideia('pt', miau)]).toEqual(['/ideas/meow/', '/pt-br/ideas/meow/']);
   });
   it('traduz os filtros na ida e na volta', () => {
-    const valores = ['app', 'site', 'bookmarklet', 'extensao', 'jogo', 'bot', 'dispositivo', 'aberta', 'existe', 'arquivada', 'curtidas', ...TAMANHOS.map(String)];
+    const valores = ['app', 'site', 'bookmarklet', 'extensao', 'jogo', 'bot', 'dispositivo', 'ferramenta', 'aberta', 'existe', 'arquivada', 'curtidas', ...TAMANHOS.map(String)];
     expect(new Set(valores.map(paraEndereco)).size).toBe(valores.length);
     for (const v of valores) expect(doEndereco(paraEndereco(v))).toBe(v);
   });

@@ -5,13 +5,13 @@ import { acrescentar, corDe, ESPESSURA, marcar, type Forma, type NumeroCor } fro
 import { tracar, type Ponto } from './traco';
 
 interface Ideia { slug: string; nome: string; noSite: boolean; arquivada: boolean; tipo: string; tamanho: number; texto: string; textoEn: string; wada?: EscolhaWada; formas: Forma[] }
-interface Estado { formas: Forma[]; wada?: EscolhaWada; tipo: string; tamanho?: number; texto: string; textoEn: string }
+interface Estado { formas: Forma[]; wada?: EscolhaWada; tamanho?: number; texto: string; textoEn: string }
 
 const el = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
 const ideias: Ideia[] = JSON.parse(el('#dados').textContent!);
 const todas = combinacoes();
 const [tela, svg, grupo, previa] = [el('[data-tela]'), el<SVGSVGElement>('[data-svg]'), el<SVGGElement>('[data-formas]'), el<SVGPathElement>('[data-previa]')];
-const [seletor, tipo, texto, textoEn] = [el<HTMLSelectElement>('[data-ideia]'), el<HTMLSelectElement>('[data-tipo]'), el<HTMLTextAreaElement>('[data-texto]'), el<HTMLTextAreaElement>('[data-texto-en]')];
+const [seletor, texto, textoEn] = [el<HTMLSelectElement>('[data-ideia]'), el<HTMLTextAreaElement>('[data-texto]'), el<HTMLTextAreaElement>('[data-texto-en]')];
 const [suavidade, raio, aviso, descartar] = [el<HTMLInputElement>('[data-suavidade]'), el<HTMLInputElement>('[data-raio]'), el('[data-aviso]'), el('[data-descartar]')];
 
 const tamanho = el<HTMLSelectElement>('[data-tamanho]');
@@ -60,7 +60,7 @@ function pintar() {
     card.querySelector('.doodle')!.innerHTML = `<svg viewBox="0 0 200 160">${formas.map(marcar).join('')}</svg>`;
     card.querySelector('.nome')!.textContent = ideia.nome;
     card.querySelector('p')!.textContent = texto.value;
-    card.querySelector('.rodape span')!.textContent = tipo.selectedOptions[0]?.text ?? '';
+    card.querySelector('.rodape span')!.textContent = JSON.parse(el('#dados').dataset.tipos!)[ideia.tipo];
   }
   el('[data-cores]').hidden = ideia.arquivada;
   for (const b of document.querySelectorAll<HTMLElement>('[data-numero]')) b.ariaPressed = String(Number(b.dataset.numero) === wada?.combinacao);
@@ -82,7 +82,7 @@ function mostrarFantasma(noMeio = false) {
   for (const [nome, v] of Object.entries({ cx: onde![0], cy: onde![1], r: grossura })) fantasma.setAttribute(nome, String(v));
 }
 function guardarRascunho() {
-  const estado: Estado = { formas, wada, tipo: tipo.value, tamanho: Number(tamanho.value), texto: texto.value, textoEn: textoEn.value };
+  const estado: Estado = { formas, wada, tamanho: Number(tamanho.value), texto: texto.value, textoEn: textoEn.value };
   localStorage.setItem(chave(), JSON.stringify(estado));
   descartar.hidden = false;
   aviso.textContent = '';
@@ -111,7 +111,7 @@ function abrir(slug: string | null) {
   const estado: Estado = rascunho ? JSON.parse(rascunho) : ideia;
   formas = estado.formas;
   wada = completar(estado.wada) ?? sortear(todas).opcoes[0];
-  [tipo.value, texto.value, textoEn.value] = [estado.tipo, estado.texto, estado.textoEn];
+  [texto.value, textoEn.value] = [estado.texto, estado.textoEn];
   tamanho.value = String(estado.tamanho ?? ideia.tamanho);
   [passado, futuro] = [[], []];
   seletor.value = ideia.slug;
@@ -232,7 +232,7 @@ for (const r of document.querySelectorAll<HTMLInputElement>('[name=cor]')) r.add
 el('[data-desfazer]').addEventListener('click', () => voltar(passado, futuro));
 el('[data-refazer]').addEventListener('click', () => voltar(futuro, passado));
 el('[data-limpar]').addEventListener('click', () => { if (formas.length) mudar([]); });
-for (const campo of [tipo, tamanho, texto, textoEn]) campo.addEventListener('input', () => { guardarRascunho(); pintar(); });
+for (const campo of [tamanho, texto, textoEn]) campo.addEventListener('input', () => { guardarRascunho(); pintar(); });
 seletor.addEventListener('change', () => abrir(seletor.value));
 el('[data-sortear]').addEventListener('click', () => abrir(sortear(ideias.filter((i) => !i.noSite)).slug));
 descartar.addEventListener('click', () => { localStorage.removeItem(chave()); abrir(ideia.slug); });
@@ -242,7 +242,7 @@ el('[data-salvar]').addEventListener('click', async () => {
   try {
     const r = await fetch('/__draw', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug: ideia.slug, formas, wada, tipo: tipo.value, tamanho: Number(tamanho.value), texto: texto.value, textoEn: textoEn.value }),
+      body: JSON.stringify({ slug: ideia.slug, formas, wada, tamanho: Number(tamanho.value), texto: texto.value, textoEn: textoEn.value }),
     });
     const corpo = await r.json();
     if (!r.ok) throw new Error(corpo.erro);

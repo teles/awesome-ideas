@@ -4,12 +4,12 @@ import Doodle from '../components/Doodle.astro';
 import vazioSvg from '../doodles/extra/quadro-vazio.svg?raw';
 import Card from '../components/Card.astro';
 import Medida from '../components/Medida.astro';
-import { recentes, TAMANHOS, type Idioma, type Status, type Tipo } from '../lib/ideias';
+import { noMural, TAMANHOS, type Idioma, type Status, type Tipo } from '../lib/ideias';
 import { rotas, textos } from '../lib/i18n';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = textos[idioma];
-const tipos = (Object.keys(t.tipos) as Tipo[]).filter((tipo) => recentes.some((i) => i.tipo === tipo));
+const tipos = (Object.keys(t.tipos) as Tipo[]).filter((tipo) => noMural.some((i) => i.tipo === tipo));
 const estados: Status[] = ['aberta', 'existe', 'arquivada'];
 ---
 <Base idioma={idioma} titulo={t.todas} atual="todas" alternativas={{ pt: rotas.todas('pt'), en: rotas.todas('en') }}>
@@ -40,6 +40,7 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
           </fieldset>
         </details>
         <label class="so-favoritas"><input type="checkbox" name="favoritas" /><span class="pilula"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C6.500 16 3 12.500 3 8.700 3 6 5 4 7.500 4 9.400 4 11 5 12 6.700 13 5 14.600 4 16.500 4 19 4 21 6 21 8.700 21 12.500 17.500 16 12 20z" /></svg>{t.favoritas}</span></label>
+        <label class="so-favoritas"><input type="checkbox" name="desenho" /><span class="pilula">{t.comDesenho}</span></label>
         <button type="button" class="botao ver" data-fechar data-textos={JSON.stringify(t.verN)}></button>
       </dialog>
       <details class="menu ordem" data-menu="ordem" hidden>
@@ -52,9 +53,10 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
     </form>
   </div>
   <ul class="mural" tabindex="-1">
-    {recentes.map((ideia) => (
-      <li data-id={ideia.id} data-tipo={ideia.tipo} data-tamanho={ideia.tamanho} data-status={ideia.status} hidden={ideia.status === 'arquivada'}><Card ideia={ideia} idioma={idioma} /></li>
+    {noMural.map((ideia) => (
+      <li data-id={ideia.id} data-desenho={ideia.doodle && ''} data-tipo={ideia.tipo} data-tamanho={ideia.tamanho} data-status={ideia.status} hidden={ideia.status === 'arquivada'}><Card ideia={ideia} idioma={idioma} /></li>
     ))}
+    <li class="convite" data-convite hidden>{t.convite}</li>
   </ul>
   <nav class="paginas" aria-label={t.paginas} data-paginas data-pagina={t.pagina} data-anterior={t.anterior} data-proxima={t.proxima} hidden></nav>
   <p class="faixa" role="status" data-faixa={t.faixa}></p>
@@ -78,7 +80,8 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
   const mural = el('.mural');
   const nav = el('[data-paginas]');
   const faixa = el('[data-faixa]');
-  const itens = [...mural.querySelectorAll<HTMLElement>(':scope > li')];
+  const itens = [...mural.querySelectorAll<HTMLElement>(':scope > li[data-id]')];
+  const convite = el('[data-convite]');
   const campos = [...form.querySelectorAll<HTMLInputElement>('input')];
   let totais: Record<string, number> = {};
   let pagina = 1;
@@ -92,6 +95,7 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
     if (dados.get('tamanho')) q.set('size', paraEndereco(String(dados.get('tamanho'))));
     if (campos.some((c) => c.name === 'status' && c.checked !== c.defaultChecked)) q.set('status', dados.getAll('status').map((s) => paraEndereco(String(s))).join('.'));
     if (dados.has('favoritas')) q.set('favorites', '1');
+    if (dados.has('desenho')) q.set('drawn', '1');
     if (dados.get('ordem') === 'curtidas') q.set('sort', 'likes');
     if (destino > 1) q.set('page', String(destino));
     return `${location.pathname}${q.size ? `?${q}` : ''}`;
@@ -102,6 +106,7 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
     for (const c of campos) {
       if (c.name === 'status' && q.has('status')) c.checked = q.get('status')!.split('.').map(doEndereco).includes(c.value);
       else if (c.name === 'favoritas') c.checked = q.has('favorites');
+      else if (c.name === 'desenho') c.checked = q.has('drawn');
       else if (c.type === 'radio' && doEndereco(q.get(PARAMETROS[c.name]) ?? '') === c.value) c.checked = true;
     }
     pagina = Math.max(1, Math.trunc(Number(q.get('page'))) || 1);
@@ -160,7 +165,7 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
       m.toggleAttribute('data-mudou', mudou);
       if (mudou && gaveta.contains(m)) mudados++;
     }
-    if (campos.find((c) => c.name === 'favoritas')!.checked) mudados++;
+    mudados += campos.filter((c) => ['favoritas', 'desenho'].includes(c.name) && c.checked).length;
     const quantos = el('[data-quantos]');
     quantos.textContent = String(mudados);
     quantos.hidden = !mudados;
@@ -177,7 +182,7 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
     // As favoritas aparecem em qualquer status, para nenhuma sumir ao ser arquivada.
     const salvas = dados.has('favoritas') ? favoritos() : null;
     const lista = itens.filter((li) =>
-      (!tipo || li.dataset.tipo === tipo) && (!tamanho || li.dataset.tamanho === tamanho) && (salvas ? salvas.includes(li.dataset.id!) : status.includes(li.dataset.status!)));
+      (!dados.has('desenho') || 'desenho' in li.dataset) && (!tipo || li.dataset.tipo === tipo) && (!tamanho || li.dataset.tamanho === tamanho) && (salvas ? salvas.includes(li.dataset.id!) : status.includes(li.dataset.status!)));
     if (dados.get('ordem') === 'curtidas') lista.sort((a, b) => (totais[b.dataset.id!] ?? 0) - (totais[a.dataset.id!] ?? 0));
 
     const total = totalDePaginas(lista.length);
@@ -186,6 +191,10 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
     const visiveis = lista.slice(inicio, inicio + POR_PAGINA);
     for (const li of itens) li.hidden = !visiveis.includes(li);
     mural.append(...lista);
+    // Uma vez só, antes da primeira sem desenho. Na ordem por curtidas elas se misturam, e o aviso não caberia.
+    const primeira = lista.find((li) => !('desenho' in li.dataset));
+    convite.hidden = !primeira || !visiveis.includes(primeira) || dados.get('ordem') === 'curtidas' || !!salvas;
+    if (primeira) primeira.before(convite);
     desenharPaginas(total);
     resumir(lista.length);
     faixa.textContent = total === 1 ? '' : faixa.dataset.faixa!
@@ -216,7 +225,7 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
     totais = v.totais;
     el('[data-menu=ordem]').hidden = false;
     mostrar();
-  }).catch(() => { /* sem a contagem, o mural segue por número */ });
+  }).catch(() => { /* sem a contagem, o mural segue na ordem da lista */ });
   lerEndereco();
   mostrar();
 </script>

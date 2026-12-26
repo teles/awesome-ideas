@@ -141,6 +141,10 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .card .doodle { width: 78%; margin: 4px auto 28px; }
 .card .nome { font-size: 1.625rem; }
 .card p { margin-block: 10px 28px; line-height: 1.45; text-wrap: pretty; }
+.card.simples { --texto: var(--tinta); padding: 28px 32px; background: none; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--linha); }
+.simples .nome { padding-right: 32px; }
+.card.simples p { color: var(--suave); }
+.convite { grid-column: 1 / -1; margin-top: 20px; color: var(--suave); }
 .dados { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
 .tamanho { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .medida { flex: none; width: 31px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
@@ -149,6 +153,7 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .selo { position: absolute; top: 24px; left: 24px; font-size: 1rem; padding: 4px 14px; border-radius: 99px; background: #fffdf7; color: #1c1a17; font-weight: 600; }
 
 .ideia { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.ideia.simples { grid-template-columns: minmax(0, 44rem); }
 .quadro { box-shadow: var(--borda-card); display: grid; place-items: center; aspect-ratio: 1; padding: 12%; border-radius: var(--raio); background: var(--fundo); }
 .quadro .doodle { width: 100%; }
 .meta { font-size: 1.0625rem; }
@@ -220,6 +225,9 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .campo { display: grid; gap: 8px; margin-bottom: 26px; }
 .campo label, .mandar legend { color: var(--tinta); font-weight: 600; }
 .campo input, .campo textarea { width: 100%; padding: 13px 18px; border: 1.5px solid var(--borda-campo); border-radius: 18px; background: var(--campo); color: var(--tinta); font: inherit; resize: vertical; }
+.outro { margin-bottom: 26px; }
+.outro summary { cursor: pointer; font-weight: 600; }
+.outro[open] summary { margin-bottom: 18px; }
 .campo p, .mandar form .nota { color: var(--suave); font-size: 1rem; }
 .mandar .filtros { margin-block: 0 26px; }
 .mandar .filtros legend { width: 100%; margin-bottom: 8px; }

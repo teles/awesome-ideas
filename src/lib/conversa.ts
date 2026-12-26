@@ -1,0 +1,53 @@
+/** O texto da conversa de uma ideia no GitHub: é igual para todas, venham do site, do formulário do GitHub ou da lista antiga. */
+export type IdiomaDaIdeia = 'pt' | 'en';
+export interface NomeETexto { nome: string; texto: string }
+export interface Credito { nome: string; link?: string }
+export interface DadosDaIdeia {
+  pt?: NomeETexto; en?: NomeETexto; tipo?: string; autor?: Credito; cores?: string; desenho?: string; aceite?: boolean;
+}
+
+export const TIPOS: Record<string, [pt: string, en: string]> = {
+  app: ['App', 'App'], site: ['Site', 'Website'], bookmarklet: ['Bookmarklet', 'Bookmarklet'], extensao: ['Extensão', 'Extension'],
+  jogo: ['Jogo', 'Game'], bot: ['Bot', 'Bot'], dispositivo: ['Dispositivo', 'Device'], ferramenta: ['Ferramenta', 'Tool'],
+};
+const TITULOS = { pt: 'Português', en: 'English', tipo: 'Tipo / Type', autor: 'Crédito / Credit', cores: 'Cores / Colors', desenho: 'Desenho / Drawing', licenca: 'Licença / License' };
+const LICENCA = '- [x] O texto é meu e eu o libero em [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br). / I wrote this text and release it under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).';
+
+export function escreverConversa(d: DadosDaIdeia) {
+  const texto = (t?: NomeETexto) => t && `**${t.nome}**\n\n${t.texto}`;
+  const tipo = d.tipo && TIPOS[d.tipo];
+  const partes: [string, string | false | undefined][] = [
+    [TITULOS.pt, texto(d.pt)], [TITULOS.en, texto(d.en)], [TITULOS.tipo, tipo && [...new Set(tipo)].join(' / ')],
+    [TITULOS.autor, d.autor && (d.autor.link ? `[${d.autor.nome}](${d.autor.link})` : d.autor.nome)],
+    [TITULOS.cores, d.cores], [TITULOS.desenho, d.desenho], [TITULOS.licenca, d.aceite && LICENCA],
+  ];
+  return partes.filter(([, v]) => v).map(([titulo, v]) => `### ${titulo}\n\n${v}`).join('\n\n');
+}
+
+const semAcento = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const umaLinha = (t: string) => t.replace(/\s+/g, ' ').trim();
+
+function lerCredito(t = ''): Credito | undefined {
+  const link = t.match(/https?:\/\/[^\s)<>"]+/)?.[0];
+  const nome = umaLinha(t.match(/^\[([^\]]+)\]\(/)?.[1] ?? t.replace(link ?? '', '').replace(/[\s,;:|<>()-]+$/, ''));
+  return nome ? { nome, ...(link && { link }) } : undefined;
+}
+
+/** Lê de volta o que `escreverConversa` e o formulário do GitHub escrevem. O título da conversa é o nome quando o texto não traz outro. */
+export function lerConversa(titulo: string, corpo: string): DadosDaIdeia {
+  const secoes = new Map(corpo.replace(/\r/g, '').split(/^### +/m).slice(1).map((s) => {
+    const [cabeca, ...resto] = s.split('\n');
+    const valor = resto.join('\n').trim();
+    return [semAcento(cabeca), valor === '_No response_' ? '' : valor];
+  }));
+  const secao = (nome: keyof typeof TITULOS) => secoes.get(semAcento(TITULOS[nome])) || undefined;
+  const texto = (idioma: IdiomaDaIdeia): NomeETexto | undefined => {
+    const [, nome, resto] = secao(idioma)?.match(/^(?:\*\*(.+?)\*\*[ \t]*(?:\n|$))?([\s\S]*)$/) ?? [];
+    return resto?.trim() ? { nome: umaLinha(nome ?? titulo), texto: umaLinha(resto) } : undefined;
+  };
+  const tipo = semAcento(secao('tipo') ?? '').split('/')[0].trim();
+  return {
+    pt: texto('pt'), en: texto('en'), autor: lerCredito(secao('autor')), cores: secao('cores'), desenho: secao('desenho'), aceite: /- \[x\]/i.test(secao('licenca') ?? ''),
+    tipo: Object.keys(TIPOS).find((k) => TIPOS[k].some((n) => semAcento(n) === tipo)),
+  };
+}

@@ -11,13 +11,13 @@ const { ideia, idioma, nivel: Titulo = 'h2' } = Astro.props;
 const t = textos[idioma];
 const texto = ideia.textos[idioma];
 ---
-<article class="card" style={estilo(ideia.paleta)}>
-  <Doodle svg={ideia.doodle} />
+<article class:list={['card', !ideia.doodle && 'simples']} style={ideia.doodle && estilo(ideia.paleta)}>
+  {ideia.doodle && <Doodle svg={ideia.doodle} />}
   <Titulo class="nome"><a href={rotas.ideia(idioma, ideia)}>{texto.nome}</a></Titulo>
   <p>{texto.descricao}</p>
   <p class="autor">{t.por} {ideia.autor.nome}</p>
   <span class="rodape">
-    <span class="dados"><span>{t.tipos[ideia.tipo]}</span> <span class="tamanho"><Medida tamanho={ideia.tamanho} />{t.tamanhos[ideia.tamanho]}</span></span>
+    <span class="dados"><span>{t.tipos[ideia.tipo]}</span> {ideia.tamanho && <span class="tamanho"><Medida tamanho={ideia.tamanho} />{t.tamanhos[ideia.tamanho]}</span>}</span>
     <Curtir ideia={ideia} idioma={idioma} />
   </span>
   {ideia.status !== 'aberta' && <span class="selo">{t.estados[ideia.status]}</span>}

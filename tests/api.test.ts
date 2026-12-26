@@ -149,18 +149,23 @@ describe('comentários', () => {
 });
 
 describe('mandar ideia', () => {
-  const envio = { nome: 'Guarda-chuva\nfalante', descricao: 'Avisa que vai chover', tipo: 'dispositivo', autor: 'Ana', link: 'https://ana.dev', cores: '166', desenho: '', aceite: true };
+  const envio = { idioma: 'pt', nome: 'Guarda-chuva\nfalante', descricao: 'Avisa que vai chover', tipo: 'dispositivo', autor: 'Ana', link: 'https://ana.dev', cores: '166', desenho: '', aceite: true };
   it('cria a conversa em "Ideas" com a licença aceita', async () => {
     const r = await (await comoAna()).pedir('ideas', { method: 'POST', corpo: envio });
     expect(r.status).toBe(201);
     expect((await r.json()).url).toMatch(/^https:\/\/github\.com\/teles\/awesome-ideas\/discussions\/\d+$/);
     const nova = github.conversas.at(-1)!;
     expect(nova).toMatchObject({ categoria: 'C_ideias', titulo: 'Guarda-chuva falante' });
-    expect(nova.corpo).toContain('### O que ela faz\n\nAvisa que vai chover');
+    expect(nova.corpo).toContain('### Português\n\n**Guarda-chuva falante**\n\nAvisa que vai chover');
     expect(nova.corpo).toContain('- [x] O texto é meu');
-    expect(nova.corpo).not.toContain('desenho');
+    expect(nova.corpo).toContain('### Crédito / Credit\n\n[Ana](https://ana.dev)');
+    expect(nova.corpo).not.toMatch(/desenho|English/i);
   });
-  it.each([{ nome: '' }, { descricao: 'a'.repeat(201) }, { tipo: 'outro' }, { link: 'javascript:alert(1)' }, { cores: '999' }, { aceite: false }])('recusa %j', async (troca) => {
+  it('quem manda em inglês pode incluir o português', async () => {
+    await (await comoAna()).pedir('ideas', { method: 'POST', corpo: { ...envio, idioma: 'en', nome: 'Meow', descricao: 'cats', outroNome: 'Miau', outroDescricao: 'gatos' } });
+    expect(github.conversas.at(-1)!.corpo).toMatch(/^### Português\n\n\*\*Miau\*\*\n\ngatos\n\n### English\n\n\*\*Meow\*\*\n\ncats/);
+  });
+  it.each([{ nome: '' }, { idioma: 'fr' }, { descricao: 'a'.repeat(201) }, { tipo: 'outro' }, { link: 'javascript:alert(1)' }, { cores: '999' }, { aceite: false }])('recusa %j', async (troca) => {
     const antes = github.conversas.length;
     expect((await (await comoAna()).pedir('ideas', { method: 'POST', corpo: { ...envio, ...troca } })).status).toBe(400);
     expect(github.conversas.length).toBe(antes);

@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { corpoDaConversa } from '../ferramentas/github/corpo';
+import { paraALista } from '../ferramentas/github/aprovacao';
 import { ARQUIVOS, AVISO, conferir, montarReadme } from '../ferramentas/lista/montar';
+import { escreverConversa, lerConversa } from '../src/lib/conversa';
 import { lista, type ItemDaLista } from '../src/lib/lista';
 
-const miau: ItemDaLista = { slug: 'meow', discussao: 32, pt: { nome: 'Miau', texto: 'gatos' }, en: { nome: 'Meow', texto: 'cats' } };
-const nova: ItemDaLista = { slug: 'new', pt: { nome: 'Nova', texto: 'algo' }, en: { nome: 'New', texto: 'thing' } };
+const miau: ItemDaLista = { slug: 'meow', discussao: 32, tipo: 'bookmarklet', pt: { nome: 'Miau', texto: 'gatos' }, en: { nome: 'Meow', texto: 'cats' } };
+const nova: ItemDaLista = { slug: 'new', tipo: 'app', pt: { nome: 'Nova', texto: 'algo' }, en: { nome: 'New', texto: 'thing' } };
 
 describe('lista', () => {
   it('tem dados completos e sem repetição', () => expect(() => conferir(lista)).not.toThrow());
@@ -20,11 +21,25 @@ describe('lista', () => {
   });
   it.each([
     ['endereço repetido', [miau, { ...nova, slug: 'meow' }]], ['conversa repetida', [miau, { ...nova, discussao: 32 }]],
-    ['texto faltando', [{ ...nova, en: { nome: 'New', texto: ' ' } }]], ['quebra de linha', [{ ...nova, pt: { nome: 'Nova', texto: 'a\nb' } }]], ['slug com acento', [{ ...nova, slug: 'nó' }]],
+    ['texto faltando', [{ ...nova, en: { nome: 'New', texto: ' ' } }]], ['quebra de linha', [{ ...nova, pt: { nome: 'Nova', texto: 'a\nb' } }]], ['tipo desconhecido', [{ ...nova, tipo: 'outro' }]], ['slug com acento', [{ ...nova, slug: 'nó' }]],
   ])('recusa %s', (_, ideias) => expect(() => conferir(ideias)).toThrow());
-  it('a conversa leva os dois idiomas e o crédito', () => {
-    const corpo = corpoDaConversa({ ...miau, autor: { nome: 'Ana', link: 'https://ana.dev' } });
-    for (const t of ['gatos', '**Meow:** cats', '[Ana](https://ana.dev)']) expect(corpo).toContain(t);
-    expect(corpoDaConversa(miau)).not.toContain('Idea by');
+});
+
+describe('aprovar uma conversa', () => {
+  const conversa = (body: string, login = 'ana', title = 'Miau') => ({ number: 400, title, body, author: { login } });
+  const completa = escreverConversa({ pt: miau.pt, en: miau.en, tipo: 'bookmarklet', autor: { nome: 'Ana', link: 'https://ana.dev' }, aceite: true });
+  it('lê de volta o que escreveu, em todas as ideias da lista', () => {
+    for (const i of lista) expect(lerConversa(i.pt.nome, escreverConversa({ pt: i.pt, en: i.en, tipo: i.tipo, autor: i.autor, aceite: true }))).toMatchObject({ pt: i.pt, en: i.en, tipo: i.tipo, autor: i.autor, aceite: true });
   });
+  it('vira um item da lista, com o crédito', () => {
+    expect(paraALista(conversa(completa), [], 'teles')).toEqual({ slug: 'meow', discussao: 400, tipo: 'bookmarklet', pt: miau.pt, en: miau.en, autor: { nome: 'Ana', link: 'https://ana.dev' } });
+    expect(paraALista(conversa(completa), [miau], 'teles').slug).toBe('meow-400');
+  });
+  it('entende o formulário do GitHub, com um idioma só e sem crédito', () => {
+    const doGithub = '### Português\n\ngatos na\ntela\n\n### English\n\n_No response_\n\n### Tipo / Type\n\nJogo / Game\n\n### Crédito / Credit\n\n_No response_\n\n### Licença / License\n\n- [X] ok';
+    const texto = { nome: 'Miau', texto: 'gatos na tela' };
+    expect(paraALista(conversa(doGithub), [], 'teles')).toEqual({ slug: 'miau', discussao: 400, tipo: 'jogo', pt: texto, en: texto, autor: { nome: 'ana', link: 'https://github.com/ana' } });
+    expect(paraALista(conversa(doGithub, 'teles'), [], 'teles')).not.toHaveProperty('autor');
+  });
+  it.each([['sem texto', 'oi'], ['sem licença', completa.replace('[x]', '[ ]')], ['texto enorme', completa.replace('gatos', 'a'.repeat(501))]])('recusa %s', (_, corpo) => expect(() => paraALista(conversa(corpo), [], 'teles')).toThrow());
 });

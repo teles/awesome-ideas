@@ -1,3 +1,4 @@
+import { escreverConversa } from '../src/lib/conversa';
 import type { Comentario, Conversa, Envio, Pessoa, Voto, Votos } from '../src/lib/participar';
 import { ErroGithub, graphql } from './github';
 
@@ -90,9 +91,12 @@ export async function comentar(token: string, repo: string, ideia: Ideia, texto:
 }
 
 export function corpoDoEnvio(e: Envio) {
-  const campos: [string, string | undefined][] = [['O que ela faz', e.descricao], ['Tipo', e.tipo], ['Cores (combinação de Sanzo Wada)', e.cores], ['Como imagino o desenho', e.desenho], ['Nome para o crédito', e.autor], ['Link para o crédito', e.link]];
-  const licenca = 'O texto é meu e eu o libero em [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br).';
-  return [...campos.filter(([, v]) => v).map(([nome, v]) => `### ${nome}\n\n${v}`), `### Licença\n\n- [x] ${licenca}`].join('\n\n');
+  const outro = e.outroDescricao && { nome: e.outroNome ?? e.nome, texto: e.outroDescricao };
+  const [este, aquele] = e.idioma === 'pt' ? (['pt', 'en'] as const) : (['en', 'pt'] as const);
+  return escreverConversa({
+    [este]: { nome: e.nome, texto: e.descricao }, ...(outro && { [aquele]: outro }), tipo: e.tipo, cores: e.cores, desenho: e.desenho,
+    autor: e.autor ? { nome: e.autor, link: e.link } : undefined, aceite: true,
+  });
 }
 export async function enviarIdeia(token: string, repo: string, envio: Envio): Promise<{ url: string }> {
   const { repositorio, categoria } = await lugar(token, repo, 'ideas');

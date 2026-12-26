@@ -1,5 +1,6 @@
 import dados from '../src/data/ideias.json';
 import paletas from '../src/data/paletas.json';
+import { TIPOS } from '../src/lib/conversa';
 import { lista } from '../src/lib/lista';
 import { LIMITES, type Envio, type Pessoa } from '../src/lib/participar';
 import { comentar, enviarIdeia, lerConversa, lerVotos, votar, type Ideia } from './conversas';
@@ -15,8 +16,7 @@ class Recusa extends Error {
   constructor(public status: number, mensagem: string) { super(mensagem); }
 }
 
-const ideias: Ideia[] = dados.map(({ slug, status }) => ({ slug, status, discussao: lista.find((i) => i.slug === slug)?.discussao }));
-const TIPOS = ['app', 'site', 'bookmarklet', 'extensao', 'jogo', 'bot', 'dispositivo'];
+const ideias: Ideia[] = lista.map(({ slug, discussao }) => ({ slug, discussao, status: dados.find((d) => d.slug === slug)?.status ?? 'aberta' }));
 const ESPERA = 60; // segundos que votos e comentários ficam guardados para quem não entrou
 
 const json = (corpo: unknown, status = 200, extras: Record<string, string> = {}) => Response.json(corpo, { status, headers: { 'Cache-Control': 'no-store', ...extras } });
@@ -100,9 +100,10 @@ function validarEnvio(corpo: Record<string, unknown>): Envio {
   const [link, cores, tipo] = [campo('link'), campo('cores'), String(corpo.tipo)];
   if (link && !/^https?:\/\/\S+$/.test(link)) throw new Recusa(400, 'campo inválido: link');
   if (cores && !paletas.some((p) => String(p.combinacao) === cores)) throw new Recusa(400, 'campo inválido: cores');
-  if (!TIPOS.includes(tipo)) throw new Recusa(400, 'campo inválido: tipo');
+  if (!Object.hasOwn(TIPOS, tipo)) throw new Recusa(400, 'campo inválido: tipo');
   if (corpo.aceite !== true) throw new Recusa(400, 'falta aceitar a licença');
-  return { nome: campo('nome', true)!, descricao: campo('descricao', true)!, tipo, link, cores, desenho: campo('desenho'), autor: campo('autor'), aceite: true };
+  if (corpo.idioma !== 'pt' && corpo.idioma !== 'en') throw new Recusa(400, 'campo inválido: idioma');
+  return { idioma: corpo.idioma, outroNome: campo('outroNome'), outroDescricao: campo('outroDescricao'), nome: campo('nome', true)!, descricao: campo('descricao', true)!, tipo, link, cores, desenho: campo('desenho'), autor: campo('autor'), aceite: true };
 }
 
 async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Response> {

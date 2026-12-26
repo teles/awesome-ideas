@@ -62,7 +62,7 @@ describe('salvar', () => {
   const original = readFileSync('src/data/ideias.json', 'utf8');
   const livre = lista.find((i) => !dados.some((d) => d.slug === i.slug))!;
   const pedido: Pedido = {
-    slug: livre.slug, tipo: 'app', tamanho: 1, texto: 'Texto curto', textoEn: 'Short text', formas: [{ tipo: 'traco', d: 'M10 10L90 90' }],
+    slug: livre.slug, tamanho: 1, texto: 'Texto curto', textoEn: 'Short text', formas: [{ tipo: 'traco', d: 'M10 10L90 90' }],
     wada: { combinacao: 164, fundo: 'Orange Yellow', traco: 'Violet', detalhe: 'Red Orange' },
   };
   beforeEach(() => {

@@ -1,5 +1,5 @@
 const DIA = 86_400_000;
-const INICIO = Date.UTC(2026, 11, 25);
+export const INICIO = Date.UTC(2026, 11, 25);
 
 /** Meia-noite UTC do dia corrente em São Paulo. */
 export function hojeEmSaoPaulo(agora = new Date()) {

@@ -11,7 +11,7 @@
     "build": "astro build",
     "pages": "astro build && wrangler pages dev --port 8788",
     "lista": "node ferramentas/lista/montar.ts",
-    "conversas": "node ferramentas/github/criar-conversas.ts",
+    "aprovar": "node ferramentas/github/aprovar.ts",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run"
@@ -19,8 +19,13 @@
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
     "@fontsource-variable/shantell-sans": "^6.0.0",
+    "@fontsource/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource/shantell-sans": "^6.0.0",
+    "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.5.3",
-    "dictionary-of-colour-combinations": "^1.0.2"
+    "dictionary-of-colour-combinations": "^1.0.2",
+    "satori": "^0.67.1",
+    "wawoff2": "^2.0.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

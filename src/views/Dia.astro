@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Favorito from '../components/Favorito.astro';
 import Curtir from '../components/Curtir.astro';
 import Doodle from '../components/Doodle.astro';
-import { ideias, type Idioma } from '../lib/ideias';
+import { desenhadas, recentes, type Idioma } from '../lib/ideias';
 import { escolherDoDia, hojeEmSaoPaulo } from '../lib/dia';
 import { dataPorExtenso, rotas, textos } from '../lib/i18n';
 import { estilo } from '../lib/estilo';
@@ -11,15 +11,15 @@ interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = textos[idioma];
 const hoje = hojeEmSaoPaulo();
-const abertas = ideias.filter((i) => i.status === 'aberta');
+const abertas = desenhadas.filter((i) => i.status === 'aberta');
 const ideia = escolherDoDia(abertas, hoje);
 const texto = ideia.textos[idioma];
-const outras = abertas.filter((i) => i.id !== ideia.id).map((i) => rotas.ideia(idioma, i));
+const outras = recentes.filter((i) => i.status === 'aberta' && i.id !== ideia.id).map((i) => rotas.ideia(idioma, i));
 ---
 <Base idioma={idioma} atual="dia" alternativas={{ pt: rotas.dia('pt'), en: rotas.dia('en') }}>
   <article class="dia" style={estilo(ideia.paleta)}>
     <p class="meta">{t.dia}, {dataPorExtenso(idioma, hoje)}</p>
-    <Doodle svg={ideia.doodle} />
+    <Doodle svg={ideia.doodle!} />
     <h1 class="nome">{texto.nome}</h1>
     <p class="descricao">{texto.descricao}</p>
     <p class="autor">{t.ideiaDe} {ideia.autor.nome}</p>

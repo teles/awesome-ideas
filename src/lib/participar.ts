@@ -4,9 +4,9 @@ export interface Votos { totais: Record<string, number>; meus: string[] }
 export interface Voto { total: number; meu: boolean }
 export interface Comentario { id: string; autor: Pessoa | null; data: string; texto: string; url: string; respostas: Comentario[] }
 export interface Conversa { url: string; total: number; comentarios: Comentario[] }
-export interface Envio { nome: string; descricao: string; tipo: string; autor?: string; link?: string; cores?: string; desenho?: string; aceite: boolean }
+export interface Envio { idioma: 'pt' | 'en'; nome: string; descricao: string; outroNome?: string; outroDescricao?: string; tipo: string; autor?: string; link?: string; cores?: string; desenho?: string; aceite: boolean }
 
-export const LIMITES = { nome: 60, descricao: 200, desenho: 140, autor: 60, link: 200, cores: 3, comentario: 5000 } as const;
+export const LIMITES = { nome: 60, descricao: 200, outroNome: 60, outroDescricao: 200, desenho: 140, autor: 60, link: 200, cores: 3, comentario: 5000 } as const;
 
 /** Com poucos votos, a ordem "Mais curtidas" não diria nada. */
 export const temRanking = (totais: Record<string, number>) => Object.values(totais).filter((n) => n >= 3).length >= 10;

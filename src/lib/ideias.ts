@@ -4,21 +4,22 @@ import { lista, type Autor } from './lista';
 
 export type Idioma = 'pt' | 'en';
 export type Status = 'aberta' | 'existe' | 'arquivada';
-export type Tipo = 'app' | 'site' | 'bookmarklet' | 'extensao' | 'jogo' | 'bot' | 'dispositivo';
+export type Tipo = 'app' | 'site' | 'bookmarklet' | 'extensao' | 'jogo' | 'bot' | 'dispositivo' | 'ferramenta';
 
 /** Tempo até a primeira versão: 1 fim de semana, 2 algumas semanas, 3 projeto grande. */
 export type Tamanho = 1 | 2 | 3;
 export const TAMANHOS: Tamanho[] = [1, 2, 3];
 
 interface Registro {
-  slug: string; tipo: Tipo; tamanho: Tamanho; status: Status;
+  slug: string; tamanho: Tamanho; status: Status;
   /** Texto mais curto que o da lista, só para o site. */
   resumo?: Partial<Record<Idioma, string>>; projeto?: string; motivo?: Record<Idioma, string>; wada?: EscolhaWada;
 }
 export interface Texto { nome: string; descricao: string }
+/** As que ainda não têm desenho vêm sem `doodle` e sem `tamanho`. */
 export interface Ideia {
-  id: string; tipo: Tipo; tamanho: Tamanho; status: Status; projeto?: string; autor: Autor; discussao?: number;
-  motivo?: Record<Idioma, string>; paleta: Paleta; doodle: string; textos: Record<Idioma, Texto>;
+  id: string; tipo: Tipo; tamanho?: Tamanho; status: Status; projeto?: string; autor: Autor; discussao?: number;
+  motivo?: Record<Idioma, string>; paleta: Paleta; doodle?: string; textos: Record<Idioma, Texto>;
 }
 
 const TELES: Autor = { nome: 'Teles', link: 'https://github.com/teles' };
@@ -26,22 +27,29 @@ export const totalDaLista = lista.length;
 export const META = 501;
 const doodles = import.meta.glob<string>('../doodles/*.svg', { query: '?raw', import: 'default', eager: true });
 
-export const ideias: Ideia[] = (dados as Registro[]).map((r) => {
-  const item = lista.find((i) => i.slug === r.slug);
-  if (!item) throw new Error(`"${r.slug}" não está em lista/ideias.json`);
-  const doodle = doodles[`../doodles/${r.slug}.svg`];
-  if (!doodle) throw new Error(`Falta o doodle src/doodles/${r.slug}.svg`);
-  return {
-    id: r.slug, tipo: r.tipo, tamanho: r.tamanho, status: r.status, projeto: r.projeto, autor: item.autor ?? TELES, discussao: item.discussao, motivo: r.motivo,
-    paleta: montarPaleta(r.wada), doodle,
-    textos: { pt: { nome: item.pt.nome, descricao: r.resumo?.pt ?? item.pt.texto }, en: { nome: item.en.nome, descricao: r.resumo?.en ?? item.en.texto } },
-  };
-});
+/** No README, um texto pode ter links em Markdown. No site, fica só a palavra. */
+const semLinks = (texto: string) => texto.replace(/\[([^\]]+)\]\(https?:[^)]+\)/g, '$1');
+const registros = new Map((dados as Registro[]).map((r) => [r.slug, r]));
+for (const slug of registros.keys()) if (!lista.some((i) => i.slug === slug)) throw new Error(`"${slug}" não está em lista/ideias.json`);
 
 /** Da mais nova para a mais antiga, como na lista. */
-export const recentes = lista.flatMap((i) => ideias.find((x) => x.id === i.slug) ?? []);
+export const recentes: Ideia[] = lista.map((item) => {
+  const r = registros.get(item.slug);
+  const doodle = r && doodles[`../doodles/${item.slug}.svg`];
+  if (r && !doodle) throw new Error(`Falta o doodle src/doodles/${item.slug}.svg`);
+  return {
+    id: item.slug, tipo: item.tipo as Tipo, tamanho: r?.tamanho, status: r?.status ?? 'aberta', projeto: r?.projeto, autor: item.autor ?? TELES, discussao: item.discussao, motivo: r?.motivo,
+    paleta: montarPaleta(r?.wada), doodle,
+    textos: { pt: { nome: item.pt.nome, descricao: r?.resumo?.pt ?? semLinks(item.pt.texto) }, en: { nome: item.en.nome, descricao: r?.resumo?.en ?? semLinks(item.en.texto) } },
+  };
+});
+export const temDesenho = (i: Ideia) => !!i.doodle;
+/** As com desenho, na ordem em que foram desenhadas: é a fila da ideia do dia. */
+export const desenhadas = [...registros.keys()].map((slug) => recentes.find((i) => i.id === slug)!);
+/** O mural: primeiro as com desenho. */
+export const noMural = [...recentes.filter(temDesenho), ...recentes.filter((i) => !temDesenho(i))];
 
 export function parecidas(ideia: Ideia, quantidade = 3) {
-  const outras = ideias.filter((i) => i.id !== ideia.id && i.status !== 'arquivada');
+  const outras = noMural.filter((i) => i.id !== ideia.id && i.status !== 'arquivada');
   return [...outras.filter((i) => i.tipo === ideia.tipo), ...outras.filter((i) => i.tipo !== ideia.tipo)].slice(0, quantidade);
 }

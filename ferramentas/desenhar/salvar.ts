@@ -5,11 +5,10 @@ import { legivel } from './combinacoes';
 import { corDe, montarSvg, type Forma } from './formas';
 import type { ItemDaLista } from '../../src/lib/lista';
 
-export interface Pedido { slug: string; tipo: string; tamanho: number; formas: Forma[]; wada: EscolhaWada; texto: string; textoEn: string }
+export interface Pedido { slug: string; tamanho: number; formas: Forma[]; wada: EscolhaWada; texto: string; textoEn: string }
 type Registro = Record<string, any>;
 
-const TIPOS = ['app', 'site', 'bookmarklet', 'extensao', 'jogo', 'bot', 'dispositivo'];
-const ORDEM = ['slug', 'tipo', 'tamanho', 'status', 'projeto', 'resumo', 'motivo', 'wada'];
+const ORDEM = ['slug', 'tamanho', 'status', 'projeto', 'resumo', 'motivo', 'wada'];
 
 const valor = (v: unknown): string =>
   v && typeof v === 'object' ? `{ ${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${valor(x)}`).join(', ')} }` : JSON.stringify(v);
@@ -19,7 +18,7 @@ export function escreverIdeias(ideias: Registro[]): string {
   const blocos = ideias.map((ideia) => {
     const campos = Object.keys(ideia).filter((k) => ideia[k] !== undefined).sort((a, b) => ORDEM.indexOf(a) - ORDEM.indexOf(b))
       .map((k) => `${JSON.stringify(k)}: ${valor(ideia[k])}`);
-    return `  { ${campos.slice(0, 4).join(', ')},\n    ${campos.slice(4).join(',\n    ')} }`;
+    return `  { ${campos.slice(0, 3).join(', ')},\n    ${campos.slice(3).join(',\n    ')} }`;
   });
   return `[\n${blocos.join(',\n')}\n]\n`;
 }
@@ -29,7 +28,6 @@ export function salvar(p: Pedido, raiz: string) {
   const { slug } = p;
   const item = (JSON.parse(ler('lista/ideias.json')) as ItemDaLista[]).find((i) => i.slug === slug);
   if (!item) throw new Error('Essa ideia não está em lista/ideias.json.');
-  if (!TIPOS.includes(p.tipo)) throw new Error('Tipo desconhecido.');
   if (![1, 2, 3].includes(p.tamanho)) throw new Error('Tamanho desconhecido.');
   if (!Array.isArray(p.formas) || !p.formas.length) throw new Error('Falta o desenho.');
   const [texto, textoEn] = [p.texto, p.textoEn].map((t) => String(t).replace(/\s+/g, ' ').trim());
@@ -52,7 +50,7 @@ export function salvar(p: Pedido, raiz: string) {
   // Só guarda o texto quando ele é diferente do da lista.
   const resumo = { ...(texto !== item.pt.texto && { pt: texto }), ...(textoEn !== item.en.texto && { en: textoEn }) };
   const nova: Registro = {
-    status: 'aberta', ...antiga, slug, tipo: p.tipo, tamanho: p.tamanho, resumo: Object.keys(resumo).length ? resumo : undefined, wada,
+    status: 'aberta', ...antiga, slug, tamanho: p.tamanho, resumo: Object.keys(resumo).length ? resumo : undefined, wada,
   };
   const svg = montarSvg(p.formas);
   writeFileSync(join(raiz, `src/doodles/${slug}.svg`), svg);

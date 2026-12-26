@@ -2,13 +2,14 @@ import { describe, expect, it } from 'vitest';
 import paletas from '../src/data/paletas.json';
 import { contraste, montarPaleta } from '../src/lib/cores';
 import { escolherDoDia, hojeEmSaoPaulo } from '../src/lib/dia';
-import { ideias, parecidas, recentes, TAMANHOS } from '../src/lib/ideias';
+import { desenhadas as ideias, noMural, parecidas, recentes, TAMANHOS, temDesenho } from '../src/lib/ideias';
 import { paginasVisiveis, totalDePaginas } from '../src/lib/paginacao';
 
 describe('dados', () => {
-  it('não repete endereço e mostra todas, na ordem da lista', () => {
-    expect(new Set(ideias.map((i) => i.id)).size).toBe(ideias.length);
-    expect(recentes).toHaveLength(ideias.length);
+  it('não repete endereço e mostra todas, com as desenhadas primeiro', () => {
+    expect(new Set(recentes.map((i) => i.id)).size).toBe(recentes.length);
+    expect(noMural).toHaveLength(recentes.length);
+    expect(noMural.findIndex((i) => !temDesenho(i))).toBe(ideias.length);
   });
   it.each(ideias)('$id tem status coerente', (i) => {
     if (i.status === 'arquivada') expect(i.motivo?.pt && i.motivo.en).toBeTruthy();
@@ -17,7 +18,7 @@ describe('dados', () => {
   });
   it('credita o Teles quando a lista não diz de quem é', () => expect(ideias.find((i) => i.id === 'meow')!.autor.nome).toBe('Teles'));
   it('não sugere a própria ideia nem arquivadas', () => {
-    for (const i of ideias) expect(parecidas(i).some((p) => p.id === i.id || p.status === 'arquivada')).toBe(false);
+    for (const i of recentes) expect(parecidas(i).some((p) => p.id === i.id || p.status === 'arquivada')).toBe(false);
   });
 });
 

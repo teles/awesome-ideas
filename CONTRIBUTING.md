@@ -5,7 +5,7 @@ O repositório tem duas branches que não se misturam:
 - `main`: a lista de ideias, em `ideias.json`, e os READMEs montados a partir dela.
 - `site`: este código. Abra os PRs do site para ela.
 
-O site mostra as ideias da lista que também têm desenho e estão em `src/data/ideias.json`. Para trabalhar nele, deixe a `main` aberta na pasta `lista/`:
+O site mostra todas as ideias da lista. As que têm desenho também estão em `src/data/ideias.json`; as outras aparecem em um card só com texto. Para trabalhar nele, deixe a `main` aberta na pasta `lista/`:
 
 ```sh
 git clone -b site https://github.com/teles/awesome-ideas.git
@@ -15,23 +15,19 @@ npm install
 npm run dev
 ```
 
-## Acrescentar uma ideia à lista
+## Como uma ideia entra na lista
 
-A lista mora em `lista/ideias.json`, na `main`, da mais nova para a mais antiga. Os dois READMEs são montados a partir dela, então não os edite: o que vem depois do aviso é refeito.
+1. Alguém manda a ideia pela página "Mandar ideia" do site ou abre uma conversa na categoria "Ideas" das Discussions.
+2. O Teles põe a etiqueta `approved` na conversa. Só quem administra o repositório consegue etiquetar.
+3. O workflow `site.yml` copia a ideia para a lista, refaz os READMEs e publica o site. O número da conversa é o número da ideia em todo lugar.
 
-1. Acrescente a ideia **no topo** de `ideias.json`:
-   ```json
-   {
-     "slug": "meow",
-     "pt": { "nome": "Miau", "texto": "Bookmarklet que troca imagens do site por fotos de gatinhos" },
-     "en": { "nome": "Meow", "texto": "A bookmarklet that swaps every image on a site for kitten photos" }
-   }
-   ```
-   O `slug` é o endereço da ideia, em inglês, e não muda depois de publicado. Se ela não for do Teles, acrescente `"autor": { "nome": "...", "link": "https://..." }`.
-2. Rode `npm run lista` para refazer os READMEs. Se esquecer, a publicação faz isso.
-3. Envie para a `main`. A publicação cria a conversa da ideia no GitHub e anota o número dela em `discussao`. Esse é o número da ideia no README e no site. Depois, traga a anotação com `git -C lista pull`.
+Não há outro caminho, nem para as ideias do Teles. Se faltar o texto ou a licença, o robô tira a etiqueta e explica o motivo na conversa. Quem não preencheu o crédito é creditado pelo nome no GitHub, e o idioma que faltar repete o outro.
 
-## Colocar uma ideia no site
+O texto é copiado no momento da aprovação. Editar a conversa depois não muda a lista, para ninguém alterar o README sem revisão. Tirar a etiqueta também não tira a ideia da lista.
+
+A lista fica em `lista/ideias.json`, na `main`, da mais nova para a mais antiga. É a memória do robô: só mexa nela para corrigir um texto, traduzir ou tirar uma ideia. Depois, rode `npm run lista` ou deixe a publicação refazer os READMEs. Antes de mexer, rode `git -C lista pull`, porque o robô também grava ali.
+
+## Dar um desenho a uma ideia
 
 1. Confira se ela está em `lista/ideias.json`.
 2. Acrescente um registro em `src/data/ideias.json` com o mesmo `slug`.
@@ -60,26 +56,21 @@ Tudo fica nas Discussions do repositório, em nome de quem fez. O site só guard
 - **Joinha:** é a reação 👍 na conversa da ideia, uma por conta.
 - **Cache:** quem não entrou recebe uma cópia de até um minuto, guardada na Cloudflare. A contagem de curtidas também vale por um minuto no navegador. No `npm run dev:github` não há a cópia da Cloudflare.
 - **Comentários:** ficam na mesma conversa. Quem quer responder a um comentário específico usa o link para o GitHub. O que for escondido por lá some do site.
-- **Mandar ideia:** cria uma conversa na categoria "Ideas", que só entra na lista depois de aprovada.
+- **Mandar ideia:** cria uma conversa na categoria "Ideas", no mesmo formato de todas as outras (`src/lib/conversa.ts`).
 
-Todas as conversas ficam na categoria "Ideas", aberta a qualquer pessoa. Uma ideia é aprovada quando está em `lista/ideias.json`, e `discussao` diz qual é a conversa dela. O título pode mudar à vontade.
+Todas as conversas ficam na categoria "Ideas", aberta a qualquer pessoa. Em `lista/ideias.json`, `discussao` diz qual é a conversa de cada ideia, e o site lê dela só as curtidas e os comentários.
 
 A API fica em `api/` e roda como Pages Function no mesmo endereço do site, em `/api`. Ela faz o login pelo GitHub App, guarda o acesso em um cookie cifrado que a página não consegue ler e repassa as ações ao GitHub. Não há banco de dados. O login dura 8 horas; depois, um clique entra de novo. Quem não entrou vê votos e comentários com até um minuto de atraso.
 
 No `npm run dev`, o GitHub é simulado com o [MSW](https://mswjs.io): dá para entrar como `ana-teste` ou `bia-teste`, e nada sai da sua máquina. Os dados somem quando o servidor reinicia. Acrescente `?simulate=error` ou `?simulate=slow` ao endereço para ver essas situações. Os testes usam o mesmo simulador, em `ferramentas/github/simulado.ts`.
 
-### Aprovar uma ideia enviada
-
-1. Acrescente a ideia à lista, como acima, já com o número da conversa em `discussao` e o crédito em `autor`, se houver. Os votos e comentários que ela já tiver continuam valendo.
-2. Para colocá-la no site, siga os passos acima. Se a pessoa escolheu cores, copie a combinação de `src/data/paletas.json` para `wada`. A descrição do desenho é uma pista para o doodle, que continua sendo feito no nosso traço.
-
 ## Publicação
 
-O site fica na Cloudflare Pages, em <https://awesome-ideas.pages.dev>. O workflow `site.yml`, na `main`, junta as duas branches, monta os READMEs, testa, cria as conversas que faltam (até 10 por vez) e publica. Ele roda quando a lista muda, quando a `site` recebe um push e todo dia à 0h05 de São Paulo, para trocar a ideia do dia. O GitHub desliga agendamentos de repositórios públicos após 60 dias sem atividade; nesse caso, reative o workflow na aba Actions.
+O site fica na Cloudflare Pages, em <https://awesome-ideas.pages.dev>. O workflow `site.yml`, na `main`, junta as duas branches, monta os READMEs, põe na lista as ideias aprovadas, testa e publica. Ele roda quando uma ideia é aprovada, quando a lista muda, quando a `site` recebe um push e todo dia à 0h05 de São Paulo, para trocar a ideia do dia. O GitHub desliga agendamentos de repositórios públicos após 60 dias sem atividade; nesse caso, reative o workflow na aba Actions.
 
 ### Preparar pela primeira vez
 
-1. **Discussions:** ative nas configurações do repositório e crie a categoria "Ideas" (formato Open-ended discussion).
+1. **Discussions:** ative nas configurações do repositório e crie a categoria "Ideas" (formato Open-ended discussion) e a etiqueta `approved`.
 2. **GitHub App:** crie em <https://github.com/settings/apps/new>.
    - GitHub App name: `Awesome Ideas Site`. O nome `Awesome Ideas` já está em uso no GitHub.
    - Callback URL: `https://awesome-ideas.pages.dev/api/callback`. Para testar com o GitHub de verdade, acrescente `http://localhost:4391/api/callback`.
@@ -92,13 +83,26 @@ O site fica na Cloudflare Pages, em <https://awesome-ideas.pages.dev>. O workflo
 
 Para usar o GitHub de verdade na sua máquina, ponha `GITHUB_CLIENT_ID` e os três segredos em um arquivo `.dev.vars` e rode `npm run dev:github`. O arquivo é ignorado pelo Git. Atenção: nesse modo, votos e comentários são públicos de verdade.
 
+## Dados abertos
+
+A publicação gera arquivos JSON que qualquer pessoa ou site pode usar, sem chave. Eles saem da CDN da Cloudflare, sem passar pelo GitHub.
+
+- <https://awesome-ideas.pages.dev/ideas.json>: todas as ideias, em resumo.
+- <https://awesome-ideas.pages.dev/ideas/meow.json>: uma ideia completa.
+- <https://awesome-ideas.pages.dev/today.json>: a ideia do dia, trocada à 0h05 de São Paulo.
+- <https://awesome-ideas.pages.dev/drawings/meow.svg>: o desenho, com as cores.
+
+O formato é [HAL](https://stateless.group/hal_specification.html): siga os endereços em `_links` (`self`, `next`, `prev`, `collection`, `page`, `discussion`, `drawing`) em vez de montá-los. `id` é o número da conversa no GitHub. `likes` é a contagem no momento da publicação, com a data em `countedAt`.
+
+Os textos são CC0 quando `_links.license` aparece; os poucos sem esse campo ainda dependem do ok de quem escreveu. Os desenhos são CC BY 4.0, com crédito a Teles.
+
 ### Endereços e idiomas
 
 Todos os endereços são em inglês. A versão principal fica na raiz (`/ideas/meow/`) e a brasileira em `/pt-br/` (`/pt-br/ideas/meow/`). Cada página é a canônica do próprio idioma, e as duas se apontam com `hreflang`. Não aponte a canônica do português para o inglês: o Google trataria a página brasileira como cópia e tenderia a tirá-la da busca.
 
 ### Trocar de domínio
 
-Atualize `site` em `astro.config.mjs`, a Callback URL do GitHub App e `SITE` em `ferramentas/github/corpo.ts`. Quem estiver logado precisa entrar de novo.
+Atualize `site` em `astro.config.mjs` e a Callback URL do GitHub App. Quem estiver logado precisa entrar de novo.
 
 ## Status
 

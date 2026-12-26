@@ -11,6 +11,8 @@ export const rotas = {
   dia: inicio,
   todas: (l: Idioma) => `${inicio(l)}ideas/`,
   mandar: (l: Idioma) => `${inicio(l)}submit/`,
+  semInternet: (l: Idioma) => `${inicio(l)}offline/`,
+  manifesto: (l: Idioma) => `${inicio(l)}manifest.webmanifest`,
   sobre: (l: Idioma) => `${inicio(l)}about/`,
   privacidade: (l: Idioma) => `${inicio(l)}privacy/`,
   ideia: (l: Idioma, i: Ideia) => `${rotas.todas(l)}${i.id}/`,
@@ -44,7 +46,7 @@ const pt = {
   favoritar: 'Favoritar', favoritas: 'Favoritas', semFavoritas: 'Nenhuma favorita ainda', verTodas: 'Ver todas as ideias',
   comoFavoritar: 'Toque no coração de uma ideia para guardar aqui. Fica salvo só neste navegador.',
   por: 'por', ideiaDe: 'Ideia de', ideiaEDesenhoDe: 'Ideia e desenho de', desenhoDe: 'Desenho de', usarClaro: 'Usar tema claro', usarEscuro: 'Usar tema escuro', menuMandar: 'Mandar ideia',
-  origem: 'Uma lista com {n} ideias no GitHub, e contando.', lista: 'Ver a lista completa', enderecoLista: 'https://github.com/teles/awesome-ideas', feito: 'Um projeto de', assinar: 'Assinar por RSS', linkSobre: 'Sobre', linkPrivacidade: 'Privacidade', verCodigo: 'Ver o código no GitHub', dados: 'Usar os dados', licencas: 'Textos e desenhos em CC0.', verLicencas: 'Ver licenças',
+  origem: 'Uma lista com {n} ideias no GitHub, e contando.', lista: 'Ver a lista completa', enderecoLista: 'https://github.com/teles/awesome-ideas', feito: 'Um projeto de', assinar: 'Assinar por RSS', semInternet: { titulo: 'Você está sem internet', texto: 'As páginas que você já abriu continuam funcionando. Esta ainda não foi guardada.', tentar: 'Tentar de novo' }, linkSobre: 'Sobre', linkPrivacidade: 'Privacidade', verCodigo: 'Ver o código no GitHub', dados: 'Usar os dados', licencas: 'Textos e desenhos em CC0.', verLicencas: 'Ver licenças',
   mandar: {
     titulo: 'Mandar uma ideia', texto: 'Pode ser simples, estranha ou inútil. As mais curtidas ganham um desenho.', meta: 'Já são {n} ideias. Ajude a chegar a {meta}!',
     nome: 'Nome da ideia', faz: 'O que ela faz', ajuda: 'Uma ou duas frases, até 200 caracteres.', aparece: 'O que ela faz aparece aqui.',
@@ -106,7 +108,7 @@ const en: typeof pt = {
   favoritar: 'Favorite', favoritas: 'Favorites', semFavoritas: 'No favorites yet', verTodas: 'See all ideas',
   comoFavoritar: 'Tap the heart on an idea to keep it here. It is saved in this browser only.',
   por: 'by', ideiaDe: 'Idea by', ideiaEDesenhoDe: 'Idea and drawing by', desenhoDe: 'Drawing by', usarClaro: 'Use light theme', usarEscuro: 'Use dark theme', menuMandar: 'Send an idea',
-  origem: 'A list of {n} ideas on GitHub, and counting.', lista: 'See the full list', enderecoLista: 'https://github.com/teles/awesome-ideas/blob/main/README-en.md', feito: 'A project by', assinar: 'Subscribe via RSS', linkSobre: 'About', linkPrivacidade: 'Privacy', verCodigo: 'See the code on GitHub', dados: 'Use the data', licencas: 'Texts and drawings under CC0.', verLicencas: 'See licenses',
+  origem: 'A list of {n} ideas on GitHub, and counting.', lista: 'See the full list', enderecoLista: 'https://github.com/teles/awesome-ideas/blob/main/README-en.md', feito: 'A project by', assinar: 'Subscribe via RSS', semInternet: { titulo: 'You are offline', texto: 'Pages you already opened still work. This one hasn’t been saved yet.', tentar: 'Try again' }, linkSobre: 'About', linkPrivacidade: 'Privacy', verCodigo: 'See the code on GitHub', dados: 'Use the data', licencas: 'Texts and drawings under CC0.', verLicencas: 'See licenses',
   mandar: {
     titulo: 'Send an idea', texto: 'It can be simple, odd or useless. The most liked ones get a drawing.', meta: '{n} ideas so far. Help us reach {meta}!',
     nome: 'Idea name', faz: 'What it does', ajuda: 'One or two sentences, up to 200 characters.', aparece: 'What it does shows up here.',

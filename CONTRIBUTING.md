@@ -46,6 +46,10 @@ O botão Acompanhar abre a conversa no GitHub, onde a pessoa clica em Subscribe.
 
 Os textos ficam em `src/data/paginas.ts`, nas duas línguas. Se o site passar a guardar, enviar ou publicar algum dado novo, atualize a Privacidade e a data dela na mesma mudança.
 
+## Aplicativo e modo sem internet
+
+O manifesto e os ícones saem de `src/lib/pwa.ts`, e todos os ícones vêm de `public/favicon.svg`. O `public/sw.js` guarda as páginas já abertas e só as usa quando a rede falha. Ele não roda no `npm run dev`; para testar, use `npm run pages`. Se um dia ele der problema, não apague o arquivo: publique um `sw.js` que só chame `self.registration.unregister()`, senão quem já visitou continua com o antigo.
+
 ## Desenhos feitos no formulário
 
 Quem manda uma ideia pode desenhar ali mesmo. O desenho vai na conversa como uma lista de formas, nunca como SVG, com um aceite de CC0 só dele. A API confere essa lista no envio e o robô confere de novo na aprovação (`src/lib/desenho.ts`).

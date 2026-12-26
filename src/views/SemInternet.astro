@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Doodle from '../components/Doodle.astro';
+import lampada from '../doodles/extra/lampada.svg?raw';
+import type { Idioma } from '../lib/ideias';
+import { rotas, textos } from '../lib/i18n';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const m = textos[idioma].semInternet;
+---
+<Base idioma={idioma} titulo={m.titulo} alternativas={{ pt: rotas.semInternet('pt'), en: rotas.semInternet('en') }} privada>
+  {/* Esta página aparece no endereço que a pessoa pediu; o link vazio tenta abrir o mesmo endereço de novo. */}
+  <div class="sem-favoritas"><Doodle svg={lampada} /><h1 class="titulo">{m.titulo}</h1><p>{m.texto}</p><a class="botao" href="">{m.tentar}</a></div>
+</Base>

@@ -4,6 +4,9 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Content-Security-Policy: default-src 'none'; script-src 'self' {CODIGOS}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+# O código que faz o site funcionar sem internet: o navegador confere se mudou a cada visita.
+/sw.js
+  Cache-Control: no-cache
 # O nome destes arquivos muda junto com o conteúdo.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

@@ -21,11 +21,14 @@ const tituloFinal = titulo ? `${titulo} | ${t.site}` : `${t.site}: ${t.slogan}`;
     {[maoUrl, leituraUrl].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <title>{tituloFinal}</title>
     {privada && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#f8f7f4" />
     <script is:inline>
       (() => {
         let tema;
         try { tema = localStorage.getItem('tema'); } catch {}
-        document.documentElement.dataset.tema = tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro');
+        tema ||= matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        document.documentElement.dataset.tema = tema;
+        document.querySelector('[name=theme-color]').content = tema === 'escuro' ? '#171613' : '#f8f7f4';
       })();
     </script>
     <meta name="description" content={descricao ?? t.sobre} />
@@ -46,6 +49,8 @@ const tituloFinal = titulo ? `${titulo} | ${t.site}` : `${t.site}: ${t.slogan}`;
     <link rel="alternate" hreflang="en" href={url(alternativas.en)} />
     <link rel="alternate" hreflang="x-default" href={url(alternativas.en)} />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href={rotas.manifesto(idioma)} />
   </head>
   <body>
     <a class="pular" href="#conteudo">{t.pular}</a>
@@ -68,3 +73,16 @@ const tituloFinal = titulo ? `${titulo} | ${t.site}` : `${t.site}: ${t.slogan}`;
     </footer>
   </body>
 </html>
+<script>
+  // Só no site publicado: no `npm run dev`, uma cópia guardada esconderia as mudanças.
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    const { serviceWorker } = navigator;
+    const primeiraVez = !serviceWorker.controller;
+    addEventListener('load', async () => {
+      try {
+        await serviceWorker.register('/sw.js');
+        if (primeiraVez) (await serviceWorker.ready).active?.postMessage('guardar');
+      } catch { /* o site funciona igual sem isso */ }
+    });
+  }
+</script>

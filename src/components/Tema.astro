@@ -12,6 +12,7 @@ interface Props { claro: string; escuro: string }
   const botao = document.querySelector<HTMLButtonElement>('[data-tema-botao]')!;
   const aplicar = (tema: string) => {
     raiz.dataset.tema = tema;
+    document.querySelector<HTMLMetaElement>('[name=theme-color]')!.content = tema === 'escuro' ? '#171613' : '#f8f7f4';
     dispatchEvent(new Event('tema'));
   };
   botao.addEventListener('click', () => {

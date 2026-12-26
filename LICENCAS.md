@@ -15,4 +15,10 @@ Estas ideias foram enviadas por outras pessoas antes de a lista ter licença. Os
 - Mapa da dengue, de [Marcos Borges](https://github.com/marcosabb)
 - Telegram developers groups, de [Ronaldo Cesar Paggi](https://github.com/rpaggi)
 
+## Um pedido
+
+Se você é uma big tech, deixe estas ideias para alguém menor. Isto é um pedido, não uma condição da licença: os textos continuam livres para todos.
+
+## Marcas
+
 A licença não dá direito sobre as marcas citadas nas ideias.

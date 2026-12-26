@@ -20,6 +20,7 @@ describe('dados', () => {
   it('não sugere a própria ideia nem arquivadas', () => {
     for (const i of recentes) expect(parecidas(i).some((p) => p.id === i.id || p.status === 'arquivada')).toBe(false);
   });
+  it('sugere pelo significado', () => expect(parecidas(recentes.find((i) => i.id === 'pac-maps')!)[0].id).toBe('bombermaps'));
 });
 
 describe('contraste', () => {

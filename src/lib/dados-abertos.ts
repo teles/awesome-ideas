@@ -2,7 +2,7 @@
 import { escolherDoDia, hojeEmSaoPaulo } from './dia';
 import { paraEndereco } from './filtros';
 import { rotas } from './i18n';
-import { desenhadas, recentes, type Ideia } from './ideias';
+import { desenhadas, parecidas, recentes, type Ideia } from './ideias';
 
 const CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/';
 /** Textos enviados antes de a lista ter licença, à espera do ok de quem escreveu. Veja LICENCAS.md, na main. */
@@ -49,6 +49,7 @@ export function completa(i: Ideia, site: URL, votos: Curtidas | null = null) {
       ...(i.doodle && { drawing: { ...link(CAMINHOS.desenho(i)), type: 'image/svg+xml', license: 'CC-BY-4.0' } }),
       ...(i.projeto && { project: { href: i.projeto } }),
       ...(!FORA_DA_CC0.includes(i.id) && { license: { href: CC0, title: 'CC0-1.0' } }),
+      related: parecidas(i).map((p) => ({ ...link(CAMINHOS.ideia(p)), title: p.textos.en.nome })),
       ...(mais && { prev: link(CAMINHOS.ideia(mais)) }), ...(menos && { next: link(CAMINHOS.ideia(menos)) }),
     },
   };

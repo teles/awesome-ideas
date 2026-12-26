@@ -49,7 +49,10 @@ export const desenhadas = [...registros.keys()].map((slug) => recentes.find((i) 
 /** O mural: primeiro as com desenho. */
 export const noMural = [...recentes.filter(temDesenho), ...recentes.filter((i) => !temDesenho(i))];
 
+/** Calculadas na publicação por ferramentas/lista/parecidas.ts. Uma ideia que ainda não tem cálculo mostra outras do mesmo tipo. */
+const [calculadas = {}] = Object.values(import.meta.glob<Record<string, string[]>>('../../lista/parecidas.json', { import: 'parecidas', eager: true }));
 export function parecidas(ideia: Ideia, quantidade = 3) {
   const outras = noMural.filter((i) => i.id !== ideia.id && i.status !== 'arquivada');
-  return [...outras.filter((i) => i.tipo === ideia.tipo), ...outras.filter((i) => i.tipo !== ideia.tipo)].slice(0, quantidade);
+  const proximas = (calculadas[ideia.id] ?? []).flatMap((slug) => outras.find((i) => i.id === slug) ?? []);
+  return [...new Set([...proximas, ...outras.filter((i) => i.tipo === ideia.tipo), ...outras])].slice(0, quantidade);
 }

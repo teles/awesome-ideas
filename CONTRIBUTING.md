@@ -92,7 +92,7 @@ A publicação gera arquivos JSON que qualquer pessoa ou site pode usar, sem cha
 - <https://awesome-ideas.pages.dev/today.json>: a ideia do dia, trocada à 0h05 de São Paulo.
 - <https://awesome-ideas.pages.dev/drawings/meow.svg>: o desenho, com as cores.
 
-O formato é [HAL](https://stateless.group/hal_specification.html): siga os endereços em `_links` (`self`, `next`, `prev`, `collection`, `page`, `discussion`, `drawing`) em vez de montá-los. `id` é o número da conversa no GitHub. `likes` é a contagem no momento da publicação, com a data em `countedAt`.
+O formato é [HAL](https://stateless.group/hal_specification.html): siga os endereços em `_links` (`self`, `next`, `prev`, `collection`, `page`, `related`, `discussion`, `drawing`) em vez de montá-los. `id` é o número da conversa no GitHub. `likes` é a contagem no momento da publicação, com a data em `countedAt`.
 
 Os textos são CC0 quando `_links.license` aparece; os poucos sem esse campo ainda dependem do ok de quem escreveu. Os desenhos são CC BY 4.0, com crédito a Teles.
 

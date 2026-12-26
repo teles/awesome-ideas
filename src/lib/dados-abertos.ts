@@ -46,7 +46,7 @@ export function completa(i: Ideia, site: URL, votos: Curtidas | null = null) {
       alternate: [{ ...link(rotas.ideia('en', i)), hreflang: 'en' }, { ...link(rotas.ideia('pt', i)), hreflang: 'pt-BR' }],
       image: [{ ...link(rotas.imagem('en', i)), hreflang: 'en' }, { ...link(rotas.imagem('pt', i)), hreflang: 'pt-BR' }],
       ...(i.discussao && { discussion: { href: `https://github.com/teles/awesome-ideas/discussions/${i.discussao}` } }),
-      ...(i.doodle && { drawing: { ...link(CAMINHOS.desenho(i)), type: 'image/svg+xml', license: 'CC-BY-4.0' } }),
+      ...(i.doodle && { drawing: { ...link(CAMINHOS.desenho(i)), type: 'image/svg+xml', license: 'CC0-1.0' } }),
       ...(i.projeto && { project: { href: i.projeto } }),
       ...(!FORA_DA_CC0.includes(i.id) && { license: { href: CC0, title: 'CC0-1.0' } }),
       related: parecidas(i).map((p) => ({ ...link(CAMINHOS.ideia(p)), title: p.textos.en.nome })),

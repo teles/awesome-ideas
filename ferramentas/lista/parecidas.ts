@@ -1,19 +1,15 @@
-/** Calcula as ideias mais parecidas de cada ideia, pelo significado, e guarda em lista/parecidas.json. Só recalcula quando algum texto muda. */
+/** Calcula as ideias mais parecidas de cada ideia, pelo significado, e guarda em lista/parecidas.json. Só recalcula quando algum texto muda.
+ *  Também põe em public/similar.bin os vetores que o formulário usa para avisar de ideia repetida. */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ItemDaLista } from '../../src/lib/lista.ts';
+import { codificar, criarBase, MODELO, prepararTexto, type Vetorizar } from '../../src/lib/semelhanca.ts';
 import { lerIdeias } from './montar.ts';
 
 export interface Parecidas { versao: string; parecidas: Record<string, string[]> }
-export type Vetorizar = (textos: string[]) => Promise<number[][]>;
-export const MODELO = '@cf/baai/bge-m3';
 /** Mais do que o site mostra, porque as arquivadas saem depois. */
 const QUANTAS = 8;
-
-/** Sem o tipo no texto, "Bookmarklet que..." não deixa todos os bookmarklets parecidos. */
-const FORMATO = /(?<!\p{L})(?:(?:uma?|an?|the) )?(?:bookmarklets?|sites?|websites?|aplicativos?|apps?|plugins?|extens(?:ão|ões|ions?)|addons?|bots?|plataforma|platform|web|chrome)(?: (?:que|para|de|that|for|to|where|em que))?(?!\p{L})/giu;
-export const prepararTexto = (nome: string, texto: string) => `${nome}: ${texto.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')}`.replace(FORMATO, ' ').replace(/\s+/g, ' ').trim();
 
 const textosDe = (ideias: ItemDaLista[]) => (['pt', 'en'] as const).map((l) => ideias.map((i) => prepararTexto(i[l].nome, i[l].texto)));
 const versaoDe = (ideias: ItemDaLista[]) => createHash('sha256').update(JSON.stringify([MODELO, QUANTAS, ideias.map((i) => i.slug), textosDe(ideias)])).digest('hex').slice(0, 16);
@@ -21,13 +17,19 @@ const versaoDe = (ideias: ItemDaLista[]) => createHash('sha256').update(JSON.str
 const normalizar = (v: number[]) => { const n = Math.hypot(...v) || 1; return v.map((x) => x / n); };
 export const semelhanca = (a: number[], b: number[]) => a.reduce((soma, x, i) => soma + x * b[i], 0);
 
-export async function calcular(ideias: ItemDaLista[], vetorizar: Vetorizar): Promise<Parecidas> {
+/** Os vetores de cada idioma, na ordem da lista. */
+export async function vetoresDaLista(ideias: ItemDaLista[], vetorizar: Vetorizar): Promise<number[][][]> {
   const vetores: number[][][] = [];
   for (const textos of textosDe(ideias)) {
     const v = await vetorizar(textos);
     if (v.length !== ideias.length) throw new Error(`A IA devolveu ${v.length} vetores para ${ideias.length} ideias.`);
-    vetores.push(v.map(normalizar));
+    vetores.push(v);
   }
+  return vetores;
+}
+
+export async function calcular(ideias: ItemDaLista[], vetorizar: Vetorizar): Promise<Parecidas> {
+  const vetores = (await vetoresDaLista(ideias, vetorizar)).map((v) => v.map(normalizar));
   const parecidas = Object.fromEntries(ideias.map((ideia, i) => [ideia.slug, ideias
     .map((outra, j) => ({ slug: outra.slug, nota: i === j ? -Infinity : vetores.reduce((soma, v) => soma + semelhanca(v[i], v[j]), 0) }))
     .filter((o) => o.slug !== ideia.slug).sort((a, b) => b.nota - a.nota).slice(0, QUANTAS).map((o) => o.slug)]));
@@ -63,8 +65,18 @@ export const pelaCloudflare = (conta: string, chave: string): Vetorizar => async
   return vetores;
 };
 
+/** Refeito a cada publicação e fora do git. Sem ele, o site só deixa de avisar. */
+export async function guardarVetores(vetorizar: Vetorizar, pasta = 'lista', destino = 'public/similar.bin') {
+  try {
+    const ideias = lerIdeias(pasta);
+    writeFileSync(destino, codificar(criarBase(ideias.map((i) => i.slug), await vetoresDaLista(ideias, vetorizar))));
+  } catch (e) { console.warn(`O aviso de ideia repetida fica desligado até a próxima publicação: ${(e as Error).message}`); }
+}
+
 if (import.meta.main) {
   const { CLOUDFLARE_ACCOUNT_ID: conta, CLOUDFLARE_API_TOKEN: chave } = process.env;
   if (!conta || !chave) throw new Error('Faltam CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_API_TOKEN.');
-  console.log(`Ideias parecidas: ${await atualizar(pelaCloudflare(conta, chave))}.`);
+  const vetorizar = pelaCloudflare(conta, chave);
+  console.log(`Ideias parecidas: ${await atualizar(vetorizar)}.`);
+  await guardarVetores(vetorizar);
 }

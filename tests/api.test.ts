@@ -3,13 +3,16 @@ import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { esquecerConversas } from '../api/conversas';
+import { esquecerBase } from '../api/parecidas';
 import { esquecerToken } from '../api/github';
 import { responder, type Env } from '../api/index';
+import { iaSimulada } from '../ferramentas/github/ia-simulada';
 import { criarGithub } from '../ferramentas/github/simulado';
 
 const SITE = 'https://awesome-ideas.pages.dev';
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const env: Env = {
+  ...iaSimulada(),
   GITHUB_REPO: 'teles/awesome-ideas', GITHUB_CLIENT_ID: 'Iv1', GITHUB_CLIENT_SECRET: 'segredo', SESSAO_CHAVE: 'chave',
   GITHUB_PRIVATE_KEY: privateKey.export({ type: 'pkcs1', format: 'pem' }) as string,
 };
@@ -18,7 +21,7 @@ let github: ReturnType<typeof criarGithub>;
 
 beforeAll(() => servidor.listen({ onUnhandledFrame: 'error' }));
 beforeEach(() => {
-  esquecerConversas(); esquecerToken();
+  esquecerConversas(); esquecerToken(); esquecerBase();
   github = criarGithub({ vazio: true });
   servidor.use(...github.handlers);
   vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -241,8 +244,41 @@ describe('minhas ideias', () => {
   it('exige login', async () => expect((await navegador().pedir('mine')).status).toBe(401));
 });
 
+describe('ideia repetida', () => {
+  const copia = { nome: 'Miau', descricao: 'Bookmarklet que troca imagens do site por fotos de gatinhos' };
+  const perguntar = (n: Awaited<ReturnType<typeof comoAna>>, corpo: unknown = copia) => n.pedir('similar', { method: 'POST', corpo });
+  it('aponta a que já existe e fica quieta com uma nova', async () => {
+    const ana = await comoAna();
+    expect((await (await perguntar(ana)).json()).parecidas[0]).toBe('meow');
+    expect(await (await perguntar(ana, { nome: 'Zzzz', descricao: 'wwww kkkk' })).json()).toEqual({ parecidas: [] });
+  });
+  it('não sugere arquivadas', async () => {
+    const r = await perguntar(await comoAna(), { nome: 'Auxiliar de recomendação', descricao: 'Um quizz que te ajuda a escrever uma boa recomendacao para um colega de trabalho no linkedin' });
+    expect((await r.json()).parecidas).not.toContain('recommendation-helper');
+  });
+  it('sem a IA ou sem os vetores, não avisa nem falha', async () => {
+    const ana = await comoAna();
+    const [ai, assets] = [vi.spyOn(env.AI!, 'run').mockRejectedValueOnce(new Error('cota')), vi.spyOn(env.ASSETS!, 'fetch')];
+    expect(await (await perguntar(ana)).json()).toEqual({ parecidas: [] });
+    esquecerBase();
+    assets.mockResolvedValueOnce(new Response('<html>', { headers: { 'Content-Type': 'text/html' } }));
+    expect(await (await perguntar(ana)).json()).toEqual({ parecidas: [] });
+    expect(ai).toHaveBeenCalledOnce();
+  });
+  it('tem limite por pessoa e confere o texto', async () => {
+    const ana = await comoAna();
+    for (const corpo of [{ nome: 'x' }, { ...copia, descricao: 'a'.repeat(201) }]) expect((await perguntar(ana, corpo)).status).toBe(400);
+    for (let i = 0; i < 60; i++) await perguntar(ana);
+    expect((await perguntar(ana)).status).toBe(429);
+  });
+  it('não mostra os avisos do robô junto dos comentários', async () => {
+    github.de('meow').notas.push({ id: 'x', autor: 'github-actions', texto: 'parecidas', data: '', foguetes: new Map(), respostas: [] });
+    expect((await (await navegador().pedir('comments/meow')).json()).comentarios).toEqual([]);
+  });
+});
+
 describe('proteções', () => {
-  const escritas: [string, string, unknown][] = [['likes/meow', 'PUT', { ativo: true }], ['comments/meow', 'POST', { texto: 'oi' }], ['pins/meow', 'PUT', { comentario: null }], ['ideas', 'POST', {}]];
+  const escritas: [string, string, unknown][] = [['likes/meow', 'PUT', { ativo: true }], ['comments/meow', 'POST', { texto: 'oi' }], ['pins/meow', 'PUT', { comentario: null }], ['similar', 'POST', {}], ['ideas', 'POST', {}]];
   it.each(escritas)('%s exige login e a origem do site', async (caminho, method, corpo) => {
     expect((await navegador().pedir(caminho, { method, corpo })).status).toBe(401);
     const ana = await comoAna();

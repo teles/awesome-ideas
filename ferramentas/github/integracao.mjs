@@ -29,9 +29,10 @@ async function preparar(importar) {
   const { setupServer } = await import('msw/node');
   const { criarGithub } = await importar('/ferramentas/github/simulado.ts');
   const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048, privateKeyEncoding: { type: 'pkcs1', format: 'pem' }, publicKeyEncoding: { type: 'spki', format: 'pem' } });
+  const { iaSimulada } = await importar('/ferramentas/github/ia-simulada.ts');
   const github = criarGithub();
   setupServer(...github.handlers).listen({ onUnhandledFrame: 'bypass' });
-  falso = { github, env: { GITHUB_REPO: 'teles/awesome-ideas', GITHUB_CLIENT_ID: 'local', GITHUB_CLIENT_SECRET: 'local', GITHUB_PRIVATE_KEY: privateKey, SESSAO_CHAVE: randomUUID(), GITHUB_AUTORIZAR: '/__github' } };
+  falso = { github, env: { ...iaSimulada(), GITHUB_REPO: 'teles/awesome-ideas', GITHUB_CLIENT_ID: 'local', GITHUB_CLIENT_SECRET: 'local', GITHUB_PRIVATE_KEY: privateKey, SESSAO_CHAVE: randomUUID(), GITHUB_AUTORIZAR: '/__github' } };
   return falso;
 }
 

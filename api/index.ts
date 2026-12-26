@@ -5,9 +5,10 @@ import { lista } from '../src/lib/lista';
 import { LIMITES, type Envio, type Pessoa } from '../src/lib/participar';
 import { comentar, enviarIdeia, fixar, lerConversa, lerMinhas, lerVotos, votar, type Ideia } from './conversas';
 import { ErroGithub, graphql, tokenDoApp, trocarCodigo, type ConfigGithub } from './github';
+import { parecidasCom, passouDoLimite, type EnvIA } from './parecidas';
 import { abrir, aleatorio, base64url, cookie, DURACAO, fechar, lerCookie, sha256, type Sessao } from './sessao';
 
-export interface Env extends ConfigGithub {
+export interface Env extends ConfigGithub, EnvIA {
   SESSAO_CHAVE: string;
   /** Só no ambiente local: a tela de login simulada. */
   GITHUB_AUTORIZAR?: string;
@@ -121,7 +122,7 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
     return json(await lerMinhas(sessao.token, repo, sessao.eu.login, ideias));
   }
 
-  const escritas = ['POST logout', 'PUT likes/:ideia', 'POST comments/:ideia', 'PUT pins/:ideia', 'POST ideas'];
+  const escritas = ['POST logout', 'PUT likes/:ideia', 'POST comments/:ideia', 'PUT pins/:ideia', 'POST similar', 'POST ideas'];
   if (!escritas.includes(rota)) throw new Recusa(404, 'não encontrado');
   // Outro site aberto no navegador não consegue agir em nome da pessoa.
   if (req.headers.get('Origin') !== new URL(req.url).origin) throw new Recusa(403, 'origem não permitida');
@@ -147,6 +148,12 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
     const feito = await fixar(sessao.token, repo, ideia, sessao.eu.login, comentario);
     if (!feito) throw new Recusa(403, 'só quem teve a ideia fixa um comentário dela');
     return json(feito);
+  }
+  if (rota === 'POST similar') {
+    const { nome, descricao } = await lerCorpo(req);
+    if (typeof nome !== 'string' || typeof descricao !== 'string' || !nome.trim() || !descricao.trim() || nome.length > LIMITES.nome || descricao.length > LIMITES.descricao) throw new Recusa(400, 'pedido inválido');
+    if (passouDoLimite(sessao.eu.login)) throw new Recusa(429, 'espere um pouco');
+    return json({ parecidas: await parecidasCom(env, req.url, nome, descricao) });
   }
   return json(await enviarIdeia(sessao.token, repo, validarEnvio(await lerCorpo(req))), 201);
 }

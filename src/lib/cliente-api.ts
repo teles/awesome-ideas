@@ -40,6 +40,7 @@ export const lerConversa = (id: string) => pedir<Conversa>(`comments/${id}`);
 export const comentar = (id: string, texto: string) => pedir<Comentario>(`comments/${id}`, 'POST', { texto });
 export const fixar = (id: string, comentario: string | null) => pedir<{ fixado: string | null }>(`pins/${id}`, 'PUT', { comentario });
 export const minhas = () => pedir<Minhas>('mine');
+export const parecidasCom = (nome: string, descricao: string) => pedir<{ parecidas: string[] }>('similar', 'POST', { nome, descricao }).then((r) => r.parecidas);
 export const enviarIdeia = (envio: Envio) => pedir<{ url: string }>('ideas', 'POST', envio);
 export const sair = () => pedir<null>('logout', 'POST').then(() => { lembrar('conta', null); lembrar('votos', null); });
 

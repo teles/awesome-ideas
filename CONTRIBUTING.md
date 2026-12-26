@@ -27,6 +27,10 @@ O texto é copiado no momento da aprovação. Editar a conversa depois não muda
 
 Para recusar, comente o motivo e feche a conversa. Quem mandou acompanha tudo em `/my-ideas/`: **Em análise** (aberta, sem etiqueta), **No ar** (na lista) ou **Não entrou** (fechada), com o último comentário do Teles ou do robô como recado.
 
+### Ideia repetida
+
+Quem está mandando uma ideia vê as parecidas antes de enviar e pode mandar mesmo assim. Na conversa nova, o workflow `parecidas.yml` comenta as mesmas sugestões para quem revisa. As duas coisas comparam o significado dos textos com a IA da Cloudflare (`src/lib/semelhanca.ts`, onde fica o corte). Os vetores da lista vão para `public/similar.bin` a cada publicação. Sem a IA, o envio funciona do mesmo jeito, só que sem o aviso.
+
 ### Autor e comentário fixado
 
 Nos comentários do site, quem teve a ideia recebe o selo **Autor**: é quem abriu a conversa ou, nas abertas pelo Teles, quem está no crédito da lista. Só essa pessoa pode fixar um comentário. O GitHub não fixa comentários em Discussions, então o site guarda a escolha como uma reação 🚀 dessa pessoa no comentário; vale a mais recente. No GitHub, a ordem não muda.
@@ -100,7 +104,7 @@ A publicação gera arquivos JSON que qualquer pessoa ou site pode usar, sem cha
 
 O formato é [HAL](https://stateless.group/hal_specification.html): siga os endereços em `_links` (`self`, `next`, `prev`, `collection`, `page`, `related`, `discussion`, `drawing`) em vez de montá-los. `id` é o número da conversa no GitHub. `likes` é a contagem no momento da publicação, com a data em `countedAt`.
 
-Os textos são CC0 quando `_links.license` aparece; os poucos sem esse campo ainda dependem do ok de quem escreveu. Os desenhos são CC BY 4.0, com crédito a Teles.
+Os textos são CC0 quando `_links.license` aparece; os poucos sem esse campo ainda dependem do ok de quem escreveu. Os desenhos são todos CC0.
 
 ### Endereços e idiomas
 
@@ -118,7 +122,7 @@ Atualize `site` em `astro.config.mjs` e a Callback URL do GitHub App. Quem estiv
 
 ## Licenças
 
-O código é [MIT](LICENSE), os desenhos são [CC BY 4.0](src/doodles/LICENSE) e os textos das ideias são CC0. As exceções estão em `LICENCAS.md`, na `main`. Ao abrir um PR, você libera sua contribuição nessas mesmas licenças.
+O código é [MIT](LICENSE), os desenhos são [CC0](src/doodles/LICENSE) e os textos das ideias são CC0. As exceções estão em `LICENCAS.md`, na `main`. Ao abrir um PR, você libera sua contribuição nessas mesmas licenças.
 
 ## Créditos
 

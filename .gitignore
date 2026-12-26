@@ -4,4 +4,5 @@ dist/
 .DS_Store
 .wrangler/
 /lista/
+/public/similar.bin
 .dev.vars

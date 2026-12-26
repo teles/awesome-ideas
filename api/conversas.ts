@@ -77,6 +77,7 @@ export async function votar(token: string, repo: string, ideia: Ideia, ativo: bo
   return votoDe(r[acao].subject.reactionGroups);
 }
 
+const ROBO = 'github-actions';
 const mesmo = (a?: string | null, b?: string | null) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
 const loginDe = (link?: string) => link?.match(/^https:\/\/github\.com\/([\w-]+)\/?$/i)?.[1] ?? null;
 /** Quem teve a ideia: quem abriu a conversa. As antigas foram abertas pelo dono do repositório, e nelas vale o crédito da lista. */
@@ -92,7 +93,8 @@ async function buscarConversa(token: string, repo: string, ideia: Ideia) {
     `query Conversa($dono: String!, $nome: String!, $numero: Int!) { repository(owner: $dono, name: $nome) { discussion(number: $numero) { url author { login } comments(last: 50) { totalCount nodes { ${COMENTARIO} reactions(first: 50, content: ${FIXAR}, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { createdAt user { login } } } replies(first: 20) { nodes { ${COMENTARIO} } } } } } } }`,
     { ...partes(repo), numero: numeroDe(ideia) });
   const autor = autorDa(ideia, d.author?.login ?? null, partes(repo).dono);
-  const visiveis = d.comments.nodes.filter((c) => !c.isMinimized);
+  // Os avisos do robô interessam a quem mandou e a quem revisa, não a quem lê a ideia.
+  const visiveis = d.comments.nodes.filter((c) => !c.isMinimized && c.author?.login !== ROBO);
   const fixados = visiveis.flatMap((c) => (c.reactions?.nodes ?? []).filter((r) => mesmo(r.user?.login, autor)).map((r) => ({ id: c.id, em: r.createdAt }))).sort((a, b) => b.em.localeCompare(a.em)).map((f) => f.id);
   return { d, autor, visiveis, fixados };
 }
@@ -126,7 +128,7 @@ export async function lerMinhas(token: string, repo: string, eu: string, ideias:
   const publicadas = ideias.filter((i) => mesmo(autorDa(i, numeros.has(i.discussao ?? 0) ? eu : null, dono), eu)).map((i) => i.slug);
   const enviadas = abertas.filter((d) => !ideias.some((i) => i.discussao === d.number)).map((d): Enviada => {
     const { pt, en } = lerTexto(d.title, d.body);
-    const recado = d.comments.nodes.findLast((c) => !c.isMinimized && [dono, 'github-actions'].some((quem) => mesmo(c.author?.login, quem)))?.bodyText;
+    const recado = d.comments.nodes.findLast((c) => !c.isMinimized && [dono, ROBO].some((quem) => mesmo(c.author?.login, quem)))?.bodyText;
     return {
       url: d.url, data: d.createdAt, estado: d.closed ? 'recusada' : d.labels?.nodes.some((l) => l.name === 'approved') ? 'aprovada' : 'analise',
       textos: pt || en ? { ...(pt && { pt }), ...(en && { en }) } : { pt: { nome: d.title, texto: '' } }, ...(recado && { recado }),

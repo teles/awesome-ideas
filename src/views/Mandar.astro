@@ -46,6 +46,7 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
       <div class="campo"><label for="autor">{m.autor}</label><input id="autor" name="autor" maxlength={LIMITES.autor} autocomplete="name" /></div>
       <div class="campo"><label for="link">{m.link}</label><input id="link" name="link" type="url" maxlength={LIMITES.link} placeholder="https://" autocomplete="url" /></div>
       <label class="aceite"><input type="checkbox" name="aceite" required /> <span>{m.aceite} <a href={m.cc0}>CC0</a>{m.aceiteFim}</span></label>
+      <div class="parecidas" data-parecidas tabindex="-1" data-uma={m.parecida} data-varias={m.parecidasTitulo} data-mesmo-assim={m.mesmoAssim} data-raiz={rotas.todas(idioma)} data-nova-aba={m.novaAba} role="region" aria-label={m.parecidasTitulo} hidden><h2 class="nome"></h2><ul></ul><p>{m.parecidaAjuda}</p></div>
       <button class="botao" data-enviar>{m.enviar}</button>
       <p class="erro" role="alert" data-erro></p>
       <p class="nota">{m.nota}</p>
@@ -66,7 +67,7 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
   </div>
 </Base>
 <script>
-  import { enviarIdeia, entrar, ErroApi, eu, guardar, retomar } from '../lib/cliente-api';
+  import { enviarIdeia, entrar, ErroApi, eu, guardar, parecidasCom, retomar } from '../lib/cliente-api';
 
   const form = document.querySelector<HTMLFormElement>('[data-envio]')!;
   const previa = document.querySelector<HTMLElement>('.previa')!;
@@ -107,13 +108,58 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
     botao.scrollIntoView({ block: 'center' });
     botao.focus({ preventScroll: true });
   }
+  // Ideia repetida: avisa e deixa a pessoa decidir. Se a consulta falhar ou demorar, o envio segue.
+  const parecidas = form.querySelector<HTMLElement>('[data-parecidas]')!;
+  const idioma = form.dataset.idioma as 'pt' | 'en';
+  const chave = () => JSON.stringify([campo('nome'), campo('descricao')]);
+  let [consultada, avisada] = ['', ''];
+  let consulta: Promise<string[]> = Promise.resolve([]);
+  interface Dados { slug: string; name: Record<string, string>; description: Record<string, string>; colors?: { background: string } }
+  const linha = async (slug: string) => {
+    const r = await fetch(`/ideas/${slug}.json`);
+    if (!r.ok) return null;
+    const d = (await r.json()) as Dados;
+    const lingua = idioma === 'pt' ? 'pt-BR' : 'en';
+    const li = document.createElement('li');
+    const quadro = document.createElement('span');
+    if (d.colors) { quadro.style.background = d.colors.background; quadro.append(Object.assign(new Image(), { src: `/drawings/${slug}.svg`, alt: '' })); }
+    const texto = document.createElement('div');
+    const link = Object.assign(document.createElement('a'), { href: `${parecidas.dataset.raiz}${slug}/`, target: '_blank', rel: 'noopener', textContent: d.name[lingua] });
+    link.append(Object.assign(document.createElement('span'), { className: 'oculto', textContent: ` ${parecidas.dataset.novaAba}` }));
+    texto.append(link, Object.assign(document.createElement('p'), { textContent: d.description[lingua] }));
+    li.append(quadro, texto);
+    return li;
+  };
+  const verParecidas = async () => {
+    const atual = chave();
+    if (!campo('nome') || !campo('descricao') || !(await eu())) return;
+    if (consultada !== atual) { consultada = atual; consulta = parecidasCom(campo('nome'), campo('descricao')).catch(() => []); }
+    const linhas = (await Promise.all((await consulta).map((slug) => linha(slug).catch(() => null)))).filter((l) => l !== null);
+    if (chave() !== atual || avisada === atual) return;
+    parecidas.hidden = !linhas.length;
+    botao.textContent = linhas.length ? parecidas.dataset.mesmoAssim! : rotulo;
+    if (!linhas.length) return;
+    parecidas.querySelector('h2')!.textContent = (linhas.length === 1 ? parecidas.dataset.uma : parecidas.dataset.varias)!;
+    parecidas.querySelector('ul')!.replaceChildren(...linhas);
+    avisada = atual;
+  };
+  for (const nome of ['nome', 'descricao']) form.querySelector(`[name=${nome}]`)!.addEventListener('change', verParecidas);
+  form.addEventListener('input', () => { if (avisada && avisada !== chave()) { avisada = ''; parecidas.hidden = true; botao.textContent = rotulo; } });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (botao.disabled) return;
     if (!(await eu())) return pedirLogin();
+    const jaTinhaVisto = avisada === chave();
     botao.disabled = true;
     botao.textContent = form.dataset.enviando!;
     erro.textContent = '';
+    if (!jaTinhaVisto) {
+      await Promise.race([verParecidas(), new Promise((ok) => setTimeout(ok, 4000))]);
+      if (avisada === chave()) { botao.disabled = false; parecidas.scrollIntoView({ block: 'center' }); parecidas.focus({ preventScroll: true }); return; }
+      botao.textContent = form.dataset.enviando!;
+      avisada = chave(); // demorou: não avisa no meio do envio
+    }
     try {
       await enviarIdeia({ idioma: form.dataset.idioma as 'pt' | 'en', outroNome: campo('outroNome'), outroDescricao: campo('outroDescricao'), nome: campo('nome'), descricao: campo('descricao'), tipo: campo('tipo'), autor: campo('autor'), link: campo('link'), cores: campo('cores'), desenho: campo('desenho'), aceite: true });
       form.hidden = true;
@@ -128,5 +174,5 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
       botao.textContent = rotulo;
     }
   });
-  recebida.querySelector('[data-outra]')!.addEventListener('click', () => { form.reset(); atualizar(); recebida.hidden = true; form.hidden = false; form.querySelector('input')!.focus(); });
+  recebida.querySelector('[data-outra]')!.addEventListener('click', () => { form.reset(); atualizar(); parecidas.hidden = true; avisada = consultada = ''; recebida.hidden = true; form.hidden = false; form.querySelector('input')!.focus(); });
 </script>

@@ -40,7 +40,7 @@ const pt = {
   favoritar: 'Favoritar', favoritas: 'Favoritas', semFavoritas: 'Nenhuma favorita ainda', verTodas: 'Ver todas as ideias',
   comoFavoritar: 'Toque no coração de uma ideia para guardar aqui. Fica salvo só neste navegador.',
   por: 'por', ideiaDe: 'Ideia de', usarClaro: 'Usar tema claro', usarEscuro: 'Usar tema escuro', menuMandar: 'Mandar ideia',
-  origem: 'Uma lista com {n} ideias no GitHub, e contando.', lista: 'Ver a lista completa', enderecoLista: 'https://github.com/teles/awesome-ideas', feito: 'Um projeto de', assinar: 'Assinar por RSS', dados: 'Usar os dados', licencas: 'Textos em CC0 e desenhos em CC BY 4.0.', verLicencas: 'Ver licenças',
+  origem: 'Uma lista com {n} ideias no GitHub, e contando.', lista: 'Ver a lista completa', enderecoLista: 'https://github.com/teles/awesome-ideas', feito: 'Um projeto de', assinar: 'Assinar por RSS', dados: 'Usar os dados', licencas: 'Textos e desenhos em CC0.', verLicencas: 'Ver licenças',
   mandar: {
     titulo: 'Mandar uma ideia', texto: 'Pode ser simples, estranha ou inútil. As mais curtidas ganham um desenho.', meta: 'Já são {n} ideias. Ajude a chegar a {meta}!',
     nome: 'Nome da ideia', faz: 'O que ela faz', ajuda: 'Uma ou duas frases, até 200 caracteres.', aparece: 'O que ela faz aparece aqui.',
@@ -50,6 +50,7 @@ const pt = {
     imagina: 'Como você imagina o desenho? (opcional)', exemplo: 'Um galo gritando para o sol',
     rascunho: 'Uma frase já ajuda.',
     aceite: 'O texto é meu e eu o libero em', aceiteFim: ': qualquer pessoa pode usar, até para vender, sem pedir nem dar crédito.', cc0: 'https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br', enviar: 'Enviar ideia', entrar: 'Entrar com GitHub e enviar', enviando: 'Enviando…', falhou: 'Sua ideia não foi enviada. O texto continua aqui, tente de novo.',
+    parecida: 'Já temos uma parecida', parecidasTitulo: 'Já temos ideias parecidas', parecidaAjuda: 'Se a sua tiver algo diferente, mande mesmo assim. Se for a mesma, uma curtida ajuda mais.', mesmoAssim: 'Mandar mesmo assim', novaAba: '(abre em outra aba)',
     obrigado: 'Ideia recebida!', depois: 'Ela está em análise. Você acompanha tudo em Minhas ideias.', acompanhar: 'Ver minhas ideias', outra: 'Mandar outra',
     nota: 'O envio é público e usa sua conta do GitHub. Toda ideia passa por revisão antes de entrar.',
   },
@@ -91,7 +92,7 @@ const en: typeof pt = {
   favoritar: 'Favorite', favoritas: 'Favorites', semFavoritas: 'No favorites yet', verTodas: 'See all ideas',
   comoFavoritar: 'Tap the heart on an idea to keep it here. It is saved in this browser only.',
   por: 'by', ideiaDe: 'Idea by', usarClaro: 'Use light theme', usarEscuro: 'Use dark theme', menuMandar: 'Send an idea',
-  origem: 'A list of {n} ideas on GitHub, and counting.', lista: 'See the full list', enderecoLista: 'https://github.com/teles/awesome-ideas/blob/main/README-en.md', feito: 'A project by', assinar: 'Subscribe via RSS', dados: 'Use the data', licencas: 'Texts under CC0, drawings under CC BY 4.0.', verLicencas: 'See licenses',
+  origem: 'A list of {n} ideas on GitHub, and counting.', lista: 'See the full list', enderecoLista: 'https://github.com/teles/awesome-ideas/blob/main/README-en.md', feito: 'A project by', assinar: 'Subscribe via RSS', dados: 'Use the data', licencas: 'Texts and drawings under CC0.', verLicencas: 'See licenses',
   mandar: {
     titulo: 'Send an idea', texto: 'It can be simple, odd or useless. The most liked ones get a drawing.', meta: '{n} ideas so far. Help us reach {meta}!',
     nome: 'Idea name', faz: 'What it does', ajuda: 'One or two sentences, up to 200 characters.', aparece: 'What it does shows up here.',
@@ -101,6 +102,7 @@ const en: typeof pt = {
     imagina: 'How do you picture the drawing? (optional)', exemplo: 'A rooster yelling at the sun',
     rascunho: 'One sentence is enough.',
     aceite: 'I wrote this text and release it under', aceiteFim: ': anyone can use it, even to sell, without asking or giving credit.', cc0: 'https://creativecommons.org/publicdomain/zero/1.0/', enviar: 'Send idea', entrar: 'Sign in with GitHub and send', enviando: 'Sending…', falhou: 'Your idea was not sent. The text is still here, try again.',
+    parecida: 'We already have a similar one', parecidasTitulo: 'We already have similar ones', parecidaAjuda: 'If yours is different, send it anyway. If it is the same, a like helps more.', mesmoAssim: 'Send it anyway', novaAba: '(opens in a new tab)',
     obrigado: 'Idea received!', depois: 'It is in review. You can follow it in My ideas.', acompanhar: 'See my ideas', outra: 'Send another',
     nota: 'Submissions are public and use your GitHub account. Every idea is reviewed before it goes live.',
   },

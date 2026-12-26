@@ -4,7 +4,11 @@ import { join } from 'node:path';
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { atualizar, calcular, pelaCloudflare, prepararTexto } from '../ferramentas/lista/parecidas';
+import { atualizar, calcular, guardarVetores, pelaCloudflare } from '../ferramentas/lista/parecidas';
+import { montarAviso } from '../ferramentas/github/avisar-parecidas';
+import { vetorFalso } from '../ferramentas/github/ia-simulada';
+import { escreverConversa } from '../src/lib/conversa';
+import { acharParecidas, codificar, criarBase, decodificar, prepararTexto } from '../src/lib/semelhanca';
 import { lista } from '../src/lib/lista';
 
 const ideia = (slug: string, texto: string) => ({ slug, tipo: 'app', pt: { nome: slug, texto }, en: { nome: slug, texto } });
@@ -44,6 +48,29 @@ describe('arquivo', () => {
     expect(await atualizar(async () => { throw new Error('fora do ar'); }, pasta)).toBe('falhou');
     expect(ler()).toBe(antes);
     aviso.mockRestore();
+  });
+});
+
+describe('ideia repetida', () => {
+  const vetorizar = async (t: string[]) => t.map(vetorFalso);
+  it('acha pelo vetor, na ordem, mesmo depois de ir para o arquivo e voltar', () => {
+    const base = decodificar(codificar(criarBase(['a', 'b', 'c'], [[[1, 0], [0, 1], [-1, 0]], [[0.9, 0.1], [0.97, 0.24], [-1, 0]]])).buffer as ArrayBuffer);
+    expect(acharParecidas([[1, 0]], base)).toEqual(['a', 'b']);
+    expect(acharParecidas([[1, 0]], base, { corte: 0.98 })).toEqual(['a']);
+    expect(acharParecidas([[1, 0]], criarBase(['a', 'longe'], [[[1, 0], [0.7, 0.7]]]))).toEqual(['a']);
+    expect(() => acharParecidas([[1, 0, 0]], base)).toThrow();
+  });
+  it('não derruba a publicação quando a IA falha', async () => {
+    const aviso = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await guardarVetores(async () => { throw new Error('fora do ar'); }, 'lista', join(tmpdir(), 'nao-deve-existir.bin'));
+    expect(aviso).toHaveBeenCalledOnce();
+    aviso.mockRestore();
+  });
+  it('comenta na conversa só quando há parecidas', async () => {
+    const corpo = (nome: string, texto: string) => escreverConversa({ pt: { nome, texto }, tipo: 'app', aceite: true });
+    expect(await montarAviso('Gatos', corpo('Miau', 'Bookmarklet que troca imagens do site por fotos de gatinhos'), lista, vetorizar)).toContain('[Miau](https://awesome-ideas.pages.dev/pt-br/ideas/meow/) / [Meow]');
+    expect(await montarAviso('Xyz', corpo('Zzzz', 'wwww kkkk'), lista, vetorizar)).toBeNull();
+    expect(await montarAviso('Xyz', 'sem o formato', lista, vetorizar)).toBeNull();
   });
 });
 

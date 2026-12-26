@@ -4,6 +4,7 @@
 
 <!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.pages.dev/pt-br/submit/ -->
 
+- [#312](https://github.com/teles/awesome-ideas/discussions/312) - Sem bolinhas - Aplicativo que remove todas as bolinhas de notificação dos outros apps instalados no celular
 - [#311](https://github.com/teles/awesome-ideas/discussions/311) - Detector de nível de água - Detector doméstico que é instalado no interior do filtro de barro e avisa quando ele precisar ser abastecido
 - [#310](https://github.com/teles/awesome-ideas/discussions/310) - CLTools - Mini ferramentas web para acompanhamento de trabalho CLT: ponto, férias, pomodoro, diário, etc
 - [#309](https://github.com/teles/awesome-ideas/discussions/309) - Pairmodoro - Aplicativo para organizar pair programming dividindo os temas em sessões de pair programming

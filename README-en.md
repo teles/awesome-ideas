@@ -4,6 +4,7 @@
 
 <!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.pages.dev/pt-br/submit/ -->
 
+- [#312](https://github.com/teles/awesome-ideas/discussions/312) - No More Badges - An app that removes every notification badge from the other apps installed on your phone
 - [#311](https://github.com/teles/awesome-ideas/discussions/311) - Water Level Detector - A home sensor that sits inside a clay water filter and tells you when it needs a refill
 - [#310](https://github.com/teles/awesome-ideas/discussions/310) - CLTools - Small web tools to keep track of a formal job in Brazil (CLT): time clock, vacation, pomodoro, journal, etc
 - [#309](https://github.com/teles/awesome-ideas/discussions/309) - Pairmodoro - An app to organize pair programming by splitting topics into sessions

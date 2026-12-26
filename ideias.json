@@ -1,5 +1,22 @@
 [
   {
+    "slug": "no-more-badges",
+    "discussao": 312,
+    "tipo": "app",
+    "pt": {
+      "nome": "Sem bolinhas",
+      "texto": "Aplicativo que remove todas as bolinhas de notificação dos outros apps instalados no celular"
+    },
+    "en": {
+      "nome": "No More Badges",
+      "texto": "An app that removes every notification badge from the other apps installed on your phone"
+    },
+    "autor": {
+      "nome": "brpeccerini",
+      "link": "https://github.com/brpeccerini"
+    }
+  },
+  {
     "slug": "water-level-detector",
     "tipo": "dispositivo",
     "pt": {

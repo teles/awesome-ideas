@@ -10,7 +10,7 @@
 
 Estas ideias foram enviadas por outras pessoas antes de a lista ter licença. Os textos delas só entram na CC0 com o ok de quem escreveu:
 
-- Food Maps, de [brpeccerini](https://github.com/brpeccerini)
+- Food Maps e Sem bolinhas, de [brpeccerini](https://github.com/brpeccerini)
 - Noelfunding, de [Roberto Pereira da Costa](https://github.com/robertopc)
 - Mapa da dengue, de [Marcos Borges](https://github.com/marcosabb)
 - Telegram developers groups, de [Ronaldo Cesar Paggi](https://github.com/rpaggi)

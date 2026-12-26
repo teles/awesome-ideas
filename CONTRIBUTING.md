@@ -93,6 +93,13 @@ O site fica na Cloudflare Pages, em <https://awesome-ideas.pages.dev>. O workflo
 
 Para usar o GitHub de verdade na sua máquina, ponha `GITHUB_CLIENT_ID` e os três segredos em um arquivo `.dev.vars` e rode `npm run dev:github`. O arquivo é ignorado pelo Git. Atenção: nesse modo, votos e comentários são públicos de verdade.
 
+## Segurança
+
+- **Código nas páginas:** o `public/_headers` traz uma Content-Security-Policy que só aceita arquivos do próprio site. `ferramentas/seguranca.mjs` libera, a cada build, os poucos códigos escritos dentro das páginas. Para usar algo de outro endereço, como uma imagem, acrescente o endereço lá. O `npm run dev` não aplica essa política: confira com `npm run pages`.
+- **Limites por pessoa:** 10 ideias em 24 horas, 30 comentários e 60 consultas de parecidas por hora (`api/limite.ts` e `enviouDemais`, em `api/conversas.ts`).
+- **GitHub:** as branches `main` e `site` não podem ser apagadas nem reescritas, os workflows só leem por padrão (cada um pede o que precisa em `permissions`) e o envio de chaves secretas é bloqueado.
+- **Achou uma falha?** Não abra uma conversa pública: fale com o [Teles](https://github.com/teles).
+
 ## Dados abertos
 
 A publicação gera arquivos JSON que qualquer pessoa ou site pode usar, sem chave. Eles saem da CDN da Cloudflare, sem passar pelo GitHub.

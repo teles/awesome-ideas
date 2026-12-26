@@ -153,6 +153,17 @@ export function corpoDoEnvio(e: Envio) {
     autor: e.autor ? { nome: e.autor, link: e.link } : undefined, aceite: true,
   });
 }
+/** Quem não é o dono manda até 10 ideias em 24 horas. A conta vem do GitHub, então vale em qualquer servidor. */
+const POR_DIA = 10;
+export async function enviouDemais(token: string, repo: string, eu: string) {
+  if (mesmo(eu, partes(repo).dono)) return false;
+  const { repositorio } = await lugar(token, repo, 'ideas');
+  const { viewer } = await graphql<{ viewer: { repositoryDiscussions: { nodes: { createdAt: string }[] } } }>(token,
+    `query Recentes($repositorio: ID!) { viewer { repositoryDiscussions(first: ${POR_DIA}, repositoryId: $repositorio, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { createdAt } } } }`, { repositorio });
+  const { nodes } = viewer.repositoryDiscussions;
+  return nodes.length === POR_DIA && Date.now() - Date.parse(nodes[POR_DIA - 1].createdAt) < 86_400_000;
+}
+
 export async function enviarIdeia(token: string, repo: string, envio: Envio): Promise<{ url: string }> {
   const { repositorio, categoria } = await lugar(token, repo, 'ideas');
   const r = await graphql<{ createDiscussion: { discussion: { url: string } } }>(token,

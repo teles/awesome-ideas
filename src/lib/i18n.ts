@@ -31,7 +31,7 @@ const pt = {
   conversa: {
     seu: 'Seu comentário', enviar: 'Comentar', entrar: 'Entrar com GitHub e comentar', publico: 'Fica público, com seu nome e foto do GitHub.',
     carregando: 'Carregando comentários…', nenhum: 'Ninguém comentou ainda.', nenhumEncerrada: 'Ninguém comentou.', encerrada: 'Comentários encerrados.',
-    falhou: 'Não deu para carregar os comentários.', denovo: 'Tentar de novo', enviado: 'Comentário publicado.', naoFoi: 'Seu comentário não foi publicado. Tente de novo.',
+    falhou: 'Não deu para carregar os comentários.', denovo: 'Tentar de novo', enviado: 'Comentário publicado.', naoFoi: 'Seu comentário não foi publicado. Tente de novo.', demais: 'Muitos comentários seguidos. Espere um pouco e tente de novo.',
     noGithub: 'Ver ou responder no GitHub', apagada: 'Conta apagada', jaExiste: 'Isso já existe: ',
     autor: 'Autor', fixado: 'Fixado', fixar: 'Fixar', soltar: 'Desafixar', erroFixar: 'Não deu para mudar o comentário fixado. Tente de novo.',
   },
@@ -50,6 +50,7 @@ const pt = {
     rascunho: 'Uma frase já ajuda.',
     aceite: 'O texto é meu e eu o libero em', aceiteFim: ': qualquer pessoa pode usar, até para vender, sem pedir nem dar crédito.', cc0: 'https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br', enviar: 'Enviar ideia', entrar: 'Entrar com GitHub e enviar', enviando: 'Enviando…', falhou: 'Sua ideia não foi enviada. O texto continua aqui, tente de novo.',
     parecida: 'Já temos uma parecida', parecidasTitulo: 'Já temos ideias parecidas', parecidaAjuda: 'Se a sua tiver algo diferente, mande mesmo assim. Se for a mesma, uma curtida ajuda mais.', mesmoAssim: 'Mandar mesmo assim', novaAba: '(abre em outra aba)',
+    demais: 'Você já mandou muitas ideias hoje. Guarde esta e tente amanhã.',
     obrigado: 'Ideia recebida!', depois: 'Ela está em análise. Você acompanha tudo em Minhas ideias.', acompanhar: 'Ver minhas ideias', outra: 'Mandar outra',
     nota: 'O envio é público e usa sua conta do GitHub. Toda ideia passa por revisão antes de entrar.',
   },
@@ -82,7 +83,7 @@ const en: typeof pt = {
   conversa: {
     seu: 'Your comment', enviar: 'Comment', entrar: 'Sign in with GitHub and comment', publico: 'It is public, with your GitHub name and photo.',
     carregando: 'Loading comments…', nenhum: 'No comments yet.', nenhumEncerrada: 'No comments.', encerrada: 'Comments are closed.',
-    falhou: 'Could not load the comments.', denovo: 'Try again', enviado: 'Comment posted.', naoFoi: 'Your comment was not posted. Try again.',
+    falhou: 'Could not load the comments.', denovo: 'Try again', enviado: 'Comment posted.', naoFoi: 'Your comment was not posted. Try again.', demais: 'Too many comments in a row. Wait a bit and try again.',
     noGithub: 'See or reply on GitHub', apagada: 'Deleted account', jaExiste: 'This already exists: ',
     autor: 'Author', fixado: 'Pinned', fixar: 'Pin', soltar: 'Unpin', erroFixar: 'Could not change the pinned comment. Try again.',
   },
@@ -101,6 +102,7 @@ const en: typeof pt = {
     rascunho: 'One sentence is enough.',
     aceite: 'I wrote this text and release it under', aceiteFim: ': anyone can use it, even to sell, without asking or giving credit.', cc0: 'https://creativecommons.org/publicdomain/zero/1.0/', enviar: 'Send idea', entrar: 'Sign in with GitHub and send', enviando: 'Sending…', falhou: 'Your idea was not sent. The text is still here, try again.',
     parecida: 'We already have a similar one', parecidasTitulo: 'We already have similar ones', parecidaAjuda: 'If yours is different, send it anyway. If it is the same, a like helps more.', mesmoAssim: 'Send it anyway', novaAba: '(opens in a new tab)',
+    demais: 'You have sent a lot of ideas today. Keep this one and try again tomorrow.',
     obrigado: 'Idea received!', depois: 'It is in review. You can follow it in My ideas.', acompanhar: 'See my ideas', outra: 'Send another',
     nota: 'Submissions are public and use your GitHub account. Every idea is reviewed before it goes live.',
   },

@@ -7,25 +7,13 @@ export interface EnvIA {
   ASSETS?: { fetch(url: URL): Promise<Response> };
 }
 export const ARQUIVO = '/similar.bin';
-const POR_HORA = 60;
 
 let base: Promise<Base | null> | undefined;
-export const esquecerBase = () => { base = undefined; usos.clear(); };
+export const esquecerBase = () => { base = undefined; };
 async function carregar(env: EnvIA, site: string) {
   const r = await env.ASSETS!.fetch(new URL(ARQUIVO, site));
   // Sem o arquivo, a Cloudflare responde com a página de erro.
   return r.ok && !r.headers.get('Content-Type')?.includes('html') ? decodificar(await r.arrayBuffer()) : null;
-}
-
-/** Um limite simples por pessoa, em cada servidor: basta para ninguém gastar a cota sem querer. */
-const usos = new Map<string, { hora: number; vezes: number }>();
-export function passouDoLimite(login: string) {
-  const hora = Math.floor(Date.now() / 3_600_000);
-  const atual = usos.get(login);
-  const vezes = atual?.hora === hora ? atual.vezes + 1 : 1;
-  if (usos.size > 5000) usos.clear();
-  usos.set(login, { hora, vezes });
-  return vezes > POR_HORA;
 }
 
 /** O endereço das ideias parecidas com o texto. Sem a IA ou sem o arquivo, nenhuma: o aviso é uma ajuda, não uma barreira. */

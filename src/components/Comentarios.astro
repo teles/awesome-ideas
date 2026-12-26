@@ -134,7 +134,7 @@ const encerrada = ideia.status === 'arquivada';
           lista.lastElementChild!.scrollIntoView({ block: 'nearest' });
         } catch (falha) {
           if (falha instanceof ErroApi && falha.status === 401) return pedirLogin();
-          erro.textContent = t.naoFoi;
+          erro.textContent = falha instanceof ErroApi && falha.status === 429 ? t.demais : t.naoFoi;
         } finally { botao.disabled = false; }
       });
     }

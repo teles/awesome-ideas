@@ -18,7 +18,7 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
 ---
 <Base idioma={idioma} titulo={m.titulo} descricao={m.texto} atual="mandar" alternativas={{ pt: rotas.mandar('pt'), en: rotas.mandar('en') }}>
   <div class="mandar">
-    <form data-envio data-idioma={idioma} data-entrar={m.entrar} data-enviando={m.enviando} data-falhou={m.falhou}>
+    <form data-envio data-idioma={idioma} data-entrar={m.entrar} data-enviando={m.enviando} data-falhou={m.falhou} data-demais={m.demais}>
       <h1 class="titulo">{m.titulo}</h1>
       <p class="intro">{m.texto}{totalDaLista < META && <strong>{m.meta.replace('{n}', String(totalDaLista)).replace('{meta}', String(META))}</strong>}</p>
       <div class="campo"><label for="nome">{m.nome}</label><input id="nome" name="nome" required maxlength={LIMITES.nome} autocomplete="off" /></div>
@@ -168,7 +168,7 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
       scrollTo({ top: 0 });
     } catch (falha) {
       if (falha instanceof ErroApi && falha.status === 401) return pedirLogin();
-      erro.textContent = form.dataset.falhou!;
+      erro.textContent = falha instanceof ErroApi && falha.status === 429 ? form.dataset.demais! : form.dataset.falhou!;
     } finally {
       botao.disabled = false;
       botao.textContent = rotulo;

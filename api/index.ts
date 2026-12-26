@@ -3,9 +3,10 @@ import paletas from '../src/data/paletas.json';
 import { TIPOS } from '../src/lib/conversa';
 import { lista } from '../src/lib/lista';
 import { LIMITES, type Envio, type Pessoa } from '../src/lib/participar';
-import { comentar, enviarIdeia, fixar, lerConversa, lerMinhas, lerVotos, votar, type Ideia } from './conversas';
+import { comentar, enviarIdeia, enviouDemais, fixar, lerConversa, lerMinhas, lerVotos, votar, type Ideia } from './conversas';
 import { ErroGithub, graphql, tokenDoApp, trocarCodigo, type ConfigGithub } from './github';
-import { parecidasCom, passouDoLimite, type EnvIA } from './parecidas';
+import { passouDoLimite } from './limite';
+import { parecidasCom, type EnvIA } from './parecidas';
 import { abrir, aleatorio, base64url, cookie, DURACAO, fechar, lerCookie, sha256, type Sessao } from './sessao';
 
 export interface Env extends ConfigGithub, EnvIA {
@@ -20,7 +21,7 @@ class Recusa extends Error {
 const ideias: Ideia[] = lista.map(({ slug, discussao, autor }) => ({ slug, discussao, autor, status: dados.find((d) => d.slug === slug)?.status ?? 'aberta' }));
 const ESPERA = 60; // segundos que votos e comentários ficam guardados para quem não entrou
 
-const json = (corpo: unknown, status = 200, extras: Record<string, string> = {}) => Response.json(corpo, { status, headers: { 'Cache-Control': 'no-store', ...extras } });
+const json = (corpo: unknown, status = 200, extras: Record<string, string> = {}) => Response.json(corpo, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...extras } });
 function voltarPara(destino: string, cookies: string[]) {
   const headers = new Headers({ Location: destino, 'Cache-Control': 'no-store' });
   for (const c of cookies) headers.append('Set-Cookie', c);
@@ -139,6 +140,7 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
     const ideia = aberta(acharIdeia(slug));
     const { texto } = await lerCorpo(req);
     if (typeof texto !== 'string' || !texto.trim() || texto.length > LIMITES.comentario) throw new Recusa(400, 'campo inválido: texto');
+    if (passouDoLimite(sessao.eu.login, 'comentar')) throw new Recusa(429, 'espere um pouco');
     return json(await comentar(sessao.token, repo, ideia, texto.trim()), 201);
   }
   if (rota === 'PUT pins/:ideia') {
@@ -152,10 +154,12 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
   if (rota === 'POST similar') {
     const { nome, descricao } = await lerCorpo(req);
     if (typeof nome !== 'string' || typeof descricao !== 'string' || !nome.trim() || !descricao.trim() || nome.length > LIMITES.nome || descricao.length > LIMITES.descricao) throw new Recusa(400, 'pedido inválido');
-    if (passouDoLimite(sessao.eu.login)) throw new Recusa(429, 'espere um pouco');
+    if (passouDoLimite(sessao.eu.login, 'similar')) throw new Recusa(429, 'espere um pouco');
     return json({ parecidas: await parecidasCom(env, req.url, nome, descricao) });
   }
-  return json(await enviarIdeia(sessao.token, repo, validarEnvio(await lerCorpo(req))), 201);
+  const envio = validarEnvio(await lerCorpo(req));
+  if (await enviouDemais(sessao.token, repo, sessao.eu.login)) throw new Recusa(429, 'muitas ideias em um dia');
+  return json(await enviarIdeia(sessao.token, repo, envio), 201);
 }
 
 export async function responder(req: Request, env: Env): Promise<Response> {

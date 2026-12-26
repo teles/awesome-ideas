@@ -3,6 +3,7 @@ import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { esquecerConversas } from '../api/conversas';
+import { esquecerUsos } from '../api/limite';
 import { esquecerBase } from '../api/parecidas';
 import { esquecerToken } from '../api/github';
 import { responder, type Env } from '../api/index';
@@ -21,7 +22,7 @@ let github: ReturnType<typeof criarGithub>;
 
 beforeAll(() => servidor.listen({ onUnhandledFrame: 'error' }));
 beforeEach(() => {
-  esquecerConversas(); esquecerToken(); esquecerBase();
+  esquecerConversas(); esquecerToken(); esquecerBase(); esquecerUsos();
   github = criarGithub({ vazio: true });
   servidor.use(...github.handlers);
   vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -276,6 +277,26 @@ describe('ideia repetida', () => {
   it('não mostra os avisos do robô junto dos comentários', async () => {
     github.de('meow').notas.push({ id: 'x', autor: 'github-actions', texto: 'parecidas', data: '', foguetes: new Map(), respostas: [] });
     expect((await (await navegador().pedir('comments/meow')).json()).comentarios).toEqual([]);
+  });
+});
+
+describe('limites', () => {
+  const envio = { idioma: 'pt', nome: 'Uma ideia', descricao: 'Mais uma', tipo: 'app', aceite: true };
+  it('segura muitos comentários seguidos, sem afetar outra pessoa', async () => {
+    const [ana, bia] = [await comoAna(), navegador()];
+    await bia.entrar('bia-teste');
+    const comentar = async (n: typeof ana) => (await n.pedir('comments/meow', { method: 'POST', corpo: { texto: 'oi' } })).status;
+    for (let i = 0; i < 30; i++) expect(await comentar(ana)).toBe(201);
+    expect(await comentar(ana)).toBe(429);
+    expect(await comentar(bia)).toBe(201);
+  });
+  it('recebe até 10 ideias por dia de cada pessoa, e quantas o dono quiser', async () => {
+    const [ana, dono] = [await comoAna(), navegador()];
+    await dono.entrar('teles');
+    const mandar = async (n: typeof ana) => (await n.pedir('ideas', { method: 'POST', corpo: envio })).status;
+    for (let i = 0; i < 10; i++) expect(await mandar(ana)).toBe(201);
+    expect(await mandar(ana)).toBe(429);
+    expect(await mandar(dono)).toBe(201);
   });
 });
 

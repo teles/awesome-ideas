@@ -93,6 +93,7 @@ export function criarGithub({ vazio = false, repo = 'teles/awesome-ideas' } = {}
       number: c.numero, title: c.titulo, body: c.corpo, url: url(c), createdAt: new Date().toISOString(), closed: !!c.fechada, category: { slug: 'ideas' }, labels: { nodes: c.etiquetas.map((name) => ({ name })) },
       comments: { nodes: c.notas.map((n) => ({ bodyText: n.texto, isMinimized: !!n.escondido, author: n.autor && { login: n.autor } })) },
     })) } } }),
+    Recentes: (_, eu) => ({ viewer: { repositoryDiscussions: { nodes: conversas.filter((c) => c.autor === eu).slice(-10).map(() => ({ createdAt: new Date().toISOString() })) } } }),
     Enviar: ({ categoria, titulo, corpo }, eu) => {
       const c: Conversa = { autor: eu, etiquetas: [], id: `D_${conversas.length + 1}`, numero: Math.max(0, ...conversas.map((c) => c.numero)) + 1, categoria, titulo, corpo, visitas: 0, votos: new Set(), notas: [] };
       conversas.push(c);

@@ -3173,19 +3173,6 @@
     }
   },
   {
-    "slug": "sex-map",
-    "discussao": 67,
-    "tipo": "site",
-    "pt": {
-      "nome": "Sex map",
-      "texto": "Site com mapa das pessoas que estão fazendo sexo por perto"
-    },
-    "en": {
-      "nome": "Sex map",
-      "texto": "A site with a map of the people having sex nearby"
-    }
-  },
-  {
     "slug": "24-hours-of-discounts",
     "discussao": 66,
     "tipo": "site",

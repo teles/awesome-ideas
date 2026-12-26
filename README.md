@@ -245,7 +245,6 @@
 - [#70](https://github.com/teles/awesome-ideas/discussions/70) - Rachadinha - Aplicativo para controle de dívidas entre amigos
 - [#69](https://github.com/teles/awesome-ideas/discussions/69) - Dicpedia - Site para criação colaborativa de dicionários
 - [#68](https://github.com/teles/awesome-ideas/discussions/68) - Sing me a song - Site de recomendação de música para desconhecidos
-- [#67](https://github.com/teles/awesome-ideas/discussions/67) - Sex map - Site com mapa das pessoas que estão fazendo sexo por perto
 - [#66](https://github.com/teles/awesome-ideas/discussions/66) - 24 horas de desconto - Site com 24 ofertas que só duram 24 horas
 - [#65](https://github.com/teles/awesome-ideas/discussions/65) - Bem casados - Crowdfunding para festas de casamento
 - [#64](https://github.com/teles/awesome-ideas/discussions/64) - Capture - Mapa com fotos da região e inspiração para explorar o local

@@ -245,7 +245,6 @@
 - [#70](https://github.com/teles/awesome-ideas/discussions/70) - Split It - An app for keeping track of debts between friends
 - [#69](https://github.com/teles/awesome-ideas/discussions/69) - Dicpedia - A site for creating dictionaries collaboratively
 - [#68](https://github.com/teles/awesome-ideas/discussions/68) - Sing me a song - A site for recommending music to strangers
-- [#67](https://github.com/teles/awesome-ideas/discussions/67) - Sex map - A site with a map of the people having sex nearby
 - [#66](https://github.com/teles/awesome-ideas/discussions/66) - 24 Hours of Discounts - A site with 24 deals that only last 24 hours
 - [#65](https://github.com/teles/awesome-ideas/discussions/65) - Happily Married - Crowdfunding for wedding parties
 - [#64](https://github.com/teles/awesome-ideas/discussions/64) - Capture - A map with photos of the area and inspiration to explore it

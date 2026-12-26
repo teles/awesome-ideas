@@ -24,7 +24,7 @@ const encerrada = ideia.status === 'arquivada';
   <template><li><article><header><img alt="" width="40" height="40" loading="lazy" /><strong></strong><a><time></time></a></header><p></p></article></li></template>
 </section>
 <script>
-  import { comentar, entrar, ErroApi, eu, guardar, lerConversa, retomar } from '../lib/cliente-api';
+  import { comentar, confirmar, entrar, ErroApi, eu, guardar, lerConversa, retomar } from '../lib/cliente-api';
   import { comLinks, type Comentario } from '../lib/participar';
 
   const area = document.querySelector<HTMLElement>('[data-comentarios]');
@@ -97,7 +97,8 @@ const encerrada = ideia.status === 'arquivada';
         try {
           lista.append(montar(await comentar(id, campo.value)));
           campo.value = '';
-          estado.textContent = t.enviado;
+          estado.textContent = '';
+          confirmar(t.enviado);
           lista.lastElementChild!.scrollIntoView({ block: 'nearest' });
         } catch (falha) {
           if (falha instanceof ErroApi && falha.status === 401) return pedirLogin();

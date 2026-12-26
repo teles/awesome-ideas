@@ -4,7 +4,7 @@ import { textos } from '../lib/i18n';
 interface Props { idioma: Idioma }
 const t = textos[Astro.props.idioma];
 ---
-<div class="conta" data-conta>
+<div class="conta" data-conta data-entrou={t.entrou} data-saiu={t.voceSaiu} data-erro-sair={t.erroSair}>
   <button type="button" class="entrar" data-entrar><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.200" /><path d="M4 20.500c.8-4.200 3.900-6 8-6s7.200 1.800 8 6" /></svg><span>{t.entrar}</span></button>
   <details hidden>
     <summary><img alt="" width="34" height="34" /><span class="oculto">{t.conta}</span></summary>
@@ -12,16 +12,19 @@ const t = textos[Astro.props.idioma];
   </details>
 </div>
 <script>
-  import { entrar, eu, sair } from '../lib/cliente-api';
+  import { avisarErro, confirmar, entrar, eu, guardar, retomar, sair } from '../lib/cliente-api';
 
   const conta = document.querySelector<HTMLElement>('[data-conta]')!;
   const botao = conta.querySelector<HTMLElement>('[data-entrar]')!;
   const menu = conta.querySelector('details')!;
-  botao.addEventListener('click', entrar);
-  conta.querySelector('[data-sair]')!.addEventListener('click', () => sair().finally(() => location.reload()));
+  botao.addEventListener('click', () => entrar());
+  conta.querySelector('[data-sair]')!.addEventListener('click', () => sair().then(() => { guardar('saiu', true); location.reload(); }, () => avisarErro(conta.dataset.erroSair!)));
   document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) menu.open = false; });
   menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary')!.focus(); } });
+  if (retomar('saiu')) confirmar(conta.dataset.saiu!);
+  const acabouDeEntrar = retomar('entrou');
   eu().then((pessoa) => {
+    if (pessoa && acabouDeEntrar) confirmar(conta.dataset.entrou!.replace('{nome}', pessoa.login));
     if (pessoa) {
       menu.querySelector('img')!.src = pessoa.avatar;
       menu.querySelector('[data-login]')!.textContent = pessoa.login;

@@ -57,7 +57,9 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .curtir:not(.botao):focus-visible { outline-color: var(--texto); outline-offset: -2px; border-radius: 99px; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .recado { position: fixed; inset: auto 20px 24px; z-index: 2; width: fit-content; margin-inline: auto; padding: 12px 22px; border-radius: 99px; background: var(--tinta); color: var(--pagina); }
-.recado:empty { display: none; }
+/* Vazio, continua na página: leitores de tela só anunciam mudanças em algo que já estava lá. */
+.recado:empty { padding: 0; }
+.recado[data-certo]:not(:empty)::before { content: '✓' / ''; margin-right: .5em; font-weight: 700; }
 .suave { color: var(--suave); font-size: 1rem; }
 .erro { color: light-dark(#a3271a, #ff9c8c); font-weight: 600; }
 .erro:empty { display: none; }
@@ -237,6 +239,10 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .vago { display: grid; place-items: center; align-content: center; gap: 4px; aspect-ratio: 5 / 4; margin-bottom: 28px; border: 2px dashed currentColor; border-radius: 20px; font-size: 1rem; }
 .vago .doodle { width: 110px; margin: 0; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .recado:not(:empty) { animation: chegar .25s ease-out; }
+  @keyframes chegar { from { opacity: 0; translate: 0 12px; } }
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card:hover { transform: translateY(-4px) rotate(-.6deg); }
 }

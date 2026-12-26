@@ -19,8 +19,8 @@ export const comentar = (id: string, texto: string) => pedir<Comentario>(`commen
 export const enviarIdeia = (envio: Envio) => pedir<{ url: string }>('ideas', 'POST', envio);
 export const sair = () => pedir<null>('logout', 'POST');
 
-/** Leva ao GitHub e volta para esta mesma página. */
-export const entrar = () => { location.href = `/api/login?return=${encodeURIComponent(location.pathname + location.search)}`; };
+/** Leva ao GitHub e volta para esta mesma página. `avisar` mostra, na volta, com que conta a pessoa entrou. */
+export const entrar = (avisar = true) => { if (avisar) guardar('entrou', true); location.href = `/api/login?return=${encodeURIComponent(location.pathname + location.search)}`; };
 
 /** Guarda o que a pessoa estava fazendo, para continuar depois do login. */
 export const guardar = (chave: string, valor: unknown) => { try { sessionStorage.setItem(chave, JSON.stringify(valor)); } catch { /* sem armazenamento */ } };
@@ -32,8 +32,14 @@ export function retomar<T>(chave: string): T | null {
   } catch { return null; }
 }
 
-export function recado(texto: string) {
+let sumir: ReturnType<typeof setTimeout>;
+function mostrarRecado(texto: string, deuCerto: boolean) {
   const alvo = document.querySelector<HTMLElement>('[data-recado]')!;
+  clearTimeout(sumir);
+  alvo.toggleAttribute('data-certo', deuCerto);
   alvo.textContent = texto;
-  setTimeout(() => { if (alvo.textContent === texto) alvo.textContent = ''; }, 6000);
+  sumir = setTimeout(() => { alvo.textContent = ''; }, deuCerto ? 4000 : 6000);
 }
+/** Avisa que deu certo. Só para o que a pessoa não veria mudar na própria tela. */
+export const confirmar = (texto: string) => mostrarRecado(texto, true);
+export const avisarErro = (texto: string) => mostrarRecado(texto, false);

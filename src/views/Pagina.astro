@@ -33,7 +33,7 @@ const proxima = porNumero[(posicao + 1) % total];
       <div class="acoes"><Curtir ideia={ideia} idioma={idioma} comTexto /><Favorito ideia={ideia} idioma={idioma} comTexto /></div>
       <p class="acoes">
         {ideia.projeto && <a class="botao" href={ideia.projeto}>{t.projeto}</a>}
-        <button type="button" class="ligacao" data-compartilhar data-copiado={t.copiado}>{t.compartilhar}</button>
+        <button type="button" class="ligacao" data-compartilhar data-copiado={t.copiado} data-erro={t.naoCopiou}>{t.compartilhar}</button>
         {ideia.status === 'aberta' && <a href="#comments" data-avisar>{t.existe}</a>}
       </p>
       {ideia.status === 'aberta' && <p class="pedido"><strong>{t.pedido}</strong> {t.pedidoTexto}</p>}
@@ -58,14 +58,14 @@ const proxima = porNumero[(posicao + 1) % total];
   </section>
 </Base>
 <script>
+  import { avisarErro, confirmar } from '../lib/cliente-api';
+
   const botao = document.querySelector<HTMLButtonElement>('[data-compartilhar]')!;
-  const original = botao.textContent;
   botao.addEventListener('click', async () => {
     try {
       if (navigator.share) return await navigator.share({ title: document.title, url: location.href });
       await navigator.clipboard.writeText(location.href);
-      botao.textContent = botao.dataset.copiado!;
-      setTimeout(() => (botao.textContent = original), 2000);
-    } catch { /* a pessoa cancelou ou o navegador bloqueou */ }
+      confirmar(botao.dataset.copiado!);
+    } catch (e) { if ((e as Error).name !== 'AbortError') avisarErro(botao.dataset.erro!); } // AbortError: a pessoa desistiu
   });
 </script>

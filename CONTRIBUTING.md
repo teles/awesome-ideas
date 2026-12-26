@@ -67,10 +67,11 @@ O site fica na Cloudflare Pages, em <https://awesome-ideas.pages.dev>. O workflo
 
 1. **Discussions:** ative nas configurações do repositório e crie as categorias "Ideias" (formato Announcement) e "Novas ideias" (formato Open-ended discussion).
 2. **GitHub App:** crie em <https://github.com/settings/apps/new>.
+   - GitHub App name: `Awesome Ideas Site`. O nome `Awesome Ideas` já está em uso no GitHub.
    - Callback URL: `https://awesome-ideas.pages.dev/api/callback`. Para testar com o GitHub de verdade, acrescente `http://localhost:4391/api/callback`.
    - Desmarque Webhook > Active.
    - Repository permissions: só Discussions, com Read and write.
-   - Where can this GitHub App be installed: Only on this account.
+   - Where can this GitHub App be installed: Any account. Se ficar só na sua conta, o GitHub não deixa mais ninguém entrar no site.
    - Depois de criar, gere um client secret e uma private key, e instale o app só neste repositório.
 3. **Cloudflare:** crie o projeto com `npx wrangler pages project create awesome-ideas --production-branch main`. Ponha o Client ID em `wrangler.jsonc` e, em Settings > Variables and Secrets do projeto, cadastre como segredos `GITHUB_CLIENT_SECRET`, `GITHUB_PRIVATE_KEY` (o conteúdo do arquivo `.pem`) e `SESSAO_CHAVE` (um texto longo e aleatório, como o de `openssl rand -base64 32`).
 4. **GitHub Actions:** nos segredos do repositório, cadastre `CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN`, com a permissão Cloudflare Pages > Edit.

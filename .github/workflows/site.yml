@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write # guarda a lista e os READMEs
-  discussions: write # explica na conversa por que uma ideia não entrou
+  discussions: write # avisa na conversa que a ideia está no ar ou por que não entrou
 jobs:
   publicar:
     if: github.event_name != 'discussion' || github.event.label.name == 'approved'
@@ -51,3 +51,6 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - run: npm run avisar
+        env:
+          GH_TOKEN: ${{ github.token }}

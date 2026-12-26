@@ -212,6 +212,7 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .mandar { display: grid; grid-template-columns: minmax(0, 1fr) 362px; gap: clamp(32px, 7vw, 96px); align-items: start; }
 .recebida:focus { outline: 0; }
 .intro { margin-block: 12px 36px; }
+.intro strong { display: block; margin-top: 8px; }
 .campo { display: grid; gap: 8px; margin-bottom: 26px; }
 .campo label, .mandar legend { color: var(--tinta); font-weight: 600; }
 .campo input, .campo textarea { width: 100%; padding: 13px 18px; border: 1.5px solid var(--borda-campo); border-radius: 18px; background: var(--campo); color: var(--tinta); font: inherit; resize: vertical; }

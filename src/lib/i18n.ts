@@ -29,9 +29,9 @@ const pt = {
   favoritar: 'Favoritar', favoritas: 'Favoritas', semFavoritas: 'Nenhuma favorita ainda', verTodas: 'Ver todas as ideias',
   comoFavoritar: 'Toque no coração de uma ideia para guardar aqui. Fica salvo só neste navegador.',
   por: 'por', ideiaDe: 'Ideia de', tema: 'Tema escuro', menuMandar: 'Mandar ideia',
-  origem: 'Tudo começou como uma lista simples no GitHub, e ela continua lá.', lista: 'Ver a lista completa', enderecoLista: 'https://github.com/teles/awesome-ideas', feito: 'Um projeto de', licencas: 'Textos em CC0 e desenhos em CC BY 4.0.', verLicencas: 'Ver licenças',
+  origem: 'Uma lista com {n} ideias no GitHub, e contando.', lista: 'Ver a lista completa', enderecoLista: 'https://github.com/teles/awesome-ideas', feito: 'Um projeto de', licencas: 'Textos em CC0 e desenhos em CC BY 4.0.', verLicencas: 'Ver licenças',
   mandar: {
-    titulo: 'Mandar uma ideia', texto: 'Pode ser simples, estranha ou inútil. Se entrar no site, ganha um desenho.',
+    titulo: 'Mandar uma ideia', texto: 'Pode ser simples, estranha ou inútil. Se entrar no site, ganha um desenho.', meta: 'Já são {n} ideias. Ajude a chegar a {meta}!',
     nome: 'Nome da ideia', faz: 'O que ela faz', ajuda: 'Uma ou duas frases, até 200 caracteres.', aparece: 'O que ela faz aparece aqui.',
     autor: 'Seu nome, para o crédito (opcional)', link: 'Seu link (opcional)', desenho: 'O desenho entra aqui',
     cores: 'Cores do card (opcional)', tantoFaz: 'Tanto faz',
@@ -70,9 +70,9 @@ const en: typeof pt = {
   favoritar: 'Favorite', favoritas: 'Favorites', semFavoritas: 'No favorites yet', verTodas: 'See all ideas',
   comoFavoritar: 'Tap the heart on an idea to keep it here. It is saved in this browser only.',
   por: 'by', ideiaDe: 'Idea by', tema: 'Dark theme', menuMandar: 'Send an idea',
-  origem: 'It all started as a simple list on GitHub, and it is still there.', lista: 'See the full list', enderecoLista: 'https://github.com/teles/awesome-ideas/blob/main/README-en.md', feito: 'A project by', licencas: 'Texts under CC0, drawings under CC BY 4.0.', verLicencas: 'See licenses',
+  origem: 'A list of {n} ideas on GitHub, and counting.', lista: 'See the full list', enderecoLista: 'https://github.com/teles/awesome-ideas/blob/main/README-en.md', feito: 'A project by', licencas: 'Texts under CC0, drawings under CC BY 4.0.', verLicencas: 'See licenses',
   mandar: {
-    titulo: 'Send an idea', texto: 'It can be simple, odd or useless. If it makes it to the site, it gets a drawing.',
+    titulo: 'Send an idea', texto: 'It can be simple, odd or useless. If it makes it to the site, it gets a drawing.', meta: '{n} ideas so far. Help us reach {meta}!',
     nome: 'Idea name', faz: 'What it does', ajuda: 'One or two sentences, up to 200 characters.', aparece: 'What it does shows up here.',
     autor: 'Your name, for credit (optional)', link: 'Your link (optional)', desenho: 'The drawing goes here',
     cores: 'Card colors (optional)', tantoFaz: 'You choose',

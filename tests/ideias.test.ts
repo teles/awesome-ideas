@@ -6,7 +6,7 @@ import { contraste, montarPaleta } from '../src/lib/cores';
 import { escolherDoDia, hojeEmSaoPaulo } from '../src/lib/dia';
 import { autorDe, ideias, parecidas, TAMANHOS } from '../src/lib/ideias';
 import { paginasVisiveis, totalDePaginas } from '../src/lib/paginacao';
-import { lerReadme } from '../src/lib/readme';
+import { contarIdeias, lerReadme } from '../src/lib/readme';
 
 describe('dados', () => {
   it('não repete número nem endereço', () => {
@@ -30,6 +30,9 @@ describe('dados', () => {
   });
   it('lê nome e descrição do README', () => {
     expect(lerReadme('# x\n1. Mark - Faz a - b\n1. Sem nome').get('Mark')).toBe('Faz a - b');
+  });
+  it('conta também as ideias sem nome', () => {
+    expect(contarIdeias('# x\n1. Mark - Faz a\n1. Sem nome\n\n1.\ntexto 1. não')).toBe(2);
   });
   it('mantém as listas em português e inglês na mesma ordem', () => {
     const linhas = (arquivo: string) => readFileSync(arquivo, 'utf8').split('\n').filter((l) => /^\d+\. /.test(l));

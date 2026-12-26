@@ -7,3 +7,6 @@ export function lerReadme(markdown: string): Map<string, string> {
   }
   return ideias;
 }
+
+/** Conta todas as ideias da lista, inclusive as que ainda não têm nome. */
+export const contarIdeias = (markdown: string) => markdown.match(/^\d+\.[ \t]+\S/gm)?.length ?? 0;

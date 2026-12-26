@@ -2,7 +2,7 @@ import readme from '../../lista/README.md?raw';
 import autores from '../data/autores.json';
 import dados from '../data/ideias.json';
 import { montarPaleta, type EscolhaWada, type Paleta } from './cores';
-import { lerReadme } from './readme';
+import { contarIdeias, lerReadme } from './readme';
 
 export type Idioma = 'pt' | 'en';
 export type Status = 'aberta' | 'existe' | 'arquivada';
@@ -30,6 +30,8 @@ const TELES: Autor = { nome: 'Teles', link: 'https://github.com/teles' };
 export const autorDe = (nome: string): Autor => (autores as Record<string, Autor>)[nome] ?? TELES;
 
 const doReadme = lerReadme(readme);
+export const totalDaLista = contarIdeias(readme);
+export const META = 501;
 const doodles = import.meta.glob<string>('../doodles/*.svg', { query: '?raw', import: 'default', eager: true });
 
 export const ideias: Ideia[] = (dados as Registro[]).map((r) => {

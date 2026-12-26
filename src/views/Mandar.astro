@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Doodle from '../components/Doodle.astro';
 import { montarPaleta } from '../lib/cores';
 import { estilo } from '../lib/estilo';
-import type { Idioma, Tipo } from '../lib/ideias';
+import { META, totalDaLista, type Idioma, type Tipo } from '../lib/ideias';
 import { rotas, textos } from '../lib/i18n';
 import { LIMITES } from '../lib/participar';
 import paletas from '../data/paletas.json';
@@ -19,7 +19,7 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
   <div class="mandar">
     <form data-envio data-entrar={m.entrar} data-enviando={m.enviando} data-falhou={m.falhou}>
       <h1 class="titulo">{m.titulo}</h1>
-      <p class="intro">{m.texto}</p>
+      <p class="intro">{m.texto}{totalDaLista < META && <strong>{m.meta.replace('{n}', String(totalDaLista)).replace('{meta}', String(META))}</strong>}</p>
       <div class="campo"><label for="nome">{m.nome}</label><input id="nome" name="nome" required maxlength={LIMITES.nome} autocomplete="off" /></div>
       <div class="campo"><label for="descricao">{m.faz}</label><textarea id="descricao" name="descricao" required maxlength={LIMITES.descricao} rows="3" aria-describedby="ajuda"></textarea><p id="ajuda">{m.ajuda}</p></div>
       <div class="filtros"><fieldset><legend>{t.tipo}</legend>

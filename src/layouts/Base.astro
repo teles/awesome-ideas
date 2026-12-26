@@ -4,7 +4,7 @@ import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import '../styles/global.css';
 import Conta from '../components/Conta.astro';
 import Tema from '../components/Tema.astro';
-import type { Idioma } from '../lib/ideias';
+import { totalDaLista, type Idioma } from '../lib/ideias';
 import { rotas, textos } from '../lib/i18n';
 interface Props { idioma: Idioma; titulo?: string; descricao?: string; atual?: 'dia' | 'todas' | 'mandar'; alternativas: Record<Idioma, string> }
 const { idioma, titulo, descricao, atual, alternativas } = Astro.props;
@@ -54,7 +54,7 @@ const tituloFinal = titulo ? `${titulo} | ${t.site}` : `${t.site}: ${t.slogan}`;
     <main id="conteudo"><slot /></main>
     <p class="recado" role="status" data-recado></p>
     <footer class="pe">
-      <p>{t.origem} <a href={t.enderecoLista}>{t.lista}</a></p>
+      <p>{t.origem.replace('{n}', String(totalDaLista))} <a href={t.enderecoLista}>{t.lista}</a></p>
       <p>{t.licencas} <a href="https://github.com/teles/awesome-ideas/blob/main/LICENCAS.md">{t.verLicencas}</a></p>
       <p>{t.feito} <a href="https://github.com/teles">Teles</a></p>
     </footer>

@@ -62,7 +62,7 @@ describe('salvar', () => {
   const original = readFileSync('src/data/ideias.json', 'utf8');
   const livre = lerLista(readFileSync('lista/README.md', 'utf8')).find((i) => !dados.some((d) => d.numero === i.numero))!;
   const pedido: Pedido = {
-    numero: livre.numero, tipo: 'app', texto: 'Texto curto', textoEn: 'Short text', formas: [{ tipo: 'traco', d: 'M10 10L90 90' }],
+    numero: livre.numero, tipo: 'app', tamanho: 1, texto: 'Texto curto', textoEn: 'Short text', formas: [{ tipo: 'traco', d: 'M10 10L90 90' }],
     wada: { combinacao: 164, fundo: 'Orange Yellow', traco: 'Violet', detalhe: 'Red Orange' },
   };
   beforeEach(() => {
@@ -102,6 +102,7 @@ describe('salvar', () => {
   it.each([
     ['sem desenho', { formas: [] }], ['sem contraste', { wada: { combinacao: 164, fundo: 'Orange Yellow', traco: 'Red Orange' } }],
     ['cor de outra combinação', { wada: { combinacao: 164, fundo: 'Black', traco: 'Violet' } }], ['número inexistente', { numero: 9999 }], ['sem texto', { texto: ' ' }],
+    ['tamanho desconhecido', { tamanho: 4 }],
     ['cor que a combinação não tem', { formas: [{ tipo: 'traco', d: 'M1 1L5 5', cor: 3 }] }],
   ])('recusa %s e não grava nada', (_, erro) => {
     expect(() => salvar({ ...pedido, ...erro } as Pedido, raiz)).toThrow();

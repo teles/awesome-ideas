@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import Doodle from '../components/Doodle.astro';
 import vazioSvg from '../doodles/extra/quadro-vazio.svg?raw';
 import Card from '../components/Card.astro';
-import { porNumero, type Idioma, type Status, type Tipo } from '../lib/ideias';
+import Medida from '../components/Medida.astro';
+import { porNumero, TAMANHOS, type Idioma, type Status, type Tipo } from '../lib/ideias';
 import { rotas, textos } from '../lib/i18n';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
@@ -12,27 +13,47 @@ const tipos = (Object.keys(t.tipos) as Tipo[]).filter((tipo) => porNumero.some((
 const estados: Status[] = ['aberta', 'existe', 'arquivada'];
 ---
 <Base idioma={idioma} titulo={t.todas} atual="todas" alternativas={{ pt: rotas.todas('pt'), en: rotas.todas('en') }}>
-  <h1 class="titulo">{t.todas}</h1>
-  <form class="filtros" data-filtros>
-    <fieldset>
-      <legend>{t.tipo}</legend>
-      <label><input type="radio" name="tipo" value="" checked /><span>{t.tudo}</span></label>
-      {tipos.map((tipo) => <label><input type="radio" name="tipo" value={tipo} /><span>{t.tipos[tipo]}</span></label>)}
-    </fieldset>
-    <fieldset>
-      <legend>{t.status}</legend>
-      {estados.map((s) => <label class="caixa"><input type="checkbox" name="status" value={s} checked={s !== 'arquivada'} /><span>{t.filtros[s]}</span></label>)}
-      <label class="caixa so-favoritas"><input type="checkbox" name="favoritas" /><span>{t.favoritas}</span></label>
-    </fieldset>
-    <fieldset data-ordem hidden>
-      <legend>{t.ordem}</legend>
-      <label><input type="radio" name="ordem" value="numero" checked /><span>{t.ordens.numero}</span></label>
-      <label><input type="radio" name="ordem" value="curtidas" /><span>{t.ordens.curtidas}</span></label>
-    </fieldset>
-  </form>
+  <div class="barra">
+    <h1 class="titulo">{t.todas}</h1>
+    <form data-filtros>
+      <button type="button" class="pilula abrir" data-abrir>{t.filtrar} <span data-quantos hidden></span></button>
+      <dialog role="group" aria-label={t.filtrar} data-gaveta>
+        <div class="alto"><h2 class="nome">{t.filtrar}</h2><button type="button" class="ligacao" data-limpar>{t.limparTudo}</button></div>
+        <details class="menu" data-menu="tipo">
+          <summary class="pilula">{t.tipo}<span data-valor></span></summary>
+          <fieldset aria-label={t.tipo}>
+            <label><input type="radio" name="tipo" value="" checked /><span>{t.tudo}</span></label>
+            {tipos.map((tipo) => <label><input type="radio" name="tipo" value={tipo} /><span>{t.tipos[tipo]}</span></label>)}
+          </fieldset>
+        </details>
+        <details class="menu" data-menu="tamanho">
+          <summary class="pilula">{t.tamanho}<span data-valor></span></summary>
+          <fieldset aria-label={t.tamanho}>
+            <label><input type="radio" name="tamanho" value="" checked /><span>{t.tudo}</span></label>
+            {TAMANHOS.map((n) => <label><input type="radio" name="tamanho" value={n} data-nome={t.tamanhos[n]} /><span><b>{t.tamanhos[n]}</b><Medida tamanho={n} /><small>{t.explicaTamanho[n]}</small></span></label>)}
+          </fieldset>
+        </details>
+        <details class="menu" data-menu="status">
+          <summary class="pilula">{t.status}<span data-valor></span></summary>
+          <fieldset aria-label={t.status}>
+            {estados.map((s) => <label class="caixa"><input type="checkbox" name="status" value={s} checked={s !== 'arquivada'} /><span>{t.filtros[s]}</span></label>)}
+          </fieldset>
+        </details>
+        <label class="so-favoritas"><input type="checkbox" name="favoritas" /><span class="pilula"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C6.500 16 3 12.500 3 8.700 3 6 5 4 7.500 4 9.400 4 11 5 12 6.700 13 5 14.600 4 16.500 4 19 4 21 6 21 8.700 21 12.500 17.500 16 12 20z" /></svg>{t.favoritas}</span></label>
+        <button type="button" class="botao ver" data-fechar data-textos={JSON.stringify(t.verN)}></button>
+      </dialog>
+      <details class="menu ordem" data-menu="ordem" hidden>
+        <summary class="pilula">{t.ordem}<span data-valor></span></summary>
+        <fieldset aria-label={t.ordem}>
+          <label><input type="radio" name="ordem" value="numero" checked /><span>{t.ordens.numero}</span></label>
+          <label><input type="radio" name="ordem" value="curtidas" /><span>{t.ordens.curtidas}</span></label>
+        </fieldset>
+      </details>
+    </form>
+  </div>
   <ul class="mural" tabindex="-1">
     {porNumero.map((ideia) => (
-      <li data-id={ideia.id} data-tipo={ideia.tipo} data-status={ideia.status} hidden={ideia.status === 'arquivada'}><Card ideia={ideia} idioma={idioma} /></li>
+      <li data-id={ideia.id} data-tipo={ideia.tipo} data-tamanho={ideia.tamanho} data-status={ideia.status} hidden={ideia.status === 'arquivada'}><Card ideia={ideia} idioma={idioma} /></li>
     ))}
   </ul>
   <nav class="paginas" aria-label={t.paginas} data-paginas data-pagina={t.pagina} data-anterior={t.anterior} data-proxima={t.proxima} hidden></nav>
@@ -66,6 +87,7 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
     const q = new URLSearchParams();
     const dados = new FormData(form);
     if (dados.get('tipo')) q.set('tipo', String(dados.get('tipo')));
+    if (dados.get('tamanho')) q.set('tamanho', String(dados.get('tamanho')));
     if (campos.some((c) => c.name === 'status' && c.checked !== c.defaultChecked)) q.set('status', dados.getAll('status').join('.'));
     if (dados.has('favoritas')) q.set('favoritas', '1');
     if (dados.get('ordem') === 'curtidas') q.set('ordem', 'curtidas');
@@ -104,14 +126,56 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
     nav.replaceChildren(...partes);
   };
 
+  // Barra de filtros: menus no computador, gaveta no celular.
+  const gaveta = document.querySelector<HTMLDialogElement>('[data-gaveta]')!;
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>('[data-menu]')];
+  const celular = matchMedia('(max-width: 760px)');
+  const naGaveta = (menu: HTMLElement) => celular.matches && gaveta.contains(menu);
+  const fecharMenus = (menos?: HTMLElement) => { for (const m of menus) if (m !== menos && !naGaveta(m)) m.open = false; };
+  const arrumar = () => { if (gaveta.open) gaveta.close(); for (const m of menus) m.open = naGaveta(m); };
+  arrumar();
+  celular.addEventListener('change', arrumar);
+  for (const m of menus) {
+    m.querySelector('summary')!.addEventListener('click', (e) => { if (naGaveta(m)) e.preventDefault(); else fecharMenus(m); });
+    // Com o mouse, escolher fecha o menu. Pelo teclado ele fica aberto, para as setas percorrerem as opções.
+    m.addEventListener('click', (e) => { if (e.detail && (e.target as HTMLInputElement).type === 'radio' && !naGaveta(m)) m.open = false; });
+    m.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.open && !naGaveta(m)) { m.open = false; m.querySelector('summary')!.focus(); } });
+  }
+  document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('[data-menu]')) fecharMenus(); });
+  el('[data-abrir]').addEventListener('click', () => { gaveta.removeAttribute('role'); gaveta.showModal(); });
+  gaveta.addEventListener('close', () => gaveta.setAttribute('role', 'group'));
+  gaveta.addEventListener('click', (e) => { if (e.target === gaveta && gaveta.open) gaveta.close(); });
+  el('[data-fechar]').addEventListener('click', () => gaveta.close());
+
+  const resumir = (quantas: number) => {
+    let mudados = 0;
+    for (const m of menus) {
+      const opcoes = [...m.querySelectorAll<HTMLInputElement>('input')];
+      const mudou = opcoes.some((c) => c.checked !== c.defaultChecked);
+      const marcadas = opcoes.filter((c) => c.checked);
+      const nome = marcadas.length === 1 ? (marcadas[0].dataset.nome ?? marcadas[0].nextElementSibling!.textContent) : String(marcadas.length);
+      m.querySelector('[data-valor]')!.textContent = mudou ? `: ${nome}` : '';
+      m.toggleAttribute('data-mudou', mudou);
+      if (mudou && gaveta.contains(m)) mudados++;
+    }
+    if (campos.find((c) => c.name === 'favoritas')!.checked) mudados++;
+    const quantos = el('[data-quantos]');
+    quantos.textContent = String(mudados);
+    quantos.hidden = !mudados;
+    const ver = el('[data-fechar]');
+    const textos = JSON.parse(ver.dataset.textos!);
+    ver.textContent = quantas > 1 ? textos.varias.replace('{n}', quantas) : quantas ? textos.uma : textos.nenhuma;
+  };
+
   const mostrar = () => {
     const dados = new FormData(form);
     const tipo = dados.get('tipo');
+    const tamanho = dados.get('tamanho');
     const status = dados.getAll('status');
     // As favoritas aparecem em qualquer status, para nenhuma sumir ao ser arquivada.
     const salvas = dados.has('favoritas') ? favoritos() : null;
     const lista = itens.filter((li) =>
-      (!tipo || li.dataset.tipo === tipo) && (salvas ? salvas.includes(li.dataset.id!) : status.includes(li.dataset.status!)));
+      (!tipo || li.dataset.tipo === tipo) && (!tamanho || li.dataset.tamanho === tamanho) && (salvas ? salvas.includes(li.dataset.id!) : status.includes(li.dataset.status!)));
     if (dados.get('ordem') === 'curtidas') lista.sort((a, b) => (totais[b.dataset.id!] ?? 0) - (totais[a.dataset.id!] ?? 0));
 
     const total = totalDePaginas(lista.length);
@@ -121,6 +185,7 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
     for (const li of itens) li.hidden = !visiveis.includes(li);
     mural.append(...lista);
     desenharPaginas(total);
+    resumir(lista.length);
     faixa.textContent = total === 1 ? '' : faixa.dataset.faixa!
       .replace('{de}', String(inicio + 1)).replace('{ate}', String(inicio + visiveis.length)).replace('{total}', String(lista.length));
 
@@ -147,7 +212,7 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
   votos().then((v) => {
     if (!temRanking(v.totais)) return;
     totais = v.totais;
-    el('[data-ordem]').hidden = false;
+    el('[data-menu=ordem]').hidden = false;
     mostrar();
   }).catch(() => { /* sem a contagem, o mural segue por número */ });
   lerEndereco();

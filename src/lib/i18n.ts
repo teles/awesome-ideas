@@ -1,4 +1,4 @@
-import type { Idioma, Ideia, Status, Tipo } from './ideias';
+import type { Idioma, Ideia, Status, Tamanho, Tipo } from './ideias';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -13,7 +13,7 @@ const pt = {
   site: '501 ideias gratuitas', dia: 'Ideia do dia', todas: 'Todas as ideias',
   sobre: 'Uma ideia de aplicativo por dia, de graça. Pode pegar.', pular: 'Pular para o conteúdo',
   numero: 'Ideia nº', ver: 'Ver ideia', anterior: 'Anterior', aleatoria: 'Aleatória', proxima: 'Próxima',
-  tipo: 'Tipo', status: 'Mostrar', tudo: 'Tudo', vazio: 'Nenhuma ideia com esses filtros.', limpar: 'Limpar filtros',
+  tipo: 'Tipo', status: 'Mostrar', tudo: 'Tudo', filtrar: 'Filtros', limparTudo: 'Limpar', verN: { nenhuma: 'Nenhuma ideia', uma: 'Ver 1 ideia', varias: 'Ver {n} ideias' }, vazio: 'Nenhuma ideia com esses filtros.', limpar: 'Limpar filtros',
   compartilhar: 'Compartilhar', copiado: 'Link copiado', existe: 'Isso já existe? Avise',
   pedido: 'Um pedido:', pedidoTexto: 'se você é uma big tech, deixe esta para alguém menor. Não é uma regra, a ideia continua livre.',
   projeto: 'Conhecer o projeto', saiu: 'Essa ideia saiu do papel.', parecidas: 'Ideias parecidas',
@@ -44,6 +44,9 @@ const pt = {
   paginas: 'Páginas', pagina: 'Página', faixa: '{de} a {ate} de {total} ideias',
   cores: 'Cores', wada: 'Combinação nº', livro: 'do dicionário de cores de Sanzo Wada',
   tipos: { app: 'App', site: 'Site', bookmarklet: 'Bookmarklet', extensao: 'Extensão', jogo: 'Jogo', bot: 'Bot', dispositivo: 'Dispositivo' } as Record<Tipo, string>,
+  tamanho: 'Tamanho',
+  tamanhos: { 1: 'Fim de semana', 2: 'Algumas semanas', 3: 'Projeto grande' } as Record<Tamanho, string>,
+  explicaTamanho: { 1: 'Dá para ter a primeira versão em dois dias', 2: 'Tem mais telas, regras ou conteúdo', 3: 'Pede muita gente, aparelho ou dados raros' } as Record<Tamanho, string>,
   estados: { aberta: 'Aberta', existe: 'Já existe', arquivada: 'Arquivada' } as Record<Status, string>,
   filtros: { aberta: 'Abertas', existe: 'Já existem', arquivada: 'Arquivadas' } as Record<Status, string>,
 };
@@ -51,7 +54,7 @@ const en: typeof pt = {
   site: '501 free ideas', dia: 'Idea of the day', todas: 'All ideas',
   sobre: 'One app idea a day, for free. Go ahead and take it.', pular: 'Skip to content',
   numero: 'Idea no.', ver: 'See idea', anterior: 'Previous', aleatoria: 'Random', proxima: 'Next',
-  tipo: 'Type', status: 'Show', tudo: 'All', vazio: 'No ideas match these filters.', limpar: 'Clear filters',
+  tipo: 'Type', status: 'Show', tudo: 'All', filtrar: 'Filters', limparTudo: 'Clear', verN: { nenhuma: 'No ideas', uma: 'See 1 idea', varias: 'See {n} ideas' }, vazio: 'No ideas match these filters.', limpar: 'Clear filters',
   compartilhar: 'Share', copiado: 'Link copied', existe: 'Does this already exist? Let us know',
   pedido: 'A request:', pedidoTexto: 'if you are big tech, leave this one to someone smaller. It is not a rule, the idea is still free.',
   projeto: 'Visit the project', saiu: 'This idea became real.', parecidas: 'Similar ideas',
@@ -82,6 +85,9 @@ const en: typeof pt = {
   paginas: 'Pages', pagina: 'Page', faixa: '{de} to {ate} of {total} ideas',
   cores: 'Colors', wada: 'Combination no.', livro: "from Sanzo Wada's color dictionary",
   tipos: { app: 'App', site: 'Website', bookmarklet: 'Bookmarklet', extensao: 'Extension', jogo: 'Game', bot: 'Bot', dispositivo: 'Device' },
+  tamanho: 'Size',
+  tamanhos: { 1: 'Weekend', 2: 'A few weeks', 3: 'Big project' },
+  explicaTamanho: { 1: 'A first version takes about two days', 2: 'More screens, rules or content', 3: 'Needs a crowd, a device or rare data' },
   estados: { aberta: 'Open', existe: 'Already exists', arquivada: 'Archived' },
   filtros: { aberta: 'Open', existe: 'Already exist', arquivada: 'Archived' },
 };

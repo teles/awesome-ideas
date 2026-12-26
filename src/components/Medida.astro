@@ -1,0 +1,7 @@
+---
+import { TAMANHOS, type Tamanho } from '../lib/ideias';
+interface Props { tamanho: Tamanho }
+const { tamanho } = Astro.props;
+const degraus = ['M2.200 3.400 8.300 3 8.500 12.800 2 13z', 'M12.200 3 18.500 3.300 18.300 13 12 12.700z', 'M22.300 3.300 28.400 3 28.600 12.800 22 13z'];
+---
+<svg class="medida" viewBox="0 0 31 16" aria-hidden="true">{TAMANHOS.map((n, i) => <path d={degraus[i]} class:list={[n <= tamanho && 'cheio']} />)}</svg>

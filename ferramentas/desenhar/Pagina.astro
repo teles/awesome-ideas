@@ -15,7 +15,7 @@ const ingles = new Map(lerLista(ler('lista/README-en.md'), true).map((i) => [i.n
 const ideias = lerLista(ler('lista/README.md'), true).filter((i) => ingles.has(i.numero)).map((i) => {
   const d = dados.find((r) => r.numero === i.numero);
   return {
-    numero: i.numero, nome: i.nome, semNome: i.semNome, noSite: !!d, slug: d?.slug, arquivada: d?.status === 'arquivada', tipo: d?.tipo ?? adivinharTipo(`${i.nome} ${i.descricao}`),
+    numero: i.numero, nome: i.nome, semNome: i.semNome, noSite: !!d, slug: d?.slug, arquivada: d?.status === 'arquivada', tamanho: d?.tamanho ?? 1, tipo: d?.tipo ?? adivinharTipo(`${i.nome} ${i.descricao}`),
     texto: d?.resumo ?? i.descricao, textoEn: d?.en.descricao ?? ingles.get(i.numero)!.descricao, wada: d?.wada,
     formas: d ? lerFormas(ler(`src/doodles/${d.slug}.svg`)) : [],
   };
@@ -86,6 +86,7 @@ const grupos = [['Sem desenho', ideias.filter((i) => !i.noSite)], ['Já no site'
           ))}
         </div>
         <div class="campo"><label for="tipo">Tipo</label><select id="tipo" data-tipo>{Object.entries(textos.pt.tipos).map(([v, n]) => <option value={v}>{n}</option>)}</select></div>
+        <div class="campo"><label for="tamanho">Tamanho</label><select id="tamanho" data-tamanho>{Object.entries(textos.pt.tamanhos).map(([v, n]) => <option value={v}>{n}</option>)}</select></div>
         <div class="campo"><label for="texto">Texto no site</label><textarea id="texto" rows="3" maxlength="200" data-texto></textarea></div>
         <div class="campo"><label for="texto-en">Texto em inglês</label><textarea id="texto-en" rows="3" maxlength="200" lang="en" data-texto-en></textarea></div>
         <button type="button" class="botao" data-salvar>Salvar no projeto</button>

@@ -5,11 +5,11 @@ import { legivel } from './combinacoes';
 import { corDe, montarSvg, type Forma } from './formas';
 import { criarSlug, lerLista } from './lista';
 
-export interface Pedido { numero: number; tipo: string; formas: Forma[]; wada: EscolhaWada; texto: string; textoEn: string }
+export interface Pedido { numero: number; tipo: string; tamanho: number; formas: Forma[]; wada: EscolhaWada; texto: string; textoEn: string }
 type Registro = Record<string, any>;
 
 const TIPOS = ['app', 'site', 'bookmarklet', 'extensao', 'jogo', 'bot', 'dispositivo'];
-const ORDEM = ['slug', 'numero', 'nome', 'tipo', 'status', 'projeto', 'discussao', 'resumo', 'motivo', 'wada', 'en'];
+const ORDEM = ['slug', 'numero', 'nome', 'tipo', 'tamanho', 'status', 'projeto', 'discussao', 'resumo', 'motivo', 'wada', 'en'];
 
 const valor = (v: unknown): string =>
   v && typeof v === 'object' ? `{ ${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${valor(x)}`).join(', ')} }` : JSON.stringify(v);
@@ -19,7 +19,7 @@ export function escreverIdeias(ideias: Registro[]): string {
   const blocos = ideias.map((ideia) => {
     const campos = Object.keys(ideia).filter((k) => ideia[k] !== undefined).sort((a, b) => ORDEM.indexOf(a) - ORDEM.indexOf(b))
       .map((k) => `${JSON.stringify(k)}: ${valor(ideia[k])}`);
-    return `  { ${campos.slice(0, 5).join(', ')},\n    ${campos.slice(5).join(',\n    ')} }`;
+    return `  { ${campos.slice(0, 6).join(', ')},\n    ${campos.slice(6).join(',\n    ')} }`;
   });
   return `[\n${blocos.join(',\n')}\n]\n`;
 }
@@ -30,6 +30,7 @@ export function salvar(p: Pedido, raiz: string) {
   const itemEn = lerLista(ler('lista/README-en.md')).find((i) => i.numero === p.numero);
   if (!item || !itemEn) throw new Error('Essa ideia precisa de um nome nas duas listas.');
   if (!TIPOS.includes(p.tipo)) throw new Error('Tipo desconhecido.');
+  if (![1, 2, 3].includes(p.tamanho)) throw new Error('Tamanho desconhecido.');
   if (!Array.isArray(p.formas) || !p.formas.length) throw new Error('Falta o desenho.');
   const [texto, textoEn] = [p.texto, p.textoEn].map((t) => String(t).replace(/\s+/g, ' ').trim());
   if (!texto || !textoEn) throw new Error('Faltam os textos em português e inglês.');
@@ -52,7 +53,7 @@ export function salvar(p: Pedido, raiz: string) {
     wada = { combinacao, fundo, traco, ...(detalhe && { detalhe }), ...(detalhe2 && { detalhe2 }) };
   }
   const nova: Registro = {
-    status: 'aberta', ...antiga, slug, numero: p.numero, nome: item.nome, tipo: p.tipo,
+    status: 'aberta', ...antiga, slug, numero: p.numero, nome: item.nome, tipo: p.tipo, tamanho: p.tamanho,
     resumo: texto === item.descricao ? undefined : texto, wada, en: { slug: slugEn, nome: itemEn.nome, descricao: textoEn },
   };
   const svg = montarSvg(p.formas);

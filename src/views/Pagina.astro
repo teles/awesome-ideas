@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Comentarios from '../components/Comentarios.astro';
+import Medida from '../components/Medida.astro';
 import Favorito from '../components/Favorito.astro';
 import Curtir from '../components/Curtir.astro';
 import Doodle from '../components/Doodle.astro';
@@ -26,6 +27,7 @@ const proxima = porNumero[(posicao + 1) % total];
       <h1 class="nome">{texto.nome}</h1>
       <p class="descricao">{texto.descricao}</p>
       <p class="nota">{t.ideiaDe} {ideia.autor.link ? <a href={ideia.autor.link} rel="nofollow ugc">{ideia.autor.nome}</a> : ideia.autor.nome}</p>
+      {ideia.status === 'aberta' && <p class="nota"><span class="tamanho"><Medida tamanho={ideia.tamanho} /><strong>{t.tamanhos[ideia.tamanho]}.</strong></span> {t.explicaTamanho[ideia.tamanho]}.</p>}
       {ideia.status === 'existe' && <p class="nota"><strong>{t.estados.existe}.</strong> {t.saiu}</p>}
       {ideia.status === 'arquivada' && <p class="nota"><strong>{t.estados.arquivada}.</strong> {ideia.motivo?.[idioma]}</p>}
       <div class="acoes"><Curtir ideia={ideia} idioma={idioma} comTexto /><Favorito ideia={ideia} idioma={idioma} comTexto /></div>

@@ -4,7 +4,7 @@ import autores from '../src/data/autores.json';
 import paletas from '../src/data/paletas.json';
 import { contraste, montarPaleta } from '../src/lib/cores';
 import { escolherDoDia, hojeEmSaoPaulo } from '../src/lib/dia';
-import { autorDe, ideias, parecidas } from '../src/lib/ideias';
+import { autorDe, ideias, parecidas, TAMANHOS } from '../src/lib/ideias';
 import { paginasVisiveis, totalDePaginas } from '../src/lib/paginacao';
 import { lerReadme } from '../src/lib/readme';
 
@@ -16,6 +16,7 @@ describe('dados', () => {
   it.each(ideias)('$id tem status coerente', (i) => {
     if (i.status === 'arquivada') expect(i.motivo?.pt && i.motivo.en).toBeTruthy();
     if (i.discussao !== undefined) expect(Number.isInteger(i.discussao) && i.discussao > 0).toBe(true);
+    expect(TAMANHOS).toContain(i.tamanho);
     expect(i.paleta.combinacao === null).toBe(i.status === 'arquivada');
   });
   it('credita quem escreveu, e o Teles no resto', () => {

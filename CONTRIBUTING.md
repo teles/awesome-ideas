@@ -1,4 +1,4 @@
-# Site das 501 ideias gratuitas
+# Site do Awesome Ideas
 
 O repositório tem duas branches que não se misturam:
 

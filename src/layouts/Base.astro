@@ -10,7 +10,7 @@ interface Props { idioma: Idioma; titulo?: string; descricao?: string; atual?: '
 const { idioma, titulo, descricao, atual, alternativas } = Astro.props;
 const t = textos[idioma];
 const url = (caminho: string) => new URL(caminho, Astro.site).href;
-const tituloFinal = titulo ? `${titulo} | ${t.site}` : t.site;
+const tituloFinal = titulo ? `${titulo} | ${t.site}` : `${t.site}: ${t.slogan}`;
 ---
 <!doctype html>
 <html lang={idioma === 'pt' ? 'pt-BR' : 'en'}>
@@ -36,7 +36,7 @@ const tituloFinal = titulo ? `${titulo} | ${t.site}` : t.site;
   <body>
     <a class="pular" href="#conteudo">{t.pular}</a>
     <header class="topo">
-      <a class="marca" href={rotas.dia(idioma)}>{t.site}</a>
+      <a class="marca" lang="en" href={rotas.dia(idioma)}>{t.site}</a>
       <nav>
         <a href={rotas.dia(idioma)} aria-current={atual === 'dia' ? 'page' : undefined}>{t.dia}</a>
         <a href={rotas.todas(idioma)} aria-current={atual === 'todas' ? 'page' : undefined}>{t.todas}</a>

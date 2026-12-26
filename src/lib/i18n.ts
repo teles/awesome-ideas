@@ -10,7 +10,7 @@ export const rotas = {
 };
 
 const pt = {
-  site: '501 ideias gratuitas', dia: 'Ideia do dia', todas: 'Todas as ideias',
+  site: 'Awesome Ideas', slogan: 'uma ideia de app por dia, de graça', dia: 'Ideia do dia', todas: 'Todas as ideias',
   sobre: 'Uma ideia de aplicativo por dia, de graça. Pode pegar.', pular: 'Pular para o conteúdo',
   numero: 'Ideia nº', ver: 'Ver ideia', anterior: 'Anterior', aleatoria: 'Aleatória', proxima: 'Próxima',
   tipo: 'Tipo', status: 'Mostrar', tudo: 'Tudo', filtrar: 'Filtros', limparTudo: 'Limpar', verN: { nenhuma: 'Nenhuma ideia', uma: 'Ver 1 ideia', varias: 'Ver {n} ideias' }, vazio: 'Nenhuma ideia com esses filtros.', limpar: 'Limpar filtros',
@@ -51,7 +51,7 @@ const pt = {
   filtros: { aberta: 'Abertas', existe: 'Já existem', arquivada: 'Arquivadas' } as Record<Status, string>,
 };
 const en: typeof pt = {
-  site: '501 free ideas', dia: 'Idea of the day', todas: 'All ideas',
+  site: 'Awesome Ideas', slogan: 'one free app idea a day', dia: 'Idea of the day', todas: 'All ideas',
   sobre: 'One app idea a day, for free. Go ahead and take it.', pular: 'Skip to content',
   numero: 'Idea no.', ver: 'See idea', anterior: 'Previous', aleatoria: 'Random', proxima: 'Next',
   tipo: 'Type', status: 'Show', tudo: 'All', filtrar: 'Filters', limparTudo: 'Clear', verN: { nenhuma: 'No ideas', uma: 'See 1 idea', varias: 'See {n} ideas' }, vazio: 'No ideas match these filters.', limpar: 'Clear filters',

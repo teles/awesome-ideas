@@ -22,7 +22,7 @@
 1. Reclamondays - Site mistura de reclame aqui com love mondays onde funcionários podem ir para fazer reclamações sobre onde trabalham
 1. WordPress to PDF - Ferramenta que transforma posts de um blog WordPress em um PDF para impressão
 1. Mark stories - Criador de [web stories](https://amp.dev/about/stories/) usando markdown
-1. Buscador de filmes por características incomuns: duração, quantidade de cenas, cortes, cor predominante etc
+1. Lupa de Cinema - Buscador de filmes por características incomuns: duração, quantidade de cenas, cortes, cor predominante etc
 1. Mixed characters - site para criar personagens misturando histórias de outros personagens conhecidos automaticamente
 1. 3 buttons - Site e app mobile q permite criar telas com 3 botões para usuários ir clicando e monitorando quantidade de cliques
 1. Aplicativo que escaneia ISBN no códigos de barras de livros e procura os dados em Amazon, Guia dos quadrinhos, estante virtual, etc

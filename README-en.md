@@ -22,7 +22,7 @@ English version of the [original list in Portuguese](README.md). Same ideas, sam
 1. Reclamondays - A mix of Reclame Aqui (consumer complaints) and Love Mondays (company reviews) where employees can complain about where they work
 1. WordPress to PDF - A tool that turns the posts of a WordPress blog into a printable PDF
 1. Mark stories - A [web stories](https://amp.dev/about/stories/) creator that uses markdown
-1. A movie finder based on unusual traits: length, number of scenes, cuts, main color, etc
+1. Movie Magnifier - A movie finder based on unusual traits: length, number of scenes, cuts, main color, etc
 1. Mixed characters - A site that creates characters by automatically mixing the stories of well-known ones
 1. 3 buttons - A site and mobile app for creating screens with 3 buttons that people click while you track the number of clicks
 1. An app that scans the ISBN barcode of books and looks them up on Amazon, Guia dos Quadrinhos, Estante Virtual, etc

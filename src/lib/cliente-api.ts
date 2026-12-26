@@ -10,14 +10,27 @@ async function pedir<T>(caminho: string, method = 'GET', corpo?: unknown): Promi
 }
 const umaVez = <T>(buscar: () => Promise<T>) => { let resposta: Promise<T> | undefined; return () => (resposta ??= buscar()); };
 
+/** Última resposta da API, para a página já abrir como estava. A resposta nova sempre substitui. */
+export function lembrado<T>(chave: string): T | null {
+  try { return JSON.parse(localStorage.getItem(`ultimo:${chave}`) ?? 'null'); } catch { return null; }
+}
+function lembrar(chave: string, valor: unknown) {
+  try { if (valor) localStorage.setItem(`ultimo:${chave}`, JSON.stringify(valor)); else localStorage.removeItem(`ultimo:${chave}`); } catch { /* sem armazenamento */ }
+}
+
 /** Quem está usando o site, ou null. As partes da página dividem a mesma consulta. */
-export const eu = umaVez(() => pedir<Pessoa | null>('me').catch(() => null));
-export const votos = umaVez(() => pedir<Votos>('likes'));
-export const votar = (id: string, ativo: boolean) => pedir<Voto>(`likes/${id}`, 'PUT', { ativo });
+export const eu = umaVez(() => pedir<Pessoa | null>('me').then((p) => { lembrar('conta', p); return p; }).catch(() => null));
+export const votos = umaVez(() => pedir<Votos>('likes').then((v) => { lembrar('votos', v); return v; }));
+export const votar = async (id: string, ativo: boolean) => {
+  const v = await pedir<Voto>(`likes/${id}`, 'PUT', { ativo });
+  const { totais, meus } = lembrado<Votos>('votos') ?? { totais: {}, meus: [] };
+  lembrar('votos', { totais: { ...totais, [id]: v.total }, meus: [...meus.filter((m) => m !== id), ...(v.meu ? [id] : [])] });
+  return v;
+};
 export const lerConversa = (id: string) => pedir<Conversa>(`comments/${id}`);
 export const comentar = (id: string, texto: string) => pedir<Comentario>(`comments/${id}`, 'POST', { texto });
 export const enviarIdeia = (envio: Envio) => pedir<{ url: string }>('ideas', 'POST', envio);
-export const sair = () => pedir<null>('logout', 'POST');
+export const sair = () => pedir<null>('logout', 'POST').then(() => { lembrar('conta', null); lembrar('votos', null); });
 
 /** Leva ao GitHub e volta para esta mesma página. `avisar` mostra, na volta, com que conta a pessoa entrou. */
 export const entrar = (avisar = true) => { if (avisar) guardar('entrou', true); location.href = `/api/login?return=${encodeURIComponent(location.pathname + location.search)}`; };

@@ -106,6 +106,17 @@ describe('joinha', () => {
     expect(await (await navegador().pedir('likes')).json()).toEqual({ totais: { meow: 2 }, meus: [] });
     expect(await curtir(ana, false)).toEqual({ total: 1, meu: false });
   });
+  it('guarda a cópia sem login só no servidor, nunca no navegador', async () => {
+    const copias = new Map<string, Response>();
+    vi.stubGlobal('caches', { default: { match: async (r: Request) => copias.get(r.url)?.clone(), put: async (r: Request, v: Response) => { copias.set(r.url, v); } } });
+    try {
+      const visita = navegador();
+      const [primeira, segunda] = [await visita.pedir('likes'), await visita.pedir('likes')];
+      expect([...copias.values()].map((r) => r.headers.get('Cache-Control'))).toEqual(['public, max-age=60']);
+      for (const r of [primeira, segunda]) expect(r.headers.get('Cache-Control')).toBe('no-store');
+      expect(await segunda.json()).toEqual(await primeira.json());
+    } finally { vi.unstubAllGlobals(); }
+  });
   it('acha a conversa mesmo depois da primeira página', async () => {
     const ana = await comoAna();
     const ultima = github.conversas.at(-1)!;

@@ -15,7 +15,8 @@ const t = textos[idioma];
   </button>
 )}
 <script>
-  import { avisarErro, confirmar, entrar, ErroApi, eu, guardar, retomar, votar, votos } from '../lib/cliente-api';
+  import type { Votos } from '../lib/participar';
+  import { avisarErro, confirmar, entrar, ErroApi, eu, guardar, lembrado, retomar, votar, votos } from '../lib/cliente-api';
 
   const botoes = [...document.querySelectorAll<HTMLButtonElement>('[data-curtir]')];
   const encerradas = [...document.querySelectorAll<HTMLElement>('[data-curtidas]')];
@@ -25,11 +26,13 @@ const t = textos[idioma];
       if (total !== null) b.querySelector('[data-total]')!.textContent = total ? String(total) : '';
     }
   };
+  const mexidos = new Set<string>(); // clicados antes de a contagem chegar: vale o clique
   async function curtir(botao: HTMLButtonElement, ativo: boolean, voltouDoLogin = false) {
     const id = botao.dataset.curtir!;
     if (botao.ariaBusy === 'true') return;
     if (!(await eu())) { guardar('curtir', id); return entrar(false); }
     botao.ariaBusy = 'true';
+    mexidos.add(id);
     mostrar(id, null, ativo);
     try {
       const v = await votar(id, ativo);
@@ -44,12 +47,20 @@ const t = textos[idioma];
   }
   for (const b of botoes) b.addEventListener('click', () => curtir(b, b.getAttribute('aria-pressed') !== 'true'));
 
+  const pintar = ({ totais, meus }: Votos) => {
+    for (const b of botoes) if (!mexidos.has(b.dataset.curtir!)) mostrar(b.dataset.curtir!, totais[b.dataset.curtir!] ?? 0, meus.includes(b.dataset.curtir!));
+  };
+  const carregando = (sim: boolean) => { for (const b of botoes) b.toggleAttribute('data-carregando', sim); };
   const iniciar = async () => {
+    const ultimos = lembrado<Votos>('votos');
+    if (ultimos) pintar(ultimos); else carregando(true);
     try {
-      const { totais, meus } = await votos();
-      for (const b of botoes) mostrar(b.dataset.curtir!, totais[b.dataset.curtir!] ?? 0, meus.includes(b.dataset.curtir!));
+      const recentes = await votos();
+      const { totais } = recentes;
+      pintar(recentes);
       for (const s of encerradas) { const n = totais[s.dataset.curtidas!]; if (n) s.textContent = `${n} ${n === 1 ? s.dataset.uma : s.dataset.varias}`; }
     } catch { /* sem a contagem, os botões continuam na página */ }
+    carregando(false);
     // Voltou do login depois de clicar no joinha: conclui o que tinha começado.
     const pendente = retomar<string>('curtir');
     const botao = botoes.find((b) => b.dataset.curtir === pendente);

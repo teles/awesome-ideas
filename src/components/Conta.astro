@@ -24,7 +24,8 @@ const t = textos[idioma];
   </div>
 </details>
 <script>
-  import { avisarErro, confirmar, entrar, eu, guardar, retomar, sair } from '../lib/cliente-api';
+  import { avisarErro, confirmar, entrar, eu, guardar, lembrado, retomar, sair } from '../lib/cliente-api';
+  import type { Pessoa } from '../lib/participar';
 
   const conta = document.querySelector<HTMLDetailsElement>('[data-conta]')!;
   const parte = <T extends HTMLElement>(seletor: string) => conta.querySelector<T>(seletor)!;
@@ -34,15 +35,17 @@ const t = textos[idioma];
   conta.addEventListener('keydown', (e) => { if (e.key === 'Escape' && conta.open) { conta.open = false; parte('summary').focus(); } });
   if (retomar('saiu')) confirmar(conta.dataset.saiu!);
   const acabouDeEntrar = retomar('entrou');
+  const foto = parte<HTMLImageElement>('img');
+  const pintar = (pessoa: Pessoa | null) => {
+    if (pessoa && foto.src !== pessoa.avatar) foto.src = pessoa.avatar;
+    parte('[data-login]').textContent = pessoa?.login ?? '';
+    foto.hidden = parte('[data-login]').hidden = parte('[data-sair]').hidden = !pessoa;
+    parte('[data-entrar]').hidden = !!pessoa;
+    conta.toggleAttribute('data-dentro', !!pessoa);
+  };
+  pintar(lembrado<Pessoa>('conta'));
   eu().then((pessoa) => {
-    if (!pessoa) return;
-    if (acabouDeEntrar) confirmar(conta.dataset.entrou!.replace('{nome}', pessoa.login));
-    const foto = parte<HTMLImageElement>('img');
-    foto.src = pessoa.avatar;
-    foto.hidden = false;
-    conta.querySelector('summary svg')!.remove();
-    parte('[data-login]').textContent = pessoa.login;
-    parte('[data-login]').hidden = parte('[data-sair]').hidden = false;
-    parte('[data-entrar]').hidden = true;
+    pintar(pessoa);
+    if (pessoa && acabouDeEntrar) confirmar(conta.dataset.entrou!.replace('{nome}', pessoa.login));
   });
 </script>

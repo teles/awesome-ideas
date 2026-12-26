@@ -72,10 +72,11 @@ async function ler<T>(req: Request, env: Env, sessao: Sessao | null, buscar: (to
   const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
   const chave = new Request(new URL(new URL(req.url).pathname, req.url));
   const guardada = await cache?.match(chave);
-  if (guardada) return new Response(guardada.body, guardada);
-  const resposta = json(await buscar(await tokenDoApp(env)), 200, { 'Cache-Control': `public, max-age=${ESPERA}` });
-  await cache?.put(chave, resposta.clone());
-  return resposta;
+  if (guardada) return json(await guardada.json());
+  const dados = await buscar(await tokenDoApp(env));
+  // Só o servidor guarda a cópia. No navegador, ela reapareceria depois de a pessoa entrar e curtir.
+  await cache?.put(chave, json(dados, 200, { 'Cache-Control': `public, max-age=${ESPERA}` }));
+  return json(dados);
 }
 
 const acharIdeia = (slug: string) => {

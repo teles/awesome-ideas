@@ -2,11 +2,13 @@ import type { Idioma, Ideia, Status, Tamanho, Tipo } from './ideias';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
+/** O inglês é a versão principal. O português tem os mesmos endereços, dentro de /pt-br/. */
+const inicio = (l: Idioma) => (l === 'en' ? `${base}/` : `${base}/pt-br/`);
 export const rotas = {
-  dia: (l: Idioma) => (l === 'pt' ? `${base}/` : `${base}/en/`),
-  todas: (l: Idioma) => (l === 'pt' ? `${base}/ideias/` : `${base}/en/ideas/`),
-  mandar: (l: Idioma) => (l === 'pt' ? `${base}/mandar/` : `${base}/en/submit/`),
-  ideia: (l: Idioma, i: Ideia) => `${rotas.todas(l)}${i.textos[l].slug}/`,
+  dia: inicio,
+  todas: (l: Idioma) => `${inicio(l)}ideas/`,
+  mandar: (l: Idioma) => `${inicio(l)}submit/`,
+  ideia: (l: Idioma, i: Ideia) => `${rotas.todas(l)}${i.id}/`,
 };
 
 const pt = {

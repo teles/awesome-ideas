@@ -1,0 +1,7 @@
+/** Nome de cada filtro e valor no endereço do mural, que é em inglês nos dois idiomas. */
+const NOMES: Record<string, string> = {
+  extensao: 'extension', jogo: 'game', dispositivo: 'device', aberta: 'open', existe: 'exists', arquivada: 'archived',
+  1: 'weekend', 2: 'weeks', 3: 'big', curtidas: 'likes', numero: 'number',
+};
+export const paraEndereco = (valor: string) => NOMES[valor] ?? valor;
+export const doEndereco = (texto: string) => Object.keys(NOMES).find((k) => NOMES[k] === texto) ?? texto;

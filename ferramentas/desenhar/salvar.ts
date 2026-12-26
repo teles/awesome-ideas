@@ -37,9 +37,8 @@ export function salvar(p: Pedido, raiz: string) {
 
   const ideias: Registro[] = JSON.parse(ler('src/data/ideias.json'));
   const antiga = ideias.find((i) => i.numero === p.numero);
-  const slug = antiga?.slug ?? criarSlug(item.nome);
-  const slugEn = antiga?.en.slug ?? criarSlug(itemEn.nome);
-  if (ideias.some((i) => i !== antiga && (i.slug === slug || i.en.slug === slugEn))) throw new Error(`Já existe uma ideia com o endereço "${slug}".`);
+  const slug = antiga?.slug ?? criarSlug(itemEn.nome);
+  if (ideias.some((i) => i !== antiga && i.slug === slug)) throw new Error(`Já existe uma ideia com o endereço "${slug}".`);
 
   const arquivada = antiga?.status === 'arquivada';
   let wada: EscolhaWada | undefined;
@@ -54,7 +53,7 @@ export function salvar(p: Pedido, raiz: string) {
   }
   const nova: Registro = {
     status: 'aberta', ...antiga, slug, numero: p.numero, nome: item.nome, tipo: p.tipo, tamanho: p.tamanho,
-    resumo: texto === item.descricao ? undefined : texto, wada, en: { slug: slugEn, nome: itemEn.nome, descricao: textoEn },
+    resumo: texto === item.descricao ? undefined : texto, wada, en: { nome: itemEn.nome, descricao: textoEn },
   };
   const svg = montarSvg(p.formas);
   writeFileSync(join(raiz, `src/doodles/${slug}.svg`), svg);

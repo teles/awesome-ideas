@@ -37,10 +37,10 @@ async function entrar(req: Request, env: Env) {
   const [estado, verificador] = [aleatorio(), aleatorio()];
   const url = new URL(env.GITHUB_AUTORIZAR ?? 'https://github.com/login/oauth/authorize');
   url.search = new URLSearchParams({
-    client_id: env.GITHUB_CLIENT_ID, redirect_uri: new URL('/api/voltar', req.url).href, state: estado, scope: 'offline_access',
+    client_id: env.GITHUB_CLIENT_ID, redirect_uri: new URL('/api/callback', req.url).href, state: estado, scope: 'offline_access',
     code_challenge: base64url(await sha256(verificador)), code_challenge_method: 'S256',
   }).toString();
-  const voltar = caminhoSeguro(req, new URL(req.url).searchParams.get('voltar'));
+  const voltar = caminhoSeguro(req, new URL(req.url).searchParams.get('return'));
   return voltarPara(url.href, [cookie(req, 'entrada', await fechar({ estado, verificador, voltar }, env.SESSAO_CHAVE, 'entrada'), 600)]);
 }
 
@@ -52,7 +52,7 @@ async function voltar(req: Request, env: Env) {
   // Desistiu na tela do GitHub, demorou demais ou o pedido não saiu daqui: volta sem entrar.
   if (!entrada || !code || q.get('state') !== entrada.estado) return voltarPara(entrada?.voltar ?? '/', [limpar]);
   try {
-    const token = await trocarCodigo(env, code, entrada.verificador, new URL('/api/voltar', req.url).href);
+    const token = await trocarCodigo(env, code, entrada.verificador, new URL('/api/callback', req.url).href);
     const { viewer } = await graphql<{ viewer: { login: string; avatarUrl: string } }>(token, 'query Eu { viewer { login avatarUrl(size: 80) } }');
     const sessao: Sessao = { token, eu: { login: viewer.login, avatar: viewer.avatarUrl }, expira: Date.now() + DURACAO * 1000 };
     return voltarPara(entrada.voltar, [limpar, cookie(req, 'sessao', await fechar(sessao, env.SESSAO_CHAVE, 'sessao'), DURACAO)]);
@@ -107,26 +107,26 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
   const [recurso, slug, ...resto] = new URL(req.url).pathname.replace(/^\/api\/?|\/$/g, '').split('/');
   const rota = resto.length ? '' : `${req.method} ${recurso}${slug ? '/:ideia' : ''}`;
   const repo = env.GITHUB_REPO;
-  if (rota === 'GET entrar') return entrar(req, env);
-  if (rota === 'GET voltar') return voltar(req, env);
-  if (rota === 'GET eu') return json(sessao?.eu ?? (null as Pessoa | null));
-  if (rota === 'GET votos') return ler(req, env, sessao, (token) => lerVotos(token, repo, ideias));
-  if (rota === 'GET comentarios/:ideia') { const ideia = acharIdeia(slug); return ler(req, env, sessao, (token) => lerConversa(token, repo, ideias, ideia)); }
+  if (rota === 'GET login') return entrar(req, env);
+  if (rota === 'GET callback') return voltar(req, env);
+  if (rota === 'GET me') return json(sessao?.eu ?? (null as Pessoa | null));
+  if (rota === 'GET likes') return ler(req, env, sessao, (token) => lerVotos(token, repo, ideias));
+  if (rota === 'GET comments/:ideia') { const ideia = acharIdeia(slug); return ler(req, env, sessao, (token) => lerConversa(token, repo, ideias, ideia)); }
 
-  const escritas = ['POST sair', 'PUT votos/:ideia', 'POST comentarios/:ideia', 'POST ideias'];
+  const escritas = ['POST logout', 'PUT likes/:ideia', 'POST comments/:ideia', 'POST ideas'];
   if (!escritas.includes(rota)) throw new Recusa(404, 'não encontrado');
   // Outro site aberto no navegador não consegue agir em nome da pessoa.
   if (req.headers.get('Origin') !== new URL(req.url).origin) throw new Recusa(403, 'origem não permitida');
-  if (rota === 'POST sair') return json(null, 200, { 'Set-Cookie': cookie(req, 'sessao', '', 0) });
+  if (rota === 'POST logout') return json(null, 200, { 'Set-Cookie': cookie(req, 'sessao', '', 0) });
   if (!sessao) throw new Recusa(401, 'entre com o GitHub');
 
-  if (rota === 'PUT votos/:ideia') {
+  if (rota === 'PUT likes/:ideia') {
     const ideia = aberta(acharIdeia(slug));
     const { ativo } = await lerCorpo(req);
     if (typeof ativo !== 'boolean') throw new Recusa(400, 'pedido inválido');
     return json(await votar(sessao.token, repo, ideias, ideia, ativo));
   }
-  if (rota === 'POST comentarios/:ideia') {
+  if (rota === 'POST comments/:ideia') {
     const ideia = aberta(acharIdeia(slug));
     const { texto } = await lerCorpo(req);
     if (typeof texto !== 'string' || !texto.trim() || texto.length > LIMITES.comentario) throw new Recusa(400, 'campo inválido: texto');

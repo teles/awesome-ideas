@@ -10,7 +10,7 @@ import { contarIdeias, lerReadme } from '../src/lib/readme';
 
 describe('dados', () => {
   it('não repete número nem endereço', () => {
-    for (const chave of [ideias.map((i) => i.numero), ideias.map((i) => i.textos.pt.slug), ideias.map((i) => i.textos.en.slug)])
+    for (const chave of [ideias.map((i) => i.numero), ideias.map((i) => i.id)])
       expect(new Set<string | number>(chave).size).toBe(ideias.length);
   });
   it.each(ideias)('$id tem status coerente', (i) => {

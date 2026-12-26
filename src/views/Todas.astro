@@ -69,6 +69,7 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
 <script>
   import { favoritos } from '../lib/cliente-favoritos';
   import { votos } from '../lib/cliente-api';
+  import { doEndereco, paraEndereco } from '../lib/filtros';
   import { temRanking } from '../lib/participar';
   import { paginasVisiveis, POR_PAGINA, totalDePaginas } from '../lib/paginacao';
 
@@ -81,28 +82,29 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
   const campos = [...form.querySelectorAll<HTMLInputElement>('input')];
   let totais: Record<string, number> = {};
   let pagina = 1;
+  const PARAMETROS: Record<string, string> = { tipo: 'type', tamanho: 'size', ordem: 'sort' };
 
   // O endereço guarda só o que difere do padrão.
   const endereco = (destino = pagina) => {
     const q = new URLSearchParams();
     const dados = new FormData(form);
-    if (dados.get('tipo')) q.set('tipo', String(dados.get('tipo')));
-    if (dados.get('tamanho')) q.set('tamanho', String(dados.get('tamanho')));
-    if (campos.some((c) => c.name === 'status' && c.checked !== c.defaultChecked)) q.set('status', dados.getAll('status').join('.'));
-    if (dados.has('favoritas')) q.set('favoritas', '1');
-    if (dados.get('ordem') === 'curtidas') q.set('ordem', 'curtidas');
-    if (destino > 1) q.set('pagina', String(destino));
+    if (dados.get('tipo')) q.set('type', paraEndereco(String(dados.get('tipo'))));
+    if (dados.get('tamanho')) q.set('size', paraEndereco(String(dados.get('tamanho'))));
+    if (campos.some((c) => c.name === 'status' && c.checked !== c.defaultChecked)) q.set('status', dados.getAll('status').map((s) => paraEndereco(String(s))).join('.'));
+    if (dados.has('favoritas')) q.set('favorites', '1');
+    if (dados.get('ordem') === 'curtidas') q.set('sort', 'likes');
+    if (destino > 1) q.set('page', String(destino));
     return `${location.pathname}${q.size ? `?${q}` : ''}`;
   };
   const lerEndereco = () => {
     const q = new URLSearchParams(location.search);
     form.reset();
     for (const c of campos) {
-      if (c.name === 'status' && q.has('status')) c.checked = q.get('status')!.split('.').includes(c.value);
-      else if (c.name === 'favoritas') c.checked = q.has('favoritas');
-      else if (c.type === 'radio' && q.get(c.name) === c.value) c.checked = true;
+      if (c.name === 'status' && q.has('status')) c.checked = q.get('status')!.split('.').map(doEndereco).includes(c.value);
+      else if (c.name === 'favoritas') c.checked = q.has('favorites');
+      else if (c.type === 'radio' && doEndereco(q.get(PARAMETROS[c.name]) ?? '') === c.value) c.checked = true;
     }
-    pagina = Math.max(1, Math.trunc(Number(q.get('pagina'))) || 1);
+    pagina = Math.max(1, Math.trunc(Number(q.get('page'))) || 1);
   };
 
   const link = (texto: string, destino: number, rotulo?: string) => {

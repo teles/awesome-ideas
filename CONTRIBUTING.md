@@ -18,7 +18,7 @@ npm run dev
 ## Colocar uma ideia no site
 
 1. Confira se ela está no fim do `README.md` e do `README-en.md` da `main`, na mesma posição e no formato `1. Nome - Descrição`.
-2. Acrescente um registro em `src/data/ideias.json`. O `nome` precisa ser igual ao do README, e o `numero` nunca muda depois de publicado.
+2. Acrescente um registro em `src/data/ideias.json`. O `nome` precisa ser igual ao do README, e o `numero` nunca muda depois de publicado. O `slug` é o endereço da ideia, em inglês, e vale para os dois idiomas.
    O `tamanho` é o tempo até a primeira versão: `1` um fim de semana, `2` algumas semanas, `3` projeto grande, que precisa de muita gente usando, de um aparelho ou de dados difíceis.
 3. Escolha a combinação de Sanzo Wada em `wada`: número da combinação e nomes das cores de `fundo`, `traco`, `detalhe` e `detalhe2` (as duas últimas são opcionais).
 4. Desenhe `src/doodles/<slug>.svg` em um `viewBox` de 200 x 160. Tudo é traço; use `class="d"` para manchas na cor de detalhe e `class="p"` para pontos preenchidos. Use `stroke-width` só para fugir da espessura normal, que é 5.5. Acrescente `c1`, `c2` ou `c3` para trocar a cor da forma por `traco`, `detalhe` ou `detalhe2`.
@@ -51,7 +51,7 @@ A ligação entre a ideia e a conversa é o começo do título, `Ideia nº 59: �
 
 A API fica em `api/` e roda como Pages Function no mesmo endereço do site, em `/api`. Ela faz o login pelo GitHub App, guarda o acesso em um cookie cifrado que a página não consegue ler e repassa as ações ao GitHub. Não há banco de dados. O login dura 8 horas; depois, um clique entra de novo. Quem não entrou vê votos e comentários com até um minuto de atraso.
 
-No `npm run dev`, o GitHub é simulado com o [MSW](https://mswjs.io): dá para entrar como `ana-teste` ou `bia-teste`, e nada sai da sua máquina. Os dados somem quando o servidor reinicia. Acrescente `?simular=erro` ou `?simular=lento` ao endereço para ver essas situações. Os testes usam o mesmo simulador, em `ferramentas/github/simulado.ts`.
+No `npm run dev`, o GitHub é simulado com o [MSW](https://mswjs.io): dá para entrar como `ana-teste` ou `bia-teste`, e nada sai da sua máquina. Os dados somem quando o servidor reinicia. Acrescente `?simulate=error` ou `?simulate=slow` ao endereço para ver essas situações. Os testes usam o mesmo simulador, em `ferramentas/github/simulado.ts`.
 
 ### Aprovar uma ideia enviada
 
@@ -67,7 +67,7 @@ O site fica na Cloudflare Pages, em <https://awesome-ideas.pages.dev>. O workflo
 
 1. **Discussions:** ative nas configurações do repositório e crie as categorias "Ideias" (formato Announcement) e "Novas ideias" (formato Open-ended discussion).
 2. **GitHub App:** crie em <https://github.com/settings/apps/new>.
-   - Callback URL: `https://awesome-ideas.pages.dev/api/voltar`. Para testar com o GitHub de verdade, acrescente `http://localhost:4391/api/voltar`.
+   - Callback URL: `https://awesome-ideas.pages.dev/api/callback`. Para testar com o GitHub de verdade, acrescente `http://localhost:4391/api/callback`.
    - Desmarque Webhook > Active.
    - Repository permissions: só Discussions, com Read and write.
    - Where can this GitHub App be installed: Only on this account.
@@ -76,6 +76,10 @@ O site fica na Cloudflare Pages, em <https://awesome-ideas.pages.dev>. O workflo
 4. **GitHub Actions:** nos segredos do repositório, cadastre `CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN`, com a permissão Cloudflare Pages > Edit.
 
 Para usar o GitHub de verdade na sua máquina, ponha `GITHUB_CLIENT_ID` e os três segredos em um arquivo `.dev.vars` e rode `npm run dev:github`. O arquivo é ignorado pelo Git. Atenção: nesse modo, votos e comentários são públicos de verdade.
+
+### Endereços e idiomas
+
+Todos os endereços são em inglês. A versão principal fica na raiz (`/ideas/meow/`) e a brasileira em `/pt-br/` (`/pt-br/ideas/meow/`). Cada página é a canônica do próprio idioma, e as duas se apontam com `hreflang`. Não aponte a canônica do português para o inglês: o Google trataria a página brasileira como cópia e tenderia a tirá-la da busca.
 
 ### Trocar de domínio
 

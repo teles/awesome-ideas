@@ -17,9 +17,9 @@ export interface Autor { nome: string; link?: string }
 interface Registro {
   slug: string; numero: number; nome: string; tipo: Tipo; tamanho: Tamanho; status: Status;
   resumo?: string; discussao?: number; projeto?: string; motivo?: Record<Idioma, string>;
-  wada?: EscolhaWada; en: { slug: string; nome: string; descricao: string };
+  wada?: EscolhaWada; en: { nome: string; descricao: string };
 }
-export interface Texto { slug: string; nome: string; descricao: string }
+export interface Texto { nome: string; descricao: string }
 export interface Ideia {
   id: string; numero: number; tipo: Tipo; tamanho: Tamanho; status: Status; projeto?: string; autor: Autor; discussao?: number;
   motivo?: Record<Idioma, string>; paleta: Paleta; doodle: string; textos: Record<Idioma, Texto>;
@@ -42,7 +42,7 @@ export const ideias: Ideia[] = (dados as Registro[]).map((r) => {
   return {
     id: r.slug, numero: r.numero, tipo: r.tipo, tamanho: r.tamanho, status: r.status, projeto: r.projeto, autor: autorDe(r.nome), discussao: r.discussao, motivo: r.motivo,
     paleta: montarPaleta(r.wada), doodle,
-    textos: { pt: { slug: r.slug, nome: r.nome, descricao: r.resumo ?? original }, en: r.en },
+    textos: { pt: { nome: r.nome, descricao: r.resumo ?? original }, en: r.en },
   };
 });
 

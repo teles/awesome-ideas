@@ -10,7 +10,7 @@ const autor = (login: string) => ({ login, avatarUrl: avatar(login) });
 interface Nota { id: string; autor: string | null; data: string; texto: string; escondido?: boolean; respostas: Nota[] }
 interface Conversa { id: string; numero: number; categoria: string; titulo: string; corpo: string; visitas: number; votos: Set<string>; notas: Nota[] }
 
-const VISITAS: Record<string, number> = { 'pac-maps': 42, 'galo-alarme': 18, miau: 12, 'fast-car': 9, emojilingo: 8, blockedgram: 7, 'app-diga-nao': 6, 'compro-na-volta': 5, 'cara-ou-coroa': 4, pairmodoro: 3, 'vuejs-styleguide': 5 };
+const VISITAS: Record<string, number> = { 'pac-maps': 42, 'rooster-alarm': 18, meow: 12, 'fast-car': 9, emojilingo: 8, blockedgram: 7, 'just-say-no': 6, 'maybe-later': 5, 'heads-or-tails': 4, pairmodoro: 3, 'vuejs-styleguide': 5 };
 
 export function criarGithub({ vazio = false, repo = 'teles/awesome-ideas' } = {}) {
   let contador = 0;
@@ -20,7 +20,7 @@ export function criarGithub({ vazio = false, repo = 'teles/awesome-ideas' } = {}
     id: `D_${n + 1}`, numero: n + 1, categoria: 'C_ideias', titulo: `Ideia nº ${i.numero}: ${i.nome}`, corpo: '', visitas: vazio ? 0 : VISITAS[i.slug] ?? 0, votos: new Set(), notas: [],
   }));
   const de = (slug: string) => conversas[ideias.findIndex((i) => i.slug === slug)];
-  if (!vazio) de('miau').notas.push(
+  if (!vazio) de('meow').notas.push(
     nota('bia-teste', 'Usei isso no site do trabalho e ninguém percebeu por meia hora.\n\nDeixei o código em https://example.com/miau.', 3, [nota('ana-teste', 'Precisava de uma versão com capivaras!', 2)]),
     nota(null, 'Dá para fazer com cachorros também?', 1));
 

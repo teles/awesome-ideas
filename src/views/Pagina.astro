@@ -34,7 +34,7 @@ const proxima = porNumero[(posicao + 1) % total];
       <p class="acoes">
         {ideia.projeto && <a class="botao" href={ideia.projeto}>{t.projeto}</a>}
         <button type="button" class="ligacao" data-compartilhar data-copiado={t.copiado}>{t.compartilhar}</button>
-        {ideia.status === 'aberta' && <a href="#comentarios" data-avisar>{t.existe}</a>}
+        {ideia.status === 'aberta' && <a href="#comments" data-avisar>{t.existe}</a>}
       </p>
       {ideia.status === 'aberta' && <p class="pedido"><strong>{t.pedido}</strong> {t.pedidoTexto}</p>}
       {paleta.combinacao && (

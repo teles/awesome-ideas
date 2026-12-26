@@ -112,7 +112,7 @@ function abrir(numero: number) {
   seletor.value = String(ideia.numero);
   descartar.hidden = !rascunho;
   aviso.textContent = rascunho ? 'Rascunho recuperado.' : '';
-  history.replaceState(null, '', `?ideia=${ideia.numero}`);
+  history.replaceState(null, '', `?idea=${ideia.numero}`);
   pintar();
   document.querySelector('[aria-pressed=true][data-numero]')?.scrollIntoView({ block: 'nearest' });
 }
@@ -247,12 +247,12 @@ el('[data-salvar]').addEventListener('click', async () => {
   } catch (e) { aviso.textContent = `Não salvou: ${(e as Error).message}`; }
 });
 
-abrir(Number(new URLSearchParams(location.search).get('ideia')));
+abrir(Number(new URLSearchParams(location.search).get('idea')));
 const salvo = sessionStorage.getItem('salvo');
 if (salvo) {
   const { slug, nome } = JSON.parse(salvo);
   // O servidor pode recarregar a página ao ver os arquivos mudarem; por isso o recado dura alguns segundos.
   setTimeout(() => sessionStorage.removeItem('salvo'), 3000);
-  const a = Object.assign(document.createElement('a'), { href: `/ideias/${slug}/`, textContent: `Ver ${nome} no site` });
+  const a = Object.assign(document.createElement('a'), { href: `/pt-br/ideas/${slug}/`, textContent: `Ver ${nome} no site` });
   aviso.replaceChildren('Salvo no projeto. ', a);
 }

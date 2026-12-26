@@ -47,9 +47,9 @@ const servidorLocal = {
           const { PESSOAS } = await servidor.ssrLoadModule('/ferramentas/github/simulado.ts');
           return telaDeLogin(res, url, github, PESSOAS);
         }
-        const simular = !real && URL.parse(req.headers.referer ?? '')?.searchParams.get('simular');
-        if (simular === 'lento') await espera(3000);
-        if (simular === 'erro' && !/\/api\/(eu|entrar|voltar|sair)$/.test(url.pathname)) { res.writeHead(502, { 'Content-Type': 'application/json' }); return res.end('{"erro":"erro simulado"}'); }
+        const simular = !real && URL.parse(req.headers.referer ?? '')?.searchParams.get('simulate');
+        if (simular === 'slow') await espera(3000);
+        if (simular === 'error' && !/\/api\/(me|login|callback|logout)$/.test(url.pathname)) { res.writeHead(502, { 'Content-Type': 'application/json' }); return res.end('{"erro":"erro simulado"}'); }
         const { responder } = await servidor.ssrLoadModule('/api/index.ts');
         const corpo = ['GET', 'HEAD'].includes(req.method) ? {} : { body: Readable.toWeb(req), duplex: 'half' };
         const r = await responder(new Request(url, { method: req.method, headers: req.headers, ...corpo }), { ...env, ...(github && { GITHUB_AUTORIZAR: new URL('/__github', url).href }) });

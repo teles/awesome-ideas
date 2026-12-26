@@ -61,6 +61,7 @@ describe('salvar', () => {
   const json = () => readFileSync(join(raiz, 'src/data/ideias.json'), 'utf8');
   const original = readFileSync('src/data/ideias.json', 'utf8');
   const livre = lerLista(readFileSync('lista/README.md', 'utf8')).find((i) => !dados.some((d) => d.numero === i.numero))!;
+  const livreEn = lerLista(readFileSync('lista/README-en.md', 'utf8')).find((i) => i.numero === livre.numero)!;
   const pedido: Pedido = {
     numero: livre.numero, tipo: 'app', tamanho: 1, texto: 'Texto curto', textoEn: 'Short text', formas: [{ tipo: 'traco', d: 'M10 10L90 90' }],
     wada: { combinacao: 164, fundo: 'Orange Yellow', traco: 'Violet', detalhe: 'Red Orange' },
@@ -68,7 +69,7 @@ describe('salvar', () => {
   beforeEach(() => {
     raiz = mkdtempSync(join(tmpdir(), 'desenhar-'));
     for (const p of ['src/data', 'src/doodles', 'lista']) mkdirSync(join(raiz, p), { recursive: true });
-    for (const f of ['src/data/ideias.json', 'src/doodles/miau.svg', 'lista/README.md', 'lista/README-en.md']) cpSync(f, join(raiz, f));
+    for (const f of ['src/data/ideias.json', 'src/doodles/meow.svg', 'lista/README.md', 'lista/README-en.md']) cpSync(f, join(raiz, f));
   });
   afterEach(() => rmSync(raiz, { recursive: true }));
 
@@ -80,7 +81,7 @@ describe('salvar', () => {
   it('mantém o formato do arquivo', () => expect(escreverIdeias(JSON.parse(original))).toBe(original));
   it('acrescenta uma ideia sem mexer nas outras', () => {
     const { slug } = salvar(pedido, raiz);
-    expect(slug).toBe(criarSlug(livre.nome));
+    expect(slug).toBe(criarSlug(livreEn.nome));
     expect(json().startsWith(original.trimEnd().slice(0, -2))).toBe(true);
     expect(JSON.parse(json()).at(-1)).toMatchObject({ numero: livre.numero, nome: livre.nome, status: 'aberta', resumo: 'Texto curto' });
     expect(readFileSync(join(raiz, `src/doodles/${slug}.svg`), 'utf8')).toContain('M10 10L90 90');

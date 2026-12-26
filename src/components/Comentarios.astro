@@ -8,11 +8,11 @@ const t = textos[idioma];
 const c = t.conversa;
 const encerrada = ideia.status === 'arquivada';
 ---
-<section class="comentarios" id="comentarios" data-comentarios={ideia.id} data-textos={JSON.stringify(c)}>
+<section class="comentarios" id="comments" data-comentarios={ideia.id} data-textos={JSON.stringify(c)}>
   <h2 class="titulo menor">{t.comentarios}</h2>
   {encerrada ? <p class="suave">{c.encerrada}</p> : (
     <form data-comentar>
-      <div class="campo"><label for="comentario">{c.seu}</label><textarea id="comentario" name="texto" rows="3" required maxlength={LIMITES.comentario}></textarea></div>
+      <div class="campo"><label for="comment">{c.seu}</label><textarea id="comment" name="texto" rows="3" required maxlength={LIMITES.comentario}></textarea></div>
       <button class="botao" data-enviar>{c.enviar}</button>
       <p class="suave">{c.publico}</p>
       <p class="erro" role="alert" data-erro></p>

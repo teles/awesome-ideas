@@ -28,7 +28,7 @@ const site = process.env.SITE ?? 'https://awesome-ideas.pages.dev';
 const ideias = JSON.parse(readFileSync(new URL('../../src/data/ideias.json', import.meta.url), 'utf8')) as { slug: string; numero: number; nome: string; discussao?: number }[];
 for (const i of ideias.filter((x) => !x.discussao && !prontas.has(x.numero))) {
   await pedir('mutation($repo: ID!, $categoria: ID!, $titulo: String!, $corpo: String!) { createDiscussion(input: { repositoryId: $repo, categoryId: $categoria, title: $titulo, body: $corpo }) { discussion { number } } }',
-    { repo: repository.id, categoria, titulo: `Ideia nº ${i.numero}: ${i.nome}`, corpo: `Votos e comentários desta ideia: ${site}/ideias/${i.slug}/` });
+    { repo: repository.id, categoria, titulo: `Ideia nº ${i.numero}: ${i.nome}`, corpo: `Likes and comments for this idea: ${site}/ideas/${i.slug}/\n\nJoinhas e comentários desta ideia: ${site}/pt-br/ideas/${i.slug}/` });
   console.log(`Conversa criada: ${i.nome}`);
   await new Promise((ok) => setTimeout(ok, 1500)); // o GitHub pede calma ao criar conteúdo
 }

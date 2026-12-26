@@ -1,0 +1,30 @@
+# Toda semana, abre pull requests com as atualizações. Só vale este arquivo, o da branch principal.
+version: 2
+updates:
+  # O código do site. Aceitar um destes pull requests publica o site.
+  - package-ecosystem: npm
+    directory: /
+    target-branch: site
+    schedule: { interval: weekly, day: monday, time: '09:00', timezone: America/Sao_Paulo }
+    cooldown: { default-days: 7 } # dá tempo de descobrirem uma versão maliciosa
+    open-pull-requests-limit: 5
+    groups:
+      pequenas:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: '@types/node' # acompanha o Node 22 dos workflows
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: site
+    schedule: { interval: weekly, day: monday, time: '09:00', timezone: America/Sao_Paulo }
+    cooldown: { default-days: 7 }
+    groups:
+      actions: { patterns: ['*'] }
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: main
+    schedule: { interval: weekly, day: monday, time: '09:00', timezone: America/Sao_Paulo }
+    cooldown: { default-days: 7 }
+    groups:
+      actions: { patterns: ['*'] }

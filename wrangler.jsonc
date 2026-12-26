@@ -4,5 +4,5 @@
   "pages_build_output_dir": "dist",
   "compatibility_date": "2026-12-01",
   // Os segredos ficam só na Cloudflare: GITHUB_CLIENT_SECRET, GITHUB_PRIVATE_KEY e SESSAO_CHAVE.
-  "vars": { "GITHUB_REPO": "teles/awesome-ideas", "GITHUB_CLIENT_ID": "" }
+  "vars": { "GITHUB_REPO": "teles/awesome-ideas", "GITHUB_CLIENT_ID": "Iv23liuUBKFTH0NHg84H" }
 }

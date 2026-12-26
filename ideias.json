@@ -1,5 +1,18 @@
 [
   {
+    "slug": "devotional-lock",
+    "discussao": 319,
+    "tipo": "app",
+    "pt": {
+      "nome": "Bloqueio Devocional",
+      "texto": "Aplicativo que bloqueia redes sociais a cada X minutos e exibe um versículo da Bíblia ou trecho do Meditações, do Marco Aurélio"
+    },
+    "en": {
+      "nome": "Devotional Lock",
+      "texto": "An app that locks social media every X minutes and shows a Bible verse or a passage from Marcus Aurelius’ Meditations"
+    }
+  },
+  {
     "slug": "delivery-tracking",
     "discussao": 317,
     "tipo": "app",

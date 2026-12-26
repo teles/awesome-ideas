@@ -4,6 +4,7 @@
 
 <!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.pages.dev/pt-br/submit/ -->
 
+- [#319](https://github.com/teles/awesome-ideas/discussions/319) - Bloqueio Devocional - Aplicativo que bloqueia redes sociais a cada X minutos e exibe um versículo da Bíblia ou trecho do Meditações, do Marco Aurélio
 - [#317](https://github.com/teles/awesome-ideas/discussions/317) - Monitoramento de entregas - Aplicativo com monitoramento dos entregadores para manter controle das entregas: cadastra a moto, a entrega e o horário em que saiu
 - [#316](https://github.com/teles/awesome-ideas/discussions/316) - Projeto para Cabeleireiro - Aplicativo para entrar em contato com o cabeleireiro e marcar horário, com chat, histórico de mensagens, alertas e agenda para o cliente e para o salão
 - [#315](https://github.com/teles/awesome-ideas/discussions/315) - Projeto YouTube Player - App ou extensão para ouvir música como no Spotify, mas usando a API do YouTube, com botões de próxima e anterior mais fáceis do que abrir a aba que está tocando a playlist

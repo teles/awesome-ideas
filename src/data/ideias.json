@@ -44,5 +44,9 @@
   { "slug": "vuejs-styleguide", "numero": 251, "nome": "VueJS Styleguide", "tipo": "site", "tamanho": 2, "status": "arquivada",
     "resumo": "Styleguide prático e em português de VueJS",
     "motivo": { "pt": "A ideia perdeu o sentido com o tempo.", "en": "Time caught up with this idea." },
-    "en": { "nome": "VueJS Styleguide", "descricao": "A practical VueJS style guide in Portuguese" } }
+    "en": { "nome": "VueJS Styleguide", "descricao": "A practical VueJS style guide in Portuguese" } },
+  { "slug": "reclamondays", "numero": 18, "nome": "Reclamondays", "tipo": "site", "tamanho": 3, "status": "aberta",
+    "resumo": "Site onde funcionários podem reclamar do lugar em que trabalham",
+    "wada": { "combinacao": 149, "fundo": "Deep Slate Green", "traco": "Orange", "detalhe": "Olive Ocher" },
+    "en": { "nome": "Reclamondays", "descricao": "A site where employees can complain about the place they work" } }
 ]

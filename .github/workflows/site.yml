@@ -1,0 +1,37 @@
+# Junta esta lista com o código da branch "site" e publica o site.
+name: Site
+on:
+  push:
+    branches: [main]
+    paths: ['README*.md', '.github/workflows/site.yml']
+  schedule:
+    - cron: '5 3 * * *' # 0h05 em São Paulo, para trocar a ideia do dia
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: site }
+      - uses: actions/checkout@v7
+        with: { ref: main, path: lista }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist }
+      - id: pages
+        uses: actions/deploy-pages@v5

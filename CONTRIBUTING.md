@@ -27,6 +27,16 @@ npm run dev
 
 A autoria fica em `src/data/autores.json`, pelo nome da ideia no README: `{ "nome": "...", "link": "https://..." }`. O que não está lá é creditado ao Teles.
 
+### Com a ferramenta de desenho
+
+No `npm run dev`, abra <http://localhost:4391/desenhar/>. Ela faz os passos 2 a 4: desenha, escolhe as cores entre as combinações com contraste e grava `src/doodles/<slug>.svg` e `src/data/ideias.json`. Os doodles que já existem também podem ser editados; para voltar atrás, use o Git.
+
+- Segure `Shift` e deslize no touchpad para desenhar sem clicar.
+- `1` a `4` trocam a ferramenta. `Cmd+Z` desfaz e `Cmd+Shift+Z` refaz.
+- O rascunho de cada ideia fica no navegador até ser salvo.
+
+O código está em `ferramentas/desenhar/` e não entra no site publicado.
+
 ## Ideias enviadas
 
 A página "Mandar ideia" abre, já preenchido, o formulário da categoria "Novas ideias" das Discussions, que a pessoa revisa e envia com a própria conta do GitHub. Para aprovar:

@@ -1,0 +1,97 @@
+---
+import { readFileSync } from 'node:fs';
+import '@fontsource-variable/shantell-sans/full.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '../../src/styles/global.css';
+import './estilo.css';
+import { textos } from '../../src/lib/i18n';
+import { lerFormas } from './formas';
+import { adivinharTipo, lerLista } from './lista';
+
+// Lê do disco, porque logo depois de salvar o Vite ainda não conhece o arquivo novo.
+const ler = (caminho: string) => readFileSync(caminho, 'utf8');
+const dados: any[] = JSON.parse(ler('src/data/ideias.json'));
+const ingles = new Map(lerLista(ler('lista/README-en.md')).map((i) => [i.numero, i]));
+const ideias = lerLista(ler('lista/README.md')).filter((i) => ingles.has(i.numero)).map((i) => {
+  const d = dados.find((r) => r.numero === i.numero);
+  return {
+    numero: i.numero, nome: i.nome, noSite: !!d, slug: d?.slug, arquivada: d?.status === 'arquivada', tipo: d?.tipo ?? adivinharTipo(`${i.nome} ${i.descricao}`),
+    texto: d?.resumo ?? i.descricao, textoEn: d?.en.descricao ?? ingles.get(i.numero)!.descricao, wada: d?.wada,
+    formas: d ? lerFormas(ler(`src/doodles/${d.slug}.svg`)) : [],
+  };
+});
+const grupos = [['Sem desenho', ideias.filter((i) => !i.noSite)], ['Já no site', ideias.filter((i) => i.noSite)]] as const;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Desenhar | 501 ideias gratuitas</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="oficina">
+    <header>
+      <h1 class="marca">Desenhar</h1>
+      <label class="escolha">Ideia
+        <select data-ideia>
+          {grupos.map(([nome, lista]) => <optgroup label={`${nome} (${lista.length})`}>{lista.map((i) => <option value={i.numero}>{i.numero}. {i.nome}</option>)}</optgroup>)}
+        </select>
+      </label>
+      <button type="button" class="botao leve" data-sortear>Sortear sem desenho</button>
+      <a href="/">Voltar ao site</a>
+    </header>
+    <main>
+      <section class="mesa" aria-label="Desenho">
+        <div class="barra">
+          <div class="filtros" role="radiogroup" aria-label="Ferramenta">
+            <label><input type="radio" name="ferramenta" value="traco" checked /><span>Traço <kbd>1</kbd></span></label>
+            <label><input type="radio" name="ferramenta" value="mancha" /><span>Mancha <kbd>2</kbd></span></label>
+            <label><input type="radio" name="ferramenta" value="ponto" /><span>Ponto <kbd>3</kbd></span></label>
+            <label><input type="radio" name="ferramenta" value="borracha" /><span>Borracha <kbd>4</kbd></span></label>
+          </div>
+          <div class="acoes-mesa">
+            <button type="button" class="ligacao" data-desfazer>Desfazer</button>
+            <button type="button" class="ligacao" data-refazer>Refazer</button>
+            <button type="button" class="ligacao" data-limpar>Limpar</button>
+          </div>
+        </div>
+        <div class="tela" data-tela>
+          <img data-molde alt="" hidden />
+          <span class="doodle"><svg viewBox="0 0 200 160" data-svg><g data-formas></g><path data-previa /></svg></span>
+        </div>
+        <p class="dica">Segure <kbd>Shift</kbd> e deslize o dedo no touchpad, sem clicar. Solte para terminar o traço. Clicar e arrastar também funciona.</p>
+        <div class="ajustes-mesa">
+          <label>Suavizar <input type="range" min="0" max="10" value="4" data-suavidade /></label>
+          <label>Tamanho do ponto <input type="range" min="2" max="14" step="0.5" value="4" data-raio /></label>
+          <label class="arquivo">Imagem de fundo <input type="file" accept="image/*" data-arquivo /></label>
+          <label data-se-molde hidden>Opacidade <input type="range" min="0.1" max="1" step="0.05" value="0.35" data-opacidade /></label>
+          <button type="button" class="ligacao" data-tirar-molde data-se-molde hidden>Tirar imagem</button>
+        </div>
+      </section>
+      <section class="painel" aria-label="Cores e textos">
+        <div data-cores>
+          <div class="linha"><h2>Cores</h2><button type="button" class="ligacao" data-surpresa>Surpresa</button></div>
+          <div class="combinacoes" data-combinacoes></div>
+          <p data-atual></p>
+          <button type="button" class="botao leve" data-papeis>Trocar os papéis</button>
+        </div>
+        <div class="previas">
+          {['light', 'dark'].map((esquema) => (
+            <div class="fundo-previa" style={`color-scheme:${esquema}`}>
+              <article class="card" data-card><span class="doodle"></span><h3 class="nome"></h3><p></p><span class="rodape"><span></span></span></article>
+            </div>
+          ))}
+        </div>
+        <div class="campo"><label for="tipo">Tipo</label><select id="tipo" data-tipo>{Object.entries(textos.pt.tipos).map(([v, n]) => <option value={v}>{n}</option>)}</select></div>
+        <div class="campo"><label for="texto">Texto no site</label><textarea id="texto" rows="3" maxlength="200" data-texto></textarea></div>
+        <div class="campo"><label for="texto-en">Texto em inglês</label><textarea id="texto-en" rows="3" maxlength="200" lang="en" data-texto-en></textarea></div>
+        <button type="button" class="botao" data-salvar>Salvar no projeto</button>
+        <button type="button" class="ligacao" data-descartar hidden>Descartar rascunho</button>
+        <p role="status" data-aviso></p>
+      </section>
+    </main>
+    <script type="application/json" id="dados" set:html={JSON.stringify(ideias).replace(/</g, '\\u003c')} />
+    <script>import './cliente.ts';</script>
+  </body>
+</html>

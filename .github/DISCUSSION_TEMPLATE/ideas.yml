@@ -1,27 +1,34 @@
-# O nome do arquivo precisa ser igual ao endereço da categoria "Ideas".
-# Serve a quem abre a conversa direto no GitHub. A página "Mandar ideia" do site
-# cria a conversa sozinha, com os mesmos campos.
+# O nome do arquivo precisa ser igual ao endereço da categoria "Ideas", e os títulos dos campos,
+# iguais aos de src/lib/conversa.ts, na branch "site". A página "Mandar ideia" do site cria a conversa no mesmo formato.
 body:
   - type: markdown
     attributes:
       value: |
-        Pode ser simples, estranha ou inútil. No título, ponha só o nome da ideia.
-        *It can be simple, odd or useless. Use only the idea name as the title.*
+        No título, ponha só o nome da ideia. Descreva em português, em inglês ou nos dois.
+        *Use only the idea name as the title. Describe it in Portuguese, English or both.*
   - type: textarea
-    id: descricao
+    id: pt
     attributes:
-      label: O que ela faz / What it does
-      description: Uma ou duas frases. / One or two sentences.
-    validations:
-      required: true
-  - type: input
+      label: Português
+      description: O que ela faz, em uma ou duas frases.
+  - type: textarea
+    id: en
+    attributes:
+      label: English
+      description: What it does, in one or two sentences.
+  - type: dropdown
     id: tipo
     attributes:
       label: Tipo / Type
-      description: App, site, bookmarklet, extensão, jogo, bot ou dispositivo.
-      placeholder: App
+      options: [App, Site / Website, Bookmarklet, Extensão / Extension, Jogo / Game, Bot, Dispositivo / Device, Ferramenta / Tool]
     validations:
       required: true
+  - type: input
+    id: autor
+    attributes:
+      label: Crédito / Credit
+      description: Opcional. Seu nome e seu link. Em branco, vale seu nome no GitHub. / Optional. Your name and link.
+      placeholder: Ana, https://example.com
   - type: input
     id: cores
     attributes:
@@ -31,20 +38,9 @@ body:
   - type: textarea
     id: desenho
     attributes:
-      label: Como você imagina o desenho? / How do you picture the drawing?
-      description: Opcional. Descreva ou anexe um rascunho. / Optional. Describe it or attach a sketch.
+      label: Desenho / Drawing
+      description: Opcional. Como você imagina o desenho? / Optional. How do you picture it?
       placeholder: Um galo gritando para o sol
-  - type: input
-    id: autor
-    attributes:
-      label: Nome para o crédito / Name for the credit
-      description: Opcional. / Optional.
-  - type: input
-    id: link
-    attributes:
-      label: Link para o crédito / Link for the credit
-      description: Opcional. / Optional.
-      placeholder: https://
   - type: checkboxes
     id: licenca
     attributes:

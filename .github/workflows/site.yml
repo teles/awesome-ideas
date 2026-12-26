@@ -1,19 +1,21 @@
-# Junta esta lista com o código da branch "site" e publica o site.
+# Põe na lista as ideias aprovadas, junta tudo com o código da branch "site" e publica o site.
 name: Site
 on:
   push:
     branches: [main]
     paths: ['ideias.json', 'README*.md', '.github/workflows/site.yml']
+  discussion:
+    types: [labeled]
   schedule:
     - cron: '5 3 * * *' # 0h05 em São Paulo, para trocar a ideia do dia
   workflow_dispatch:
 permissions:
-  contents: write # monta os READMEs e anota o número das conversas novas
-  discussions: write # cria a conversa de cada ideia nova
-concurrency:
-  group: site
+  contents: write # guarda a lista e os READMEs
+  discussions: write # explica na conversa por que uma ideia não entrou
 jobs:
   publicar:
+    if: github.event_name != 'discussion' || github.event.label.name == 'approved'
+    concurrency: site
     runs-on: ubuntu-latest
     environment:
       name: site
@@ -27,21 +29,20 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run lista
-      - run: npm test
-      - id: conversas
-        run: npm run conversas
+      - run: npm run aprovar
         env:
           GH_TOKEN: ${{ github.token }}
-      # Roda mesmo se a criação parar no meio, para não perder o número das que já saíram.
+      - run: npm test
       - name: Guardar a lista
-        if: always() && steps.conversas.outcome != 'skipped'
         working-directory: lista
         run: |
           git add ideias.json README.md README-en.md
           git diff --cached --quiet && exit 0
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Atualiza a lista e o número das conversas'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Atualiza a lista de ideias'
           git push origin HEAD:main
       - run: npm run build
+        env:
+          CURTIDAS_URL: https://awesome-ideas.pages.dev/api/likes # a contagem que vai nos dados abertos
       - run: npx wrangler pages deploy --branch main
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

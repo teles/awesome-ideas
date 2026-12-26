@@ -2,268 +2,268 @@
 
 English version of the [original list in Portuguese](README.md). Same ideas, same order.
 
-<!-- Montado a partir de ideias.json: mude a ideia lá, porque o que for escrito daqui para baixo é refeito. -->
+<!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.pages.dev/pt-br/submit/ -->
 
-- [#39](https://github.com/teles/awesome-ideas/discussions/39) - Water Level Detector - A home sensor that sits inside a clay water filter and tells you when it needs a refill
-- CLTools - Small web tools to keep track of a formal job in Brazil (CLT): time clock, vacation, pomodoro, journal, etc
-- [#42](https://github.com/teles/awesome-ideas/discussions/42) - Pairmodoro - An app to organize pair programming by splitting topics into sessions
-- [#37](https://github.com/teles/awesome-ideas/discussions/37) - Emojilingo - A site for learning English using almost nothing but emojis and gamification
-- [#36](https://github.com/teles/awesome-ideas/discussions/36) - Just Say No - An app that helps you turn down all kinds of invitations in all kinds of ways, by answering questions about the invitation
-- WhatsApp Spreadsheet Bot - A bot that lets you view and edit Google Sheets items in a WhatsApp chat
-- WhatsApp Quiz Bot - A bot with a collection of quizzes to answer on WhatsApp, such as DISC, Political Compass, etc
-- Husband's Friend - A handyman service that only checks whether the repairs your husband made were done right
-- Song poems - A site where you write poems and texts using only song titles and get a playlist at the end
-- GeoGuessr Assistant - A site where you answer quick questions about a location to find out where it is
-- New Words - A site with a dictionary of new made-up words in Portuguese
-- Daily Soundtrack - A Slack bot that suggests soundtracks for the day
-- DRYF Don't Repeat Your Form - A browser extension that helps developers fill in the same forms over and over
-- Reading Comments - An app with playlists of comments on books, like "On page X of book Y <some comment>"
-- [#41](https://github.com/teles/awesome-ideas/discussions/41) - Blockedgram - A version of Instagram where every other user starts out blocked, advertisers included
-- Smartflower - A smart flower-shaped device that measures air humidity, temperature and the like
-- Donate to play - An app that blocks other apps after X time of use and only unlocks them if you donate to charity
-- [#44](https://github.com/teles/awesome-ideas/discussions/44) - Reclamondays - A mix of Reclame Aqui (consumer complaints) and Love Mondays (company reviews) where employees can complain about where they work
-- WordPress to PDF - A tool that turns the posts of a WordPress blog into a printable PDF
-- Mark stories - A [web stories](https://amp.dev/about/stories/) creator that uses markdown
-- Movie Magnifier - A movie finder based on unusual traits: length, number of scenes, cuts, main color, etc
-- Mixed characters - A site that creates characters by automatically mixing the stories of well-known ones
-- 3 buttons - A site and mobile app for creating screens with 3 buttons that people click while you track the number of clicks
-- ISBN Scanner - An app that scans the ISBN barcode of books and looks them up on Amazon, Guia dos Quadrinhos, Estante Virtual, etc
-- XML Transform - A Chrome plugin that applies an XSLT on demand to XML files opened in the browser
-- Similar Synopses - A site that groups works (movies, books, comics) by how similar their synopses are
-- Karaoke with Wrong Lyrics - An app with karaoke songs whose lyrics are wrong on purpose, for example 'Is mai la' (It's my life)
-- CSS selector to regex - A function that turns CSS selectors into regex, useful for handling HTML without querySelector
-- Difference Between - A site that shows the difference between two jobs, for example: front end x back end, tech lead x staff engineer
-- Give My SVG - A site where you register an SVG and the parameters it accepts through the URL, and get a URL to use it
-- Miffledin - An extension that replaces the LinkedIn feed with Dunder Mifflin content
-- Learn Portuguese with Emojis - Learn the names of emojis in Portuguese, then build sentences by combining them
-- NaN Developer Manifesto - A site with the "Not A Ninja Developer" manifesto, about being a developer and keeping your mental balance
-- A site called Recommend Here - You answer a few questions and it helps you write a LinkedIn recommendation
-- A site called Complain Over There - You say what your problem is and it sends you to the right place to complain
-- SchemaPress - A WordPress plugin with custom post types based on Schema.org
-- Newsstands - An app for reserving magazines at newsstands in downtown São Paulo
-- Right Pronunciation - A site with audio of the correct pronunciation of famous names and words
-- Food Maps - An app that shows you new places to eat near work
-- Font Size - A bookmarklet that makes the text font bigger or smaller
-- John Doe Generator - A bookmarklet that generates data for a fake person
-- Now Showing - A bookmarklet that opens the pages of your favorite movie theaters
-- [#40](https://github.com/teles/awesome-ideas/discussions/40) - Heads or Tails - A bookmarklet that flips a coin
-- Rock, Paper, Scissors - A bookmarklet that plays rock, paper, scissors
-- Social style - A bookmarklet that changes the look of a social network / swaps Facebook's colors
-- Vacation Countdown - A bookmarklet that counts the days until your vacation
-- Easy Exchange - A bookmarklet that converts currency
-- Shopper - A bookmarklet that opens the same product on other sites
-- Reading Pace - A bookmarklet that reveals the reading pace of a text
-- Altgram - A bookmarklet that replaces Instagram photos with their description text
-- Random Website - A bookmarklet that sends you to a random site
-- Edit History - A bookmarklet that tells you how long ago the page was changed
-- Just Looking - A bookmarklet that deletes the buy buttons on pages
-- Lunch Luck - A bookmarklet that picks a random restaurant for lunch
-- Respect my AdBlocker - A bookmarklet that closes ad blocker warnings
-- Wait a Moment - A bookmarklet that counts down from 10 to 0
-- Image Size Checker - A bookmarklet that reveals which images on a page are big enough to be worth downloading
-- A wild pokemon appears - A bookmarklet that opens a window where you can try to catch a Pokémon
-- [#32](https://github.com/teles/awesome-ideas/discussions/32) - Meow - A bookmarklet that replaces the images on a site with kitten photos
-- Put It on Screen - A bookmarklet that searches for videos about the page title
-- Is It True - A bookmarklet that searches for the page title on fact-checking sites
-- Clicked - A bookmarklet that counts how many times you clicked the bookmarklet
-- Zapshare - A bookmarklet that sends a link to a WhatsApp contact
-- SEO Helper - A bookmarklet that checks a page's SEO: images without alt text, title, meta description, etc
-- Text Only - A bookmarklet that generates a text-only view of a page
-- Site filters - Apply Instagram filters to web pages
-- Noelfunding - Crowdfunding to pay for Christmas presents for children in need
-- Commit light - A smart lamp app that makes the light glow when you make a commit
-- Donate - A Chrome plugin that replaces product prices with how many basic food baskets the money could buy, and suggests organizations to donate to
-- Pomodoro Lamp - A pomodoro app for smart lamps
-- Gikovate - An app that asks both people in a couple questions to understand each one's giver/receiver perspective, then compares the answers and suggests ways to make the relationship more balanced
-- Git tomato - A program with 3 git commands: git tomato-timer to time a pomodoro, git tomato-commit to commit with 🍅 and git tomato-count to count how many pomodoros a task took
-- No more infinite scroll - A plugin that shows which sites are using infinite scroll and offers a version without it
-- Talentinder - An app with a company's internal openings, where employees try to match with jobs based on objective criteria
-- Recommendation Helper - A quiz that helps you write a good LinkedIn recommendation for a coworker
-- The Great Counter - An app for writing one number at a time, in sequence
-- Dev stuff or pokemon - A list of Pokémon names and development technologies: guess which is which
-- Dont push the button - A page with a button with customizable text. It tells you how long you have gone without clicking it and what your record is
-- Wallpaper for ads - A site where you can sell companies the right to choose your wallpaper
-- Slow Down - An app that makes your phone vibrate in your pocket at certain speeds
-- [#38](https://github.com/teles/awesome-ideas/discussions/38) - Fast Car - A social network for meeting people nearby that only works while you are moving fast (in a car, for example)
-- Pedigree - A site that helps you name dogs. Pictures here
-- Before 8am - An app that lists 8 things to do first thing in the morning
-- Dev Career - An app that helps with hiring developers. Each skill for the new hire is sorted into "Essential", "Desirable" or "Bonus"
-- [#33](https://github.com/teles/awesome-ideas/discussions/33) - Rooster Alarm - An alarm app that wakes you up at sunrise
-- By Length - A site that lists Netflix movies by how long they are
-- Shipping Buddies - A site where people shop together to reach the minimum for free shipping
-- TFM at Home - An app that simulates a TFM (Brazilian military fitness training)
-- Are You There - A Chrome plugin that asks you every so often: "Was it worth spending X time on site Y? Yes x No"
-- Mental Diet - A plugin that counts how much information you have seen on social media and creates a diet to keep it under control
-- Share my notes - An online diary where you can choose to share paragraphs of what you wrote
-- Remind Me When - An app for contextual to-dos such as: remind me of X when I am at place Y for N time, or remind me of X whenever person Y calls me
-- What Would My Idol Do - An app where you describe a situation you are going through and it shows what someone famous did in a similar one
-- Didie - A chat where people have to communicate using song lyrics
-- 1 Congressperson a Day - An app that shows data about one Brazilian congressperson a day
-- Call Me That - A site where you answer a few questions to find out whether you can call someone a given label, such as "communist", "fascist", "neoliberal" or "racist"
-- State fighters - A Street Fighter clone where the fighters are heads of state from several countries
-- Word Catcher - An online game that gives you a limited set of words and asks you to make a sentence. Similar to making sentences with fridge magnets
-- The Fallacy Game - A quiz that shows excerpts from news articles and asks which fallacy is being used
-- Buzzfeedfy - Turn long texts into lists of items, each with 1 title, 1 main image, 1 paragraph after the image and the rest of the text
-- Fallacy Hunters - A browser extension that points out fallacies in online content
-- Git Game - A little game where the world is made of GitHub contributions: green areas are walkable, white ones are traps, and the character has to reach the right side
-- Bombermon - A Bomberman clone with Pokémon characters and traits
-- Piggy Bank - A phone app that notifies you when earnings from a fixed-income investment (savings accounts included) reach your account
-- Fad Hider - A browser extension that hides fad posts on social media, like 9 truths and 1 lie
-- Avoid Acquaintances - An app that shows you the odds of running into people you know in the places you go
-- Chef Salgados - An app that lists the best coxinhas and pastéis (Brazilian snacks) in São Paulo, rated by creaminess, temperature, filling density, available sides, texture and flavor
-- Street Names - An app that lists the street names of São Paulo: who each street honors and when it got that name
-- Verify - An app that lets you see the history of public spending and recent maintenance of a public space when you enter it
-- [#35](https://github.com/teles/awesome-ideas/discussions/35) - Maybe Later - An app where you register things you felt like buying and get asked, X time later, whether you still want them
-- 1000 Poster - An app to list/categorize/search the 1000 posters in high resolution
-- Pokekarma - A JavaScript command line that organizes KarmaJS tests by Pokémon names
-- Think different - A browser extension that shows you, in your timeline, items from the timelines of people who think differently from you
-- 501 Free Ideas - A site with all these ideas in English and Portuguese, on a mission to reach 501 free ideas
-- Travel By blogs - An app that puts blog posts with travel tips on a map
-- You could use ES6 - A GitHub organization that gets mentioned and makes a list of JavaScript snippets that could be written in ES6
-- Sneaker Assistant - An app that records how many kilometers you have walked in each pair of sneakers
-- SP Home Office - An app with a list of places to work remotely in São Paulo
-- Anti-consumerism Playlists - An app with a list of songs that discourage impulse buying, to listen to when you walk into department stores
-- Money Reader - An augmented reality app that converts currencies when you point the camera at a price
-- Zero click news - A plugin that shows a summary of the news right below the headline, avoiding clicks out of curiosity
-- Mock Interview - A social network for practicing interviews with recruiters from other countries
-- They're Hiring - An app that tells you when a company you just walked past is hiring
-- Homologue.me - A platform for organizing manual acceptance testing of web systems
-- Video on Readme - A Chrome plugin that lets you watch videos in GitHub markdown files
-- Canivetejs - A public collection of useful JS functions
-- Breathe - A WordPress and/or Chrome plugin that highlights the rhythm of a text
-- I Have to Go - An app that suggests how long after a social event starts it is safe to leave without being judged
-- Check my readme - A GitHub user that gets requests to test a readme, checking basic properties and asking other users for a rating
-- Sampa trunfo - A Top Trumps of places to visit in the city of São Paulo
-- Github compare export - A button that exports the result of a GitHub compare to be pasted elsewhere, such as Jira
-- Wiki2Gitbook - A converter from GitBook to GitHub wiki and from GitHub wiki to GitBook
-- Seen on a Blog - A Chrome plugin for online stores that tells you when an item has already appeared in a blog post
-- Fatobook - A Chrome plugin for saying that a news story on Facebook is a lie
-- Zen to Done This - An app for recording the most important tasks of the day and the week, zen to done style
-- Stay Alert - A phone app that shows the % chance of being robbed wherever you walk
-- Create Passwords - A site with a list of common internet services and their password rules, so you can create one password that suits all of them
-- Prerender AMP - A prerendering service that keeps AMP scripts
-- Quick One - A repository that lists quick, non-urgent GitHub contributions
-- Personadevs - A site with a list of GitHub projects by the personality of the repository owner + a badge like this one
-- Government Plan for Your Own Life - A site that gives you tips on how to organize your own life like a government plan
-- i18n commits - A command line tool that translates pushed commits into another language + a Chrome plugin to see the commit in your language
-- Spoilers Only - A site with a list of random spoilers that may or may not be true
-- Step Counter - An app for planning places to go so you walk a given number of steps a day
-- Progressive Developers - A GitHub repository with a manifesto and a badge for politically progressive programmers
-- Awesome 1 Year of Bookmarks - Subscribe and get 1 year of bookmarks from professionals in your field. Example: 1 year of links from a mid-level front-end developer
-- How Much Does It Cost - A site/app with information like: How much does it cost every time you open the fridge? How much does it cost to start the car?
-- Dengue Map - An app to map/list dengue cases and hotspots
-- Telegram developers groups - A Telegram bot that gathers the development groups on Telegram
-- Should I Take a Break - Answer questions and find out whether it is worth putting college on hold
-- Renewal Meter - Charts on the political renewal rate of Brazilian cities/states
-- Awesome repository - A repository with a static man for creating awesome repositories
-- Body Composition History - An app that keeps your personal history of body composition scale readings
-- Camisetinder - A Tinder-like app for T-shirt prints
-- Night Owl Watch - Push notifications for airfares in the middle of the night
-- Custom Dev Stickers - A repository where developers make their own stickers
-- Cheap at Dawn - An app with deals that are only valid late at night
-- Online Wall - Point your phone at a wall with a candidate's ad and find out about them before the elections
-- Manifesta - An app that tells you where and why public demonstrations are happening
-- My First Game - A repository that guides developers who want to create their first game
-- Be a Local - An app for sharing tips on how to use your city, near where you are
-- Air Fryer - An air fryer recipe app that tracks cooking time, tells you when it is done and suggests recipes by ingredient
-- Reclamenos - An app for managing bad habits
-- Card Holder - An app for storing information from magnetic cards (credit, debit, CPF, health insurance)
-- Vereatinder - A Tinder for city council and mayoral candidates, where the match is your vote
-- BigBen - A punctuality app: register your punctuality challenges and track them
-- Mobile Mental - A site that turns any mind map into a mobile page
-- Life Quest - A scroll-up game (like Dash Quest) with a story based on The Game of Life
-- DR Online - An app that measures the health of a couple's relationship: both install it, it checks activities/feelings and suggests what to do
-- Slidegram - A site/add-on for creating and sharing slideshows of Instagram photos
-- Checkpoint - A mobile alarm app that goes off when you reach a place, using GPS
-- Not Here to Make Friends - A Chrome plugin that removes friend suggestions from the most popular social networks
-- Gitflix - A Netflix of software development tutorials
-- Dontnote - A plugin that makes dontpad.com more like Evernote
-- Not Today, Vampeta - A Chrome plugin that, when turned on, replaces facebook.com with a page asking your friend not to hack your Facebook
-- Chocolate Recipes - A site that lists only chocolate recipes from as many sources as possible
-- GitHub Bio Generator - A GitHub bio generator based on the user's profile
-- Introvert friendly - A collaborative online list of places that are friendly to introverted people
-- Social Tip - An app for bars where customers choose to share part of the service charge with charities
-- ThinkBefore - A phone app that asks you questions before a purchase to check whether you are buying something you need
-- Link Builders - A platform to support blog collectives, with a scoring system for link building activities
-- Astronever - A Chrome extension that hides articles about astrology signs
-- Ten Ideas - Register your site or online business, give 10 ideas to someone else and get 10 ideas from another person
-- Nearest Police Station - Find the nearest police station and see how people rate the waiting time
-- Where Are We Having Lunch Today - An app that sends a poll to a group of people half an hour before lunchtime
-- Nutrition Slack Bot - A Slack bot that reminds you to eat every 3 hours and manages your daily nutrition
-- Polar Monitor - A watch that monitors mood swings (mania/depression) for people with bipolar disorder - Luana's idea
-- Tinderfy - Turn any poll into a Tinder-style YES or NO vote
-- Time2Pay - Convert online prices into the time you will spend working to pay for them
-- More than match - An app where couples answer questions about their relationship and get tips based on a relationship quality index
-- Pomodoro music - A site with playlists that last 25 minutes each
-- Good Idea - A newsletter with post ideas based on the user's profile
-- Occupied - A push notification service that tells you when the bathroom is free and who is next in line
-- Name Picker - Answer a quiz and get name suggestions for your child
-- Legisle - A crowdfunding app for drafting bills
-- Filmz - An app that finds the movies that N different users have all not seen yet
-- Democratize - An app for managing votes that become rules for groups of people
-- Starhub - A Tinder-like site for GitHub repositories that uses the repository "star" feature
-- Repository of Knowledge - A Jekyll template for repositories of academic papers
-- Legal Match - A Tinder-like app for bills
-- FaceGit - Get your GitHub notifications in your Facebook notifications
-- Review my code - A GitHub organization that gets mentioned and makes a list of issues for English review
-- Github poster - An app that connects to GitHub and creates a custom poster of the user's profile
-- Commit challenge - Challenge a friend on GitHub: for every commit they make, you pay a forfeit
-- Pay for My Dare - Crowdfunding for embarrassing dares
-- Take Care of Yourself, Man - An app for booking haircuts and grooming services for men
-- Porn Repeat - A YouTube Repeat for xvideos and other porn sites
-- Social Imagery - A site that automatically adds a "share" banner to the images shown in a Facebook post
-- The Game of Adult Life - An app that gamifies the life of people who have just started living on their own
-- Get Courses - A site/app for a newsletter of free courses
-- Git Resume - A site for creating resumes as a GitHub repository
-- Easy Thesis - A site that uses GitBook to make it easier to write academic papers in the ABNT standard (Brazilian formatting rules)
-- Show My Support - An app where you publicly support causes and see who nearby supports the same ones
-- Lucid Dreaming - An app that helps you have lucid dreams
-- MBTI Match - A site that tests love matches between the 16 personality types
-- Never Judge by the Face - A Tinder-style site with no photos, only personality descriptions based on MBTI
-- Tech mashup - A site that proposes mashups between two tech startups
-- Lembramor - An app that keeps you from forgetting things you promised your girlfriend
-- Share a gif - A social network for saving GIF links with descriptions
-- We Are Mothers - A crowdfunding site for extending maternity leave
-- Good Horoscope - A site/app that gathers horoscopes and lets you choose to get only the good things
-- Dev Papi 3 - An app that generates "papi 3" style charts for front-end technology skills
-- Offensive, but Not Too Much - An app/site for insulting a stranger for free
-- 15 Bucks - Find places near you with snacks for up to 15 reais
-- Tinder for Chubby People - A version of Tinder just for chubby users
-- A Look a Day - A new Chrome tab with the outfit of the day
-- Pet Doctor - An app for keeping track of your pets' health
-- How I Feel - An app for recording your mood changes
-- Fresh Bread - An app that tells you when the bread has just come out of the oven
-- Score Alert - An app that tells you when a goal is scored
-- I'd Live Here - A plugin for sharing lists of properties
-- Does It Match - An app for putting outfits together
-- Is it a good photo - A photo curation site, isitagoodphoto.com
-- Clock's Ticking - A plugin for keeping time in Chrome
-- Light Soul - An app for getting things off your chest with a stranger
-- Rent or Buy - Answer a quiz and find out whether it is better to rent or buy a home
-- Go to Codepen - A Node.js package for uploading code to CodePen
-- Split It - An app for keeping track of debts between friends
-- Dicpedia - A site for creating dictionaries collaboratively
-- Sing me a song - A site for recommending music to strangers
-- Sex map - A site with a map of the people having sex nearby
-- 24 Hours of Discounts - A site with 24 deals that only last 24 hours
-- Happily Married - Crowdfunding for wedding parties
-- Capture - A map with photos of the area and inspiration to explore it
-- Pokenem - A Pokémon-like game to prepare for ENEM, the Brazilian college entrance exam
-- Strool - A site for adjusting the timing of .srt subtitles
-- Boytcott - A site for managing boycott campaigns
-- GitHub Icons - An icon font to be used on GitHub
-- Markpad - A version of dontpad.com with markdown editing
-- Links of the Week - An app for generating links of the week
-- [#43](https://github.com/teles/awesome-ideas/discussions/43) - VueJS Styleguide - A practical VueJS style guide in Portuguese
-- Bombermaps - A Bomberman-like game inside Google Maps
-- [#34](https://github.com/teles/awesome-ideas/discussions/34) - Pac Maps - An 8-bit game inside Google Maps
-- RSS Git - Git history in RSS format
-- Free Ideas - A site for sharing free ideas
-- Mr Hyde - An admin page for Jekyll
-- Lewis - A Jekyll template with 100% page speed
-- Schema for Bloggers - A schema.org generator site for blogs
-- Guest posts - A site for bloggers looking for blogs to write guest posts for
-- Which Front End Am I - A site for questions and answers about front end
-- Front-end Jobs - A site for posting jobs for front-end developers
-- Colorful Stripes - A Sass mixin for striped backgrounds
-- Gridiota - A customizable front-end grid system
+- [#311](https://github.com/teles/awesome-ideas/discussions/311) - Water Level Detector - A home sensor that sits inside a clay water filter and tells you when it needs a refill
+- [#310](https://github.com/teles/awesome-ideas/discussions/310) - CLTools - Small web tools to keep track of a formal job in Brazil (CLT): time clock, vacation, pomodoro, journal, etc
+- [#309](https://github.com/teles/awesome-ideas/discussions/309) - Pairmodoro - An app to organize pair programming by splitting topics into sessions
+- [#308](https://github.com/teles/awesome-ideas/discussions/308) - Emojilingo - A site for learning English using almost nothing but emojis and gamification
+- [#307](https://github.com/teles/awesome-ideas/discussions/307) - Just Say No - An app that helps you turn down all kinds of invitations in all kinds of ways, by answering questions about the invitation
+- [#306](https://github.com/teles/awesome-ideas/discussions/306) - WhatsApp Spreadsheet Bot - A bot that lets you view and edit Google Sheets items in a WhatsApp chat
+- [#305](https://github.com/teles/awesome-ideas/discussions/305) - WhatsApp Quiz Bot - A bot with a collection of quizzes to answer on WhatsApp, such as DISC, Political Compass, etc
+- [#304](https://github.com/teles/awesome-ideas/discussions/304) - Husband's Friend - A handyman service that only checks whether the repairs your husband made were done right
+- [#303](https://github.com/teles/awesome-ideas/discussions/303) - Song poems - A site where you write poems and texts using only song titles and get a playlist at the end
+- [#302](https://github.com/teles/awesome-ideas/discussions/302) - GeoGuessr Assistant - A site where you answer quick questions about a location to find out where it is
+- [#301](https://github.com/teles/awesome-ideas/discussions/301) - New Words - A site with a dictionary of new made-up words in Portuguese
+- [#300](https://github.com/teles/awesome-ideas/discussions/300) - Daily Soundtrack - A Slack bot that suggests soundtracks for the day
+- [#295](https://github.com/teles/awesome-ideas/discussions/295) - DRYF Don't Repeat Your Form - A browser extension that helps developers fill in the same forms over and over
+- [#294](https://github.com/teles/awesome-ideas/discussions/294) - Reading Comments - An app with playlists of comments on books, like "On page X of book Y <some comment>"
+- [#293](https://github.com/teles/awesome-ideas/discussions/293) - Blockedgram - A version of Instagram where every other user starts out blocked, advertisers included
+- [#292](https://github.com/teles/awesome-ideas/discussions/292) - Smartflower - A smart flower-shaped device that measures air humidity, temperature and the like
+- [#291](https://github.com/teles/awesome-ideas/discussions/291) - Donate to play - An app that blocks other apps after X time of use and only unlocks them if you donate to charity
+- [#290](https://github.com/teles/awesome-ideas/discussions/290) - Reclamondays - A mix of Reclame Aqui (consumer complaints) and Love Mondays (company reviews) where employees can complain about where they work
+- [#289](https://github.com/teles/awesome-ideas/discussions/289) - WordPress to PDF - A tool that turns the posts of a WordPress blog into a printable PDF
+- [#288](https://github.com/teles/awesome-ideas/discussions/288) - Mark stories - A [web stories](https://amp.dev/about/stories/) creator that uses markdown
+- [#287](https://github.com/teles/awesome-ideas/discussions/287) - Movie Magnifier - A movie finder based on unusual traits: length, number of scenes, cuts, main color, etc
+- [#286](https://github.com/teles/awesome-ideas/discussions/286) - Mixed characters - A site that creates characters by automatically mixing the stories of well-known ones
+- [#285](https://github.com/teles/awesome-ideas/discussions/285) - 3 buttons - A site and mobile app for creating screens with 3 buttons that people click while you track the number of clicks
+- [#284](https://github.com/teles/awesome-ideas/discussions/284) - ISBN Scanner - An app that scans the ISBN barcode of books and looks them up on Amazon, Guia dos Quadrinhos, Estante Virtual, etc
+- [#283](https://github.com/teles/awesome-ideas/discussions/283) - XML Transform - A Chrome plugin that applies an XSLT on demand to XML files opened in the browser
+- [#282](https://github.com/teles/awesome-ideas/discussions/282) - Similar Synopses - A site that groups works (movies, books, comics) by how similar their synopses are
+- [#281](https://github.com/teles/awesome-ideas/discussions/281) - Karaoke with Wrong Lyrics - An app with karaoke songs whose lyrics are wrong on purpose, for example 'Is mai la' (It's my life)
+- [#280](https://github.com/teles/awesome-ideas/discussions/280) - CSS selector to regex - A function that turns CSS selectors into regex, useful for handling HTML without querySelector
+- [#279](https://github.com/teles/awesome-ideas/discussions/279) - Difference Between - A site that shows the difference between two jobs, for example: front end x back end, tech lead x staff engineer
+- [#278](https://github.com/teles/awesome-ideas/discussions/278) - Give My SVG - A site where you register an SVG and the parameters it accepts through the URL, and get a URL to use it
+- [#277](https://github.com/teles/awesome-ideas/discussions/277) - Miffledin - An extension that replaces the LinkedIn feed with Dunder Mifflin content
+- [#276](https://github.com/teles/awesome-ideas/discussions/276) - Learn Portuguese with Emojis - Learn the names of emojis in Portuguese, then build sentences by combining them
+- [#275](https://github.com/teles/awesome-ideas/discussions/275) - NaN Developer Manifesto - A site with the "Not A Ninja Developer" manifesto, about being a developer and keeping your mental balance
+- [#274](https://github.com/teles/awesome-ideas/discussions/274) - A site called Recommend Here - You answer a few questions and it helps you write a LinkedIn recommendation
+- [#273](https://github.com/teles/awesome-ideas/discussions/273) - A site called Complain Over There - You say what your problem is and it sends you to the right place to complain
+- [#272](https://github.com/teles/awesome-ideas/discussions/272) - SchemaPress - A WordPress plugin with custom post types based on Schema.org
+- [#271](https://github.com/teles/awesome-ideas/discussions/271) - Newsstands - An app for reserving magazines at newsstands in downtown São Paulo
+- [#270](https://github.com/teles/awesome-ideas/discussions/270) - Right Pronunciation - A site with audio of the correct pronunciation of famous names and words
+- [#269](https://github.com/teles/awesome-ideas/discussions/269) - Food Maps - An app that shows you new places to eat near work
+- [#268](https://github.com/teles/awesome-ideas/discussions/268) - Font Size - A bookmarklet that makes the text font bigger or smaller
+- [#267](https://github.com/teles/awesome-ideas/discussions/267) - John Doe Generator - A bookmarklet that generates data for a fake person
+- [#266](https://github.com/teles/awesome-ideas/discussions/266) - Now Showing - A bookmarklet that opens the pages of your favorite movie theaters
+- [#265](https://github.com/teles/awesome-ideas/discussions/265) - Heads or Tails - A bookmarklet that flips a coin
+- [#264](https://github.com/teles/awesome-ideas/discussions/264) - Rock, Paper, Scissors - A bookmarklet that plays rock, paper, scissors
+- [#263](https://github.com/teles/awesome-ideas/discussions/263) - Social style - A bookmarklet that changes the look of a social network / swaps Facebook's colors
+- [#262](https://github.com/teles/awesome-ideas/discussions/262) - Vacation Countdown - A bookmarklet that counts the days until your vacation
+- [#261](https://github.com/teles/awesome-ideas/discussions/261) - Easy Exchange - A bookmarklet that converts currency
+- [#260](https://github.com/teles/awesome-ideas/discussions/260) - Shopper - A bookmarklet that opens the same product on other sites
+- [#259](https://github.com/teles/awesome-ideas/discussions/259) - Reading Pace - A bookmarklet that reveals the reading pace of a text
+- [#258](https://github.com/teles/awesome-ideas/discussions/258) - Altgram - A bookmarklet that replaces Instagram photos with their description text
+- [#257](https://github.com/teles/awesome-ideas/discussions/257) - Random Website - A bookmarklet that sends you to a random site
+- [#256](https://github.com/teles/awesome-ideas/discussions/256) - Edit History - A bookmarklet that tells you how long ago the page was changed
+- [#255](https://github.com/teles/awesome-ideas/discussions/255) - Just Looking - A bookmarklet that deletes the buy buttons on pages
+- [#254](https://github.com/teles/awesome-ideas/discussions/254) - Lunch Luck - A bookmarklet that picks a random restaurant for lunch
+- [#253](https://github.com/teles/awesome-ideas/discussions/253) - Respect my AdBlocker - A bookmarklet that closes ad blocker warnings
+- [#252](https://github.com/teles/awesome-ideas/discussions/252) - Wait a Moment - A bookmarklet that counts down from 10 to 0
+- [#251](https://github.com/teles/awesome-ideas/discussions/251) - Image Size Checker - A bookmarklet that reveals which images on a page are big enough to be worth downloading
+- [#250](https://github.com/teles/awesome-ideas/discussions/250) - A wild pokemon appears - A bookmarklet that opens a window where you can try to catch a Pokémon
+- [#249](https://github.com/teles/awesome-ideas/discussions/249) - Meow - A bookmarklet that replaces the images on a site with kitten photos
+- [#248](https://github.com/teles/awesome-ideas/discussions/248) - Put It on Screen - A bookmarklet that searches for videos about the page title
+- [#247](https://github.com/teles/awesome-ideas/discussions/247) - Is It True - A bookmarklet that searches for the page title on fact-checking sites
+- [#246](https://github.com/teles/awesome-ideas/discussions/246) - Clicked - A bookmarklet that counts how many times you clicked the bookmarklet
+- [#245](https://github.com/teles/awesome-ideas/discussions/245) - Zapshare - A bookmarklet that sends a link to a WhatsApp contact
+- [#244](https://github.com/teles/awesome-ideas/discussions/244) - SEO Helper - A bookmarklet that checks a page's SEO: images without alt text, title, meta description, etc
+- [#243](https://github.com/teles/awesome-ideas/discussions/243) - Text Only - A bookmarklet that generates a text-only view of a page
+- [#242](https://github.com/teles/awesome-ideas/discussions/242) - Site filters - Apply Instagram filters to web pages
+- [#241](https://github.com/teles/awesome-ideas/discussions/241) - Noelfunding - Crowdfunding to pay for Christmas presents for children in need
+- [#240](https://github.com/teles/awesome-ideas/discussions/240) - Commit light - A smart lamp app that makes the light glow when you make a commit
+- [#239](https://github.com/teles/awesome-ideas/discussions/239) - Donate - A Chrome plugin that replaces product prices with how many basic food baskets the money could buy, and suggests organizations to donate to
+- [#238](https://github.com/teles/awesome-ideas/discussions/238) - Pomodoro Lamp - A pomodoro app for smart lamps
+- [#237](https://github.com/teles/awesome-ideas/discussions/237) - Gikovate - An app that asks both people in a couple questions to understand each one's giver/receiver perspective, then compares the answers and suggests ways to make the relationship more balanced
+- [#236](https://github.com/teles/awesome-ideas/discussions/236) - Git tomato - A program with 3 git commands: git tomato-timer to time a pomodoro, git tomato-commit to commit with 🍅 and git tomato-count to count how many pomodoros a task took
+- [#235](https://github.com/teles/awesome-ideas/discussions/235) - No more infinite scroll - A plugin that shows which sites are using infinite scroll and offers a version without it
+- [#234](https://github.com/teles/awesome-ideas/discussions/234) - Talentinder - An app with a company's internal openings, where employees try to match with jobs based on objective criteria
+- [#233](https://github.com/teles/awesome-ideas/discussions/233) - Recommendation Helper - A quiz that helps you write a good LinkedIn recommendation for a coworker
+- [#232](https://github.com/teles/awesome-ideas/discussions/232) - The Great Counter - An app for writing one number at a time, in sequence
+- [#231](https://github.com/teles/awesome-ideas/discussions/231) - Dev stuff or pokemon - A list of Pokémon names and development technologies: guess which is which
+- [#230](https://github.com/teles/awesome-ideas/discussions/230) - Dont push the button - A page with a button with customizable text. It tells you how long you have gone without clicking it and what your record is
+- [#229](https://github.com/teles/awesome-ideas/discussions/229) - Wallpaper for ads - A site where you can sell companies the right to choose your wallpaper
+- [#228](https://github.com/teles/awesome-ideas/discussions/228) - Slow Down - An app that makes your phone vibrate in your pocket at certain speeds
+- [#227](https://github.com/teles/awesome-ideas/discussions/227) - Fast Car - A social network for meeting people nearby that only works while you are moving fast (in a car, for example)
+- [#226](https://github.com/teles/awesome-ideas/discussions/226) - Pedigree - A site that helps you name dogs. Pictures here
+- [#225](https://github.com/teles/awesome-ideas/discussions/225) - Before 8am - An app that lists 8 things to do first thing in the morning
+- [#224](https://github.com/teles/awesome-ideas/discussions/224) - Dev Career - An app that helps with hiring developers. Each skill for the new hire is sorted into "Essential", "Desirable" or "Bonus"
+- [#223](https://github.com/teles/awesome-ideas/discussions/223) - Rooster Alarm - An alarm app that wakes you up at sunrise
+- [#222](https://github.com/teles/awesome-ideas/discussions/222) - By Length - A site that lists Netflix movies by how long they are
+- [#221](https://github.com/teles/awesome-ideas/discussions/221) - Shipping Buddies - A site where people shop together to reach the minimum for free shipping
+- [#220](https://github.com/teles/awesome-ideas/discussions/220) - TFM at Home - An app that simulates a TFM (Brazilian military fitness training)
+- [#219](https://github.com/teles/awesome-ideas/discussions/219) - Are You There - A Chrome plugin that asks you every so often: "Was it worth spending X time on site Y? Yes x No"
+- [#218](https://github.com/teles/awesome-ideas/discussions/218) - Mental Diet - A plugin that counts how much information you have seen on social media and creates a diet to keep it under control
+- [#217](https://github.com/teles/awesome-ideas/discussions/217) - Share my notes - An online diary where you can choose to share paragraphs of what you wrote
+- [#216](https://github.com/teles/awesome-ideas/discussions/216) - Remind Me When - An app for contextual to-dos such as: remind me of X when I am at place Y for N time, or remind me of X whenever person Y calls me
+- [#215](https://github.com/teles/awesome-ideas/discussions/215) - What Would My Idol Do - An app where you describe a situation you are going through and it shows what someone famous did in a similar one
+- [#214](https://github.com/teles/awesome-ideas/discussions/214) - Didie - A chat where people have to communicate using song lyrics
+- [#213](https://github.com/teles/awesome-ideas/discussions/213) - 1 Congressperson a Day - An app that shows data about one Brazilian congressperson a day
+- [#212](https://github.com/teles/awesome-ideas/discussions/212) - Call Me That - A site where you answer a few questions to find out whether you can call someone a given label, such as "communist", "fascist", "neoliberal" or "racist"
+- [#211](https://github.com/teles/awesome-ideas/discussions/211) - State fighters - A Street Fighter clone where the fighters are heads of state from several countries
+- [#210](https://github.com/teles/awesome-ideas/discussions/210) - Word Catcher - An online game that gives you a limited set of words and asks you to make a sentence. Similar to making sentences with fridge magnets
+- [#209](https://github.com/teles/awesome-ideas/discussions/209) - The Fallacy Game - A quiz that shows excerpts from news articles and asks which fallacy is being used
+- [#208](https://github.com/teles/awesome-ideas/discussions/208) - Buzzfeedfy - Turn long texts into lists of items, each with 1 title, 1 main image, 1 paragraph after the image and the rest of the text
+- [#207](https://github.com/teles/awesome-ideas/discussions/207) - Fallacy Hunters - A browser extension that points out fallacies in online content
+- [#206](https://github.com/teles/awesome-ideas/discussions/206) - Git Game - A little game where the world is made of GitHub contributions: green areas are walkable, white ones are traps, and the character has to reach the right side
+- [#205](https://github.com/teles/awesome-ideas/discussions/205) - Bombermon - A Bomberman clone with Pokémon characters and traits
+- [#204](https://github.com/teles/awesome-ideas/discussions/204) - Piggy Bank - A phone app that notifies you when earnings from a fixed-income investment (savings accounts included) reach your account
+- [#203](https://github.com/teles/awesome-ideas/discussions/203) - Fad Hider - A browser extension that hides fad posts on social media, like 9 truths and 1 lie
+- [#202](https://github.com/teles/awesome-ideas/discussions/202) - Avoid Acquaintances - An app that shows you the odds of running into people you know in the places you go
+- [#201](https://github.com/teles/awesome-ideas/discussions/201) - Chef Salgados - An app that lists the best coxinhas and pastéis (Brazilian snacks) in São Paulo, rated by creaminess, temperature, filling density, available sides, texture and flavor
+- [#200](https://github.com/teles/awesome-ideas/discussions/200) - Street Names - An app that lists the street names of São Paulo: who each street honors and when it got that name
+- [#199](https://github.com/teles/awesome-ideas/discussions/199) - Verify - An app that lets you see the history of public spending and recent maintenance of a public space when you enter it
+- [#198](https://github.com/teles/awesome-ideas/discussions/198) - Maybe Later - An app where you register things you felt like buying and get asked, X time later, whether you still want them
+- [#197](https://github.com/teles/awesome-ideas/discussions/197) - 1000 Poster - An app to list/categorize/search the 1000 posters in high resolution
+- [#196](https://github.com/teles/awesome-ideas/discussions/196) - Pokekarma - A JavaScript command line that organizes KarmaJS tests by Pokémon names
+- [#195](https://github.com/teles/awesome-ideas/discussions/195) - Think different - A browser extension that shows you, in your timeline, items from the timelines of people who think differently from you
+- [#194](https://github.com/teles/awesome-ideas/discussions/194) - 501 Free Ideas - A site with all these ideas in English and Portuguese, on a mission to reach 501 free ideas
+- [#193](https://github.com/teles/awesome-ideas/discussions/193) - Travel By blogs - An app that puts blog posts with travel tips on a map
+- [#192](https://github.com/teles/awesome-ideas/discussions/192) - You could use ES6 - A GitHub organization that gets mentioned and makes a list of JavaScript snippets that could be written in ES6
+- [#191](https://github.com/teles/awesome-ideas/discussions/191) - Sneaker Assistant - An app that records how many kilometers you have walked in each pair of sneakers
+- [#190](https://github.com/teles/awesome-ideas/discussions/190) - SP Home Office - An app with a list of places to work remotely in São Paulo
+- [#189](https://github.com/teles/awesome-ideas/discussions/189) - Anti-consumerism Playlists - An app with a list of songs that discourage impulse buying, to listen to when you walk into department stores
+- [#188](https://github.com/teles/awesome-ideas/discussions/188) - Money Reader - An augmented reality app that converts currencies when you point the camera at a price
+- [#187](https://github.com/teles/awesome-ideas/discussions/187) - Zero click news - A plugin that shows a summary of the news right below the headline, avoiding clicks out of curiosity
+- [#186](https://github.com/teles/awesome-ideas/discussions/186) - Mock Interview - A social network for practicing interviews with recruiters from other countries
+- [#185](https://github.com/teles/awesome-ideas/discussions/185) - They're Hiring - An app that tells you when a company you just walked past is hiring
+- [#184](https://github.com/teles/awesome-ideas/discussions/184) - Homologue.me - A platform for organizing manual acceptance testing of web systems
+- [#183](https://github.com/teles/awesome-ideas/discussions/183) - Video on Readme - A Chrome plugin that lets you watch videos in GitHub markdown files
+- [#182](https://github.com/teles/awesome-ideas/discussions/182) - Canivetejs - A public collection of useful JS functions
+- [#181](https://github.com/teles/awesome-ideas/discussions/181) - Breathe - A WordPress and/or Chrome plugin that highlights the rhythm of a text
+- [#180](https://github.com/teles/awesome-ideas/discussions/180) - I Have to Go - An app that suggests how long after a social event starts it is safe to leave without being judged
+- [#179](https://github.com/teles/awesome-ideas/discussions/179) - Check my readme - A GitHub user that gets requests to test a readme, checking basic properties and asking other users for a rating
+- [#178](https://github.com/teles/awesome-ideas/discussions/178) - Sampa trunfo - A Top Trumps of places to visit in the city of São Paulo
+- [#177](https://github.com/teles/awesome-ideas/discussions/177) - Github compare export - A button that exports the result of a GitHub compare to be pasted elsewhere, such as Jira
+- [#176](https://github.com/teles/awesome-ideas/discussions/176) - Wiki2Gitbook - A converter from GitBook to GitHub wiki and from GitHub wiki to GitBook
+- [#175](https://github.com/teles/awesome-ideas/discussions/175) - Seen on a Blog - A Chrome plugin for online stores that tells you when an item has already appeared in a blog post
+- [#174](https://github.com/teles/awesome-ideas/discussions/174) - Fatobook - A Chrome plugin for saying that a news story on Facebook is a lie
+- [#173](https://github.com/teles/awesome-ideas/discussions/173) - Zen to Done This - An app for recording the most important tasks of the day and the week, zen to done style
+- [#172](https://github.com/teles/awesome-ideas/discussions/172) - Stay Alert - A phone app that shows the % chance of being robbed wherever you walk
+- [#171](https://github.com/teles/awesome-ideas/discussions/171) - Create Passwords - A site with a list of common internet services and their password rules, so you can create one password that suits all of them
+- [#170](https://github.com/teles/awesome-ideas/discussions/170) - Prerender AMP - A prerendering service that keeps AMP scripts
+- [#169](https://github.com/teles/awesome-ideas/discussions/169) - Quick One - A repository that lists quick, non-urgent GitHub contributions
+- [#168](https://github.com/teles/awesome-ideas/discussions/168) - Personadevs - A site with a list of GitHub projects by the personality of the repository owner + a badge like this one
+- [#167](https://github.com/teles/awesome-ideas/discussions/167) - Government Plan for Your Own Life - A site that gives you tips on how to organize your own life like a government plan
+- [#166](https://github.com/teles/awesome-ideas/discussions/166) - i18n commits - A command line tool that translates pushed commits into another language + a Chrome plugin to see the commit in your language
+- [#165](https://github.com/teles/awesome-ideas/discussions/165) - Spoilers Only - A site with a list of random spoilers that may or may not be true
+- [#164](https://github.com/teles/awesome-ideas/discussions/164) - Step Counter - An app for planning places to go so you walk a given number of steps a day
+- [#163](https://github.com/teles/awesome-ideas/discussions/163) - Progressive Developers - A GitHub repository with a manifesto and a badge for politically progressive programmers
+- [#162](https://github.com/teles/awesome-ideas/discussions/162) - Awesome 1 Year of Bookmarks - Subscribe and get 1 year of bookmarks from professionals in your field. Example: 1 year of links from a mid-level front-end developer
+- [#161](https://github.com/teles/awesome-ideas/discussions/161) - How Much Does It Cost - A site/app with information like: How much does it cost every time you open the fridge? How much does it cost to start the car?
+- [#160](https://github.com/teles/awesome-ideas/discussions/160) - Dengue Map - An app to map/list dengue cases and hotspots
+- [#159](https://github.com/teles/awesome-ideas/discussions/159) - Telegram developers groups - A Telegram bot that gathers the development groups on Telegram
+- [#158](https://github.com/teles/awesome-ideas/discussions/158) - Should I Take a Break - Answer questions and find out whether it is worth putting college on hold
+- [#157](https://github.com/teles/awesome-ideas/discussions/157) - Renewal Meter - Charts on the political renewal rate of Brazilian cities/states
+- [#156](https://github.com/teles/awesome-ideas/discussions/156) - Awesome repository - A repository with a static man for creating awesome repositories
+- [#155](https://github.com/teles/awesome-ideas/discussions/155) - Body Composition History - An app that keeps your personal history of body composition scale readings
+- [#154](https://github.com/teles/awesome-ideas/discussions/154) - Camisetinder - A Tinder-like app for T-shirt prints
+- [#153](https://github.com/teles/awesome-ideas/discussions/153) - Night Owl Watch - Push notifications for airfares in the middle of the night
+- [#152](https://github.com/teles/awesome-ideas/discussions/152) - Custom Dev Stickers - A repository where developers make their own stickers
+- [#151](https://github.com/teles/awesome-ideas/discussions/151) - Cheap at Dawn - An app with deals that are only valid late at night
+- [#150](https://github.com/teles/awesome-ideas/discussions/150) - Online Wall - Point your phone at a wall with a candidate's ad and find out about them before the elections
+- [#149](https://github.com/teles/awesome-ideas/discussions/149) - Manifesta - An app that tells you where and why public demonstrations are happening
+- [#148](https://github.com/teles/awesome-ideas/discussions/148) - My First Game - A repository that guides developers who want to create their first game
+- [#147](https://github.com/teles/awesome-ideas/discussions/147) - Be a Local - An app for sharing tips on how to use your city, near where you are
+- [#146](https://github.com/teles/awesome-ideas/discussions/146) - Air Fryer - An air fryer recipe app that tracks cooking time, tells you when it is done and suggests recipes by ingredient
+- [#145](https://github.com/teles/awesome-ideas/discussions/145) - Reclamenos - An app for managing bad habits
+- [#144](https://github.com/teles/awesome-ideas/discussions/144) - Card Holder - An app for storing information from magnetic cards (credit, debit, CPF, health insurance)
+- [#143](https://github.com/teles/awesome-ideas/discussions/143) - Vereatinder - A Tinder for city council and mayoral candidates, where the match is your vote
+- [#142](https://github.com/teles/awesome-ideas/discussions/142) - BigBen - A punctuality app: register your punctuality challenges and track them
+- [#141](https://github.com/teles/awesome-ideas/discussions/141) - Mobile Mental - A site that turns any mind map into a mobile page
+- [#140](https://github.com/teles/awesome-ideas/discussions/140) - Life Quest - A scroll-up game (like Dash Quest) with a story based on The Game of Life
+- [#139](https://github.com/teles/awesome-ideas/discussions/139) - DR Online - An app that measures the health of a couple's relationship: both install it, it checks activities/feelings and suggests what to do
+- [#138](https://github.com/teles/awesome-ideas/discussions/138) - Slidegram - A site/add-on for creating and sharing slideshows of Instagram photos
+- [#137](https://github.com/teles/awesome-ideas/discussions/137) - Checkpoint - A mobile alarm app that goes off when you reach a place, using GPS
+- [#136](https://github.com/teles/awesome-ideas/discussions/136) - Not Here to Make Friends - A Chrome plugin that removes friend suggestions from the most popular social networks
+- [#135](https://github.com/teles/awesome-ideas/discussions/135) - Gitflix - A Netflix of software development tutorials
+- [#134](https://github.com/teles/awesome-ideas/discussions/134) - Dontnote - A plugin that makes dontpad.com more like Evernote
+- [#133](https://github.com/teles/awesome-ideas/discussions/133) - Not Today, Vampeta - A Chrome plugin that, when turned on, replaces facebook.com with a page asking your friend not to hack your Facebook
+- [#132](https://github.com/teles/awesome-ideas/discussions/132) - Chocolate Recipes - A site that lists only chocolate recipes from as many sources as possible
+- [#131](https://github.com/teles/awesome-ideas/discussions/131) - GitHub Bio Generator - A GitHub bio generator based on the user's profile
+- [#130](https://github.com/teles/awesome-ideas/discussions/130) - Introvert friendly - A collaborative online list of places that are friendly to introverted people
+- [#129](https://github.com/teles/awesome-ideas/discussions/129) - Social Tip - An app for bars where customers choose to share part of the service charge with charities
+- [#128](https://github.com/teles/awesome-ideas/discussions/128) - ThinkBefore - A phone app that asks you questions before a purchase to check whether you are buying something you need
+- [#127](https://github.com/teles/awesome-ideas/discussions/127) - Link Builders - A platform to support blog collectives, with a scoring system for link building activities
+- [#126](https://github.com/teles/awesome-ideas/discussions/126) - Astronever - A Chrome extension that hides articles about astrology signs
+- [#125](https://github.com/teles/awesome-ideas/discussions/125) - Ten Ideas - Register your site or online business, give 10 ideas to someone else and get 10 ideas from another person
+- [#124](https://github.com/teles/awesome-ideas/discussions/124) - Nearest Police Station - Find the nearest police station and see how people rate the waiting time
+- [#123](https://github.com/teles/awesome-ideas/discussions/123) - Where Are We Having Lunch Today - An app that sends a poll to a group of people half an hour before lunchtime
+- [#122](https://github.com/teles/awesome-ideas/discussions/122) - Nutrition Slack Bot - A Slack bot that reminds you to eat every 3 hours and manages your daily nutrition
+- [#121](https://github.com/teles/awesome-ideas/discussions/121) - Polar Monitor - A watch that monitors mood swings (mania/depression) for people with bipolar disorder - Luana's idea
+- [#120](https://github.com/teles/awesome-ideas/discussions/120) - Tinderfy - Turn any poll into a Tinder-style YES or NO vote
+- [#119](https://github.com/teles/awesome-ideas/discussions/119) - Time2Pay - Convert online prices into the time you will spend working to pay for them
+- [#118](https://github.com/teles/awesome-ideas/discussions/118) - More than match - An app where couples answer questions about their relationship and get tips based on a relationship quality index
+- [#117](https://github.com/teles/awesome-ideas/discussions/117) - Pomodoro music - A site with playlists that last 25 minutes each
+- [#116](https://github.com/teles/awesome-ideas/discussions/116) - Good Idea - A newsletter with post ideas based on the user's profile
+- [#115](https://github.com/teles/awesome-ideas/discussions/115) - Occupied - A push notification service that tells you when the bathroom is free and who is next in line
+- [#114](https://github.com/teles/awesome-ideas/discussions/114) - Name Picker - Answer a quiz and get name suggestions for your child
+- [#113](https://github.com/teles/awesome-ideas/discussions/113) - Legisle - A crowdfunding app for drafting bills
+- [#112](https://github.com/teles/awesome-ideas/discussions/112) - Filmz - An app that finds the movies that N different users have all not seen yet
+- [#111](https://github.com/teles/awesome-ideas/discussions/111) - Democratize - An app for managing votes that become rules for groups of people
+- [#110](https://github.com/teles/awesome-ideas/discussions/110) - Starhub - A Tinder-like site for GitHub repositories that uses the repository "star" feature
+- [#109](https://github.com/teles/awesome-ideas/discussions/109) - Repository of Knowledge - A Jekyll template for repositories of academic papers
+- [#108](https://github.com/teles/awesome-ideas/discussions/108) - Legal Match - A Tinder-like app for bills
+- [#107](https://github.com/teles/awesome-ideas/discussions/107) - FaceGit - Get your GitHub notifications in your Facebook notifications
+- [#106](https://github.com/teles/awesome-ideas/discussions/106) - Review my code - A GitHub organization that gets mentioned and makes a list of issues for English review
+- [#105](https://github.com/teles/awesome-ideas/discussions/105) - Github poster - An app that connects to GitHub and creates a custom poster of the user's profile
+- [#104](https://github.com/teles/awesome-ideas/discussions/104) - Commit challenge - Challenge a friend on GitHub: for every commit they make, you pay a forfeit
+- [#103](https://github.com/teles/awesome-ideas/discussions/103) - Pay for My Dare - Crowdfunding for embarrassing dares
+- [#102](https://github.com/teles/awesome-ideas/discussions/102) - Take Care of Yourself, Man - An app for booking haircuts and grooming services for men
+- [#101](https://github.com/teles/awesome-ideas/discussions/101) - Porn Repeat - A YouTube Repeat for xvideos and other porn sites
+- [#100](https://github.com/teles/awesome-ideas/discussions/100) - Social Imagery - A site that automatically adds a "share" banner to the images shown in a Facebook post
+- [#99](https://github.com/teles/awesome-ideas/discussions/99) - The Game of Adult Life - An app that gamifies the life of people who have just started living on their own
+- [#98](https://github.com/teles/awesome-ideas/discussions/98) - Get Courses - A site/app for a newsletter of free courses
+- [#97](https://github.com/teles/awesome-ideas/discussions/97) - Git Resume - A site for creating resumes as a GitHub repository
+- [#96](https://github.com/teles/awesome-ideas/discussions/96) - Easy Thesis - A site that uses GitBook to make it easier to write academic papers in the ABNT standard (Brazilian formatting rules)
+- [#95](https://github.com/teles/awesome-ideas/discussions/95) - Show My Support - An app where you publicly support causes and see who nearby supports the same ones
+- [#94](https://github.com/teles/awesome-ideas/discussions/94) - Lucid Dreaming - An app that helps you have lucid dreams
+- [#93](https://github.com/teles/awesome-ideas/discussions/93) - MBTI Match - A site that tests love matches between the 16 personality types
+- [#92](https://github.com/teles/awesome-ideas/discussions/92) - Never Judge by the Face - A Tinder-style site with no photos, only personality descriptions based on MBTI
+- [#91](https://github.com/teles/awesome-ideas/discussions/91) - Tech mashup - A site that proposes mashups between two tech startups
+- [#90](https://github.com/teles/awesome-ideas/discussions/90) - Lembramor - An app that keeps you from forgetting things you promised your girlfriend
+- [#89](https://github.com/teles/awesome-ideas/discussions/89) - Share a gif - A social network for saving GIF links with descriptions
+- [#88](https://github.com/teles/awesome-ideas/discussions/88) - We Are Mothers - A crowdfunding site for extending maternity leave
+- [#87](https://github.com/teles/awesome-ideas/discussions/87) - Good Horoscope - A site/app that gathers horoscopes and lets you choose to get only the good things
+- [#86](https://github.com/teles/awesome-ideas/discussions/86) - Dev Papi 3 - An app that generates "papi 3" style charts for front-end technology skills
+- [#85](https://github.com/teles/awesome-ideas/discussions/85) - Offensive, but Not Too Much - An app/site for insulting a stranger for free
+- [#84](https://github.com/teles/awesome-ideas/discussions/84) - 15 Bucks - Find places near you with snacks for up to 15 reais
+- [#83](https://github.com/teles/awesome-ideas/discussions/83) - Tinder for Chubby People - A version of Tinder just for chubby users
+- [#82](https://github.com/teles/awesome-ideas/discussions/82) - A Look a Day - A new Chrome tab with the outfit of the day
+- [#81](https://github.com/teles/awesome-ideas/discussions/81) - Pet Doctor - An app for keeping track of your pets' health
+- [#80](https://github.com/teles/awesome-ideas/discussions/80) - How I Feel - An app for recording your mood changes
+- [#79](https://github.com/teles/awesome-ideas/discussions/79) - Fresh Bread - An app that tells you when the bread has just come out of the oven
+- [#78](https://github.com/teles/awesome-ideas/discussions/78) - Score Alert - An app that tells you when a goal is scored
+- [#77](https://github.com/teles/awesome-ideas/discussions/77) - I'd Live Here - A plugin for sharing lists of properties
+- [#76](https://github.com/teles/awesome-ideas/discussions/76) - Does It Match - An app for putting outfits together
+- [#75](https://github.com/teles/awesome-ideas/discussions/75) - Is it a good photo - A photo curation site, isitagoodphoto.com
+- [#74](https://github.com/teles/awesome-ideas/discussions/74) - Clock's Ticking - A plugin for keeping time in Chrome
+- [#73](https://github.com/teles/awesome-ideas/discussions/73) - Light Soul - An app for getting things off your chest with a stranger
+- [#72](https://github.com/teles/awesome-ideas/discussions/72) - Rent or Buy - Answer a quiz and find out whether it is better to rent or buy a home
+- [#71](https://github.com/teles/awesome-ideas/discussions/71) - Go to Codepen - A Node.js package for uploading code to CodePen
+- [#70](https://github.com/teles/awesome-ideas/discussions/70) - Split It - An app for keeping track of debts between friends
+- [#69](https://github.com/teles/awesome-ideas/discussions/69) - Dicpedia - A site for creating dictionaries collaboratively
+- [#68](https://github.com/teles/awesome-ideas/discussions/68) - Sing me a song - A site for recommending music to strangers
+- [#67](https://github.com/teles/awesome-ideas/discussions/67) - Sex map - A site with a map of the people having sex nearby
+- [#66](https://github.com/teles/awesome-ideas/discussions/66) - 24 Hours of Discounts - A site with 24 deals that only last 24 hours
+- [#65](https://github.com/teles/awesome-ideas/discussions/65) - Happily Married - Crowdfunding for wedding parties
+- [#64](https://github.com/teles/awesome-ideas/discussions/64) - Capture - A map with photos of the area and inspiration to explore it
+- [#63](https://github.com/teles/awesome-ideas/discussions/63) - Pokenem - A Pokémon-like game to prepare for ENEM, the Brazilian college entrance exam
+- [#62](https://github.com/teles/awesome-ideas/discussions/62) - Strool - A site for adjusting the timing of .srt subtitles
+- [#61](https://github.com/teles/awesome-ideas/discussions/61) - Boytcott - A site for managing boycott campaigns
+- [#60](https://github.com/teles/awesome-ideas/discussions/60) - GitHub Icons - An icon font to be used on GitHub
+- [#59](https://github.com/teles/awesome-ideas/discussions/59) - Markpad - A version of dontpad.com with markdown editing
+- [#58](https://github.com/teles/awesome-ideas/discussions/58) - Links of the Week - An app for generating links of the week
+- [#57](https://github.com/teles/awesome-ideas/discussions/57) - VueJS Styleguide - A practical VueJS style guide in Portuguese
+- [#56](https://github.com/teles/awesome-ideas/discussions/56) - Bombermaps - A Bomberman-like game inside Google Maps
+- [#55](https://github.com/teles/awesome-ideas/discussions/55) - Pac Maps - An 8-bit game inside Google Maps
+- [#54](https://github.com/teles/awesome-ideas/discussions/54) - RSS Git - Git history in RSS format
+- [#53](https://github.com/teles/awesome-ideas/discussions/53) - Free Ideas - A site for sharing free ideas
+- [#52](https://github.com/teles/awesome-ideas/discussions/52) - Mr Hyde - An admin page for Jekyll
+- [#51](https://github.com/teles/awesome-ideas/discussions/51) - Lewis - A Jekyll template with 100% page speed
+- [#50](https://github.com/teles/awesome-ideas/discussions/50) - Schema for Bloggers - A schema.org generator site for blogs
+- [#49](https://github.com/teles/awesome-ideas/discussions/49) - Guest posts - A site for bloggers looking for blogs to write guest posts for
+- [#48](https://github.com/teles/awesome-ideas/discussions/48) - Which Front End Am I - A site for questions and answers about front end
+- [#47](https://github.com/teles/awesome-ideas/discussions/47) - Front-end Jobs - A site for posting jobs for front-end developers
+- [#46](https://github.com/teles/awesome-ideas/discussions/46) - Colorful Stripes - A Sass mixin for striped backgrounds
+- [#45](https://github.com/teles/awesome-ideas/discussions/45) - Gridiota - A customizable front-end grid system

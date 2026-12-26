@@ -3,12 +3,12 @@ import '@fontsource-variable/shantell-sans/full.css';
 import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import '../styles/global.css';
 import Conta from '../components/Conta.astro';
-import Tema from '../components/Tema.astro';
 import { totalDaLista, type Idioma } from '../lib/ideias';
 import { rotas, textos } from '../lib/i18n';
 interface Props { idioma: Idioma; titulo?: string; descricao?: string; atual?: 'dia' | 'todas' | 'mandar'; alternativas: Record<Idioma, string> }
 const { idioma, titulo, descricao, atual, alternativas } = Astro.props;
 const t = textos[idioma];
+const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
 const url = (caminho: string) => new URL(caminho, Astro.site).href;
 const tituloFinal = titulo ? `${titulo} | ${t.site}` : `${t.site}: ${t.slogan}`;
 ---
@@ -43,14 +43,7 @@ const tituloFinal = titulo ? `${titulo} | ${t.site}` : `${t.site}: ${t.slogan}`;
         <a href={rotas.todas(idioma)} aria-current={atual === 'todas' ? 'page' : undefined}>{t.todas}</a>
         <a href={rotas.mandar(idioma)} aria-current={atual === 'mandar' ? 'page' : undefined}>{t.menuMandar}</a>
       </nav>
-      <div class="ajustes">
-        <span class="idiomas">
-          <a href={alternativas.pt} lang="pt-BR" hreflang="pt-BR" aria-label="Português" aria-current={idioma === 'pt' ? 'true' : undefined}>PT</a>
-          <a href={alternativas.en} lang="en" hreflang="en" aria-label="English" aria-current={idioma === 'en' ? 'true' : undefined}>EN</a>
-        </span>
-        <Tema rotulo={t.tema} />
-        <Conta idioma={idioma} />
-      </div>
+      <Conta idioma={idioma} alternativas={alternativas} />
     </header>
     <main id="conteudo"><slot /></main>
     <p class="recado" role="status" data-recado></p>
@@ -58,6 +51,7 @@ const tituloFinal = titulo ? `${titulo} | ${t.site}` : `${t.site}: ${t.slogan}`;
       <p>{t.origem.replace('{n}', String(totalDaLista))} <a href={t.enderecoLista}>{t.lista}</a></p>
       <p>{t.licencas} <a href="https://github.com/teles/awesome-ideas/blob/main/LICENCAS.md">{t.verLicencas}</a></p>
       <p>{t.feito} <a href="https://github.com/teles">Teles</a></p>
+      <p><a href={alternativas[outro]} lang={outro === 'pt' ? 'pt-BR' : 'en'} hreflang={outro === 'pt' ? 'pt-BR' : 'en'}>{outro === 'pt' ? 'Ver em português' : 'See in English'}</a></p>
     </footer>
   </body>
 </html>

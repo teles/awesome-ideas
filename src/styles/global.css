@@ -35,9 +35,6 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .topo a { text-decoration: none; padding-block: 8px; }
 .topo nav a:hover, .topo nav > a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
 .marca { font: 700 1.375rem/1 var(--mao); }
-.idiomas { display: flex; gap: 4px; }
-.idiomas a { padding: 6px 12px; border-radius: 99px; font-size: 1rem; }
-.idiomas a[aria-current] { background: var(--tinta); color: var(--pagina); }
 
 .nome { font-family: var(--mao); font-weight: 700; line-height: 1.08; text-wrap: balance; }
 .titulo { font: 700 clamp(2rem, 5vw, 3rem)/1.1 var(--mao); }
@@ -188,22 +185,27 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 
 .favorito svg, .tema svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .favorito[aria-pressed='true'] path { fill: currentColor; }
-.favorito:not(.botao), .tema { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.favorito:not(.botao) { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
 .favorito:not(.botao) { position: absolute; top: 16px; right: 16px; }
-.favorito:not(.botao):hover, .tema:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.favorito:not(.botao):hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 .favorito:not(.botao):focus-visible { outline-color: var(--texto); outline-offset: -2px; border-radius: 50%; }
 .favorito.botao { display: inline-flex; align-items: center; gap: 10px; }
 .favorito.botao svg { width: 22px; height: 22px; }
 
-.ajustes { display: flex; align-items: center; gap: 8px; }
-.conta { position: relative; min-width: 48px; visibility: hidden; }
-.conta[data-pronta] { visibility: visible; }
-.entrar { padding: 8px 18px; border: 0; border-radius: 99px; background: none; box-shadow: inset 0 0 0 1.5px var(--tinta); color: inherit; font: 600 1rem/1.5 var(--leitura); white-space: nowrap; cursor: pointer; }
-.entrar svg { display: none; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-.entrar:hover { box-shadow: inset 0 0 0 2.5px var(--tinta); }
+.conta { position: relative; }
 .conta summary { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; list-style: none; cursor: pointer; }
 .conta summary::-webkit-details-marker { display: none; }
-.conta details > div { position: absolute; top: 100%; right: 0; z-index: 2; min-width: 170px; padding: 16px 20px 10px; border-radius: 18px; background: var(--campo); box-shadow: inset 0 0 0 1px var(--linha), 0 8px 24px rgb(0 0 0 / .14); }
+.conta summary:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.conta summary svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.conta > div { position: absolute; top: calc(100% + 4px); right: 0; z-index: 3; display: grid; gap: 10px; width: 260px; padding: 16px; border-radius: 22px; background: var(--campo); box-shadow: inset 0 0 0 1px var(--borda-campo); }
+.conta [hidden] { display: none; }
+.conta p { margin: 0; padding-inline: 8px; font-weight: 600; overflow-wrap: anywhere; }
+.conta .botao { width: 100%; }
+.idiomas { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--borda-campo); }
+.topo .idiomas a { padding: 6px 8px; border-radius: 99px; font-size: 1rem; text-align: center; }
+.topo .idiomas a[aria-current] { background: var(--tinta); color: var(--pagina); }
+.linha { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 6px 8px; border: 0; border-radius: 12px; background: none; color: inherit; font: 1rem/1.4 var(--leitura); text-align: left; cursor: pointer; }
+.linha:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
 .topo nav { margin-left: auto; }
 [data-tema='claro'] .sol, [data-tema='escuro'] .lua { display: none; }
 
@@ -250,19 +252,10 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
   .topo { padding-block: 12px; gap: 0 8px; }
   .topo nav { order: 1; width: 100%; justify-content: space-between; gap: 4px 8px; font-size: 1rem; }
   .marca { font-size: 1.0625rem; }
-  .idiomas a[aria-current] { display: none; }
   .dia .meta { padding-inline: 40px; text-wrap: balance; }
-  .ajustes { gap: 0; }
-  .entrar, .entrar:hover { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; box-shadow: none; }
-  .entrar svg { display: block; }
-  .entrar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .conta { min-width: 44px; }
-  .conta summary, .tema { width: 44px; height: 44px; }
   .comentarios ol ol { padding-left: 24px; }
   .mandar { grid-template-columns: 1fr; }
   .previa { position: relative; top: 0; }
-  .idiomas { gap: 0; }
-  .idiomas a { padding-inline: 8px; }
   .ideia { grid-template-columns: 1fr; }
   .quadro { aspect-ratio: 5 / 4; }
   .filtros legend { width: 100%; }

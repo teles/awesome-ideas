@@ -1,7 +1,8 @@
 ---
-interface Props { rotulo: string }
+interface Props { claro: string; escuro: string }
 ---
-<button type="button" class="tema" data-tema-botao aria-label={Astro.props.rotulo} aria-pressed="false">
+<button type="button" class="linha tema" data-tema-botao>
+  <span class="lua">{Astro.props.escuro}</span><span class="sol">{Astro.props.claro}</span>
   <svg class="lua" viewBox="0 0 28 28" aria-hidden="true"><path d="M20 18.500C13 20 8 14 10.500 5.500C4.500 8 2.500 15 6 20C10 25.500 18 25 20 18.500ZM20 5L20.500 9M18.300 7.200L22.300 6.800" /></svg>
   <svg class="sol" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 9C17.500 9 19.200 11.500 19 14.200C18.800 17 16.800 19 14 19C11 19 9 16.800 9 14C9 11.200 11 9 14 9ZM14 2.500L14 5M14 23L14.200 25.500M2.500 14L5 14M23 14L25.500 13.800M6 6L7.800 7.800M20.200 20.200L22 22M22 6L20.300 7.700M7.700 20.300L6 22" /></svg>
 </button>
@@ -11,7 +12,6 @@ interface Props { rotulo: string }
   const botao = document.querySelector<HTMLButtonElement>('[data-tema-botao]')!;
   const aplicar = (tema: string) => {
     raiz.dataset.tema = tema;
-    botao.setAttribute('aria-pressed', String(tema === 'escuro'));
     dispatchEvent(new Event('tema'));
   };
   botao.addEventListener('click', () => {

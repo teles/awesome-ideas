@@ -239,7 +239,7 @@ describe('minhas ideias', () => {
     await outro.entrar('BrPeccerini');
     expect((await minhas(dono)).publicadas).toContain('meow');
     expect((await minhas(dono)).publicadas).not.toContain('food-maps');
-    expect((await minhas(outro)).publicadas).toEqual(['food-maps']);
+    expect((await minhas(outro)).publicadas).toEqual(['no-more-badges', 'food-maps']);
   });
   it('exige login', async () => expect((await navegador().pedir('mine')).status).toBe(401));
 });

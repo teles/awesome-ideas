@@ -1,4 +1,7 @@
 [
+  { "slug": "no-more-badges", "tamanho": 2, "status": "aberta",
+    "resumo": { "pt": "Tira as bolinhas de notificação de todos os apps do celular", "en": "Removes the notification badges from every app on your phone" },
+    "wada": { "combinacao": 232, "fundo": "Pinkish Cinnamon", "traco": "Deep Indigo", "detalhe": "Carmine" } },
   { "slug": "rooster-alarm", "tamanho": 1, "status": "aberta",
     "resumo": { "en": "An alarm app that wakes you up at the exact time of sunrise" },
     "wada": { "combinacao": 164, "fundo": "Orange Yellow", "traco": "Violet", "detalhe": "Red Orange" } },

@@ -6,6 +6,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 /** O inglês é a versão principal. O português tem os mesmos endereços, dentro de /pt-br/. */
 const inicio = (l: Idioma) => (l === 'en' ? `${base}/` : `${base}/pt-br/`);
 export const rotas = {
+  /** A conversa no GitHub é a mesma nas duas línguas. */
+  conversa: (numero: number) => `https://github.com/teles/awesome-ideas/discussions/${numero}`,
   dia: inicio,
   todas: (l: Idioma) => `${inicio(l)}ideas/`,
   mandar: (l: Idioma) => `${inicio(l)}submit/`,

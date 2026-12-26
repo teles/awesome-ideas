@@ -1,6 +1,6 @@
 # App ideas :bulb:
 
-English version of the [original list in Portuguese](README.md). Same ideas, same order.
+[Leia esta lista em português](README.md)
 
 <!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.pages.dev/pt-br/submit/ -->
 

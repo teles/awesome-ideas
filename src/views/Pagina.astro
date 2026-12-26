@@ -37,7 +37,6 @@ const proxima = recentes.slice(posicao + 1).find((i) => ativas.includes(i)) ?? a
         <button type="button" class="ligacao" data-compartilhar data-copiado={t.copiado} data-erro={t.naoCopiou}>{t.compartilhar}</button>
         {ideia.status === 'aberta' && <a href="#comments" data-avisar>{t.existe}</a>}
       </p>
-      {ideia.status === 'aberta' && <p class="pedido"><strong>{t.pedido}</strong> {t.pedidoTexto}</p>}
       {paleta.combinacao && (
         <div class="wada">
           <h2>{t.cores}</h2>

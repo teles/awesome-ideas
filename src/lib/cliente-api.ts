@@ -20,11 +20,20 @@ function lembrar(chave: string, valor: unknown) {
 
 /** Quem está usando o site, ou null. As partes da página dividem a mesma consulta. */
 export const eu = umaVez(() => pedir<Pessoa | null>('me').then((p) => { lembrar('conta', p); return p; }).catch(() => null));
-export const votos = umaVez(() => pedir<Votos>('likes').then((v) => { lembrar('votos', v); return v; }));
+/** Quem navega de uma página a outra reaproveita a contagem por um minuto, em vez de perguntar de novo ao GitHub. */
+const VALIDADE = 60_000;
+type VotosGuardados = Votos & { em: number };
+export const votos = umaVez(async (): Promise<Votos> => {
+  const guardados = lembrado<VotosGuardados>('votos');
+  if (guardados && Date.now() - guardados.em < VALIDADE) return guardados;
+  const v = await pedir<Votos>('likes');
+  lembrar('votos', { ...v, em: Date.now() });
+  return v;
+});
 export const votar = async (id: string, ativo: boolean) => {
   const v = await pedir<Voto>(`likes/${id}`, 'PUT', { ativo });
-  const { totais, meus } = lembrado<Votos>('votos') ?? { totais: {}, meus: [] };
-  lembrar('votos', { totais: { ...totais, [id]: v.total }, meus: [...meus.filter((m) => m !== id), ...(v.meu ? [id] : [])] });
+  const { totais, meus, em } = lembrado<VotosGuardados>('votos') ?? { totais: {}, meus: [], em: 0 };
+  lembrar('votos', { em, totais: { ...totais, [id]: v.total }, meus: [...meus.filter((m) => m !== id), ...(v.meu ? [id] : [])] });
   return v;
 };
 export const lerConversa = (id: string) => pedir<Conversa>(`comments/${id}`);
@@ -33,7 +42,7 @@ export const enviarIdeia = (envio: Envio) => pedir<{ url: string }>('ideas', 'PO
 export const sair = () => pedir<null>('logout', 'POST').then(() => { lembrar('conta', null); lembrar('votos', null); });
 
 /** Leva ao GitHub e volta para esta mesma página. `avisar` mostra, na volta, com que conta a pessoa entrou. */
-export const entrar = (avisar = true) => { if (avisar) guardar('entrou', true); location.href = `/api/login?return=${encodeURIComponent(location.pathname + location.search)}`; };
+export const entrar = (avisar = true) => { if (avisar) guardar('entrou', true); lembrar('votos', null); location.href = `/api/login?return=${encodeURIComponent(location.pathname + location.search)}`; };
 
 /** Guarda o que a pessoa estava fazendo, para continuar depois do login. */
 export const guardar = (chave: string, valor: unknown) => { try { sessionStorage.setItem(chave, JSON.stringify(valor)); } catch { /* sem armazenamento */ } };

@@ -44,6 +44,7 @@ O código está em `ferramentas/desenhar/` e não entra no site publicado.
 Tudo fica nas Discussions do repositório, em nome de quem fez. O site só guarda no navegador os favoritos, o tema e um cookie de login.
 
 - **Joinha:** é a reação 👍 na conversa da ideia, uma por conta.
+- **Cache:** quem não entrou recebe uma cópia de até um minuto, guardada na Cloudflare. A contagem de curtidas também vale por um minuto no navegador. No `npm run dev:github` não há a cópia da Cloudflare.
 - **Comentários:** ficam na mesma conversa, na categoria "Published ideas". Quem quer responder a um comentário específico usa o link para o GitHub. O que for escondido por lá some do site.
 - **Mandar ideia:** cria uma conversa na categoria "Suggestions".
 

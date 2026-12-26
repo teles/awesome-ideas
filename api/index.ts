@@ -3,7 +3,7 @@ import paletas from '../src/data/paletas.json';
 import { TIPOS } from '../src/lib/conversa';
 import { lista } from '../src/lib/lista';
 import { LIMITES, type Envio, type Pessoa } from '../src/lib/participar';
-import { comentar, enviarIdeia, lerConversa, lerVotos, votar, type Ideia } from './conversas';
+import { comentar, enviarIdeia, fixar, lerConversa, lerMinhas, lerVotos, votar, type Ideia } from './conversas';
 import { ErroGithub, graphql, tokenDoApp, trocarCodigo, type ConfigGithub } from './github';
 import { abrir, aleatorio, base64url, cookie, DURACAO, fechar, lerCookie, sha256, type Sessao } from './sessao';
 
@@ -16,7 +16,7 @@ class Recusa extends Error {
   constructor(public status: number, mensagem: string) { super(mensagem); }
 }
 
-const ideias: Ideia[] = lista.map(({ slug, discussao }) => ({ slug, discussao, status: dados.find((d) => d.slug === slug)?.status ?? 'aberta' }));
+const ideias: Ideia[] = lista.map(({ slug, discussao, autor }) => ({ slug, discussao, autor, status: dados.find((d) => d.slug === slug)?.status ?? 'aberta' }));
 const ESPERA = 60; // segundos que votos e comentários ficam guardados para quem não entrou
 
 const json = (corpo: unknown, status = 200, extras: Record<string, string> = {}) => Response.json(corpo, { status, headers: { 'Cache-Control': 'no-store', ...extras } });
@@ -116,7 +116,12 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
   if (rota === 'GET likes') return ler(req, env, sessao, (token) => lerVotos(token, repo, ideias));
   if (rota === 'GET comments/:ideia') { const ideia = acharIdeia(slug); return ler(req, env, sessao, (token) => lerConversa(token, repo, ideia)); }
 
-  const escritas = ['POST logout', 'PUT likes/:ideia', 'POST comments/:ideia', 'POST ideas'];
+  if (rota === 'GET mine') {
+    if (!sessao) throw new Recusa(401, 'entre com o GitHub');
+    return json(await lerMinhas(sessao.token, repo, sessao.eu.login, ideias));
+  }
+
+  const escritas = ['POST logout', 'PUT likes/:ideia', 'POST comments/:ideia', 'PUT pins/:ideia', 'POST ideas'];
   if (!escritas.includes(rota)) throw new Recusa(404, 'não encontrado');
   // Outro site aberto no navegador não consegue agir em nome da pessoa.
   if (req.headers.get('Origin') !== new URL(req.url).origin) throw new Recusa(403, 'origem não permitida');
@@ -134,6 +139,14 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
     const { texto } = await lerCorpo(req);
     if (typeof texto !== 'string' || !texto.trim() || texto.length > LIMITES.comentario) throw new Recusa(400, 'campo inválido: texto');
     return json(await comentar(sessao.token, repo, ideia, texto.trim()), 201);
+  }
+  if (rota === 'PUT pins/:ideia') {
+    const ideia = aberta(acharIdeia(slug));
+    const { comentario } = await lerCorpo(req);
+    if (comentario !== null && typeof comentario !== 'string') throw new Recusa(400, 'pedido inválido');
+    const feito = await fixar(sessao.token, repo, ideia, sessao.eu.login, comentario);
+    if (!feito) throw new Recusa(403, 'só quem teve a ideia fixa um comentário dela');
+    return json(feito);
   }
   return json(await enviarIdeia(sessao.token, repo, validarEnvio(await lerCorpo(req))), 201);
 }

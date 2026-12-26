@@ -21,11 +21,11 @@ const encerrada = ideia.status === 'arquivada';
   <p class="suave" role="status" data-estado>{c.carregando}</p>
   <ol data-lista></ol>
   <p class="suave" data-no-github hidden><a>{c.noGithub}</a></p>
-  <template><li><article><header><img alt="" width="40" height="40" loading="lazy" /><strong></strong><a><time></time></a></header><p></p></article></li></template>
+  <template><li><article><header><img alt="" width="40" height="40" loading="lazy" /><strong></strong><a><time></time></a><span class="marca-autor" data-autor hidden>{c.autor}</span><button type="button" class="fixar" data-fixar hidden></button></header><p></p></article></li></template>
 </section>
 <script>
-  import { comentar, confirmar, entrar, ErroApi, eu, guardar, lerConversa, retomar } from '../lib/cliente-api';
-  import { comLinks, type Comentario } from '../lib/participar';
+  import { avisarErro, comentar, confirmar, entrar, ErroApi, eu, fixar, guardar, lerConversa, retomar } from '../lib/cliente-api';
+  import { comLinks, type Comentario, type Conversa } from '../lib/participar';
 
   const area = document.querySelector<HTMLElement>('[data-comentarios]');
   if (area) {
@@ -38,28 +38,58 @@ const encerrada = ideia.status === 'arquivada';
     const data = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'medium' });
 
     // Tudo entra como texto: nada do que alguém escreve vira HTML aqui.
-    const montar = (c: Comentario): HTMLElement => {
+    let conversa: Conversa | null = null;
+    let souAutor = false;
+    const montar = (c: Comentario, resposta = false): HTMLElement => {
       const li = area.querySelector('template')!.content.firstElementChild!.cloneNode(true) as HTMLElement;
       const foto = li.querySelector('img')!;
       if (c.autor) foto.src = c.autor.avatar; else foto.remove();
       li.querySelector('strong')!.textContent = c.autor?.login ?? t.apagada;
+      li.querySelector<HTMLElement>('[data-autor]')!.hidden = !c.autor || c.autor.login !== conversa?.autor;
+      const fixado = !resposta && conversa?.fixado === c.id;
+      li.toggleAttribute('data-fixado', fixado);
+      if (fixado) li.querySelector('article')!.prepend(Object.assign(document.createElement('p'), { className: 'aviso-fixado', textContent: t.fixado }));
+      const botaoFixar = li.querySelector<HTMLButtonElement>('[data-fixar]')!;
+      botaoFixar.hidden = !souAutor || resposta || !form;
+      botaoFixar.textContent = fixado ? t.soltar : t.fixar;
+      botaoFixar.addEventListener('click', () => mudarFixado(botaoFixar, fixado ? null : c.id));
       li.querySelector('header a')!.setAttribute('href', c.url);
       const hora = li.querySelector('time')!;
       hora.dateTime = c.data;
       hora.textContent = data.format(new Date(c.data));
-      li.querySelector('p')!.append(...comLinks(c.texto).map((p) => p.link ? Object.assign(document.createElement('a'), { href: p.link, textContent: p.texto, rel: 'nofollow ugc noopener' }) : p.texto));
+      li.querySelector('article > p:last-child')!.append(...comLinks(c.texto).map((p) => p.link ? Object.assign(document.createElement('a'), { href: p.link, textContent: p.texto, rel: 'nofollow ugc noopener' }) : p.texto));
       if (c.respostas.length) {
         const respostas = document.createElement('ol');
-        respostas.append(...c.respostas.map(montar));
+        respostas.append(...c.respostas.map((r) => montar(r, true)));
         li.append(respostas);
       }
       return li;
     };
+    /** O fixado vem primeiro; os outros seguem na ordem do GitHub. */
+    const desenhar = () => {
+      const { comentarios, fixado } = conversa!;
+      lista.replaceChildren(...[...comentarios.filter((c) => c.id === fixado), ...comentarios.filter((c) => c.id !== fixado)].map((c) => montar(c)));
+    };
+    const mudarFixado = async (botao: HTMLButtonElement, alvo: string | null) => {
+      botao.disabled = true;
+      try {
+        conversa!.fixado = (await fixar(id, alvo)).fixado;
+        desenhar();
+        // A lista foi refeita: devolve o foco ao botão que a pessoa usou.
+        lista.querySelector<HTMLButtonElement>(alvo ? '[data-fixado] [data-fixar]' : '[data-fixar]')?.focus();
+      } catch (falha) {
+        if (falha instanceof ErroApi && falha.status === 401) return entrar();
+        botao.disabled = false;
+        avisarErro(t.erroFixar);
+      }
+    };
     const carregar = async () => {
       estado.textContent = t.carregando;
       try {
-        const conversa = await lerConversa(id);
-        lista.replaceChildren(...conversa.comentarios.map(montar));
+        const [lida, pessoa] = await Promise.all([lerConversa(id), eu()]);
+        conversa = lida;
+        souAutor = !!pessoa && pessoa.login === conversa.autor;
+        desenhar();
         estado.textContent = conversa.comentarios.length ? '' : form ? t.nenhum : t.nenhumEncerrada;
         noGithub.hidden = false;
         noGithub.querySelector('a')!.href = conversa.url;
@@ -95,7 +125,9 @@ const encerrada = ideia.status === 'arquivada';
         botao.disabled = true;
         erro.textContent = '';
         try {
-          lista.append(montar(await comentar(id, campo.value)));
+          const novo = await comentar(id, campo.value);
+          conversa?.comentarios.push(novo);
+          lista.append(montar(novo));
           campo.value = '';
           estado.textContent = '';
           confirmar(t.enviado);

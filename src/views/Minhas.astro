@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Doodle from '../components/Doodle.astro';
+import lampada from '../doodles/extra/lampada.svg?raw';
+import type { Idioma } from '../lib/ideias';
+import { rotas, textos } from '../lib/i18n';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = textos[idioma];
+const m = t.minhas;
+const paraOCliente = { ...m, idioma, status: { open: m.noAr, exists: t.estados.existe, archived: t.estados.arquivada }, curtida: t.curtida, curtidas: t.curtidas, denovo: t.conversa.denovo, raiz: rotas.todas(idioma) };
+---
+<Base idioma={idioma} titulo={m.titulo} alternativas={{ pt: rotas.minhas('pt'), en: rotas.minhas('en') }} privada>
+  <div class="minhas"><h1 class="titulo">{m.titulo}</h1><a class="botao" href={rotas.mandar(idioma)} data-outra hidden>{t.mandar.outra}</a></div>
+  <p class="suave" role="status" data-estado>{m.carregando}</p>
+  <ul class="mural" data-minhas-ideias data-textos={JSON.stringify(paraOCliente)}></ul>
+  <div class="sem-favoritas" data-fora hidden><Doodle svg={lampada} /><h2 class="titulo">{m.entre}</h2><button type="button" class="botao" data-entrar-aqui>{t.entrar}</button></div>
+  <div class="sem-favoritas" data-nenhuma hidden><Doodle svg={lampada} /><h2 class="titulo">{m.nenhuma}</h2><a class="botao" href={rotas.mandar(idioma)}>{m.mandar}</a></div>
+  <template data-molde="enviada"><li><article class="enviada"><span class="estado"></span><h2 class="nome"></h2><p data-texto></p><p class="suave" data-explica></p><p class="bilhete" data-recado-dele hidden><strong>{m.recado}</strong> <span></span></p><a>{m.conversa}</a></article></li></template>
+  <template data-molde="publicada"><li><article class="card"><img class="doodle" alt="" loading="lazy" /><h2 class="nome"><a></a></h2><p></p><span class="rodape"><span class="votos"></span></span><span class="selo"></span></article></li></template>
+</Base>
+<script>
+  import { entrar, ErroApi, eu, minhas, votos } from '../lib/cliente-api';
+  import { comLinks, type Enviada } from '../lib/participar';
+
+  const lista = document.querySelector<HTMLElement>('[data-minhas-ideias]')!;
+  const parte = (seletor: string) => document.querySelector<HTMLElement>(seletor)!;
+  const t = JSON.parse(lista.dataset.textos!);
+  const idioma = t.idioma as 'pt' | 'en';
+  const estado = parte('main [data-estado]');
+  const data = new Intl.DateTimeFormat(document.documentElement.lang, { day: 'numeric', month: 'long' });
+  const NO_AR = 12;
+  const copiar = (molde: string) => document.querySelector<HTMLTemplateElement>(`[data-molde=${molde}]`)!.content.firstElementChild!.cloneNode(true) as HTMLElement;
+
+  // Como nos comentários, o que alguém escreveu entra sempre como texto.
+  const montarEnviada = (e: Enviada) => {
+    const li = copiar('enviada');
+    const texto = (e.textos[idioma] ?? e.textos.pt ?? e.textos.en)!;
+    if (e.estado !== 'recusada') li.className = 'larga';
+    li.querySelector('.estado')!.textContent = t.estados[e.estado];
+    li.querySelector('.nome')!.textContent = texto.nome;
+    li.querySelector('[data-texto]')!.textContent = texto.texto;
+    li.querySelector('[data-explica]')!.textContent = t.explica[e.estado].replace('{data}', data.format(new Date(e.data)));
+    if (e.recado) {
+      const recado = li.querySelector<HTMLElement>('[data-recado-dele]')!;
+      recado.hidden = false;
+      recado.querySelector('span')!.append(...comLinks(e.recado).map((p) => (p.link ? Object.assign(document.createElement('a'), { href: p.link, textContent: p.texto, rel: 'nofollow ugc noopener' }) : p.texto)));
+    }
+    li.querySelector<HTMLAnchorElement>('article > a')!.href = e.url;
+    return li;
+  };
+  interface Dados { slug: string; name: Record<string, string>; description: Record<string, string>; status: string; hasDrawing: boolean; colors?: { background: string; text: string } }
+  const montarPublicada = async (slug: string, curtidas: number) => {
+    const r = await fetch(`/ideas/${slug}.json`);
+    if (!r.ok) return null;
+    const d = (await r.json()) as Dados;
+    const li = copiar('publicada');
+    const card = li.querySelector<HTMLElement>('.card')!;
+    if (d.colors) { card.style.setProperty('--fundo', d.colors.background); card.style.setProperty('--texto', d.colors.text); } else card.classList.add('simples');
+    const lingua = idioma === 'pt' ? 'pt-BR' : 'en';
+    const img = card.querySelector('img')!;
+    if (d.hasDrawing && d.colors) img.src = `/drawings/${slug}.svg`; else img.remove();
+    Object.assign(card.querySelector('a')!, { href: `${t.raiz}${slug}/`, textContent: d.name[lingua] });
+    card.querySelector('p')!.textContent = d.description[lingua];
+    card.querySelector('.votos')!.textContent = curtidas ? `${curtidas} ${curtidas === 1 ? t.curtida : t.curtidas}` : '';
+    card.querySelector('.selo')!.textContent = t.status[d.status];
+    return li;
+  };
+
+  const carregar = async () => {
+    estado.textContent = t.carregando;
+    if (!(await eu())) { estado.textContent = ''; parte('[data-fora]').hidden = false; return; }
+    try {
+      const { publicadas, enviadas } = await minhas();
+      const totais = publicadas.length ? await votos().then((v) => v.totais, () => ({}) as Record<string, number>) : {};
+      const cards = await Promise.all(publicadas.slice(0, NO_AR).map((slug) => montarPublicada(slug, totais[slug] ?? 0).catch(() => null)));
+      const [fechadas, vivas] = [enviadas.filter((e) => e.estado === 'recusada'), enviadas.filter((e) => e.estado !== 'recusada')];
+      lista.replaceChildren(...vivas.map(montarEnviada), ...cards.filter((c) => c !== null), ...fechadas.map(montarEnviada));
+      const alguma = publicadas.length + enviadas.length > 0;
+      parte('[data-nenhuma]').hidden = alguma;
+      parte('[data-outra]').hidden = !alguma;
+      estado.textContent = publicadas.length > NO_AR ? t.maisNoAr.replace('{n}', publicadas.length).replace('{k}', NO_AR) : '';
+    } catch (falha) {
+      if (falha instanceof ErroApi && falha.status === 401) { estado.textContent = ''; parte('[data-fora]').hidden = false; return; }
+      const denovo = Object.assign(document.createElement('button'), { type: 'button', className: 'ligacao', textContent: t.denovo });
+      denovo.addEventListener('click', carregar);
+      estado.replaceChildren(`${t.falhou} `, denovo);
+    }
+  };
+  parte('[data-entrar-aqui]').addEventListener('click', () => entrar());
+  carregar();
+</script>

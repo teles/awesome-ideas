@@ -1,4 +1,4 @@
-import type { Comentario, Conversa, Envio, Pessoa, Voto, Votos } from './participar';
+import type { Comentario, Conversa, Envio, Minhas, Pessoa, Voto, Votos } from './participar';
 
 export class ErroApi extends Error {
   constructor(public status: number) { super(`api: ${status}`); }
@@ -38,6 +38,8 @@ export const votar = async (id: string, ativo: boolean) => {
 };
 export const lerConversa = (id: string) => pedir<Conversa>(`comments/${id}`);
 export const comentar = (id: string, texto: string) => pedir<Comentario>(`comments/${id}`, 'POST', { texto });
+export const fixar = (id: string, comentario: string | null) => pedir<{ fixado: string | null }>(`pins/${id}`, 'PUT', { comentario });
+export const minhas = () => pedir<Minhas>('mine');
 export const enviarIdeia = (envio: Envio) => pedir<{ url: string }>('ideas', 'POST', envio);
 export const sair = () => pedir<null>('logout', 'POST').then(() => { lembrar('conta', null); lembrar('votos', null); });
 

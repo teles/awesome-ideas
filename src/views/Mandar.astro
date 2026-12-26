@@ -8,6 +8,7 @@ import { rotas, textos } from '../lib/i18n';
 import { LIMITES } from '../lib/participar';
 import paletas from '../data/paletas.json';
 import lapis from '../doodles/extra/lapis.svg?raw';
+import carta from '../doodles/extra/carta.svg?raw';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = textos[idioma];
@@ -50,9 +51,10 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
       <p class="nota">{m.nota}</p>
     </form>
     <section class="recebida" data-recebida tabindex="-1" hidden>
+      <Doodle svg={carta} />
       <h1 class="titulo">{m.obrigado}</h1>
       <p class="intro">{m.depois}</p>
-      <p class="acoes"><a class="botao" data-acompanhar>{m.acompanhar}</a><button type="button" class="ligacao" data-outra>{m.outra}</button></p>
+      <p class="acoes"><a class="botao" href={rotas.minhas(idioma)}>{m.acompanhar}</a><button type="button" class="ligacao" data-outra>{m.outra}</button></p>
     </section>
     <div class="card previa" style={estilo(paleta)} aria-hidden="true" data-por={t.por}>
       <div class="vago"><Doodle svg={lapis} /><span>{m.desenho}</span></div>
@@ -113,8 +115,7 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
     botao.textContent = form.dataset.enviando!;
     erro.textContent = '';
     try {
-      const { url } = await enviarIdeia({ idioma: form.dataset.idioma as 'pt' | 'en', outroNome: campo('outroNome'), outroDescricao: campo('outroDescricao'), nome: campo('nome'), descricao: campo('descricao'), tipo: campo('tipo'), autor: campo('autor'), link: campo('link'), cores: campo('cores'), desenho: campo('desenho'), aceite: true });
-      recebida.querySelector<HTMLAnchorElement>('[data-acompanhar]')!.href = url;
+      await enviarIdeia({ idioma: form.dataset.idioma as 'pt' | 'en', outroNome: campo('outroNome'), outroDescricao: campo('outroDescricao'), nome: campo('nome'), descricao: campo('descricao'), tipo: campo('tipo'), autor: campo('autor'), link: campo('link'), cores: campo('cores'), desenho: campo('desenho'), aceite: true });
       form.hidden = true;
       recebida.hidden = false;
       recebida.focus();

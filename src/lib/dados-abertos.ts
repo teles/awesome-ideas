@@ -39,7 +39,7 @@ export function completa(i: Ideia, site: URL, votos: Curtidas | null = null) {
   const { paleta: p } = i;
   return {
     ...dados, ...(i.tamanho && { size: paraEndereco(String(i.tamanho)) }), author: { name: i.autor.nome, ...(i.autor.link && { url: i.autor.link }) },
-    ...(p.combinacao && { colors: { combination: p.combinacao, background: p.fundo.hex, stroke: p.traco.hex, details: [p.detalhe, p.detalhe2].flatMap((c) => (c ? [c.hex] : [])) } }),
+    ...(p.combinacao && { colors: { combination: p.combinacao, background: p.fundo.hex, stroke: p.traco.hex, text: p.texto, details: [p.detalhe, p.detalhe2].flatMap((c) => (c ? [c.hex] : [])) } }),
     ...(votos && { likes: { total: votos.totais[i.id] ?? 0, countedAt: votos.em } }),
     _links: {
       ..._links, collection: link(CAMINHOS.todas),

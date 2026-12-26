@@ -25,6 +25,12 @@ Não há outro caminho, nem para as ideias do Teles. Se faltar o texto ou a lice
 
 O texto é copiado no momento da aprovação. Editar a conversa depois não muda a lista, para ninguém alterar o README sem revisão. Tirar a etiqueta também não tira a ideia da lista.
 
+Para recusar, comente o motivo e feche a conversa. Quem mandou acompanha tudo em `/my-ideas/`: **Em análise** (aberta, sem etiqueta), **No ar** (na lista) ou **Não entrou** (fechada), com o último comentário do Teles ou do robô como recado.
+
+### Autor e comentário fixado
+
+Nos comentários do site, quem teve a ideia recebe o selo **Autor**: é quem abriu a conversa ou, nas abertas pelo Teles, quem está no crédito da lista. Só essa pessoa pode fixar um comentário. O GitHub não fixa comentários em Discussions, então o site guarda a escolha como uma reação 🚀 dessa pessoa no comentário; vale a mais recente. No GitHub, a ordem não muda.
+
 A lista fica em `lista/ideias.json`, na `main`, da mais nova para a mais antiga. É a memória do robô: só mexa nela para corrigir um texto, traduzir ou tirar uma ideia. Depois, rode `npm run lista` ou deixe a publicação refazer os READMEs. Antes de mexer, rode `git -C lista pull`, porque o robô também grava ali.
 
 ## Dar um desenho a uma ideia

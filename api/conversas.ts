@@ -1,11 +1,12 @@
-import { escreverConversa } from '../src/lib/conversa';
-import type { Comentario, Conversa, Envio, Pessoa, Voto, Votos } from '../src/lib/participar';
+import { escreverConversa, lerConversa as lerTexto } from '../src/lib/conversa';
+import type { Autor } from '../src/lib/lista';
+import type { Comentario, Conversa, Enviada, Envio, Minhas, Pessoa, Voto, Votos } from '../src/lib/participar';
 import { ErroGithub, graphql } from './github';
 
-export interface Ideia { slug: string; status: string; discussao?: number }
+export interface Ideia { slug: string; status: string; discussao?: number; autor?: Autor }
 interface Grupo { content: string; viewerHasReacted: boolean; reactors: { totalCount: number } }
 interface Discussao { id: string; reactionGroups: Grupo[] }
-interface NoComentario { id: string; url: string; createdAt: string; bodyText: string; isMinimized: boolean; author: { login: string; avatarUrl: string } | null; replies?: { nodes: NoComentario[] } }
+interface NoComentario { id: string; url: string; createdAt: string; bodyText: string; isMinimized: boolean; author: { login: string; avatarUrl: string } | null; reactions?: { nodes: { createdAt: string; user: { login: string } | null }[] }; replies?: { nodes: NoComentario[] } }
 
 const DISCUSSAO = 'id reactionGroups { content viewerHasReacted reactors { totalCount } }';
 const COMENTARIO = 'id url createdAt bodyText isMinimized author { login avatarUrl(size: 80) }';
@@ -76,11 +77,62 @@ export async function votar(token: string, repo: string, ideia: Ideia, ativo: bo
   return votoDe(r[acao].subject.reactionGroups);
 }
 
-export async function lerConversa(token: string, repo: string, ideia: Ideia): Promise<Conversa> {
-  const { repository: { discussion: d } } = await graphql<{ repository: { discussion: { url: string; comments: { totalCount: number; nodes: NoComentario[] } } } }>(token,
-    `query Conversa($dono: String!, $nome: String!, $numero: Int!) { repository(owner: $dono, name: $nome) { discussion(number: $numero) { url comments(last: 50) { totalCount nodes { ${COMENTARIO} replies(first: 20) { nodes { ${COMENTARIO} } } } } } } }`,
+const mesmo = (a?: string | null, b?: string | null) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
+const loginDe = (link?: string) => link?.match(/^https:\/\/github\.com\/([\w-]+)\/?$/i)?.[1] ?? null;
+/** Quem teve a ideia: quem abriu a conversa. As antigas foram abertas pelo dono do repositório, e nelas vale o crédito da lista. */
+function autorDa(ideia: Ideia, abriu: string | null, dono: string) {
+  if (abriu && !mesmo(abriu, dono)) return abriu;
+  return ideia.autor ? loginDe(ideia.autor.link) : dono;
+}
+
+/** O GitHub não fixa comentários em Discussions. Aqui, vale o último em que o autor da ideia pôs um foguete. */
+const FIXAR = 'ROCKET';
+async function buscarConversa(token: string, repo: string, ideia: Ideia) {
+  const { repository: { discussion: d } } = await graphql<{ repository: { discussion: { url: string; author: { login: string } | null; comments: { totalCount: number; nodes: NoComentario[] } } } }>(token,
+    `query Conversa($dono: String!, $nome: String!, $numero: Int!) { repository(owner: $dono, name: $nome) { discussion(number: $numero) { url author { login } comments(last: 50) { totalCount nodes { ${COMENTARIO} reactions(first: 50, content: ${FIXAR}, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { createdAt user { login } } } replies(first: 20) { nodes { ${COMENTARIO} } } } } } } }`,
     { ...partes(repo), numero: numeroDe(ideia) });
-  return { url: d.url, total: d.comments.totalCount, comentarios: d.comments.nodes.filter((c) => !c.isMinimized).map(comentario) };
+  const autor = autorDa(ideia, d.author?.login ?? null, partes(repo).dono);
+  const visiveis = d.comments.nodes.filter((c) => !c.isMinimized);
+  const fixados = visiveis.flatMap((c) => (c.reactions?.nodes ?? []).filter((r) => mesmo(r.user?.login, autor)).map((r) => ({ id: c.id, em: r.createdAt }))).sort((a, b) => b.em.localeCompare(a.em)).map((f) => f.id);
+  return { d, autor, visiveis, fixados };
+}
+export async function lerConversa(token: string, repo: string, ideia: Ideia): Promise<Conversa> {
+  const { d, autor, visiveis, fixados } = await buscarConversa(token, repo, ideia);
+  return { url: d.url, total: d.comments.totalCount, autor, fixado: fixados[0] ?? null, comentarios: visiveis.map(comentario) };
+}
+
+/** Fixa um comentário no lugar do anterior, ou só solta o anterior quando `id` é null. Devolve `null` se a pessoa não for a autora ou o comentário não for desta ideia. */
+export async function fixar(token: string, repo: string, ideia: Ideia, eu: string, id: string | null): Promise<{ fixado: string | null } | null> {
+  const { autor, visiveis, fixados } = await buscarConversa(token, repo, ideia);
+  if (!mesmo(autor, eu) || (id && !visiveis.some((c) => c.id === id))) return null;
+  const reagir = (acao: 'addReaction' | 'removeReaction', alvo: string) => graphql(token, `mutation Fixar($id: ID!) { ${acao}(input: { subjectId: $id, content: ${FIXAR} }) { clientMutationId } }`, { id: alvo });
+  if (id && !fixados.includes(id)) await reagir('addReaction', id);
+  for (const antigo of fixados) if (antigo !== id) await reagir('removeReaction', antigo);
+  return { fixado: id };
+}
+
+interface NoEnviada {
+  number: number; title: string; body: string; url: string; createdAt: string; closed: boolean; category: { slug: string }; labels: { nodes: { name: string }[] } | null;
+  comments: { nodes: { bodyText: string; isMinimized: boolean; author: { login: string } | null }[] };
+}
+/** As ideias da pessoa: as que estão no site, pelo endereço, e as enviadas que ainda não estão. */
+export async function lerMinhas(token: string, repo: string, eu: string, ideias: Ideia[]): Promise<Minhas> {
+  const { dono } = partes(repo);
+  const { repositorio } = await lugar(token, repo, 'ideas');
+  const { viewer } = await graphql<{ viewer: { repositoryDiscussions: { nodes: NoEnviada[] } } }>(token,
+    'query Minhas($repositorio: ID!) { viewer { repositoryDiscussions(first: 50, repositoryId: $repositorio, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { number title body url createdAt closed category { slug } labels(first: 10) { nodes { name } } comments(last: 20) { nodes { bodyText isMinimized author { login } } } } } } }', { repositorio });
+  const abertas = viewer.repositoryDiscussions.nodes.filter((d) => d.category.slug === 'ideas');
+  const numeros = new Set(abertas.map((d) => d.number));
+  const publicadas = ideias.filter((i) => mesmo(autorDa(i, numeros.has(i.discussao ?? 0) ? eu : null, dono), eu)).map((i) => i.slug);
+  const enviadas = abertas.filter((d) => !ideias.some((i) => i.discussao === d.number)).map((d): Enviada => {
+    const { pt, en } = lerTexto(d.title, d.body);
+    const recado = d.comments.nodes.findLast((c) => !c.isMinimized && [dono, 'github-actions'].some((quem) => mesmo(c.author?.login, quem)))?.bodyText;
+    return {
+      url: d.url, data: d.createdAt, estado: d.closed ? 'recusada' : d.labels?.nodes.some((l) => l.name === 'approved') ? 'aprovada' : 'analise',
+      textos: pt || en ? { ...(pt && { pt }), ...(en && { en }) } : { pt: { nome: d.title, texto: '' } }, ...(recado && { recado }),
+    };
+  });
+  return { publicadas, enviadas };
 }
 
 export async function comentar(token: string, repo: string, ideia: Ideia, texto: string): Promise<Comentario> {

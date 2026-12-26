@@ -1,6 +1,6 @@
 ---
 import type { Idioma } from '../lib/ideias';
-import { textos } from '../lib/i18n';
+import { rotas, textos } from '../lib/i18n';
 import Tema from './Tema.astro';
 interface Props { idioma: Idioma; alternativas: Record<Idioma, string> }
 const { idioma, alternativas } = Astro.props;
@@ -15,6 +15,8 @@ const t = textos[idioma];
   <div>
     <p data-login hidden></p>
     <button type="button" class="botao" data-entrar>{t.entrar}</button>
+    <a class="linha" href={rotas.minhas(idioma)} data-minhas hidden>{t.minhas.titulo}</a>
+    <a class="linha" href={`${rotas.todas(idioma)}?favorites=1`}>{t.favoritas}</a>
     <span class="idiomas">
       <a href={alternativas.pt} lang="pt-BR" hreflang="pt-BR" aria-current={idioma === 'pt' ? 'true' : undefined}>Português</a>
       <a href={alternativas.en} lang="en" hreflang="en" aria-current={idioma === 'en' ? 'true' : undefined}>English</a>
@@ -39,7 +41,7 @@ const t = textos[idioma];
   const pintar = (pessoa: Pessoa | null) => {
     if (pessoa && foto.src !== pessoa.avatar) foto.src = pessoa.avatar;
     parte('[data-login]').textContent = pessoa?.login ?? '';
-    foto.hidden = parte('[data-login]').hidden = parte('[data-sair]').hidden = !pessoa;
+    foto.hidden = parte('[data-login]').hidden = parte('[data-sair]').hidden = parte('[data-minhas]').hidden = !pessoa;
     parte('[data-entrar]').hidden = !!pessoa;
     conta.toggleAttribute('data-dentro', !!pessoa);
   };

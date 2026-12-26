@@ -3,12 +3,12 @@ name: Site
 on:
   push:
     branches: [main]
-    paths: ['README*.md', '.github/workflows/site.yml']
+    paths: ['ideias.json', 'README*.md', '.github/workflows/site.yml']
   schedule:
     - cron: '5 3 * * *' # 0h05 em São Paulo, para trocar a ideia do dia
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write # monta os READMEs e anota o número das conversas novas
   discussions: write # cria a conversa de cada ideia nova
 concurrency:
   group: site
@@ -26,11 +26,22 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - run: npm run lista
       - run: npm test
-      - run: npm run build
-      - run: npm run conversas
+      - id: conversas
+        run: npm run conversas
         env:
           GH_TOKEN: ${{ github.token }}
+      # Roda mesmo se a criação parar no meio, para não perder o número das que já saíram.
+      - name: Guardar a lista
+        if: always() && steps.conversas.outcome != 'skipped'
+        working-directory: lista
+        run: |
+          git add ideias.json README.md README-en.md
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Atualiza a lista e o número das conversas'
+          git push origin HEAD:main
+      - run: npm run build
       - run: npx wrangler pages deploy --branch main
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

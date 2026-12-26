@@ -2,7 +2,7 @@
 
 | O quê | Licença |
 |---|---|
-| Textos das ideias, em `README.md` e `README-en.md` | [CC0 1.0](LICENSE) |
+| Textos das ideias, em `ideias.json`, `README.md` e `README-en.md` | [CC0 1.0](LICENSE) |
 | Desenhos do site, em `src/doodles` na branch `site` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), com crédito a Teles |
 | Código do site, na branch `site` | MIT |
 

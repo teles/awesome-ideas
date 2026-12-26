@@ -240,6 +240,7 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .recebida .doodle { --traco: var(--tinta); --detalhe: #dd4027; width: 150px; margin-bottom: 20px; }
 .minhas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 28px; }
 .minhas .titulo { font-size: 2rem; }
+.minhas + .suave { margin: -12px 0 20px; }
 .minhas + .suave:empty { display: none; }
 .enviada { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; height: 100%; padding: 28px 32px; border-radius: var(--raio); box-shadow: inset 0 0 0 1.5px var(--linha); overflow-wrap: anywhere; }
 .enviada .nome { font-size: 1.625rem; }

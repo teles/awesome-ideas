@@ -14,6 +14,9 @@ const [tela, svg, grupo, previa] = [el('[data-tela]'), el<SVGSVGElement>('[data-
 const [seletor, tipo, texto, textoEn] = [el<HTMLSelectElement>('[data-ideia]'), el<HTMLSelectElement>('[data-tipo]'), el<HTMLTextAreaElement>('[data-texto]'), el<HTMLTextAreaElement>('[data-texto-en]')];
 const [suavidade, raio, aviso, descartar] = [el<HTMLInputElement>('[data-suavidade]'), el<HTMLInputElement>('[data-raio]'), el('[data-aviso]'), el('[data-descartar]')];
 
+const fantasma = el<SVGCircleElement>('[data-fantasma]');
+let mouse: { x: number; y: number } | null = null;
+
 let ideia = ideias[0];
 let formas: Forma[] = [];
 let wada: EscolhaWada | undefined;
@@ -36,6 +39,8 @@ function pintar() {
   tela.style.cssText = estilo(paleta);
   for (const uso of Object.keys(corDaFerramenta)) corDaFerramenta[uso] = Math.min(corDaFerramenta[uso], disponiveis()) as NumeroCor;
   el('.cores-mesa').hidden = ferramenta() === 'borracha';
+  for (const e of document.querySelectorAll<HTMLElement>('[data-ajuste]')) e.hidden = !e.dataset.ajuste!.split(' ').includes(ferramenta());
+  mostrarFantasma();
   for (const rotulo of document.querySelectorAll<HTMLElement>('[data-cor]')) {
     const n = Number(rotulo.dataset.cor);
     rotulo.hidden = n > disponiveis();
@@ -57,6 +62,15 @@ function pintar() {
   }
   el<HTMLButtonElement>('[data-desfazer]').disabled = !passado.length;
   el<HTMLButtonElement>('[data-refazer]').disabled = !futuro.length;
+}
+/** Mostra o próximo ponto no tamanho e na cor certos: sob o cursor ou, ao mexer no controle, no meio da tela. */
+function mostrarFantasma(noMeio = false) {
+  const onde = noMeio ? [100, 80] : mouse && naTela(mouse.x, mouse.y);
+  const visivel = ferramenta() === 'ponto' && !!onde;
+  fantasma.setAttribute('visibility', visivel ? 'visible' : 'hidden');
+  if (!visivel) return;
+  fantasma.setAttribute('class', `p c${cor()}`);
+  for (const [nome, v] of Object.entries({ cx: onde![0], cy: onde![1], r: raio.value })) fantasma.setAttribute(nome, String(v));
 }
 function guardarRascunho() {
   const estado: Estado = { formas, wada, tipo: tipo.value, texto: texto.value, textoEn: textoEn.value };
@@ -101,7 +115,6 @@ function abrir(numero: number) {
 // Desenho: com Shift basta deslizar; com clique, arrastar.
 let rastro: Ponto[] | null = null;
 let modo: 'shift' | 'clique' = 'clique';
-let mouse: { x: number; y: number } | null = null;
 
 const naTela = (x: number, y: number): Ponto => {
   const p = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM()!.inverse());
@@ -150,8 +163,10 @@ tela.addEventListener('pointermove', (e) => {
   mouse = { x: e.clientX, y: e.clientY };
   if (e.shiftKey && !rastro && !e.buttons && !['ponto', 'borracha'].includes(ferramenta())) comecar(e.clientX, e.clientY, 'shift');
   continuar(e);
+  mostrarFantasma();
 });
-tela.addEventListener('pointerleave', () => { mouse = null; });
+tela.addEventListener('pointerleave', () => { mouse = null; mostrarFantasma(); });
+raio.addEventListener('input', () => mostrarFantasma(true));
 for (const nome of ['pointerup', 'pointercancel'] as const) tela.addEventListener(nome, () => { if (modo === 'clique') terminar(); });
 addEventListener('blur', terminar);
 

@@ -13,8 +13,9 @@
 .tela .doodle { position: relative; }
 .tela[data-ferramenta='borracha'] [data-i] { cursor: pointer; }
 .tela[data-ferramenta='borracha'] [data-i]:hover { opacity: .35; }
+[data-fantasma] { opacity: .55; pointer-events: none; }
 .dica { color: var(--suave); text-align: center; }
-.ajustes-mesa { justify-content: center; margin-top: 14px; }
+.ajustes-mesa { justify-content: center; min-height: 28px; margin-top: 14px; }
 .ajustes-mesa label { display: flex; align-items: center; gap: 8px; }
 .ajustes-mesa input[type='range'] { width: 110px; accent-color: var(--tinta); }
 kbd { padding: 1px 7px; border: 1px solid currentcolor; border-radius: 6px; font: .8125rem var(--leitura); opacity: .75; }

@@ -62,12 +62,12 @@ const grupos = [['Sem desenho', ideias.filter((i) => !i.noSite)], ['Já no site'
           </div>
         </div>
         <div class="tela" data-tela>
-          <span class="doodle"><svg viewBox="0 0 200 160" data-svg><g data-formas></g><path data-previa /></svg></span>
+          <span class="doodle"><svg viewBox="0 0 200 160" data-svg><g data-formas></g><path data-previa /><circle data-fantasma visibility="hidden" /></svg></span>
         </div>
         <p class="dica">Segure <kbd>Shift</kbd> e deslize o dedo no touchpad, sem clicar. Solte para terminar o traço. Clicar e arrastar também funciona.</p>
         <div class="ajustes-mesa">
-          <label>Suavizar <input type="range" min="0" max="10" value="4" data-suavidade /></label>
-          <label>Tamanho do ponto <input type="range" min="2" max="14" step="0.5" value="4" data-raio /></label>
+          <label data-ajuste="traco mancha">Suavizar <input type="range" min="0" max="10" value="4" data-suavidade /></label>
+          <label data-ajuste="ponto" hidden>Tamanho do ponto <input type="range" min="2" max="20" step="0.5" value="4" data-raio /></label>
         </div>
       </section>
       <section class="painel" aria-label="Cores e textos">

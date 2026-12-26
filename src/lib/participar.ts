@@ -3,8 +3,8 @@ export interface Pessoa { login: string; avatar: string }
 export interface Votos { totais: Record<string, number>; meus: string[] }
 export interface Voto { total: number; meu: boolean }
 export interface Comentario { id: string; autor: Pessoa | null; data: string; texto: string; url: string; respostas: Comentario[] }
-/** `autor` é o login de quem teve a ideia; `fixado`, o comentário que essa pessoa pôs no topo. */
-export interface Conversa { url: string; total: number; autor: string | null; fixado: string | null; comentarios: Comentario[] }
+/** `autor` é o login de quem teve a ideia; `fixado`, o comentário que essa pessoa pôs no topo; `acompanha`, se quem entrou recebe os avisos do GitHub. */
+export interface Conversa { url: string; acompanha: boolean; total: number; autor: string | null; fixado: string | null; comentarios: Comentario[] }
 /** Uma ideia enviada que ainda não está no site. `recado` é o último comentário de quem revisa. */
 export interface Enviada { url: string; data: string; estado: 'analise' | 'aprovada' | 'recusada'; textos: Partial<Record<'pt' | 'en', { nome: string; texto: string }>>; recado?: string }
 export interface Minhas { publicadas: string[]; arquivadas: string[]; enviadas: Enviada[] }

@@ -88,19 +88,19 @@ function autorDa(ideia: Ideia, abriu: string | null, dono: string) {
 
 /** O GitHub não fixa comentários em Discussions. Aqui, vale o último em que o autor da ideia pôs um foguete. */
 const FIXAR = 'ROCKET';
-async function buscarConversa(token: string, repo: string, ideia: Ideia) {
-  const { repository: { discussion: d } } = await graphql<{ repository: { discussion: { url: string; author: { login: string } | null; comments: { totalCount: number; nodes: NoComentario[] } } } }>(token,
-    `query Conversa($dono: String!, $nome: String!, $numero: Int!) { repository(owner: $dono, name: $nome) { discussion(number: $numero) { url author { login } comments(last: 50) { totalCount nodes { ${COMENTARIO} reactions(first: 50, content: ${FIXAR}, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { createdAt user { login } } } replies(first: 20) { nodes { ${COMENTARIO} } } } } } } }`,
-    { ...partes(repo), numero: numeroDe(ideia) });
+async function buscarConversa(token: string, repo: string, ideia: Ideia, entrou = false) {
+  const { repository: { discussion: d } } = await graphql<{ repository: { discussion: { url: string; viewerSubscription?: 'SUBSCRIBED' | 'UNSUBSCRIBED' | 'IGNORED' | null; author: { login: string } | null; comments: { totalCount: number; nodes: NoComentario[] } } } }>(token,
+    `query Conversa($dono: String!, $nome: String!, $numero: Int!, $entrou: Boolean!) { repository(owner: $dono, name: $nome) { discussion(number: $numero) { url viewerSubscription @include(if: $entrou) author { login } comments(last: 50) { totalCount nodes { ${COMENTARIO} reactions(first: 50, content: ${FIXAR}, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { createdAt user { login } } } replies(first: 20) { nodes { ${COMENTARIO} } } } } } } }`,
+    { ...partes(repo), numero: numeroDe(ideia), entrou });
   const autor = autorDa(ideia, d.author?.login ?? null, partes(repo).dono);
   // Os avisos do robô interessam a quem mandou e a quem revisa, não a quem lê a ideia.
   const visiveis = d.comments.nodes.filter((c) => !c.isMinimized && c.author?.login !== ROBO);
   const fixados = visiveis.flatMap((c) => (c.reactions?.nodes ?? []).filter((r) => mesmo(r.user?.login, autor)).map((r) => ({ id: c.id, em: r.createdAt }))).sort((a, b) => b.em.localeCompare(a.em)).map((f) => f.id);
   return { d, autor, visiveis, fixados };
 }
-export async function lerConversa(token: string, repo: string, ideia: Ideia): Promise<Conversa> {
-  const { d, autor, visiveis, fixados } = await buscarConversa(token, repo, ideia);
-  return { url: d.url, total: d.comments.totalCount, autor, fixado: fixados[0] ?? null, comentarios: visiveis.map(comentario) };
+export async function lerConversa(token: string, repo: string, ideia: Ideia, entrou: boolean): Promise<Conversa> {
+  const { d, autor, visiveis, fixados } = await buscarConversa(token, repo, ideia, entrou);
+  return { url: d.url, acompanha: d.viewerSubscription === 'SUBSCRIBED', total: d.comments.totalCount, autor, fixado: fixados[0] ?? null, comentarios: visiveis.map(comentario) };
 }
 
 /** Fixa um comentário no lugar do anterior, ou só solta o anterior quando `id` é null. Devolve `null` se a pessoa não for a autora ou o comentário não for desta ideia. */

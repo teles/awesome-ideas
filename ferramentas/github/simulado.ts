@@ -9,7 +9,7 @@ const avatar = (login: string) =>
 const autor = (login: string) => ({ login, avatarUrl: avatar(login) });
 
 interface Nota { id: string; autor: string | null; data: string; texto: string; escondido?: boolean; foguetes: Map<string, number>; respostas: Nota[] }
-interface Conversa { autor: string; fechada?: boolean; etiquetas: string[]; id: string; numero: number; categoria: string; titulo: string; corpo: string; visitas: number; votos: Set<string>; notas: Nota[] }
+interface Conversa { autor: string; fechada?: boolean; etiquetas: string[]; id: string; numero: number; categoria: string; titulo: string; corpo: string; visitas: number; votos: Set<string>; acompanham: Set<string>; notas: Nota[] }
 
 const VISITAS: Record<string, number> = { 'pac-maps': 42, 'rooster-alarm': 18, meow: 12, 'fast-car': 9, emojilingo: 8, blockedgram: 7, 'just-say-no': 6, 'maybe-later': 5, 'heads-or-tails': 4, pairmodoro: 3, 'vuejs-styleguide': 5 };
 
@@ -22,7 +22,7 @@ export function criarGithub({ vazio = false, repo = 'teles/awesome-ideas' } = {}
   const nota = (login: string | null, texto: string, dias = 0, respostas: Nota[] = []): Nota =>
     ({ id: `DC_${++contador}`, autor: login, texto, data: new Date(Date.now() - dias * 86_400_000).toISOString(), foguetes: new Map(), respostas });
   const conversas: Conversa[] = ideias.map((i, n) => ({
-    autor: repo.split('/')[0], etiquetas: ['approved'], id: `D_${n + 1}`, numero: i.numero, categoria: 'C_ideias', titulo: i.nome, corpo: '', visitas: vazio ? 0 : VISITAS[i.slug] ?? 0, votos: new Set(), notas: [],
+    autor: repo.split('/')[0], etiquetas: ['approved'], id: `D_${n + 1}`, numero: i.numero, categoria: 'C_ideias', titulo: i.nome, corpo: '', visitas: vazio ? 0 : VISITAS[i.slug] ?? 0, votos: new Set(), acompanham: new Set(), notas: [],
   }));
   const de = (slug: string) => conversas[ideias.findIndex((i) => i.slug === slug)];
   if (!vazio) de('meow').notas.push(
@@ -31,7 +31,7 @@ export function criarGithub({ vazio = false, repo = 'teles/awesome-ideas' } = {}
   if (!vazio) {
     de('meow').autor = de('rooster-alarm').autor = 'ana-teste';
     const enviada = (titulo: string, texto: string, resto: Partial<Conversa> = {}) => conversas.push({
-      autor: 'ana-teste', etiquetas: [], id: `D_${conversas.length + 1}`, numero: 900 + conversas.length, categoria: 'C_ideias', titulo, corpo: `### Português\n\n**${titulo}**\n\n${texto}`, visitas: 0, votos: new Set(), notas: [], ...resto });
+      autor: 'ana-teste', etiquetas: [], id: `D_${conversas.length + 1}`, numero: 900 + conversas.length, categoria: 'C_ideias', titulo, corpo: `### Português\n\n**${titulo}**\n\n${texto}`, visitas: 0, votos: new Set(), acompanham: new Set(), notas: [], ...resto });
     enviada('Troca fotos por gatos', 'Extensão que substitui todas as imagens de qualquer site por fotos de gatinhos.', { fechada: true, notas: [nota(repo.split('/')[0], 'Já temos uma parecida: Miau. https://awesome-ideas.pages.dev/pt-br/ideas/meow/')] });
     enviada('Despertador de plantas', 'Avisa no celular quando a terra do vaso secar e a planta precisar de água.');
   }
@@ -65,9 +65,9 @@ export function criarGithub({ vazio = false, repo = 'teles/awesome-ideas' } = {}
       const errors = pedidas.filter(([, c]) => !c).map(([n]) => ({ type: 'NOT_FOUND', message: `Could not resolve to a Discussion with the number of ${n}.` }));
       return HttpResponse.json({ data: { repository: Object.fromEntries(pedidas.map(([n, c]) => [`d${n}`, c ? verConversa(c, eu) : null])) }, ...(errors.length && { errors }) });
     },
-    Conversa: ({ numero }) => {
+    Conversa: ({ numero, entrou }, eu) => {
       const c = conversas.find((x) => x.numero === numero)!;
-      return { repository: { discussion: { url: url(c), author: { login: c.autor }, comments: { totalCount: c.notas.length, nodes: c.notas.map((n) => verNota(c, n)) } } } };
+      return { repository: { discussion: { url: url(c), ...(entrou && { viewerSubscription: c.acompanham.has(eu) ? 'SUBSCRIBED' : 'UNSUBSCRIBED' }), author: { login: c.autor }, comments: { totalCount: c.notas.length, nodes: c.notas.map((n) => verNota(c, n)) } } } };
     },
     Votar: ({ id }, eu, query) => {
       const c = conversas.find((x) => x.id === id);
@@ -81,6 +81,7 @@ export function criarGithub({ vazio = false, repo = 'teles/awesome-ideas' } = {}
       if (!c) return erro('conversa desconhecida');
       const n = nota(eu, texto);
       c.notas.push(n);
+      c.acompanham.add(eu); // o GitHub inscreve quem comenta
       return { addDiscussionComment: { comment: verNota(c, n) } };
     },
     Fixar: ({ id }, eu, query) => {
@@ -95,7 +96,7 @@ export function criarGithub({ vazio = false, repo = 'teles/awesome-ideas' } = {}
     })) } } }),
     Recentes: (_, eu) => ({ viewer: { repositoryDiscussions: { nodes: conversas.filter((c) => c.autor === eu).slice(-10).map(() => ({ createdAt: new Date().toISOString() })) } } }),
     Enviar: ({ categoria, titulo, corpo }, eu) => {
-      const c: Conversa = { autor: eu, etiquetas: [], id: `D_${conversas.length + 1}`, numero: Math.max(0, ...conversas.map((c) => c.numero)) + 1, categoria, titulo, corpo, visitas: 0, votos: new Set(), notas: [] };
+      const c: Conversa = { autor: eu, etiquetas: [], id: `D_${conversas.length + 1}`, numero: Math.max(0, ...conversas.map((c) => c.numero)) + 1, categoria, titulo, corpo, visitas: 0, votos: new Set(), acompanham: new Set(), notas: [] };
       conversas.push(c);
       return { createDiscussion: { discussion: { url: url(c) } } };
     },

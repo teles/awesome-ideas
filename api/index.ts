@@ -116,7 +116,7 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
   if (rota === 'GET callback') return voltar(req, env);
   if (rota === 'GET me') return json(sessao?.eu ?? (null as Pessoa | null));
   if (rota === 'GET likes') return ler(req, env, sessao, (token) => lerVotos(token, repo, ideias));
-  if (rota === 'GET comments/:ideia') { const ideia = acharIdeia(slug); return ler(req, env, sessao, (token) => lerConversa(token, repo, ideia)); }
+  if (rota === 'GET comments/:ideia') { const ideia = acharIdeia(slug); return ler(req, env, sessao, (token) => lerConversa(token, repo, ideia, !!sessao)); }
 
   if (rota === 'GET mine') {
     if (!sessao) throw new Recusa(401, 'entre com o GitHub');

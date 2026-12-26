@@ -62,7 +62,13 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .erro:empty { display: none; }
 .ligacao { padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; cursor: pointer; }
 .ligacao:hover { text-decoration-thickness: 2px; }
-.comentarios { max-width: 720px; margin-inline: auto; }
+.comentarios { max-width: 720px; margin-inline: auto; scroll-margin-top: 32px; }
+.topo-comentarios { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 96px; }
+.topo-comentarios .titulo { margin: 0; }
+.acompanhar { display: inline-flex; align-items: center; gap: 10px; }
+.acompanhar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.acompanhar[data-ligado] { background: var(--acao); color: var(--sobre); }
+.acompanhar[data-ligado] svg { fill: currentColor; }
 .comentarios form { display: grid; justify-items: start; gap: 12px; margin-block: 24px 40px; }
 .comentarios .campo { width: 100%; margin: 0; }
 .comentarios ol { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }

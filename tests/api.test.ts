@@ -280,6 +280,22 @@ describe('ideia repetida', () => {
   });
 });
 
+describe('acompanhar', () => {
+  const ler = async (n: ReturnType<typeof navegador>) => (await (await n.pedir('comments/meow')).json()).acompanha;
+  it('mostra a cada pessoa se ela recebe os avisos do GitHub', async () => {
+    const [ana, bia] = [await comoAna(), navegador()];
+    await bia.entrar('bia-teste');
+    expect(await ler(ana)).toBe(false);
+    github.de('meow').acompanham.add('ana-teste');
+    expect([await ler(ana), await ler(bia), await ler(navegador())]).toEqual([true, false, false]);
+  });
+  it('passa a acompanhar quem comenta', async () => {
+    const ana = await comoAna();
+    await ana.pedir('comments/meow', { method: 'POST', corpo: { texto: 'oi' } });
+    expect(await ler(ana)).toBe(true);
+  });
+});
+
 describe('limites', () => {
   const envio = { idioma: 'pt', nome: 'Uma ideia', descricao: 'Mais uma', tipo: 'app', aceite: true };
   it('segura muitos comentários seguidos, sem afetar outra pessoa', async () => {

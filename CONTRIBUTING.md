@@ -37,6 +37,10 @@ Nos comentários do site, quem teve a ideia recebe o selo **Autor**: é quem abr
 
 A lista fica em `lista/ideias.json`, na `main`, da mais nova para a mais antiga. É a memória do robô: só mexa nela para corrigir um texto, traduzir ou tirar uma ideia. Depois, rode `npm run lista` ou deixe a publicação refazer os READMEs. Antes de mexer, rode `git -C lista pull`, porque o robô também grava ali.
 
+### Acompanhar uma ideia
+
+O botão Acompanhar abre a conversa no GitHub, onde a pessoa clica em Subscribe. O GitHub não deixa um app fazer essa inscrição, então o site só mostra se ela está ligada. Os avisos são os do próprio GitHub.
+
 ## Dar um desenho a uma ideia
 
 1. Confira se ela está em `lista/ideias.json`.

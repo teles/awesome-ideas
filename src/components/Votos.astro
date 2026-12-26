@@ -1,0 +1,53 @@
+---
+import type { Ideia, Idioma } from '../lib/ideias';
+import { textos } from '../lib/i18n';
+import { tiposDeVoto, type Voto } from '../lib/votos';
+interface Props { ideia: Ideia; idioma: Idioma; tipos?: Voto[] }
+const { ideia, idioma, tipos = tiposDeVoto(ideia.status) } = Astro.props;
+const t = textos[idioma];
+const ligado = !!import.meta.env.PUBLIC_API_URL;
+---
+{ligado && (
+  <span class="votos" data-votos={ideia.id} data-erro={t.erroVoto}>
+    {tipos.map((tipo) => (
+      <button type="button" class="botao leve voto" data-tipo={tipo} aria-pressed="false">{t.votos[tipo]} <span data-total={tipo}></span></button>
+    ))}
+    {!tipos.length && <span>{t.encerrada} <span data-encerrada data-um={t.voto} data-varios={t.nvotos}></span></span>}
+    <span class="aviso" role="status"></span>
+  </span>
+)}
+<script>
+  import { buscarVotos, votar, votei } from '../lib/cliente-votos';
+  import type { Contagem, Voto } from '../lib/votos';
+
+  const grupos = [...document.querySelectorAll<HTMLElement>('[data-votos]')];
+  const mostrar = (grupo: HTMLElement, c: Contagem) => {
+    for (const el of grupo.querySelectorAll<HTMLElement>('[data-total]')) el.textContent = String(c[el.dataset.total as Voto] || '');
+    const fim = grupo.querySelector<HTMLElement>('[data-encerrada]');
+    const soma = c.usaria + c.faria;
+    if (fim) fim.textContent = `${soma} ${soma === 1 ? fim.dataset.um : fim.dataset.varios}`;
+  };
+  for (const grupo of grupos) {
+    const id = grupo.dataset.votos!;
+    const aviso = grupo.querySelector<HTMLElement>('.aviso')!;
+    for (const botao of grupo.querySelectorAll<HTMLButtonElement>('.voto')) {
+      const tipo = botao.dataset.tipo as Voto;
+      const marcar = (sim: boolean) => botao.setAttribute('aria-pressed', String(sim));
+      marcar(votei(id, tipo));
+      botao.addEventListener('click', async () => {
+        if (botao.ariaBusy === 'true') return;
+        const ativo = botao.getAttribute('aria-pressed') !== 'true';
+        botao.ariaBusy = 'true';
+        aviso.textContent = '';
+        marcar(ativo);
+        try { mostrar(grupo, await votar(id, tipo, ativo)); }
+        catch { marcar(!ativo); aviso.textContent = grupo.dataset.erro!; }
+        botao.ariaBusy = 'false';
+      });
+    }
+  }
+  if (grupos.length)
+    buscarVotos()
+      .then((votos) => grupos.forEach((g) => mostrar(g, votos[g.dataset.votos!] ?? { usaria: 0, faria: 0 })))
+      .catch(() => { /* sem contagem, os botões continuam funcionando */ });
+</script>

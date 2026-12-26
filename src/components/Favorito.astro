@@ -1,0 +1,25 @@
+---
+import type { Ideia, Idioma } from '../lib/ideias';
+import { textos } from '../lib/i18n';
+interface Props { ideia: Ideia; idioma: Idioma; comTexto?: boolean }
+const { ideia, idioma, comTexto = false } = Astro.props;
+const t = textos[idioma];
+---
+<button type="button" class:list={['favorito', comTexto && 'botao leve']} data-favorito={ideia.id} aria-pressed="false"
+  aria-label={comTexto ? undefined : `${t.favoritar}: ${ideia.textos[idioma].nome}`}>
+  <svg viewBox="0 0 28 26" aria-hidden="true"><path d="M14 23C8 19 3 14 3 9C3 5 6 3 9 3C11.500 3 13.500 5 14.200 7.500C15 4.500 17.500 2.500 20 3C23.500 3.500 25.500 6 25 9.500C24.300 14.500 19 19.500 14 23Z" /></svg>
+  {comTexto && <span>{t.favoritar}</span>}
+</button>
+<script>
+  import { alternarFavorito, favoritos } from '../lib/cliente-favoritos';
+
+  const botoes = [...document.querySelectorAll<HTMLButtonElement>('[data-favorito]')];
+  const pintar = () => {
+    const salvos = favoritos();
+    for (const b of botoes) b.setAttribute('aria-pressed', String(salvos.includes(b.dataset.favorito!)));
+  };
+  for (const b of botoes) b.addEventListener('click', () => { alternarFavorito(b.dataset.favorito!); pintar(); });
+  addEventListener('storage', pintar);
+  addEventListener('pageshow', pintar);
+  pintar();
+</script>

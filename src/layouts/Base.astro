@@ -1,0 +1,58 @@
+---
+import '@fontsource-variable/shantell-sans/full.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '../styles/global.css';
+import Tema from '../components/Tema.astro';
+import type { Idioma } from '../lib/ideias';
+import { rotas, textos } from '../lib/i18n';
+interface Props { idioma: Idioma; titulo?: string; descricao?: string; atual?: 'dia' | 'todas' | 'mandar'; alternativas: Record<Idioma, string> }
+const { idioma, titulo, descricao, atual, alternativas } = Astro.props;
+const t = textos[idioma];
+const url = (caminho: string) => new URL(caminho, Astro.site).href;
+const tituloFinal = titulo ? `${titulo} | ${t.site}` : t.site;
+---
+<!doctype html>
+<html lang={idioma === 'pt' ? 'pt-BR' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloFinal}</title>
+    <script is:inline>
+      (() => {
+        let tema;
+        try { tema = localStorage.getItem('tema'); } catch {}
+        document.documentElement.dataset.tema = tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro');
+      })();
+    </script>
+    <meta name="description" content={descricao ?? t.sobre} />
+    <meta property="og:title" content={tituloFinal} />
+    <meta property="og:description" content={descricao ?? t.sobre} />
+    <link rel="canonical" href={url(alternativas[idioma])} />
+    <link rel="alternate" hreflang="pt-BR" href={url(alternativas.pt)} />
+    <link rel="alternate" hreflang="en" href={url(alternativas.en)} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">{t.pular}</a>
+    <header class="topo">
+      <a class="marca" href={rotas.dia(idioma)}>{t.site}</a>
+      <nav>
+        <a href={rotas.dia(idioma)} aria-current={atual === 'dia' ? 'page' : undefined}>{t.dia}</a>
+        <a href={rotas.todas(idioma)} aria-current={atual === 'todas' ? 'page' : undefined}>{t.todas}</a>
+        <a href={rotas.mandar(idioma)} aria-current={atual === 'mandar' ? 'page' : undefined}>{t.menuMandar}</a>
+      </nav>
+      <div class="ajustes">
+        <span class="idiomas">
+          <a href={alternativas.pt} lang="pt-BR" hreflang="pt-BR" aria-label="Português" aria-current={idioma === 'pt' ? 'true' : undefined}>PT</a>
+          <a href={alternativas.en} lang="en" hreflang="en" aria-label="English" aria-current={idioma === 'en' ? 'true' : undefined}>EN</a>
+        </span>
+        <Tema rotulo={t.tema} />
+      </div>
+    </header>
+    <main id="conteudo"><slot /></main>
+    <footer class="pe">
+      <p>{t.origem} <a href={t.enderecoLista}>{t.lista}</a></p>
+      <p>{t.feito} <a href="https://github.com/teles">Teles</a></p>
+    </footer>
+  </body>
+</html>

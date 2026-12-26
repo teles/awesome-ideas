@@ -1,0 +1,162 @@
+---
+import Base from '../layouts/Base.astro';
+import Doodle from '../components/Doodle.astro';
+import vazioSvg from '../doodles/extra/quadro-vazio.svg?raw';
+import Card from '../components/Card.astro';
+import { porNumero, type Idioma, type Status, type Tipo } from '../lib/ideias';
+import { rotas, textos } from '../lib/i18n';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = textos[idioma];
+const tipos = (Object.keys(t.tipos) as Tipo[]).filter((tipo) => porNumero.some((i) => i.tipo === tipo));
+const ligado = !!import.meta.env.PUBLIC_API_URL;
+const estados: Status[] = ['aberta', 'existe', 'arquivada'];
+---
+<Base idioma={idioma} titulo={t.todas} atual="todas" alternativas={{ pt: rotas.todas('pt'), en: rotas.todas('en') }}>
+  <h1 class="titulo">{t.todas}</h1>
+  <form class="filtros" data-filtros>
+    <fieldset>
+      <legend>{t.tipo}</legend>
+      <label><input type="radio" name="tipo" value="" checked /><span>{t.tudo}</span></label>
+      {tipos.map((tipo) => <label><input type="radio" name="tipo" value={tipo} /><span>{t.tipos[tipo]}</span></label>)}
+    </fieldset>
+    <fieldset>
+      <legend>{t.status}</legend>
+      {estados.map((s) => <label class="caixa"><input type="checkbox" name="status" value={s} checked={s !== 'arquivada'} /><span>{t.filtros[s]}</span></label>)}
+      <label class="caixa so-favoritas"><input type="checkbox" name="favoritas" /><span>{t.favoritas}</span></label>
+    </fieldset>
+    {ligado && (
+      <fieldset data-ordem hidden>
+        <legend>{t.ordem}</legend>
+        <label><input type="radio" name="ordem" value="numero" checked /><span>{t.ordens.numero}</span></label>
+        <label><input type="radio" name="ordem" value="votos" /><span>{t.ordens.votos}</span></label>
+      </fieldset>
+    )}
+  </form>
+  <ul class="mural" tabindex="-1">
+    {porNumero.map((ideia) => (
+      <li data-id={ideia.id} data-tipo={ideia.tipo} data-status={ideia.status} hidden={ideia.status === 'arquivada'}><Card ideia={ideia} idioma={idioma} /></li>
+    ))}
+  </ul>
+  <nav class="paginas" aria-label={t.paginas} data-paginas data-pagina={t.pagina} data-anterior={t.anterior} data-proxima={t.proxima} hidden></nav>
+  <p class="faixa" role="status" data-faixa={t.faixa}></p>
+  <div class="sem-favoritas" data-sem-favoritas hidden>
+    <Doodle svg={vazioSvg} />
+    <h2 class="titulo">{t.semFavoritas}</h2>
+    <p>{t.comoFavoritar}</p>
+    <button type="button" class="botao" data-limpar>{t.verTodas}</button>
+  </div>
+  <p class="vazio" role="status"><span data-vazio hidden>{t.vazio} <button type="button" data-limpar>{t.limpar}</button></span></p>
+</Base>
+<script>
+  import { favoritos } from '../lib/cliente-favoritos';
+  import { buscarVotos } from '../lib/cliente-votos';
+  import { paginasVisiveis, POR_PAGINA, totalDePaginas } from '../lib/paginacao';
+
+  const el = (seletor: string) => document.querySelector<HTMLElement>(seletor)!;
+  const form = document.querySelector<HTMLFormElement>('[data-filtros]')!;
+  const mural = el('.mural');
+  const nav = el('[data-paginas]');
+  const faixa = el('[data-faixa]');
+  const itens = [...mural.querySelectorAll<HTMLElement>(':scope > li')];
+  const campos = [...form.querySelectorAll<HTMLInputElement>('input')];
+  const totais: Record<string, number> = {};
+  let pagina = 1;
+
+  // O endereço guarda só o que difere do padrão.
+  const endereco = (destino = pagina) => {
+    const q = new URLSearchParams();
+    const dados = new FormData(form);
+    if (dados.get('tipo')) q.set('tipo', String(dados.get('tipo')));
+    if (campos.some((c) => c.name === 'status' && c.checked !== c.defaultChecked)) q.set('status', dados.getAll('status').join('.'));
+    if (dados.has('favoritas')) q.set('favoritas', '1');
+    if (dados.get('ordem') === 'votos') q.set('ordem', 'votos');
+    if (destino > 1) q.set('pagina', String(destino));
+    return `${location.pathname}${q.size ? `?${q}` : ''}`;
+  };
+  const lerEndereco = () => {
+    const q = new URLSearchParams(location.search);
+    form.reset();
+    for (const c of campos) {
+      if (c.name === 'status' && q.has('status')) c.checked = q.get('status')!.split('.').includes(c.value);
+      else if (c.name === 'favoritas') c.checked = q.has('favoritas');
+      else if (c.type === 'radio' && q.get(c.name) === c.value) c.checked = true;
+    }
+    pagina = Math.max(1, Math.trunc(Number(q.get('pagina'))) || 1);
+  };
+
+  const link = (texto: string, destino: number, rotulo?: string) => {
+    const a = document.createElement('a');
+    a.href = endereco(destino);
+    a.textContent = texto;
+    a.dataset.ir = String(destino);
+    if (rotulo) a.setAttribute('aria-label', rotulo);
+    return a;
+  };
+  const desenharPaginas = (total: number) => {
+    nav.hidden = total === 1;
+    const partes: HTMLElement[] = paginasVisiveis(pagina, total).map((n) => {
+      if (n === null) return Object.assign(document.createElement('span'), { textContent: '…' });
+      const a = link(String(n), n, `${nav.dataset.pagina} ${n}`);
+      if (n === pagina) a.setAttribute('aria-current', 'page');
+      return a;
+    });
+    if (pagina > 1) partes.unshift(link(nav.dataset.anterior!, pagina - 1));
+    if (pagina < total) partes.push(link(nav.dataset.proxima!, pagina + 1));
+    nav.replaceChildren(...partes);
+  };
+
+  const mostrar = () => {
+    const dados = new FormData(form);
+    const tipo = dados.get('tipo');
+    const status = dados.getAll('status');
+    // As favoritas aparecem em qualquer status, para nenhuma sumir ao ser arquivada.
+    const salvas = dados.has('favoritas') ? favoritos() : null;
+    const lista = itens.filter((li) =>
+      (!tipo || li.dataset.tipo === tipo) && (salvas ? salvas.includes(li.dataset.id!) : status.includes(li.dataset.status!)));
+    if (dados.get('ordem') === 'votos') lista.sort((a, b) => (totais[b.dataset.id!] ?? 0) - (totais[a.dataset.id!] ?? 0));
+
+    const total = totalDePaginas(lista.length);
+    pagina = Math.min(pagina, total);
+    const inicio = (pagina - 1) * POR_PAGINA;
+    const visiveis = lista.slice(inicio, inicio + POR_PAGINA);
+    for (const li of itens) li.hidden = !visiveis.includes(li);
+    mural.append(...lista);
+    desenharPaginas(total);
+    faixa.textContent = total === 1 ? '' : faixa.dataset.faixa!
+      .replace('{de}', String(inicio + 1)).replace('{ate}', String(inicio + visiveis.length)).replace('{total}', String(lista.length));
+
+    const semFavoritas = !!salvas && !itens.some((li) => salvas.includes(li.dataset.id!));
+    el('[data-sem-favoritas]').hidden = !semFavoritas;
+    el('[data-vazio]').hidden = semFavoritas || lista.length > 0;
+  };
+  const refiltrar = () => { pagina = 1; mostrar(); history.replaceState(null, '', endereco()); };
+
+  nav.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-ir]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    pagina = Number(a.dataset.ir);
+    mostrar();
+    history.pushState(null, '', endereco());
+    mural.focus({ preventScroll: true });
+    mural.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  addEventListener('popstate', () => { lerEndereco(); mostrar(); });
+  form.addEventListener('change', refiltrar);
+  for (const b of document.querySelectorAll('[data-limpar]')) b.addEventListener('click', () => { form.reset(); refiltrar(); });
+
+  const ordem = document.querySelector<HTMLElement>('[data-ordem]');
+  if (ordem)
+    buscarVotos().then((votos) => {
+      for (const [id, c] of Object.entries(votos)) totais[id] = c.usaria + c.faria;
+      for (const alvo of document.querySelectorAll<HTMLElement>('[data-contagem]')) {
+        const n = totais[alvo.dataset.contagem!];
+        if (n) alvo.textContent = `, ${n} ${n === 1 ? alvo.dataset.um : alvo.dataset.varios}`;
+      }
+      ordem.hidden = false;
+      mostrar();
+    }).catch(() => { /* sem a API, o mural segue por número */ });
+  lerEndereco();
+  mostrar();
+</script>

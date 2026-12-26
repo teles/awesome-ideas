@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Comentarios from '../components/Comentarios.astro';
+import Favorito from '../components/Favorito.astro';
+import Votos from '../components/Votos.astro';
+import Doodle from '../components/Doodle.astro';
+import { parecidas, porNumero, type Ideia, type Idioma } from '../lib/ideias';
+import { rotas, textos } from '../lib/i18n';
+import { estilo } from '../lib/estilo';
+interface Props { idioma: Idioma; ideia: Ideia }
+const { idioma, ideia } = Astro.props;
+const t = textos[idioma];
+const texto = ideia.textos[idioma];
+const { paleta } = ideia;
+const posicao = porNumero.indexOf(ideia);
+const total = porNumero.length;
+const anterior = porNumero[(posicao - 1 + total) % total];
+const proxima = porNumero[(posicao + 1) % total];
+const aviso = new URL('https://github.com/teles/awesome-ideas/issues/new');
+aviso.searchParams.set('title', `Já existe: ${ideia.textos.pt.nome} (nº ${ideia.numero})`);
+aviso.searchParams.set('body', 'Link do projeto: ');
+---
+<Base idioma={idioma} titulo={texto.nome} descricao={texto.descricao} alternativas={{ pt: rotas.ideia('pt', ideia), en: rotas.ideia('en', ideia) }}>
+  <article class="ideia" style={estilo(paleta)}>
+    <div class="quadro"><Doodle svg={ideia.doodle} /></div>
+    <div class="ficha">
+      <p class="meta">{t.numero} {ideia.numero}, {t.tipos[ideia.tipo].toLowerCase()}</p>
+      <h1 class="nome">{texto.nome}</h1>
+      <p class="descricao">{texto.descricao}</p>
+      <p class="nota">{t.ideiaDe} {ideia.autor.link ? <a href={ideia.autor.link} rel="nofollow ugc">{ideia.autor.nome}</a> : ideia.autor.nome}</p>
+      {ideia.status === 'existe' && <p class="nota"><strong>{t.estados.existe}.</strong> {t.saiu}</p>}
+      {ideia.status === 'arquivada' && <p class="nota"><strong>{t.estados.arquivada}.</strong> {ideia.motivo?.[idioma]}</p>}
+      <div class="acoes"><Votos ideia={ideia} idioma={idioma} /><Favorito ideia={ideia} idioma={idioma} comTexto /></div>
+      <p class="acoes">
+        {ideia.projeto && <a class="botao" href={ideia.projeto}>{t.projeto}</a>}
+        <button type="button" class="ligacao" data-compartilhar data-copiado={t.copiado}>{t.compartilhar}</button>
+        {ideia.status === 'aberta' && <a href={aviso.href}>{t.existe}</a>}
+      </p>
+      {paleta.combinacao && (
+        <div class="wada">
+          <h2>{t.cores}</h2>
+          <ul>
+            {[paleta.fundo, paleta.traco, paleta.detalhe].filter((c) => !!c).map((c) => (
+              <li><span class="amostra" style={`background:${c.hex}`}></span><span lang="en">{c.nome}</span></li>
+            ))}
+          </ul>
+          <p>{t.wada} {paleta.combinacao} {t.livro}</p>
+        </div>
+      )}
+    </div>
+  </article>
+  <nav class="abaixo"><a rel="prev" href={rotas.ideia(idioma, anterior)}>{t.anterior}</a> <a rel="next" href={rotas.ideia(idioma, proxima)}>{t.proxima}</a></nav>
+  <Comentarios ideia={ideia} idioma={idioma} />
+  <section>
+    <h2 class="titulo menor">{t.parecidas}</h2>
+    <ul class="mural">{parecidas(ideia).map((i) => <li><Card ideia={i} idioma={idioma} nivel="h3" /></li>)}</ul>
+  </section>
+</Base>
+<script>
+  const botao = document.querySelector<HTMLButtonElement>('[data-compartilhar]')!;
+  const original = botao.textContent;
+  botao.addEventListener('click', async () => {
+    try {
+      if (navigator.share) return await navigator.share({ title: document.title, url: location.href });
+      await navigator.clipboard.writeText(location.href);
+      botao.textContent = botao.dataset.copiado!;
+      setTimeout(() => (botao.textContent = original), 2000);
+    } catch { /* a pessoa cancelou ou o navegador bloqueou */ }
+  });
+</script>

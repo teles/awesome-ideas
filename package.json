@@ -1,0 +1,30 @@
+{
+  "name": "awesome-ideas",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "api": "wrangler d1 migrations apply ideias-votos --local -c api/wrangler.jsonc && wrangler dev -c api/wrangler.jsonc --port 8791 --var ORIGENS:http://localhost:4391",
+    "api:publicar": "wrangler d1 migrations apply ideias-votos --remote -c api/wrangler.jsonc && wrangler deploy -c api/wrangler.jsonc",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource-variable/shantell-sans": "^6.0.0",
+    "astro": "^7.5.3",
+    "dictionary-of-colour-combinations": "^1.0.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

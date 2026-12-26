@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Doodle from '../components/Doodle.astro';
+import { montarPaleta } from '../lib/cores';
+import { estilo } from '../lib/estilo';
+import type { Idioma, Tipo } from '../lib/ideias';
+import { rotas, textos } from '../lib/i18n';
+import paletas from '../data/paletas.json';
+import lapis from '../doodles/extra/lapis.svg?raw';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = textos[idioma];
+const m = t.mandar;
+const tipos = Object.keys(t.tipos) as Tipo[];
+const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'Violet', detalhe: 'Red Orange' });
+---
+<Base idioma={idioma} titulo={m.titulo} descricao={m.texto} atual="mandar" alternativas={{ pt: rotas.mandar('pt'), en: rotas.mandar('en') }}>
+  <div class="mandar">
+    <form data-envio>
+      <h1 class="titulo">{m.titulo}</h1>
+      <p class="intro">{m.texto}</p>
+      <div class="campo"><label for="nome">{m.nome}</label><input id="nome" name="nome" required maxlength="60" autocomplete="off" /></div>
+      <div class="campo"><label for="descricao">{m.faz}</label><textarea id="descricao" name="descricao" required maxlength="200" rows="3" aria-describedby="ajuda"></textarea><p id="ajuda">{m.ajuda}</p></div>
+      <div class="filtros"><fieldset><legend>{t.tipo}</legend>
+        {tipos.map((tipo, i) => <label><input type="radio" name="tipo" value={tipo} data-nome={t.tipos[tipo]} checked={i === 0} /><span>{t.tipos[tipo]}</span></label>)}
+      </fieldset></div>
+      <fieldset class="paletas"><legend>{m.cores}</legend>
+        <label class="qualquer"><input type="radio" name="cores" value="" data-estilo={estilo(paleta)} checked /><span>{m.tantoFaz}</span></label>
+        {paletas.map((escolha) => {
+          const p = montarPaleta(escolha);
+          return (
+            <label title={`${p.fundo.nome}, ${p.traco.nome}, ${p.detalhe!.nome}`}>
+              <input type="radio" name="cores" value={escolha.combinacao} data-estilo={estilo(p)} aria-label={`${t.wada} ${escolha.combinacao}: ${p.fundo.nome}, ${p.traco.nome}, ${p.detalhe!.nome}`} />
+              <span class="tinta" style={estilo(p)}></span>
+            </label>
+          );
+        })}
+      </fieldset>
+      <div class="campo"><label for="desenho">{m.imagina}</label><input id="desenho" name="desenho" maxlength="140" placeholder={m.exemplo} autocomplete="off" aria-describedby="rascunho" /><p id="rascunho">{m.rascunho}</p></div>
+      <div class="campo"><label for="autor">{m.autor}</label><input id="autor" name="autor" maxlength="60" autocomplete="name" /></div>
+      <div class="campo"><label for="link">{m.link}</label><input id="link" name="link" type="url" placeholder="https://" autocomplete="url" /></div>
+      <label class="aceite"><input type="checkbox" required /> <span>{m.aceite}</span></label>
+      <button class="botao">{m.enviar}</button>
+      <p class="nota">{m.nota}</p>
+    </form>
+    <div class="card previa" style={estilo(paleta)} aria-hidden="true" data-por={t.por}>
+      <div class="vago"><Doodle svg={lapis} /><span>{m.desenho}</span></div>
+      <p class="nome" data-previa="nome">{m.nome}</p>
+      <p data-previa="descricao">{m.aparece}</p>
+      <p class="autor" data-previa="autor"></p>
+      <span class="rodape" data-previa="tipo"></span>
+    </div>
+  </div>
+</Base>
+<script>
+  import { linkDoEnvio } from '../lib/envio';
+
+  const form = document.querySelector<HTMLFormElement>('[data-envio]')!;
+  const previa = document.querySelector<HTMLElement>('.previa')!;
+  const alvo = (nome: string) => previa.querySelector<HTMLElement>(`[data-previa="${nome}"]`)!;
+  const padrao = { nome: alvo('nome').textContent, descricao: alvo('descricao').textContent };
+  const campo = (nome: string) => String(new FormData(form).get(nome) ?? '').trim();
+  const atualizar = () => {
+    alvo('nome').textContent = campo('nome') || padrao.nome;
+    alvo('descricao').textContent = campo('descricao') || padrao.descricao;
+    alvo('autor').textContent = campo('autor') && `${previa.dataset.por} ${campo('autor')}`;
+    previa.setAttribute('style', form.querySelector<HTMLInputElement>('[name=cores]:checked')!.dataset.estilo!);
+    alvo('tipo').textContent = form.querySelector<HTMLInputElement>('[name=tipo]:checked')!.dataset.nome!;
+  };
+  form.addEventListener('input', atualizar);
+  addEventListener('pageshow', atualizar);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    location.href = linkDoEnvio({ nome: campo('nome'), descricao: campo('descricao'), tipo: campo('tipo'), autor: campo('autor'), link: campo('link'), cores: campo('cores'), desenho: campo('desenho') });
+  });
+</script>

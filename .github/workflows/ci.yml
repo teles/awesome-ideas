@@ -1,0 +1,32 @@
+name: CI
+on:
+  pull_request:
+    branches: [site]
+  push:
+    branches: [site]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: { ref: main, path: lista }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+      - run: npm run build
+  # A publicação mora na main, porque o GitHub só agenda o que está na branch principal.
+  publicar:
+    if: github.event_name == 'push'
+    needs: verificar
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run site.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

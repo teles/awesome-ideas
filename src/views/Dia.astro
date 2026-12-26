@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Favorito from '../components/Favorito.astro';
+import Votos from '../components/Votos.astro';
+import Doodle from '../components/Doodle.astro';
+import { ideias, type Idioma } from '../lib/ideias';
+import { escolherDoDia, hojeEmSaoPaulo } from '../lib/dia';
+import { dataPorExtenso, rotas, textos } from '../lib/i18n';
+import { estilo } from '../lib/estilo';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = textos[idioma];
+const hoje = hojeEmSaoPaulo();
+const abertas = ideias.filter((i) => i.status === 'aberta');
+const ideia = escolherDoDia(abertas, hoje);
+const texto = ideia.textos[idioma];
+const outras = abertas.filter((i) => i.id !== ideia.id).map((i) => rotas.ideia(idioma, i));
+---
+<Base idioma={idioma} atual="dia" alternativas={{ pt: rotas.dia('pt'), en: rotas.dia('en') }}>
+  <article class="dia" style={estilo(ideia.paleta)}>
+    <p class="meta">{t.dia}, {dataPorExtenso(idioma, hoje)}</p>
+    <Doodle svg={ideia.doodle} />
+    <h1 class="nome">{texto.nome}</h1>
+    <p class="descricao">{texto.descricao}</p>
+    <p class="autor">{t.ideiaDe} {ideia.autor.nome}</p>
+    <div class="acoes"><Votos ideia={ideia} idioma={idioma} tipos={['usaria']} /><a class="botao" href={rotas.ideia(idioma, ideia)}>{t.ver}</a></div>
+    <Favorito ideia={ideia} idioma={idioma} />
+  </article>
+  <p class="abaixo"><a href={outras[0] ?? rotas.todas(idioma)} data-aleatoria={JSON.stringify(outras)}>{t.aleatoria}</a> <a href={rotas.todas(idioma)}>{t.todas}</a></p>
+</Base>
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('[data-aleatoria]');
+  link?.addEventListener('click', () => {
+    const rotas: string[] = JSON.parse(link.dataset.aleatoria!);
+    if (rotas.length) link.href = rotas[Math.floor(Math.random() * rotas.length)];
+  });
+</script>

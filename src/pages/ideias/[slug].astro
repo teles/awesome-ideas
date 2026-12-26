@@ -1,0 +1,7 @@
+---
+import Pagina from '../../views/Pagina.astro';
+import { ideias, type Ideia } from '../../lib/ideias';
+export const getStaticPaths = () => ideias.map((ideia) => ({ params: { slug: ideia.textos.pt.slug }, props: { ideia } }));
+interface Props { ideia: Ideia }
+---
+<Pagina idioma="pt" ideia={Astro.props.ideia} />

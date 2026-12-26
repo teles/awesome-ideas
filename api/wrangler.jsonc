@@ -1,0 +1,11 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "ideias-votos",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "vars": { "ORIGENS": "https://ideias.teles.dev.br" },
+  // O database_id entra aqui depois de criar o banco: npx wrangler d1 create ideias-votos
+  "d1_databases": [{ "binding": "DB", "database_name": "ideias-votos", "database_id": "local", "migrations_dir": "migrations" }],
+  // Freio nas gravações, por IP. O IP não é guardado.
+  "ratelimits": [{ "name": "LIMITE", "namespace_id": "5011", "simple": { "limit": 30, "period": 60 } }]
+}

@@ -1,0 +1,41 @@
+---
+import giscus from '../data/giscus.json';
+import type { Ideia, Idioma } from '../lib/ideias';
+import { textos } from '../lib/i18n';
+interface Props { ideia: Ideia; idioma: Idioma }
+const { ideia, idioma } = Astro.props;
+const t = textos[idioma];
+// A mesma conversa serve aos dois idiomas. O título não pode mudar depois do primeiro comentário.
+const termo = `Ideia nº ${ideia.numero}: ${ideia.id}`;
+const antigos = ideia.discussao ? `https://github.com/${giscus.repo}/discussions/${ideia.discussao}` : `https://github.com/${giscus.repo}/discussions?discussions_q=${encodeURIComponent(`"${termo}"`)}`;
+---
+{giscus.categoriaId && (
+  <section class="comentarios">
+    <h2 class="titulo menor">{t.comentarios}</h2>
+    {ideia.status === 'arquivada' ? (
+      <p>{t.comentariosEncerrados} <a href={antigos}>{t.verAntigos}</a></p>
+    ) : (
+      <Fragment>
+        <p>{t.contaGithub}</p>
+        <div class="giscus" data-repo={giscus.repo} data-repo-id={giscus.repoId} data-category={giscus.categoria}
+          data-category-id={giscus.categoriaId} data-mapping={ideia.discussao ? 'number' : 'specific'} data-term={ideia.discussao ?? termo} data-strict="1" data-reactions-enabled="0"
+          data-emit-metadata="0" data-input-position="top" data-lang={idioma} data-loading="lazy"></div>
+      </Fragment>
+    )}
+  </section>
+)}
+<script>
+  const area = document.querySelector<HTMLElement>('.giscus');
+  const tema = () => (document.documentElement.dataset.tema === 'escuro' ? 'dark' : 'light');
+  if (area) {
+    const script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    Object.assign(script.dataset, area.dataset, { theme: tema() });
+    area.after(script);
+    addEventListener('tema', () =>
+      document.querySelector<HTMLIFrameElement>('iframe.giscus-frame')?.contentWindow
+        ?.postMessage({ giscus: { setConfig: { theme: tema() } } }, 'https://giscus.app'));
+  }
+</script>

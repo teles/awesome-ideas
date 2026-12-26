@@ -233,7 +233,7 @@ descartar.addEventListener('click', () => { localStorage.removeItem(chave()); ab
 el('[data-salvar]').addEventListener('click', async () => {
   aviso.textContent = 'Salvando…';
   try {
-    const r = await fetch('/__desenhar', {
+    const r = await fetch('/__draw', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ numero: ideia.numero, formas, wada, tipo: tipo.value, texto: texto.value, textoEn: textoEn.value }),
     });

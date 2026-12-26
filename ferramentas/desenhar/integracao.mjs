@@ -1,11 +1,11 @@
-/** Liga a página /desenhar/ só no `astro dev`. Nada disto entra no site publicado. */
+/** Liga a página /draw/ só no `astro dev`. Nada disto entra no site publicado. */
 export function desenhar() {
   return {
     name: 'desenhar',
     hooks: {
       'astro:config:setup': ({ command, injectRoute, updateConfig }) => {
         if (command !== 'dev') return;
-        injectRoute({ pattern: '/desenhar', entrypoint: './ferramentas/desenhar/Pagina.astro' });
+        injectRoute({ pattern: '/draw', entrypoint: './ferramentas/desenhar/Pagina.astro' });
         updateConfig({ vite: { plugins: [gravador] } });
       },
     },
@@ -15,7 +15,7 @@ export function desenhar() {
 const gravador = {
   name: 'desenhar:gravador',
   configureServer(servidor) {
-    servidor.middlewares.use('/__desenhar', async (req, res) => {
+    servidor.middlewares.use('/__draw', async (req, res) => {
       const responder = (status, corpo) => {
         res.writeHead(status, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify(corpo));

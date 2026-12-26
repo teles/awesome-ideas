@@ -29,7 +29,7 @@ A autoria fica em `src/data/autores.json`, pelo nome da ideia no README: `{ "nom
 
 ### Com a ferramenta de desenho
 
-No `npm run dev`, abra <http://localhost:4391/desenhar/>. Ela faz os passos 2 a 4: desenha, escolhe as cores entre as combinações com contraste e grava `src/doodles/<slug>.svg` e `src/data/ideias.json`. Os doodles que já existem também podem ser editados; para voltar atrás, use o Git.
+No `npm run dev`, abra <http://localhost:4391/draw/>. Ela faz os passos 2 a 4: desenha, escolhe as cores entre as combinações com contraste e grava `src/doodles/<slug>.svg` e `src/data/ideias.json`. Os doodles que já existem também podem ser editados; para voltar atrás, use o Git.
 
 - Segure `Shift` e deslize no touchpad para desenhar sem clicar.
 - `1` a `4` trocam a ferramenta, e `Q`, `W` e `E` trocam a cor. A terceira cor só existe nas combinações de quatro cores.

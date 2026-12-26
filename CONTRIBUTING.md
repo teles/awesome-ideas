@@ -98,6 +98,7 @@ Para usar o GitHub de verdade na sua máquina, ponha `GITHUB_CLIENT_ID` e os tr�
 - **Código nas páginas:** o `public/_headers` traz uma Content-Security-Policy que só aceita arquivos do próprio site. `ferramentas/seguranca.mjs` libera, a cada build, os poucos códigos escritos dentro das páginas. Para usar algo de outro endereço, como uma imagem, acrescente o endereço lá. O `npm run dev` não aplica essa política: confira com `npm run pages`.
 - **Limites por pessoa:** 10 ideias em 24 horas, 30 comentários e 60 consultas de parecidas por hora (`api/limite.ts` e `enviouDemais`, em `api/conversas.ts`).
 - **GitHub:** as branches `main` e `site` não podem ser apagadas nem reescritas, os workflows só leem por padrão (cada um pede o que precisa em `permissions`) e o envio de chaves secretas é bloqueado.
+- **Dependências:** toda segunda, o Dependabot abre pull requests com as atualizações, para a `site` e para a `main` (`.github/dependabot.yml`, na `main`). As actions ficam presas a um commit, com a versão no comentário ao lado.
 - **Achou uma falha?** Não abra uma conversa pública: fale com o [Teles](https://github.com/teles).
 
 ## Dados abertos

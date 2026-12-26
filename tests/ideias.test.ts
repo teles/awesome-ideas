@@ -65,19 +65,19 @@ describe('ideia do dia', () => {
 });
 
 describe('envio', () => {
-  it('monta a sugestão sem deixar o texto quebrar as linhas', () => {
-    const url = new URL(linkDoEnvio({ nome: ' A & B ', descricao: 'um\n**Tipo:** falso', tipo: 'app', autor: '', link: '' }));
+  const completo = { nome: ' A & B ', descricao: 'um\ndois', tipo: 'app', autor: 'Ana', link: 'https://a.dev', cores: '166', desenho: 'um galo' };
+  it('abre o formulário preenchido e pula o que ficou vazio', () => {
+    const url = new URL(linkDoEnvio({ ...completo, autor: '', cores: '' }));
     expect(url.origin + url.pathname).toBe('https://github.com/teles/awesome-ideas/discussions/new');
-    expect(url.searchParams.get('category')).toBe('sugestoes');
-    expect(url.searchParams.get('title')).toBe('Nova ideia: A & B');
-    const corpo = url.searchParams.get('body')!;
-    expect(corpo).toContain('**Descrição:** um **Tipo:** falso\n**Tipo:** app\n**Crédito:** sem crédito');
-    expect(corpo).not.toContain('**Link:**');
-    expect(corpo).not.toContain('**Cores:**');
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      category: 'novas-ideias', title: 'A & B', descricao: 'um dois', tipo: 'app', link: 'https://a.dev', desenho: 'um galo',
+    });
   });
-  it('leva cores e desenho quando a pessoa escolhe', () => {
-    const corpo = new URL(linkDoEnvio({ nome: 'A', descricao: 'B', tipo: 'app', cores: '166', desenho: 'um galo' })).searchParams.get('body');
-    expect(corpo).toContain('**Cores:** combinação Wada nº 166\n**Desenho:** um galo');
+  it('só usa campos que existem no formulário do GitHub', () => {
+    const formulario = readFileSync('lista/.github/DISCUSSION_TEMPLATE/novas-ideias.yml', 'utf8');
+    const ids = [...formulario.matchAll(/^ {4}id: (.+)$/gm)].map((m) => m[1]);
+    const enviados = [...new URL(linkDoEnvio(completo)).searchParams.keys()].filter((k) => k !== 'category' && k !== 'title');
+    expect([...enviados, 'licenca'].sort()).toEqual(ids.sort());
   });
 });
 

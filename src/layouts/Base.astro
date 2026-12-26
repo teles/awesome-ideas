@@ -52,6 +52,7 @@ const tituloFinal = titulo ? `${titulo} | ${t.site}` : t.site;
     <main id="conteudo"><slot /></main>
     <footer class="pe">
       <p>{t.origem} <a href={t.enderecoLista}>{t.lista}</a></p>
+      <p>{t.licencas} <a href="https://github.com/teles/awesome-ideas/blob/main/LICENCAS.md">{t.verLicencas}</a></p>
       <p>{t.feito} <a href="https://github.com/teles">Teles</a></p>
     </footer>
   </body>

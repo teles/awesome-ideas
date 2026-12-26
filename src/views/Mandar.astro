@@ -39,7 +39,7 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
       <div class="campo"><label for="desenho">{m.imagina}</label><input id="desenho" name="desenho" maxlength="140" placeholder={m.exemplo} autocomplete="off" aria-describedby="rascunho" /><p id="rascunho">{m.rascunho}</p></div>
       <div class="campo"><label for="autor">{m.autor}</label><input id="autor" name="autor" maxlength="60" autocomplete="name" /></div>
       <div class="campo"><label for="link">{m.link}</label><input id="link" name="link" type="url" placeholder="https://" autocomplete="url" /></div>
-      <label class="aceite"><input type="checkbox" required /> <span>{m.aceite}</span></label>
+      <label class="aceite"><input type="checkbox" required /> <span>{m.aceite} <a href={m.cc0}>CC0</a>{m.aceiteFim}</span></label>
       <button class="botao">{m.enviar}</button>
       <p class="nota">{m.nota}</p>
     </form>

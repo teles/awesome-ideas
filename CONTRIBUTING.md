@@ -29,7 +29,7 @@ A autoria fica em `src/data/autores.json`, pelo nome da ideia no README: `{ "nom
 
 ## Ideias enviadas
 
-A página "Mandar ideia" monta uma discussion já preenchida na categoria "Sugestões", que a pessoa revisa e envia com a própria conta do GitHub. Para aprovar:
+A página "Mandar ideia" abre, já preenchido, o formulário da categoria "Novas ideias" das Discussions, que a pessoa revisa e envia com a própria conta do GitHub. Para aprovar:
 
 1. Acrescente a ideia ao fim das duas listas e siga os passos acima, com o crédito em `autores.json`, se houver.
 2. Se a pessoa escolheu cores, copie a combinação de `src/data/paletas.json` para `wada`. O campo "Desenho" é uma pista para o doodle, que continua sendo feito no nosso traço.
@@ -56,6 +56,10 @@ A API é publicada à parte, com `npm run api:publicar`.
 - `aberta`: entra no rodízio da ideia do dia.
 - `existe`: informe o link em `projeto`.
 - `arquivada`: informe `motivo` em português e inglês e deixe `wada` de fora.
+
+## Licenças
+
+O código é [MIT](LICENSE), os desenhos são [CC BY 4.0](src/doodles/LICENSE) e os textos das ideias são CC0. As exceções estão em `LICENCAS.md`, na `main`. Ao abrir um PR, você libera sua contribuição nessas mesmas licenças.
 
 ## Créditos
 

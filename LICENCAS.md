@@ -10,6 +10,8 @@
 
 Estas ideias foram enviadas por outras pessoas antes de a lista ter licença. Os textos delas só entram na CC0 com o ok de quem escreveu:
 
+- Projeto 16:00, Projeto extinção, Projeto YouTube Player e Projeto para Cabeleireiro, de [woliveiras](https://github.com/woliveiras)
+- Monitoramento de entregas, de [guilhermecostam](https://github.com/guilhermecostam)
 - Food Maps e Sem bolinhas, de [brpeccerini](https://github.com/brpeccerini)
 - Noelfunding, de [Roberto Pereira da Costa](https://github.com/robertopc)
 - Mapa da dengue, de [Marcos Borges](https://github.com/marcosabb)

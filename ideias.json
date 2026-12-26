@@ -1,5 +1,90 @@
 [
   {
+    "slug": "delivery-tracking",
+    "discussao": 317,
+    "tipo": "app",
+    "pt": {
+      "nome": "Monitoramento de entregas",
+      "texto": "Aplicativo com monitoramento dos entregadores para manter controle das entregas: cadastra a moto, a entrega e o horário em que saiu"
+    },
+    "en": {
+      "nome": "Delivery Tracking",
+      "texto": "An app that tracks couriers to keep deliveries under control: it records the motorbike, the delivery and the time it left"
+    },
+    "autor": {
+      "nome": "guilhermecostam",
+      "link": "https://github.com/guilhermecostam"
+    }
+  },
+  {
+    "slug": "hairdresser-project",
+    "discussao": 316,
+    "tipo": "app",
+    "pt": {
+      "nome": "Projeto para Cabeleireiro",
+      "texto": "Aplicativo para entrar em contato com o cabeleireiro e marcar horário, com chat, histórico de mensagens, alertas e agenda para o cliente e para o salão"
+    },
+    "en": {
+      "nome": "Hairdresser Project",
+      "texto": "An app for contacting your hairdresser and booking a time, with chat, message history, alerts and a calendar for both the client and the salon"
+    },
+    "autor": {
+      "nome": "woliveiras",
+      "link": "https://github.com/woliveiras"
+    }
+  },
+  {
+    "slug": "youtube-player",
+    "discussao": 315,
+    "tipo": "app",
+    "pt": {
+      "nome": "Projeto YouTube Player",
+      "texto": "App ou extensão para ouvir música como no Spotify, mas usando a API do YouTube, com botões de próxima e anterior mais fáceis do que abrir a aba que está tocando a playlist"
+    },
+    "en": {
+      "nome": "YouTube Player",
+      "texto": "An app or extension for listening to music as you would on Spotify, but using the YouTube API, with next and previous buttons that are easier than opening the tab playing the playlist"
+    },
+    "autor": {
+      "nome": "woliveiras",
+      "link": "https://github.com/woliveiras"
+    }
+  },
+  {
+    "slug": "extinction-project",
+    "discussao": 314,
+    "tipo": "site",
+    "pt": {
+      "nome": "Projeto extinção",
+      "texto": "Alerta com todas as espécies que foram extintas no último ano, relatórios antigos com as causas não naturais, como poluição e caça, e um mapa das espécies em risco perto do usuário"
+    },
+    "en": {
+      "nome": "Extinction Project",
+      "texto": "An alert with every species that went extinct in the last year, older reports with the unnatural causes, such as pollution and hunting, and a map of the species at risk near the user"
+    },
+    "autor": {
+      "nome": "woliveiras",
+      "link": "https://github.com/woliveiras"
+    }
+  },
+  {
+    "slug": "project-16-00",
+    "discussao": 313,
+    "tipo": "app",
+    "pt": {
+      "nome": "Projeto 16:00",
+      "texto": "App para combinar cafés coletivos, em que os usuários avisam que vão tomar café em determinado horário e local e outras pessoas podem participar"
+    },
+    "en": {
+      "nome": "Project 16:00",
+      "texto": "An app for setting up group coffee breaks, where people say when and where they are having coffee and others can join"
+    },
+    "autor": {
+      "nome": "woliveiras",
+      "link": "https://github.com/woliveiras"
+    }
+  },
+  {
     "slug": "no-more-badges",
     "discussao": 312,
     "tipo": "app",

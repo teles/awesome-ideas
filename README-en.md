@@ -4,6 +4,11 @@
 
 <!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.pages.dev/pt-br/submit/ -->
 
+- [#317](https://github.com/teles/awesome-ideas/discussions/317) - Delivery Tracking - An app that tracks couriers to keep deliveries under control: it records the motorbike, the delivery and the time it left
+- [#316](https://github.com/teles/awesome-ideas/discussions/316) - Hairdresser Project - An app for contacting your hairdresser and booking a time, with chat, message history, alerts and a calendar for both the client and the salon
+- [#315](https://github.com/teles/awesome-ideas/discussions/315) - YouTube Player - An app or extension for listening to music as you would on Spotify, but using the YouTube API, with next and previous buttons that are easier than opening the tab playing the playlist
+- [#314](https://github.com/teles/awesome-ideas/discussions/314) - Extinction Project - An alert with every species that went extinct in the last year, older reports with the unnatural causes, such as pollution and hunting, and a map of the species at risk near the user
+- [#313](https://github.com/teles/awesome-ideas/discussions/313) - Project 16:00 - An app for setting up group coffee breaks, where people say when and where they are having coffee and others can join
 - [#312](https://github.com/teles/awesome-ideas/discussions/312) - No More Badges - An app that removes every notification badge from the other apps installed on your phone
 - [#311](https://github.com/teles/awesome-ideas/discussions/311) - Water Level Detector - A home sensor that sits inside a clay water filter and tells you when it needs a refill
 - [#310](https://github.com/teles/awesome-ideas/discussions/310) - CLTools - Small web tools to keep track of a formal job in Brazil (CLT): time clock, vacation, pomodoro, journal, etc

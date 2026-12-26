@@ -4,6 +4,11 @@
 
 <!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.pages.dev/pt-br/submit/ -->
 
+- [#317](https://github.com/teles/awesome-ideas/discussions/317) - Monitoramento de entregas - Aplicativo com monitoramento dos entregadores para manter controle das entregas: cadastra a moto, a entrega e o horário em que saiu
+- [#316](https://github.com/teles/awesome-ideas/discussions/316) - Projeto para Cabeleireiro - Aplicativo para entrar em contato com o cabeleireiro e marcar horário, com chat, histórico de mensagens, alertas e agenda para o cliente e para o salão
+- [#315](https://github.com/teles/awesome-ideas/discussions/315) - Projeto YouTube Player - App ou extensão para ouvir música como no Spotify, mas usando a API do YouTube, com botões de próxima e anterior mais fáceis do que abrir a aba que está tocando a playlist
+- [#314](https://github.com/teles/awesome-ideas/discussions/314) - Projeto extinção - Alerta com todas as espécies que foram extintas no último ano, relatórios antigos com as causas não naturais, como poluição e caça, e um mapa das espécies em risco perto do usuário
+- [#313](https://github.com/teles/awesome-ideas/discussions/313) - Projeto 16:00 - App para combinar cafés coletivos, em que os usuários avisam que vão tomar café em determinado horário e local e outras pessoas podem participar
 - [#312](https://github.com/teles/awesome-ideas/discussions/312) - Sem bolinhas - Aplicativo que remove todas as bolinhas de notificação dos outros apps instalados no celular
 - [#311](https://github.com/teles/awesome-ideas/discussions/311) - Detector de nível de água - Detector doméstico que é instalado no interior do filtro de barro e avisa quando ele precisar ser abastecido
 - [#310](https://github.com/teles/awesome-ideas/discussions/310) - CLTools - Mini ferramentas web para acompanhamento de trabalho CLT: ponto, férias, pomodoro, diário, etc

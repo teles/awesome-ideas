@@ -10,7 +10,7 @@
   --raio: 28px;
   --acao: var(--tinta);
   --sobre: var(--pagina);
-  --mao: 'Shantell Sans Variable', cursive;
+  --mao: 'Shantell Sans', cursive;
   --leitura: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
 }
 [data-tema='claro'] { color-scheme: light; }

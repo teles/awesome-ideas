@@ -19,7 +19,6 @@
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
-    "@fontsource-variable/shantell-sans": "^6.0.0",
     "@fontsource/atkinson-hyperlegible-next": "^6.0.0",
     "@fontsource/shantell-sans": "^6.0.0",
     "@resvg/resvg-js": "^2.6.2",

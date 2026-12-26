@@ -1,7 +1,7 @@
 import cores from 'dictionary-of-colour-combinations';
 import { contraste, PAPEL, TINTA, type EscolhaWada } from '../../src/lib/cores';
 
-export interface Combinacao { numero: number; opcoes: EscolhaWada[] }
+export interface Combinacao { numero: number; cores: number; opcoes: EscolhaWada[] }
 
 export const legivel = (fundo: string, traco: string) =>
   contraste(fundo, traco) >= 3 && Math.max(contraste(fundo, TINTA), contraste(fundo, PAPEL)) >= 4.5;
@@ -19,9 +19,12 @@ export function combinacoes(): Combinacao[] {
       const nota = Math.min(contraste(fundo.hex, traco.hex), 7);
       const detalhes = lista.filter((c) => c !== fundo && c !== traco);
       if (!detalhes.length) opcoes.push({ ...base, nota });
-      for (const d of detalhes)
-        opcoes.push({ ...base, detalhe: d.name, nota: nota + 4 * Math.min(contraste(d.hex, fundo.hex), contraste(d.hex, traco.hex), 2) });
+      for (const d of detalhes) {
+        const outro = detalhes.find((c) => c !== d);
+        const destaque = 4 * Math.min(contraste(d.hex, fundo.hex), contraste(d.hex, traco.hex), 2);
+        opcoes.push({ ...base, detalhe: d.name, ...(outro && { detalhe2: outro.name }), nota: nota + destaque });
+      }
     }
-    return { numero, opcoes: opcoes.sort((a, b) => b.nota - a.nota).map(({ nota, ...o }) => o) };
+    return { numero, cores: lista.length, opcoes: opcoes.sort((a, b) => b.nota - a.nota).map(({ nota, ...o }) => o) };
   }).filter((c) => c.opcoes.length);
 }

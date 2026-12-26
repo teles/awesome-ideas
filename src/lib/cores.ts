@@ -3,9 +3,9 @@ import cores from 'dictionary-of-colour-combinations';
 export const TINTA = '#1c1a17';
 export const PAPEL = '#fffdf7';
 
-export interface EscolhaWada { combinacao: number; fundo: string; traco: string; detalhe?: string }
+export interface EscolhaWada { combinacao: number; fundo: string; traco: string; detalhe?: string; detalhe2?: string }
 export interface Cor { nome: string; hex: string }
-export interface Paleta { combinacao: number | null; fundo: Cor; traco: Cor; detalhe?: Cor; texto: string }
+export interface Paleta { combinacao: number | null; fundo: Cor; traco: Cor; detalhe?: Cor; detalhe2?: Cor; texto: string }
 
 const arquivada: Paleta = {
   combinacao: null,
@@ -39,6 +39,7 @@ export function montarPaleta(escolha?: EscolhaWada): Paleta {
     fundo,
     traco: buscar(escolha.traco),
     detalhe: escolha.detalhe ? buscar(escolha.detalhe) : undefined,
+    detalhe2: escolha.detalhe2 ? buscar(escolha.detalhe2) : undefined,
     texto: contraste(fundo.hex, TINTA) >= contraste(fundo.hex, PAPEL) ? TINTA : PAPEL,
   };
 }

@@ -30,6 +30,12 @@ describe('formas', () => {
     const tags = (s: string) => s.match(/<(path|circle)[^>]*>/g);
     expect(tags(montarSvg(lerFormas(svg)))).toEqual(tags(svg));
   });
+  it('guarda a cor de cada forma', () => {
+    const formas: Forma[] = [{ tipo: 'mancha', d: 'M1 1L5 5Z', cor: 3 }, { tipo: 'traco', d: 'M0 0L9 9', cor: 2 }, { tipo: 'ponto', cx: 1, cy: 2, r: 3, cor: 3 }];
+    const svg = montarSvg(formas);
+    expect(svg).toContain('class="d c3"');
+    expect(lerFormas(svg)).toEqual(formas);
+  });
   it('põe a mancha atrás dos traços e recusa código no caminho', () => {
     const [a, b]: Forma[] = [{ tipo: 'traco', d: 'M0 0L9 9' }, { tipo: 'mancha', d: 'M1 1L5 5Z' }];
     expect(acrescentar([a], b)).toEqual([b, a]);
@@ -40,7 +46,7 @@ describe('formas', () => {
 describe('combinações', () => {
   const todas = combinacoes();
   it('oferece as que o site já usa', () => {
-    for (const { wada } of dados) if (wada) expect(todas.find((c) => c.numero === wada.combinacao)?.opcoes).toContainEqual(wada);
+    for (const { wada } of dados) if (wada) expect(todas.find((c) => c.numero === wada.combinacao)?.opcoes).toContainEqual(expect.objectContaining(wada));
   });
 });
 
@@ -68,6 +74,13 @@ describe('salvar', () => {
     expect(JSON.parse(json()).at(-1)).toMatchObject({ numero: livre.numero, nome: livre.nome, status: 'aberta', resumo: 'Texto curto' });
     expect(readFileSync(join(raiz, `src/doodles/${slug}.svg`), 'utf8')).toContain('M10 10L90 90');
   });
+  it('grava a terceira cor só quando o desenho usa', () => {
+    const wada = combinacoes().find((c) => c.cores === 4)!.opcoes[0];
+    salvar({ ...pedido, wada }, raiz);
+    expect(JSON.parse(json()).at(-1).wada).not.toHaveProperty('detalhe2');
+    salvar({ ...pedido, wada, formas: [{ tipo: 'mancha', d: 'M1 1L5 5Z', cor: 3 }] }, raiz);
+    expect(JSON.parse(json()).at(-1).wada).toEqual(wada);
+  });
   it('atualiza uma ideia que já existe e guarda o resto dela', () => {
     const antes = dados.find((d) => d.slug === 'pairmodoro')!;
     salvar({ ...pedido, numero: antes.numero }, raiz);
@@ -78,6 +91,7 @@ describe('salvar', () => {
   it.each([
     ['sem desenho', { formas: [] }], ['sem contraste', { wada: { combinacao: 164, fundo: 'Orange Yellow', traco: 'Red Orange' } }],
     ['cor de outra combinação', { wada: { combinacao: 164, fundo: 'Black', traco: 'Violet' } }], ['número inexistente', { numero: 9999 }], ['sem texto', { texto: ' ' }],
+    ['cor que a combinação não tem', { formas: [{ tipo: 'traco', d: 'M1 1L5 5', cor: 3 }] }],
   ])('recusa %s e não grava nada', (_, erro) => {
     expect(() => salvar({ ...pedido, ...erro } as Pedido, raiz)).toThrow();
     expect(json()).toBe(original);

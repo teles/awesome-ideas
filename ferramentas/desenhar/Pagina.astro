@@ -50,6 +50,11 @@ const grupos = [['Sem desenho', ideias.filter((i) => !i.noSite)], ['Já no site'
             <label><input type="radio" name="ferramenta" value="ponto" /><span>Ponto <kbd>3</kbd></span></label>
             <label><input type="radio" name="ferramenta" value="borracha" /><span>Borracha <kbd>4</kbd></span></label>
           </div>
+          <div class="cores-mesa" role="radiogroup" aria-label="Cor">
+            {[[1, 'Q'], [2, 'W'], [3, 'E']].map(([n, tecla]) => (
+              <label data-cor={n}><input type="radio" name="cor" value={n} aria-label={`Cor ${n}`} /><span></span><kbd>{tecla}</kbd></label>
+            ))}
+          </div>
           <div class="acoes-mesa">
             <button type="button" class="ligacao" data-desfazer>Desfazer</button>
             <button type="button" class="ligacao" data-refazer>Refazer</button>
@@ -57,21 +62,17 @@ const grupos = [['Sem desenho', ideias.filter((i) => !i.noSite)], ['Já no site'
           </div>
         </div>
         <div class="tela" data-tela>
-          <img data-molde alt="" hidden />
           <span class="doodle"><svg viewBox="0 0 200 160" data-svg><g data-formas></g><path data-previa /></svg></span>
         </div>
         <p class="dica">Segure <kbd>Shift</kbd> e deslize o dedo no touchpad, sem clicar. Solte para terminar o traço. Clicar e arrastar também funciona.</p>
         <div class="ajustes-mesa">
           <label>Suavizar <input type="range" min="0" max="10" value="4" data-suavidade /></label>
           <label>Tamanho do ponto <input type="range" min="2" max="14" step="0.5" value="4" data-raio /></label>
-          <label class="arquivo">Imagem de fundo <input type="file" accept="image/*" data-arquivo /></label>
-          <label data-se-molde hidden>Opacidade <input type="range" min="0.1" max="1" step="0.05" value="0.35" data-opacidade /></label>
-          <button type="button" class="ligacao" data-tirar-molde data-se-molde hidden>Tirar imagem</button>
         </div>
       </section>
       <section class="painel" aria-label="Cores e textos">
         <div data-cores>
-          <div class="linha"><h2>Cores</h2><button type="button" class="ligacao" data-surpresa>Surpresa</button></div>
+          <div class="linha"><h2>Cores</h2><label><input type="checkbox" data-so-quatro /> 3 cores no desenho</label><button type="button" class="ligacao" data-surpresa>Surpresa</button></div>
           <div class="combinacoes" data-combinacoes></div>
           <p data-atual></p>
           <button type="button" class="botao leve" data-papeis>Trocar os papéis</button>

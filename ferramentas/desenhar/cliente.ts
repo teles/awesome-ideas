@@ -1,7 +1,7 @@
 import { montarPaleta, type EscolhaWada } from '../../src/lib/cores';
 import { estilo } from '../../src/lib/estilo';
 import { combinacoes } from './combinacoes';
-import { acrescentar, marcar, type Forma } from './formas';
+import { acrescentar, corDe, marcar, type Forma, type NumeroCor } from './formas';
 import { tracar, type Ponto } from './traco';
 
 interface Ideia { numero: number; nome: string; noSite: boolean; slug?: string; arquivada: boolean; tipo: string; texto: string; textoEn: string; wada?: EscolhaWada; formas: Forma[] }
@@ -21,6 +21,11 @@ let passado: Forma[][] = [];
 let futuro: Forma[][] = [];
 
 const ferramenta = () => el<HTMLInputElement>('[name=ferramenta]:checked').value;
+// Cada ferramenta lembra a última cor que usou.
+const corDaFerramenta: Record<string, NumeroCor> = { traco: 1, mancha: 2, ponto: 1 };
+const cor = () => corDaFerramenta[ferramenta()];
+const disponiveis = () => (ideia.arquivada || !wada?.detalhe ? 1 : wada.detalhe2 ? 3 : 2);
+const faltaCor = () => Math.max(0, ...formas.map(corDe)) > disponiveis() && !ideia.arquivada;
 const chave = () => `desenho:${ideia.numero}`;
 const sortear = <T>(lista: T[]) => lista[Math.floor(Math.random() * lista.length)];
 
@@ -29,6 +34,14 @@ function pintar() {
   grupo.innerHTML = formas.map((f, i) => marcar(f).replace('/>', ` data-i="${i}"/>`)).join('');
   const paleta = montarPaleta(ideia.arquivada ? undefined : wada);
   tela.style.cssText = estilo(paleta);
+  for (const uso of Object.keys(corDaFerramenta)) corDaFerramenta[uso] = Math.min(corDaFerramenta[uso], disponiveis()) as NumeroCor;
+  el('.cores-mesa').hidden = ferramenta() === 'borracha';
+  for (const rotulo of document.querySelectorAll<HTMLElement>('[data-cor]')) {
+    const n = Number(rotulo.dataset.cor);
+    rotulo.hidden = n > disponiveis();
+    rotulo.style.setProperty('--amostra', [paleta.traco, paleta.detalhe, paleta.detalhe2][n - 1]?.hex ?? '');
+    rotulo.querySelector('input')!.checked = n === cor();
+  }
   for (const card of document.querySelectorAll<HTMLElement>('[data-card]')) {
     card.style.cssText = estilo(paleta);
     card.querySelector('.doodle')!.innerHTML = `<svg viewBox="0 0 200 160">${formas.map(marcar).join('')}</svg>`;
@@ -38,7 +51,10 @@ function pintar() {
   }
   el('[data-cores]').hidden = ideia.arquivada;
   for (const b of document.querySelectorAll<HTMLElement>('[data-numero]')) b.ariaPressed = String(Number(b.dataset.numero) === wada?.combinacao);
-  if (wada) el('[data-atual]').textContent = `Nº ${wada.combinacao}. Fundo ${wada.fundo}, traço ${wada.traco}${wada.detalhe ? `, detalhe ${wada.detalhe}` : ''}.`;
+  if (wada) {
+    const nomes = [wada.traco, wada.detalhe, wada.detalhe2].filter(Boolean).join(', ');
+    el('[data-atual]').textContent = `Nº ${wada.combinacao}. Fundo ${wada.fundo}. Desenho: ${nomes}.${faltaCor() ? ' Esta combinação tem menos cores do que o desenho usa.' : ''}`;
+  }
   el<HTMLButtonElement>('[data-desfazer]').disabled = !passado.length;
   el<HTMLButtonElement>('[data-refazer]').disabled = !futuro.length;
 }
@@ -62,12 +78,16 @@ function voltar(de: Forma[][], para: Forma[][]) {
   guardarRascunho();
   pintar();
 }
+/** As ideias salvas só guardam as cores que usam; aqui voltam todas as da combinação. */
+const completar = (w?: EscolhaWada) =>
+  w && (todas.find((c) => c.numero === w.combinacao)?.opcoes.find((o) => o.fundo === w.fundo && o.traco === w.traco && o.detalhe === w.detalhe) ?? w);
+
 function abrir(numero: number) {
   ideia = ideias.find((i) => i.numero === numero) ?? ideias.find((i) => !i.noSite)!;
   const rascunho = localStorage.getItem(chave());
   const estado: Estado = rascunho ? JSON.parse(rascunho) : ideia;
   formas = estado.formas;
-  wada = estado.wada ?? sortear(todas).opcoes[0];
+  wada = completar(estado.wada) ?? sortear(todas).opcoes[0];
   [tipo.value, texto.value, textoEn.value] = [estado.tipo, estado.texto, estado.textoEn];
   [passado, futuro] = [[], []];
   seletor.value = String(ideia.numero);
@@ -97,11 +117,11 @@ function comecar(x: number, y: number, como: typeof modo) {
   const uso = ferramenta();
   if (uso === 'ponto') {
     const [cx, cy] = naTela(x, y).map((n) => Math.round(n * 10) / 10);
-    return mudar(acrescentar(formas, { tipo: 'ponto', cx, cy, r: Number(raio.value) }));
+    return mudar(acrescentar(formas, { tipo: 'ponto', cor: cor(), cx, cy, r: Number(raio.value) }));
   }
   rastro = [naTela(x, y)];
   if (uso === 'borracha') return apagarEm(x, y);
-  previa.setAttribute('class', uso === 'mancha' ? 'd' : '');
+  previa.setAttribute('class', `${uso === 'mancha' ? 'd ' : ''}c${cor()}`);
 }
 function continuar(e: PointerEvent) {
   if (!rastro) return;
@@ -117,7 +137,7 @@ function terminar() {
   previa.removeAttribute('d');
   if (uso === 'borracha') return;
   const d = tracar(pontos, Number(suavidade.value), uso === 'mancha');
-  if (d) mudar(acrescentar(formas, { tipo: uso as 'traco' | 'mancha', d }));
+  if (d) mudar(acrescentar(formas, { tipo: uso as 'traco' | 'mancha', cor: cor(), d }));
 }
 
 tela.addEventListener('pointerdown', (e) => {
@@ -144,7 +164,9 @@ addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'Shift' && !e.repeat && mouse) return comecar(mouse.x, mouse.y, 'shift');
   const radio = document.querySelectorAll<HTMLInputElement>('[name=ferramenta]')[Number(e.key) - 1];
-  if (radio) { radio.checked = true; tela.dataset.ferramenta = radio.value; }
+  if (radio) { radio.checked = true; tela.dataset.ferramenta = radio.value; pintar(); }
+  const n = 'qwe'.indexOf(e.key.toLowerCase()) + 1;
+  if (n && n <= disponiveis() && ferramenta() !== 'borracha') { corDaFerramenta[ferramenta()] = n as NumeroCor; pintar(); }
 });
 addEventListener('keyup', (e) => { if (e.key === 'Shift' && modo === 'shift') terminar(); });
 
@@ -155,42 +177,31 @@ for (const c of todas) {
   b.type = 'button';
   b.className = 'tinta';
   b.dataset.numero = String(c.numero);
+  b.dataset.cores = String(c.cores);
   b.title = b.ariaLabel = `Combinação ${c.numero}`;
   b.style.cssText = estilo(montarPaleta(c.opcoes[0]));
   lista.append(b);
 }
+const soQuatro = el<HTMLInputElement>('[data-so-quatro]');
+soQuatro.addEventListener('change', () => { for (const b of lista.querySelectorAll<HTMLElement>('button')) b.hidden = soQuatro.checked && Number(b.dataset.cores) < 4; });
 const usarCores = (nova: EscolhaWada) => { wada = nova; guardarRascunho(); pintar(); };
 lista.addEventListener('click', (e) => {
   const n = (e.target as HTMLElement).closest<HTMLElement>('[data-numero]')?.dataset.numero;
   if (n) usarCores(todas.find((c) => c.numero === Number(n))!.opcoes[0]);
 });
 el('[data-surpresa]').addEventListener('click', () => {
-  usarCores(sortear(todas).opcoes[0]);
+  usarCores(sortear(soQuatro.checked ? todas.filter((c) => c.cores > 3) : todas).opcoes[0]);
   document.querySelector('[aria-pressed=true][data-numero]')?.scrollIntoView({ block: 'nearest' });
 });
 el('[data-papeis]').addEventListener('click', () => {
   const { opcoes } = todas.find((c) => c.numero === wada!.combinacao)!;
-  const i = opcoes.findIndex((o) => o.fundo === wada!.fundo && o.traco === wada!.traco && o.detalhe === wada!.detalhe);
+  const i = opcoes.findIndex((o) => o.fundo === wada!.fundo && o.traco === wada!.traco && o.detalhe === wada!.detalhe && o.detalhe2 === wada!.detalhe2);
   usarCores(opcoes[(i + 1) % opcoes.length]);
 });
 
-// Imagem de fundo: fica só na memória do navegador
-const molde = el<HTMLImageElement>('[data-molde]');
-const arquivo = el<HTMLInputElement>('[data-arquivo]');
-const opacidade = el<HTMLInputElement>('[data-opacidade]');
-function usarMolde(imagem?: File) {
-  if (molde.src) URL.revokeObjectURL(molde.src);
-  if (imagem) molde.src = URL.createObjectURL(imagem); else { molde.removeAttribute('src'); arquivo.value = ''; }
-  molde.style.opacity = opacidade.value;
-  molde.hidden = !imagem;
-  for (const e of document.querySelectorAll<HTMLElement>('[data-se-molde]')) e.hidden = !imagem;
-}
-arquivo.addEventListener('change', () => usarMolde(arquivo.files?.[0]));
-opacidade.addEventListener('input', () => { molde.style.opacity = opacidade.value; });
-el('[data-tirar-molde]').addEventListener('click', () => usarMolde());
-
 // Botões e campos
-for (const r of document.querySelectorAll<HTMLInputElement>('[name=ferramenta]')) r.addEventListener('change', () => { tela.dataset.ferramenta = r.value; });
+for (const r of document.querySelectorAll<HTMLInputElement>('[name=ferramenta]')) r.addEventListener('change', () => { tela.dataset.ferramenta = r.value; pintar(); });
+for (const r of document.querySelectorAll<HTMLInputElement>('[name=cor]')) r.addEventListener('change', () => { corDaFerramenta[ferramenta()] = Number(r.value) as NumeroCor; pintar(); });
 el('[data-desfazer]').addEventListener('click', () => voltar(passado, futuro));
 el('[data-refazer]').addEventListener('click', () => voltar(futuro, passado));
 el('[data-limpar]').addEventListener('click', () => { if (formas.length) mudar([]); });

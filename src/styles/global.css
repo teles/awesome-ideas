@@ -59,9 +59,13 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .abaixo a { padding-block: 8px; }
 
 .doodle { display: block; }
-.doodle svg { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: var(--traco); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
-.doodle .d { fill: var(--detalhe); stroke: none; }
-.doodle .p { fill: var(--traco); stroke: none; }
+.doodle svg { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
+.doodle :is(path, circle) { stroke: var(--cor, var(--traco)); }
+.doodle .d { fill: var(--cor, var(--detalhe)); stroke: none; }
+.doodle .p { fill: var(--cor, var(--traco)); stroke: none; }
+.doodle .c1 { --cor: var(--traco); }
+.doodle .c2 { --cor: var(--detalhe); }
+.doodle .c3 { --cor: var(--detalhe2); }
 
 .dia { position: relative; box-shadow: var(--borda-card); --acao: var(--texto); --sobre: var(--fundo); display: grid; justify-items: center; text-align: center; max-width: 880px; margin-inline: auto; padding: 32px clamp(24px, 6vw, 80px) 44px; border-radius: var(--raio); background: var(--fundo); color: var(--texto); }
 .dia .doodle { width: min(330px, 100%); margin-block: 8px 16px; }

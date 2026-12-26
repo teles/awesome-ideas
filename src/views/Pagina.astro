@@ -42,7 +42,7 @@ aviso.searchParams.set('body', 'Link do projeto: ');
         <div class="wada">
           <h2>{t.cores}</h2>
           <ul>
-            {[paleta.fundo, paleta.traco, paleta.detalhe].filter((c) => !!c).map((c) => (
+            {[paleta.fundo, paleta.traco, paleta.detalhe, paleta.detalhe2].filter((c) => !!c).map((c) => (
               <li><span class="amostra" style={`background:${c.hex}`}></span><span lang="en">{c.nome}</span></li>
             ))}
           </ul>

@@ -19,8 +19,8 @@ npm run dev
 
 1. Confira se ela está no fim do `README.md` e do `README-en.md` da `main`, na mesma posição e no formato `1. Nome - Descrição`.
 2. Acrescente um registro em `src/data/ideias.json`. O `nome` precisa ser igual ao do README, e o `numero` nunca muda depois de publicado.
-3. Escolha a combinação de Sanzo Wada em `wada`: número da combinação e nomes das cores de `fundo`, `traco` e `detalhe` (opcional).
-4. Desenhe `src/doodles/<slug>.svg` em um `viewBox` de 200 x 160. Tudo é traço; use `class="d"` para manchas na cor de detalhe e `class="p"` para pontos preenchidos.
+3. Escolha a combinação de Sanzo Wada em `wada`: número da combinação e nomes das cores de `fundo`, `traco`, `detalhe` e `detalhe2` (as duas últimas são opcionais).
+4. Desenhe `src/doodles/<slug>.svg` em um `viewBox` de 200 x 160. Tudo é traço; use `class="d"` para manchas na cor de detalhe e `class="p"` para pontos preenchidos. Acrescente `c1`, `c2` ou `c3` para trocar a cor da forma por `traco`, `detalhe` ou `detalhe2`.
 5. Rode `npm test`. Os testes barram cores sem contraste e dados incompletos.
 
 `resumo` é opcional e substitui, no site, a descrição do README.
@@ -32,7 +32,8 @@ A autoria fica em `src/data/autores.json`, pelo nome da ideia no README: `{ "nom
 No `npm run dev`, abra <http://localhost:4391/desenhar/>. Ela faz os passos 2 a 4: desenha, escolhe as cores entre as combinações com contraste e grava `src/doodles/<slug>.svg` e `src/data/ideias.json`. Os doodles que já existem também podem ser editados; para voltar atrás, use o Git.
 
 - Segure `Shift` e deslize no touchpad para desenhar sem clicar.
-- `1` a `4` trocam a ferramenta. `Cmd+Z` desfaz e `Cmd+Shift+Z` refaz.
+- `1` a `4` trocam a ferramenta, e `Q`, `W` e `E` trocam a cor. A terceira cor só existe nas combinações de quatro cores.
+- `Cmd+Z` desfaz e `Cmd+Shift+Z` refaz.
 - O rascunho de cada ideia fica no navegador até ser salvo.
 
 O código está em `ferramentas/desenhar/` e não entra no site publicado.

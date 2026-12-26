@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { montarPaleta, type EscolhaWada } from '../../src/lib/cores';
 import { legivel } from './combinacoes';
-import { montarSvg, type Forma } from './formas';
+import { corDe, montarSvg, type Forma } from './formas';
 import { criarSlug, lerLista } from './lista';
 
 export interface Pedido { numero: number; tipo: string; formas: Forma[]; wada: EscolhaWada; texto: string; textoEn: string }
@@ -43,10 +43,13 @@ export function salvar(p: Pedido, raiz: string) {
   const arquivada = antiga?.status === 'arquivada';
   let wada: EscolhaWada | undefined;
   if (!arquivada) {
+    const usadas = p.formas.map(corDe);
     const { combinacao, fundo, traco, detalhe } = p.wada;
-    const paleta = montarPaleta({ combinacao, fundo, traco, detalhe });
+    const detalhe2 = usadas.includes(3) ? p.wada.detalhe2 : undefined;
+    if ((usadas.includes(2) && !detalhe) || (usadas.includes(3) && !detalhe2)) throw new Error('O desenho usa mais cores do que esta combinação tem.');
+    const paleta = montarPaleta({ combinacao, fundo, traco, detalhe, detalhe2 });
     if (!legivel(paleta.fundo.hex, paleta.traco.hex)) throw new Error('Essas cores não têm contraste suficiente.');
-    wada = detalhe ? { combinacao, fundo, traco, detalhe } : { combinacao, fundo, traco };
+    wada = { combinacao, fundo, traco, ...(detalhe && { detalhe }), ...(detalhe2 && { detalhe2 }) };
   }
   const nova: Registro = {
     status: 'aberta', ...antiga, slug, numero: p.numero, nome: item.nome, tipo: p.tipo,

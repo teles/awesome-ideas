@@ -2,6 +2,7 @@ import { generateKeyPairSync, randomUUID } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { Readable } from 'node:stream';
 import { parseEnv } from 'node:util';
+import { createServerModuleRunner } from 'vite';
 
 /** Põe a API do site no `astro dev`, com um GitHub simulado ou, em `npm run dev:github`, com o de verdade. */
 export function api() {
@@ -19,14 +20,14 @@ const real = process.env.GITHUB_REAL === '1';
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 let falso; // sobrevive às recargas do código, para o login e os votos não sumirem a cada mudança
 
-async function preparar(servidor) {
+async function preparar(importar) {
   if (real) {
     if (!existsSync('.dev.vars')) throw new Error('Falta o arquivo .dev.vars. Veja o CONTRIBUTING.md.');
     return { env: { GITHUB_REPO: 'teles/awesome-ideas', ...parseEnv(readFileSync('.dev.vars', 'utf8')) } };
   }
   if (falso) return falso;
   const { setupServer } = await import('msw/node');
-  const { criarGithub } = await servidor.ssrLoadModule('/ferramentas/github/simulado.ts');
+  const { criarGithub } = await importar('/ferramentas/github/simulado.ts');
   const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048, privateKeyEncoding: { type: 'pkcs1', format: 'pem' }, publicKeyEncoding: { type: 'spki', format: 'pem' } });
   const github = criarGithub();
   setupServer(...github.handlers).listen({ onUnhandledFrame: 'bypass' });
@@ -37,20 +38,24 @@ async function preparar(servidor) {
 const servidorLocal = {
   name: 'api:local',
   configureServer(servidor) {
+    // O ssrLoadModule do Vite guarda a primeira versão da API; assim, ideias salvas em /draw/ entram sem reiniciar.
+    let modulos;
+    servidor.watcher.on('all', () => { modulos = undefined; });
+    const importar = (caminho) => (modulos ??= createServerModuleRunner(servidor.environments.ssr, { hmr: false })).import(caminho);
     const atender = async (req, res, seguir) => {
       const url = new URL(req.url, `http://${req.headers.host}`);
       const login = url.pathname === '/__github' && !real;
       if (!login && !url.pathname.startsWith('/api/')) return seguir();
       try {
-        const { env, github } = await preparar(servidor);
+        const { env, github } = await preparar(importar);
         if (login) {
-          const { PESSOAS } = await servidor.ssrLoadModule('/ferramentas/github/simulado.ts');
+          const { PESSOAS } = await importar('/ferramentas/github/simulado.ts');
           return telaDeLogin(res, url, github, PESSOAS);
         }
         const simular = !real && URL.parse(req.headers.referer ?? '')?.searchParams.get('simulate');
         if (simular === 'slow') await espera(3000);
         if (simular === 'error' && !/\/api\/(me|login|callback|logout)$/.test(url.pathname)) { res.writeHead(502, { 'Content-Type': 'application/json' }); return res.end('{"erro":"erro simulado"}'); }
-        const { responder } = await servidor.ssrLoadModule('/api/index.ts');
+        const { responder } = await importar('/api/index.ts');
         const corpo = ['GET', 'HEAD'].includes(req.method) ? {} : { body: Readable.toWeb(req), duplex: 'half' };
         const r = await responder(new Request(url, { method: req.method, headers: req.headers, ...corpo }), { ...env, ...(github && { GITHUB_AUTORIZAR: new URL('/__github', url).href }) });
         const cabecalhos = Object.fromEntries(r.headers);

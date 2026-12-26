@@ -1020,19 +1020,6 @@
     }
   },
   {
-    "slug": "gikovate",
-    "discussao": 237,
-    "tipo": "app",
-    "pt": {
-      "nome": "Gikovate",
-      "texto": "um aplicativo que faz perguntas a duas pessoas de um casal para entender a perspectiva doador/recebedor de cada um e em seguida compara as respostas e sugere melhorias para tornar o relacionamento equilibrado"
-    },
-    "en": {
-      "nome": "Gikovate",
-      "texto": "An app that asks both people in a couple questions to understand each one's giver/receiver perspective, then compares the answers and suggests ways to make the relationship more balanced"
-    }
-  },
-  {
     "slug": "git-tomato",
     "discussao": 236,
     "tipo": "ferramenta",
@@ -2380,19 +2367,6 @@
     }
   },
   {
-    "slug": "not-today-vampeta",
-    "discussao": 133,
-    "tipo": "extensao",
-    "pt": {
-      "nome": "Vampeta não",
-      "texto": "Plugin do chrome que quando ativado troca facebook.com por uma página pedindo para que seu amigo não hackeie seu facebook"
-    },
-    "en": {
-      "nome": "Not Today, Vampeta",
-      "texto": "A Chrome plugin that, when turned on, replaces facebook.com with a page asking your friend not to hack your Facebook"
-    }
-  },
-  {
     "slug": "chocolate-recipes",
     "discussao": 132,
     "tipo": "site",
@@ -2533,19 +2507,6 @@
     "en": {
       "nome": "Nutrition Slack Bot",
       "texto": "A Slack bot that reminds you to eat every 3 hours and manages your daily nutrition"
-    }
-  },
-  {
-    "slug": "polar-monitor",
-    "discussao": 121,
-    "tipo": "dispositivo",
-    "pt": {
-      "nome": "Monitor Polar",
-      "texto": "Relógio monitor de oscilações (mania/depressão) para portadores de bipolaridade - ideia da Luana"
-    },
-    "en": {
-      "nome": "Polar Monitor",
-      "texto": "A watch that monitors mood swings (mania/depression) for people with bipolar disorder - Luana's idea"
     }
   },
   {
@@ -2796,19 +2757,6 @@
     }
   },
   {
-    "slug": "porn-repeat",
-    "discussao": 101,
-    "tipo": "site",
-    "pt": {
-      "nome": "Porn Repeat",
-      "texto": "Youtube repeat para xvideos e outros sites pornos"
-    },
-    "en": {
-      "nome": "Porn Repeat",
-      "texto": "A YouTube Repeat for xvideos and other porn sites"
-    }
-  },
-  {
     "slug": "social-imagery",
     "discussao": 100,
     "tipo": "site",
@@ -3027,19 +2975,6 @@
     "en": {
       "nome": "15 Bucks",
       "texto": "Find places near you with snacks for up to 15 reais"
-    }
-  },
-  {
-    "slug": "tinder-for-chubby-people",
-    "discussao": 83,
-    "tipo": "app",
-    "pt": {
-      "nome": "Tinder para gordinhos",
-      "texto": "Uma versão do tinder só para usuários gordinhos"
-    },
-    "en": {
-      "nome": "Tinder for Chubby People",
-      "texto": "A version of Tinder just for chubby users"
     }
   },
   {

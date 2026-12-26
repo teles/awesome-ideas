@@ -80,7 +80,6 @@
 - [#240](https://github.com/teles/awesome-ideas/discussions/240) - Commit light - A smart lamp app that makes the light glow when you make a commit
 - [#239](https://github.com/teles/awesome-ideas/discussions/239) - Donate - A Chrome plugin that replaces product prices with how many basic food baskets the money could buy, and suggests organizations to donate to
 - [#238](https://github.com/teles/awesome-ideas/discussions/238) - Pomodoro Lamp - A pomodoro app for smart lamps
-- [#237](https://github.com/teles/awesome-ideas/discussions/237) - Gikovate - An app that asks both people in a couple questions to understand each one's giver/receiver perspective, then compares the answers and suggests ways to make the relationship more balanced
 - [#236](https://github.com/teles/awesome-ideas/discussions/236) - Git tomato - A program with 3 git commands: git tomato-timer to time a pomodoro, git tomato-commit to commit with 🍅 and git tomato-count to count how many pomodoros a task took
 - [#235](https://github.com/teles/awesome-ideas/discussions/235) - No more infinite scroll - A plugin that shows which sites are using infinite scroll and offers a version without it
 - [#234](https://github.com/teles/awesome-ideas/discussions/234) - Talentinder - An app with a company's internal openings, where employees try to match with jobs based on objective criteria
@@ -184,7 +183,6 @@
 - [#136](https://github.com/teles/awesome-ideas/discussions/136) - Not Here to Make Friends - A Chrome plugin that removes friend suggestions from the most popular social networks
 - [#135](https://github.com/teles/awesome-ideas/discussions/135) - Gitflix - A Netflix of software development tutorials
 - [#134](https://github.com/teles/awesome-ideas/discussions/134) - Dontnote - A plugin that makes dontpad.com more like Evernote
-- [#133](https://github.com/teles/awesome-ideas/discussions/133) - Not Today, Vampeta - A Chrome plugin that, when turned on, replaces facebook.com with a page asking your friend not to hack your Facebook
 - [#132](https://github.com/teles/awesome-ideas/discussions/132) - Chocolate Recipes - A site that lists only chocolate recipes from as many sources as possible
 - [#131](https://github.com/teles/awesome-ideas/discussions/131) - GitHub Bio Generator - A GitHub bio generator based on the user's profile
 - [#130](https://github.com/teles/awesome-ideas/discussions/130) - Introvert friendly - A collaborative online list of places that are friendly to introverted people
@@ -196,7 +194,6 @@
 - [#124](https://github.com/teles/awesome-ideas/discussions/124) - Nearest Police Station - Find the nearest police station and see how people rate the waiting time
 - [#123](https://github.com/teles/awesome-ideas/discussions/123) - Where Are We Having Lunch Today - An app that sends a poll to a group of people half an hour before lunchtime
 - [#122](https://github.com/teles/awesome-ideas/discussions/122) - Nutrition Slack Bot - A Slack bot that reminds you to eat every 3 hours and manages your daily nutrition
-- [#121](https://github.com/teles/awesome-ideas/discussions/121) - Polar Monitor - A watch that monitors mood swings (mania/depression) for people with bipolar disorder - Luana's idea
 - [#120](https://github.com/teles/awesome-ideas/discussions/120) - Tinderfy - Turn any poll into a Tinder-style YES or NO vote
 - [#119](https://github.com/teles/awesome-ideas/discussions/119) - Time2Pay - Convert online prices into the time you will spend working to pay for them
 - [#118](https://github.com/teles/awesome-ideas/discussions/118) - More than match - An app where couples answer questions about their relationship and get tips based on a relationship quality index
@@ -216,7 +213,6 @@
 - [#104](https://github.com/teles/awesome-ideas/discussions/104) - Commit challenge - Challenge a friend on GitHub: for every commit they make, you pay a forfeit
 - [#103](https://github.com/teles/awesome-ideas/discussions/103) - Pay for My Dare - Crowdfunding for embarrassing dares
 - [#102](https://github.com/teles/awesome-ideas/discussions/102) - Take Care of Yourself, Man - An app for booking haircuts and grooming services for men
-- [#101](https://github.com/teles/awesome-ideas/discussions/101) - Porn Repeat - A YouTube Repeat for xvideos and other porn sites
 - [#100](https://github.com/teles/awesome-ideas/discussions/100) - Social Imagery - A site that automatically adds a "share" banner to the images shown in a Facebook post
 - [#99](https://github.com/teles/awesome-ideas/discussions/99) - The Game of Adult Life - An app that gamifies the life of people who have just started living on their own
 - [#98](https://github.com/teles/awesome-ideas/discussions/98) - Get Courses - A site/app for a newsletter of free courses
@@ -234,7 +230,6 @@
 - [#86](https://github.com/teles/awesome-ideas/discussions/86) - Dev Papi 3 - An app that generates "papi 3" style charts for front-end technology skills
 - [#85](https://github.com/teles/awesome-ideas/discussions/85) - Offensive, but Not Too Much - An app/site for insulting a stranger for free
 - [#84](https://github.com/teles/awesome-ideas/discussions/84) - 15 Bucks - Find places near you with snacks for up to 15 reais
-- [#83](https://github.com/teles/awesome-ideas/discussions/83) - Tinder for Chubby People - A version of Tinder just for chubby users
 - [#82](https://github.com/teles/awesome-ideas/discussions/82) - A Look a Day - A new Chrome tab with the outfit of the day
 - [#81](https://github.com/teles/awesome-ideas/discussions/81) - Pet Doctor - An app for keeping track of your pets' health
 - [#80](https://github.com/teles/awesome-ideas/discussions/80) - How I Feel - An app for recording your mood changes

@@ -20,6 +20,7 @@ npm run dev
 1. Alguém manda a ideia pela página "Mandar ideia" do site ou abre uma conversa na categoria "Ideas" das Discussions.
 2. O Teles põe a etiqueta `approved` na conversa. Só quem administra o repositório consegue etiquetar.
 3. O workflow `site.yml` copia a ideia para a lista, refaz os READMEs e publica o site. O número da conversa é o número da ideia em todo lugar.
+4. Com o site publicado, o robô comenta na conversa que a ideia está no ar, e o GitHub avisa quem a mandou.
 
 Não há outro caminho, nem para as ideias do Teles. Se faltar o texto ou a licença, o robô tira a etiqueta e explica o motivo na conversa. Quem não preencheu o crédito é creditado pelo nome no GitHub, e o idioma que faltar repete o outro.
 

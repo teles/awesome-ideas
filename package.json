@@ -13,6 +13,7 @@
     "lista": "node ferramentas/lista/montar.ts",
     "parecidas": "node ferramentas/lista/parecidas.ts",
     "aprovar": "node ferramentas/github/aprovar.ts",
+    "avisar": "node ferramentas/github/avisar-publicadas.ts",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run"

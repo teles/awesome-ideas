@@ -37,7 +37,9 @@ A página "Mandar ideia" abre, já preenchido, o formulário da categoria "Novas
 
 ## Votos
 
-A API fica em `api/`: um Worker da Cloudflare com banco D1. Para votar localmente, rode `npm run api` junto com `npm run dev`; o banco local é separado do real.
+A API fica em `api/`: um Worker da Cloudflare com banco D1. No `npm run dev`, ela é imitada pelo [MSW](https://mswjs.io), então dá para votar sem subir nada. Acrescente ao endereço `?simular=erro`, `?simular=lento` ou `?simular=vazio` para ver cada situação. Para zerar os votos falsos, limpe os dados do site no navegador.
+
+Para usar a API de verdade com um banco local, rode `npm run api` e `npm run dev:api`. Os testes passam pelas duas, para o imitador não se afastar da original.
 
 Cada navegador guarda um código aleatório para não contar o mesmo voto duas vezes. Não há login, e o IP só é usado como freio contra excesso, sem ser gravado. O site só mostra a votação quando `PUBLIC_API_URL` está definida no build.
 

@@ -1,24 +1,15 @@
-import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import api, { type Env } from '../api/index';
+import { criarAmbiente, ORIGEM } from './banco';
 
-const { DatabaseSync } = process.getBuiltinModule('node:sqlite');
-const ORIGEM = 'https://ideias.teles.dev.br';
 const ana = '11111111-1111-4111-8111-111111111111';
 const bia = '22222222-2222-4222-8222-222222222222';
 let env: Env;
-let liberado: boolean;
+let limite: { liberado: boolean };
 
 beforeEach(() => {
-  const banco = new DatabaseSync(':memory:');
-  banco.exec(readFileSync('api/migrations/0001_votos.sql', 'utf8'));
-  const preparar = (sql: string, valores: string[] = []): any => ({
-    bind: (...v: string[]) => preparar(sql, v),
-    run: async () => banco.prepare(sql).run(...valores),
-    all: async () => ({ results: banco.prepare(sql).all(...valores) }),
-  });
-  liberado = true;
-  env = { DB: { prepare: (sql) => preparar(sql) }, LIMITE: { limit: async () => ({ success: liberado }) }, ORIGENS: ORIGEM };
+  limite = { liberado: true };
+  env = criarAmbiente(limite);
 });
 
 const votar = (caminho: string, corpo: unknown, origem = ORIGEM) =>
@@ -43,7 +34,7 @@ describe('api de votos', () => {
     expect((await votar('miau/usaria', { visitante: ana, ativo: true }, 'https://outro.site')).status).toBe(403);
     expect((await votar('miau/usaria', { visitante: 'x', ativo: true })).status).toBe(400);
     expect((await votar('miau/usaria', null)).status).toBe(400);
-    liberado = false;
+    limite.liberado = false;
     expect((await votar('miau/usaria', { visitante: ana, ativo: true })).status).toBe(429);
   });
 });

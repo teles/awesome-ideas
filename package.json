@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "dev:api": "PUBLIC_MOCK=0 astro dev",
     "build": "astro build",
     "api": "wrangler d1 migrations apply ideias-votos --local -c api/wrangler.jsonc && wrangler dev -c api/wrangler.jsonc --port 8791 --var ORIGENS:http://localhost:4391",
     "api:publicar": "wrangler d1 migrations apply ideias-votos --remote -c api/wrangler.jsonc && wrangler deploy -c api/wrangler.jsonc",
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^22.20.8",
+    "msw": "^3.0.13",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
     "wrangler": "^4.177.0"

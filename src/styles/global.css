@@ -100,6 +100,8 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .ficha .nome { margin-block: 10px 18px; font-size: clamp(2.25rem, 5vw, 3.5rem); }
 .ficha .descricao { font-size: 1.375rem; line-height: 1.4; }
 .nota { margin-top: 20px; }
+.pedido { max-width: 34rem; margin-top: 28px; color: var(--suave); }
+.pedido strong { color: var(--tinta); }
 .acoes:empty { display: none; }
 .acoes + .acoes { margin-top: 14px; }
 .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 30px; }

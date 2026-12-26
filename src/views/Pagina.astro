@@ -37,6 +37,7 @@ aviso.searchParams.set('body', 'Link do projeto: ');
         <button type="button" class="ligacao" data-compartilhar data-copiado={t.copiado}>{t.compartilhar}</button>
         {ideia.status === 'aberta' && <a href={aviso.href}>{t.existe}</a>}
       </p>
+      {ideia.status === 'aberta' && <p class="pedido"><strong>{t.pedido}</strong> {t.pedidoTexto}</p>}
       {paleta.combinacao && (
         <div class="wada">
           <h2>{t.cores}</h2>

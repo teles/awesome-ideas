@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Favorito from '../components/Favorito.astro';
-import Votos from '../components/Votos.astro';
+import Curtir from '../components/Curtir.astro';
 import Doodle from '../components/Doodle.astro';
 import { ideias, type Idioma } from '../lib/ideias';
 import { escolherDoDia, hojeEmSaoPaulo } from '../lib/dia';
@@ -23,7 +23,7 @@ const outras = abertas.filter((i) => i.id !== ideia.id).map((i) => rotas.ideia(i
     <h1 class="nome">{texto.nome}</h1>
     <p class="descricao">{texto.descricao}</p>
     <p class="autor">{t.ideiaDe} {ideia.autor.nome}</p>
-    <div class="acoes"><Votos ideia={ideia} idioma={idioma} tipos={['usaria']} /><a class="botao" href={rotas.ideia(idioma, ideia)}>{t.ver}</a></div>
+    <div class="acoes"><Curtir ideia={ideia} idioma={idioma} comTexto /><a class="botao" href={rotas.ideia(idioma, ideia)}>{t.ver}</a></div>
     <Favorito ideia={ideia} idioma={idioma} />
   </article>
   <p class="abaixo"><a href={outras[0] ?? rotas.todas(idioma)} data-aleatoria={JSON.stringify(outras)}>{t.aleatoria}</a> <a href={rotas.todas(idioma)}>{t.todas}</a></p>

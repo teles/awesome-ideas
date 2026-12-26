@@ -1,41 +1,109 @@
 ---
-import giscus from '../data/giscus.json';
 import type { Ideia, Idioma } from '../lib/ideias';
 import { textos } from '../lib/i18n';
+import { LIMITES } from '../lib/participar';
 interface Props { ideia: Ideia; idioma: Idioma }
 const { ideia, idioma } = Astro.props;
 const t = textos[idioma];
-// A mesma conversa serve aos dois idiomas. O título não pode mudar depois do primeiro comentário.
-const termo = `Ideia nº ${ideia.numero}: ${ideia.id}`;
-const antigos = ideia.discussao ? `https://github.com/${giscus.repo}/discussions/${ideia.discussao}` : `https://github.com/${giscus.repo}/discussions?discussions_q=${encodeURIComponent(`"${termo}"`)}`;
+const c = t.conversa;
+const encerrada = ideia.status === 'arquivada';
 ---
-{giscus.categoriaId && (
-  <section class="comentarios">
-    <h2 class="titulo menor">{t.comentarios}</h2>
-    {ideia.status === 'arquivada' ? (
-      <p>{t.comentariosEncerrados} <a href={antigos}>{t.verAntigos}</a></p>
-    ) : (
-      <Fragment>
-        <p>{t.contaGithub}</p>
-        <div class="giscus" data-repo={giscus.repo} data-repo-id={giscus.repoId} data-category={giscus.categoria}
-          data-category-id={giscus.categoriaId} data-mapping={ideia.discussao ? 'number' : 'specific'} data-term={ideia.discussao ?? termo} data-strict="1" data-reactions-enabled="0"
-          data-emit-metadata="0" data-input-position="top" data-lang={idioma} data-loading="lazy"></div>
-      </Fragment>
-    )}
-  </section>
-)}
+<section class="comentarios" id="comentarios" data-comentarios={ideia.id} data-textos={JSON.stringify(c)}>
+  <h2 class="titulo menor">{t.comentarios}</h2>
+  {encerrada ? <p class="suave">{c.encerrada}</p> : (
+    <form data-comentar>
+      <div class="campo"><label for="comentario">{c.seu}</label><textarea id="comentario" name="texto" rows="3" required maxlength={LIMITES.comentario}></textarea></div>
+      <button class="botao" data-enviar>{c.enviar}</button>
+      <p class="suave">{c.publico}</p>
+      <p class="erro" role="alert" data-erro></p>
+    </form>
+  )}
+  <p class="suave" role="status" data-estado>{c.carregando}</p>
+  <ol data-lista></ol>
+  <p class="suave" data-no-github hidden><a>{c.noGithub}</a></p>
+  <template><li><article><header><img alt="" width="40" height="40" loading="lazy" /><strong></strong><a><time></time></a></header><p></p></article></li></template>
+</section>
 <script>
-  const area = document.querySelector<HTMLElement>('.giscus');
-  const tema = () => (document.documentElement.dataset.tema === 'escuro' ? 'dark' : 'light');
+  import { comentar, entrar, ErroApi, eu, guardar, lerConversa, retomar } from '../lib/cliente-api';
+  import { comLinks, type Comentario } from '../lib/participar';
+
+  const area = document.querySelector<HTMLElement>('[data-comentarios]');
   if (area) {
-    const script = document.createElement('script');
-    script.src = 'https://giscus.app/client.js';
-    script.async = true;
-    script.crossOrigin = 'anonymous';
-    Object.assign(script.dataset, area.dataset, { theme: tema() });
-    area.after(script);
-    addEventListener('tema', () =>
-      document.querySelector<HTMLIFrameElement>('iframe.giscus-frame')?.contentWindow
-        ?.postMessage({ giscus: { setConfig: { theme: tema() } } }, 'https://giscus.app'));
+    const id = area.dataset.comentarios!;
+    const t = JSON.parse(area.dataset.textos!);
+    const lista = area.querySelector<HTMLElement>('[data-lista]')!;
+    const estado = area.querySelector<HTMLElement>('[data-estado]')!;
+    const noGithub = area.querySelector<HTMLElement>('[data-no-github]')!;
+    const form = area.querySelector<HTMLFormElement>('[data-comentar]');
+    const data = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'medium' });
+
+    // Tudo entra como texto: nada do que alguém escreve vira HTML aqui.
+    const montar = (c: Comentario): HTMLElement => {
+      const li = area.querySelector('template')!.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      const foto = li.querySelector('img')!;
+      if (c.autor) foto.src = c.autor.avatar; else foto.remove();
+      li.querySelector('strong')!.textContent = c.autor?.login ?? t.apagada;
+      li.querySelector('header a')!.setAttribute('href', c.url);
+      const hora = li.querySelector('time')!;
+      hora.dateTime = c.data;
+      hora.textContent = data.format(new Date(c.data));
+      li.querySelector('p')!.append(...comLinks(c.texto).map((p) => p.link ? Object.assign(document.createElement('a'), { href: p.link, textContent: p.texto, rel: 'nofollow ugc noopener' }) : p.texto));
+      if (c.respostas.length) {
+        const respostas = document.createElement('ol');
+        respostas.append(...c.respostas.map(montar));
+        li.append(respostas);
+      }
+      return li;
+    };
+    const carregar = async () => {
+      estado.textContent = t.carregando;
+      try {
+        const conversa = await lerConversa(id);
+        lista.replaceChildren(...conversa.comentarios.map(montar));
+        estado.textContent = conversa.comentarios.length ? '' : form ? t.nenhum : t.nenhumEncerrada;
+        noGithub.hidden = false;
+        noGithub.querySelector('a')!.href = conversa.url;
+      } catch {
+        const denovo = Object.assign(document.createElement('button'), { type: 'button', className: 'ligacao', textContent: t.denovo });
+        denovo.addEventListener('click', carregar);
+        estado.replaceChildren(`${t.falhou} `, denovo);
+      }
+    };
+    carregar();
+
+    if (form) {
+      const campo = form.querySelector('textarea')!;
+      const botao = form.querySelector<HTMLButtonElement>('[data-enviar]')!;
+      const erro = form.querySelector<HTMLElement>('[data-erro]')!;
+      const chave = `comentario:${id}`;
+      const rascunho = retomar<string>(chave);
+      if (rascunho) { campo.value = rascunho; form.scrollIntoView({ block: 'center' }); campo.focus({ preventScroll: true }); }
+      const pedirLogin = () => { guardar(chave, campo.value); entrar(); };
+      eu().then((pessoa) => { if (!pessoa) botao.textContent = t.entrar; });
+
+      document.querySelector('[data-avisar]')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (!campo.value.trim()) campo.value = t.jaExiste;
+        form.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        campo.focus({ preventScroll: true });
+        campo.setSelectionRange(campo.value.length, campo.value.length);
+      });
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (botao.disabled || !campo.value.trim()) return;
+        if (!(await eu())) return pedirLogin();
+        botao.disabled = true;
+        erro.textContent = '';
+        try {
+          lista.append(montar(await comentar(id, campo.value)));
+          campo.value = '';
+          estado.textContent = t.enviado;
+          lista.lastElementChild!.scrollIntoView({ block: 'nearest' });
+        } catch (falha) {
+          if (falha instanceof ErroApi && falha.status === 401) return pedirLogin();
+          erro.textContent = t.naoFoi;
+        } finally { botao.disabled = false; }
+      });
+    }
   }
 </script>

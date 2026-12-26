@@ -1,0 +1,107 @@
+import { http, HttpResponse } from 'msw';
+import ideias from '../../src/data/ideias.json';
+
+/** Um GitHub de mentira, com o mínimo que a API do site usa. Serve ao `npm run dev` e aos testes. */
+export const PESSOAS = ['ana-teste', 'bia-teste'];
+const avatar = (login: string) =>
+  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="${login.startsWith('ana') ? '#f3a257' : '#96d1aa'}"/><text x="20" y="27" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#1e0e3f">${login[0].toUpperCase()}</text></svg>`)}`;
+const autor = (login: string) => ({ login, avatarUrl: avatar(login) });
+
+interface Nota { id: string; autor: string | null; data: string; texto: string; escondido?: boolean; respostas: Nota[] }
+interface Conversa { id: string; numero: number; categoria: string; titulo: string; corpo: string; visitas: number; votos: Set<string>; notas: Nota[] }
+
+const VISITAS: Record<string, number> = { 'pac-maps': 42, 'galo-alarme': 18, miau: 12, 'fast-car': 9, emojilingo: 8, blockedgram: 7, 'app-diga-nao': 6, 'compro-na-volta': 5, 'cara-ou-coroa': 4, pairmodoro: 3, 'vuejs-styleguide': 5 };
+
+export function criarGithub({ vazio = false, repo = 'teles/awesome-ideas' } = {}) {
+  let contador = 0;
+  const nota = (login: string | null, texto: string, dias = 0, respostas: Nota[] = []): Nota =>
+    ({ id: `DC_${++contador}`, autor: login, texto, data: new Date(Date.now() - dias * 86_400_000).toISOString(), respostas });
+  const conversas: Conversa[] = ideias.map((i, n) => ({
+    id: `D_${n + 1}`, numero: n + 1, categoria: 'C_ideias', titulo: `Ideia nº ${i.numero}: ${i.nome}`, corpo: '', visitas: vazio ? 0 : VISITAS[i.slug] ?? 0, votos: new Set(), notas: [],
+  }));
+  const de = (slug: string) => conversas[ideias.findIndex((i) => i.slug === slug)];
+  if (!vazio) de('miau').notas.push(
+    nota('bia-teste', 'Usei isso no site do trabalho e ninguém percebeu por meia hora.\n\nDeixei o código em https://example.com/miau.', 3, [nota('ana-teste', 'Precisava de uma versão com capivaras!', 2)]),
+    nota(null, 'Dá para fazer com cachorros também?', 1));
+
+  const codigos = new Map<string, { login: string; desafio: string }>();
+  const tokens = new Map<string, string>([['app', 'app[bot]']]);
+  const github = {
+    conversas, de, tokens,
+    /** O que a tela de autorização faria depois do clique. */
+    autorizar(login: string, desafio: string) { const code = crypto.randomUUID(); codigos.set(code, { login, desafio }); return code; },
+  };
+
+  const quem = (req: Request) => tokens.get(req.headers.get('Authorization')?.replace('Bearer ', '') ?? '');
+  const naoEntrou = () => HttpResponse.json({ message: 'Bad credentials' }, { status: 401 });
+  const erro = (message: string, type = 'NOT_FOUND') => HttpResponse.json({ errors: [{ type, message }] });
+  const reacoes = (c: Conversa, eu: string) => [{ content: 'THUMBS_UP', viewerHasReacted: c.votos.has(eu), reactors: { totalCount: c.visitas + c.votos.size } }, { content: 'HEART', viewerHasReacted: false, reactors: { totalCount: 1 } }];
+  const verConversa = (c: Conversa, eu: string) => ({ id: c.id, number: c.numero, title: c.titulo, reactionGroups: reacoes(c, eu) });
+  const url = (c: Conversa) => `https://github.com/${repo}/discussions/${c.numero}`;
+  const verNota = (c: Conversa, n: Nota): Record<string, unknown> => ({
+    id: n.id, url: `${url(c)}#discussioncomment-${n.id.slice(3)}`, createdAt: n.data, bodyText: n.texto, isMinimized: !!n.escondido, author: n.autor && autor(n.autor), replies: { nodes: n.respostas.map((r) => verNota(c, r)) },
+  });
+  // Cada operação da API tem um nome, e o simulador responde por ele.
+  type Resolver = (v: Record<string, any>, eu: string, query: string) => unknown;
+  const operacoes: Record<string, Resolver> = {
+    Eu: (_, eu) => ({ viewer: autor(eu) }),
+    Lugar: () => ({ repository: { id: 'R_1', discussionCategories: { nodes: [{ id: 'C_ideias', slug: 'ideias' }, { id: 'C_novas', slug: 'novas-ideias' }] } } }),
+    // Páginas de 5 em vez de 100, para a API provar que sabe pedir a próxima.
+    Conversas: ({ categoria, cursor }, eu) => {
+      const lista = conversas.filter((c) => c.categoria === categoria);
+      const inicio = Number(cursor ?? 0);
+      return { repository: { discussions: { pageInfo: { hasNextPage: inicio + 5 < lista.length, endCursor: String(inicio + 5) }, nodes: lista.slice(inicio, inicio + 5).map((c) => verConversa(c, eu)) } } };
+    },
+    Sugestoes: (_, eu, query) => ({
+      repository: Object.fromEntries([...query.matchAll(/s(\d+): discussion/g)].map(([, n]) => { const c = conversas.find((x) => x.numero === Number(n)); return [`s${n}`, c ? verConversa(c, eu) : null]; })),
+    }),
+    Conversa: ({ numero }) => {
+      const c = conversas.find((x) => x.numero === numero)!;
+      return { repository: { discussion: { url: url(c), comments: { totalCount: c.notas.length, nodes: c.notas.map((n) => verNota(c, n)) } } } };
+    },
+    Votar: ({ id }, eu, query) => {
+      const c = conversas.find((x) => x.id === id);
+      if (!c) return erro('conversa desconhecida');
+      const acao = query.includes('addReaction') ? 'addReaction' : 'removeReaction';
+      c.votos[acao === 'addReaction' ? 'add' : 'delete'](eu);
+      return { [acao]: { subject: { reactionGroups: reacoes(c, eu) } } };
+    },
+    Comentar: ({ id, texto }, eu) => {
+      const c = conversas.find((x) => x.id === id);
+      if (!c) return erro('conversa desconhecida');
+      const n = nota(eu, texto);
+      c.notas.push(n);
+      return { addDiscussionComment: { comment: verNota(c, n) } };
+    },
+    Enviar: ({ categoria, titulo, corpo }) => {
+      const c: Conversa = { id: `D_${conversas.length + 1}`, numero: conversas.length + 1, categoria, titulo, corpo, visitas: 0, votos: new Set(), notas: [] };
+      conversas.push(c);
+      return { createDiscussion: { discussion: { url: url(c) } } };
+    },
+  };
+
+  const handlers = [
+    http.post('https://github.com/login/oauth/access_token', async ({ request }) => {
+      const { code, code_verifier, client_secret } = (await request.json()) as Record<string, string>;
+      const pedido = codigos.get(code);
+      codigos.delete(code);
+      const hash = Buffer.from(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code_verifier))).toString('base64url');
+      if (!pedido || !client_secret || pedido.desafio !== hash) return HttpResponse.json({ error: 'bad_verification_code' });
+      const access_token = `ghu_${crypto.randomUUID()}`;
+      tokens.set(access_token, pedido.login);
+      return HttpResponse.json({ access_token, token_type: 'bearer', expires_in: 28800, scope: '' });
+    }),
+    http.get('https://api.github.com/repos/:dono/:nome/installation', () => HttpResponse.json({ id: 1 })),
+    http.post('https://api.github.com/app/installations/1/access_tokens', () => HttpResponse.json({ token: 'app', expires_at: new Date(Date.now() + 3_600_000).toISOString() }, { status: 201 })),
+    http.post('https://api.github.com/graphql', async ({ request }) => {
+      const { query, variables } = (await request.json()) as { query: string; variables: Record<string, any> };
+      const eu = quem(request);
+      if (!eu) return naoEntrou();
+      const operacao = operacoes[query.match(/^(?:query|mutation) (\w+)/)?.[1] ?? ''];
+      if (!operacao) return erro('operação desconhecida');
+      const r = operacao(variables, eu, query);
+      return r instanceof Response ? r : HttpResponse.json({ data: r as Record<string, unknown> });
+    }),
+  ];
+  return { ...github, handlers };
+}

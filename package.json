@@ -7,10 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "dev:api": "PUBLIC_MOCK=0 astro dev",
+    "dev:github": "GITHUB_REAL=1 astro dev",
     "build": "astro build",
-    "api": "wrangler d1 migrations apply ideias-votos --local -c api/wrangler.jsonc && wrangler dev -c api/wrangler.jsonc --port 8791 --var ORIGENS:http://localhost:4391",
-    "api:publicar": "wrangler d1 migrations apply ideias-votos --remote -c api/wrangler.jsonc && wrangler deploy -c api/wrangler.jsonc",
+    "pages": "astro build && wrangler pages dev --port 8788",
+    "conversas": "node ferramentas/github/criar-conversas.ts",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run"

@@ -5,7 +5,6 @@ import paletas from '../src/data/paletas.json';
 import { contraste, montarPaleta } from '../src/lib/cores';
 import { escolherDoDia, hojeEmSaoPaulo } from '../src/lib/dia';
 import { autorDe, ideias, parecidas } from '../src/lib/ideias';
-import { linkDoEnvio } from '../src/lib/envio';
 import { paginasVisiveis, totalDePaginas } from '../src/lib/paginacao';
 import { lerReadme } from '../src/lib/readme';
 
@@ -61,23 +60,6 @@ describe('ideia do dia', () => {
   it('percorre a lista e recomeça', () => {
     const dias = [24, 25, 26, 27, 28].map((d) => escolherDoDia(['a', 'b', 'c'], Date.UTC(2026, 11, d)));
     expect(dias).toEqual(['c', 'a', 'b', 'c', 'a']);
-  });
-});
-
-describe('envio', () => {
-  const completo = { nome: ' A & B ', descricao: 'um\ndois', tipo: 'app', autor: 'Ana', link: 'https://a.dev', cores: '166', desenho: 'um galo' };
-  it('abre o formulário preenchido e pula o que ficou vazio', () => {
-    const url = new URL(linkDoEnvio({ ...completo, autor: '', cores: '' }));
-    expect(url.origin + url.pathname).toBe('https://github.com/teles/awesome-ideas/discussions/new');
-    expect(Object.fromEntries(url.searchParams)).toEqual({
-      category: 'novas-ideias', title: 'A & B', descricao: 'um dois', tipo: 'app', link: 'https://a.dev', desenho: 'um galo',
-    });
-  });
-  it('só usa campos que existem no formulário do GitHub', () => {
-    const formulario = readFileSync('lista/.github/DISCUSSION_TEMPLATE/novas-ideias.yml', 'utf8');
-    const ids = [...formulario.matchAll(/^ {4}id: (.+)$/gm)].map((m) => m[1]);
-    const enviados = [...new URL(linkDoEnvio(completo)).searchParams.keys()].filter((k) => k !== 'category' && k !== 'title');
-    expect([...enviados, 'licenca'].sort()).toEqual(ids.sort());
   });
 });
 

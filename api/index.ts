@@ -1,72 +1,150 @@
-import ideias from '../src/data/ideias.json';
-import { tiposDeVoto, type Contagem, type Voto } from '../src/lib/votos';
+import dados from '../src/data/ideias.json';
+import paletas from '../src/data/paletas.json';
+import { LIMITES, type Envio, type Pessoa } from '../src/lib/participar';
+import { comentar, enviarIdeia, lerConversa, lerVotos, votar, type Ideia } from './conversas';
+import { ErroGithub, graphql, tokenDoApp, trocarCodigo, type ConfigGithub } from './github';
+import { abrir, aleatorio, base64url, cookie, DURACAO, fechar, lerCookie, sha256, type Sessao } from './sessao';
 
-interface Consulta {
-  bind(...valores: string[]): Consulta;
-  run(): Promise<unknown>;
-  all<T>(): Promise<{ results: T[] }>;
+export interface Env extends ConfigGithub {
+  SESSAO_CHAVE: string;
+  /** Só no ambiente local: a tela de login simulada. */
+  GITHUB_AUTORIZAR?: string;
 }
-export interface Env {
-  DB: { prepare(sql: string): Consulta };
-  LIMITE: { limit(opcoes: { key: string }): Promise<{ success: boolean }> };
-  ORIGENS: string;
-}
-interface Linha { ideia: string; tipo: Voto; total: number }
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
-const vazia = (): Contagem => ({ usaria: 0, faria: 0 });
-
-function somar(linhas: Linha[]) {
-  const votos: Record<string, Contagem> = {};
-  for (const { ideia, tipo, total } of linhas) (votos[ideia] ??= vazia())[tipo] = total;
-  return votos;
+class Recusa extends Error {
+  constructor(public status: number, mensagem: string) { super(mensagem); }
 }
 
-async function gravar(req: Request, env: Env, id: string, tipo: Voto, responder: (corpo: unknown, status?: number) => Response) {
-  const status = ideias.find((i) => i.slug === id)?.status;
-  if (!status) return responder({ erro: 'ideia desconhecida' }, 404);
-  if (!tiposDeVoto(status).includes(tipo)) return responder({ erro: 'votação encerrada' }, 409);
+const ideias = dados as Ideia[];
+const TIPOS = ['app', 'site', 'bookmarklet', 'extensao', 'jogo', 'bot', 'dispositivo'];
+const ESPERA = 60; // segundos que votos e comentários ficam guardados para quem não entrou
 
-  const { success } = await env.LIMITE.limit({ key: req.headers.get('CF-Connecting-IP') ?? 'local' });
-  if (!success) return responder({ erro: 'muitos votos em pouco tempo' }, 429);
-
-  const corpo = (await req.json().catch(() => null)) as { visitante?: unknown; ativo?: unknown } | null;
-  if (typeof corpo?.visitante !== 'string' || !UUID.test(corpo.visitante) || typeof corpo.ativo !== 'boolean')
-    return responder({ erro: 'pedido inválido' }, 400);
-
-  const sql = corpo.ativo
-    ? 'INSERT OR IGNORE INTO votos (ideia, tipo, visitante) VALUES (?, ?, ?)'
-    : 'DELETE FROM votos WHERE ideia = ? AND tipo = ? AND visitante = ?';
-  await env.DB.prepare(sql).bind(id, tipo, corpo.visitante).run();
-  const { results } = await env.DB
-    .prepare('SELECT ideia, tipo, COUNT(*) AS total FROM votos WHERE ideia = ? GROUP BY ideia, tipo').bind(id).all<Linha>();
-  return responder(somar(results)[id] ?? vazia());
+const json = (corpo: unknown, status = 200, extras: Record<string, string> = {}) => Response.json(corpo, { status, headers: { 'Cache-Control': 'no-store', ...extras } });
+function voltarPara(destino: string, cookies: string[]) {
+  const headers = new Headers({ Location: destino, 'Cache-Control': 'no-store' });
+  for (const c of cookies) headers.append('Set-Cookie', c);
+  return new Response(null, { status: 302, headers });
+}
+/** Só aceita caminhos deste site, para o login não servir de atalho para outro. */
+function caminhoSeguro(req: Request, destino: string | null) {
+  try {
+    const url = new URL(destino ?? '/', req.url);
+    if (url.origin === new URL(req.url).origin && !url.pathname.startsWith('/api')) return url.pathname + url.search + url.hash;
+  } catch { /* endereço inválido */ }
+  return '/';
 }
 
-export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
-    const origem = req.headers.get('Origin') ?? '';
-    const permitida = env.ORIGENS.split(',').includes(origem);
-    const cabecalhos: Record<string, string> = { Vary: 'Origin', 'Cache-Control': 'no-store' };
-    if (permitida) cabecalhos['Access-Control-Allow-Origin'] = origem;
-    const responder = (corpo: unknown, status = 200) => Response.json(corpo, { status, headers: cabecalhos });
+async function entrar(req: Request, env: Env) {
+  const [estado, verificador] = [aleatorio(), aleatorio()];
+  const url = new URL(env.GITHUB_AUTORIZAR ?? 'https://github.com/login/oauth/authorize');
+  url.search = new URLSearchParams({
+    client_id: env.GITHUB_CLIENT_ID, redirect_uri: new URL('/api/voltar', req.url).href, state: estado, scope: 'offline_access',
+    code_challenge: base64url(await sha256(verificador)), code_challenge_method: 'S256',
+  }).toString();
+  const voltar = caminhoSeguro(req, new URL(req.url).searchParams.get('voltar'));
+  return voltarPara(url.href, [cookie(req, 'entrada', await fechar({ estado, verificador, voltar }, env.SESSAO_CHAVE, 'entrada'), 600)]);
+}
 
-    if (req.method === 'OPTIONS')
-      return new Response(null, {
-        status: 204,
-        headers: { ...cabecalhos, 'Access-Control-Allow-Methods': 'GET, PUT', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' },
-      });
+async function voltar(req: Request, env: Env) {
+  const q = new URL(req.url).searchParams;
+  const entrada = await abrir<{ estado: string; verificador: string; voltar: string }>(lerCookie(req, 'entrada'), env.SESSAO_CHAVE, 'entrada');
+  const limpar = cookie(req, 'entrada', '', 0);
+  const code = q.get('code');
+  // Desistiu na tela do GitHub, demorou demais ou o pedido não saiu daqui: volta sem entrar.
+  if (!entrada || !code || q.get('state') !== entrada.estado) return voltarPara(entrada?.voltar ?? '/', [limpar]);
+  try {
+    const token = await trocarCodigo(env, code, entrada.verificador, new URL('/api/voltar', req.url).href);
+    const { viewer } = await graphql<{ viewer: { login: string; avatarUrl: string } }>(token, 'query Eu { viewer { login avatarUrl(size: 80) } }');
+    const sessao: Sessao = { token, eu: { login: viewer.login, avatar: viewer.avatarUrl }, expira: Date.now() + DURACAO * 1000 };
+    return voltarPara(entrada.voltar, [limpar, cookie(req, 'sessao', await fechar(sessao, env.SESSAO_CHAVE, 'sessao'), DURACAO)]);
+  } catch (e) {
+    console.error('login', e);
+    return voltarPara(entrada.voltar, [limpar]);
+  }
+}
 
-    const { pathname } = new URL(req.url);
-    if (req.method === 'GET' && pathname === '/votos') {
-      const { results } = await env.DB.prepare('SELECT ideia, tipo, COUNT(*) AS total FROM votos GROUP BY ideia, tipo').all<Linha>();
-      return responder(somar(results));
-    }
-    const rota = pathname.match(/^\/votos\/([a-z0-9-]+)\/(usaria|faria)$/);
-    if (req.method === 'PUT' && rota) {
-      if (!permitida) return responder({ erro: 'origem não permitida' }, 403);
-      return gravar(req, env, rota[1], rota[2] as Voto, responder);
-    }
-    return responder({ erro: 'não encontrado' }, 404);
-  },
+async function lerSessao(req: Request, env: Env) {
+  const s = await abrir<Sessao>(lerCookie(req, 'sessao'), env.SESSAO_CHAVE, 'sessao');
+  return s && s.expira > Date.now() ? s : null;
+}
+/** Quem entrou vê o estado atual, com o próprio voto. Os demais recebem uma cópia de até um minuto. */
+async function ler<T>(req: Request, env: Env, sessao: Sessao | null, buscar: (token: string) => Promise<T>) {
+  if (sessao) return json(await buscar(sessao.token));
+  const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
+  const chave = new Request(new URL(new URL(req.url).pathname, req.url));
+  const guardada = await cache?.match(chave);
+  if (guardada) return new Response(guardada.body, guardada);
+  const resposta = json(await buscar(await tokenDoApp(env)), 200, { 'Cache-Control': `public, max-age=${ESPERA}` });
+  await cache?.put(chave, resposta.clone());
+  return resposta;
+}
+
+const acharIdeia = (slug: string) => {
+  const ideia = ideias.find((i) => i.slug === slug);
+  if (!ideia) throw new Recusa(404, 'ideia desconhecida');
+  return ideia;
 };
+const aberta = (ideia: Ideia) => { if (ideia.status === 'arquivada') throw new Recusa(409, 'ideia arquivada'); return ideia; };
+async function lerCorpo(req: Request) {
+  const corpo = await req.json().catch(() => null);
+  if (!corpo || typeof corpo !== 'object') throw new Recusa(400, 'pedido inválido');
+  return corpo as Record<string, unknown>;
+}
+function validarEnvio(corpo: Record<string, unknown>): Envio {
+  const campo = (nome: Exclude<keyof typeof LIMITES, 'comentario'>, obrigatorio = false) => {
+    const v = typeof corpo[nome] === 'string' ? corpo[nome].replace(/\s+/g, ' ').trim() : '';
+    if ((obrigatorio && !v) || v.length > LIMITES[nome]) throw new Recusa(400, `campo inválido: ${nome}`);
+    return v || undefined;
+  };
+  const [link, cores, tipo] = [campo('link'), campo('cores'), String(corpo.tipo)];
+  if (link && !/^https?:\/\/\S+$/.test(link)) throw new Recusa(400, 'campo inválido: link');
+  if (cores && !paletas.some((p) => String(p.combinacao) === cores)) throw new Recusa(400, 'campo inválido: cores');
+  if (!TIPOS.includes(tipo)) throw new Recusa(400, 'campo inválido: tipo');
+  if (corpo.aceite !== true) throw new Recusa(400, 'falta aceitar a licença');
+  return { nome: campo('nome', true)!, descricao: campo('descricao', true)!, tipo, link, cores, desenho: campo('desenho'), autor: campo('autor'), aceite: true };
+}
+
+async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Response> {
+  const [recurso, slug, ...resto] = new URL(req.url).pathname.replace(/^\/api\/?|\/$/g, '').split('/');
+  const rota = resto.length ? '' : `${req.method} ${recurso}${slug ? '/:ideia' : ''}`;
+  const repo = env.GITHUB_REPO;
+  if (rota === 'GET entrar') return entrar(req, env);
+  if (rota === 'GET voltar') return voltar(req, env);
+  if (rota === 'GET eu') return json(sessao?.eu ?? (null as Pessoa | null));
+  if (rota === 'GET votos') return ler(req, env, sessao, (token) => lerVotos(token, repo, ideias));
+  if (rota === 'GET comentarios/:ideia') { const ideia = acharIdeia(slug); return ler(req, env, sessao, (token) => lerConversa(token, repo, ideias, ideia)); }
+
+  const escritas = ['POST sair', 'PUT votos/:ideia', 'POST comentarios/:ideia', 'POST ideias'];
+  if (!escritas.includes(rota)) throw new Recusa(404, 'não encontrado');
+  // Outro site aberto no navegador não consegue agir em nome da pessoa.
+  if (req.headers.get('Origin') !== new URL(req.url).origin) throw new Recusa(403, 'origem não permitida');
+  if (rota === 'POST sair') return json(null, 200, { 'Set-Cookie': cookie(req, 'sessao', '', 0) });
+  if (!sessao) throw new Recusa(401, 'entre com o GitHub');
+
+  if (rota === 'PUT votos/:ideia') {
+    const ideia = aberta(acharIdeia(slug));
+    const { ativo } = await lerCorpo(req);
+    if (typeof ativo !== 'boolean') throw new Recusa(400, 'pedido inválido');
+    return json(await votar(sessao.token, repo, ideias, ideia, ativo));
+  }
+  if (rota === 'POST comentarios/:ideia') {
+    const ideia = aberta(acharIdeia(slug));
+    const { texto } = await lerCorpo(req);
+    if (typeof texto !== 'string' || !texto.trim() || texto.length > LIMITES.comentario) throw new Recusa(400, 'campo inválido: texto');
+    return json(await comentar(sessao.token, repo, ideias, ideia, texto.trim()), 201);
+  }
+  return json(await enviarIdeia(sessao.token, repo, validarEnvio(await lerCorpo(req))), 201);
+}
+
+export async function responder(req: Request, env: Env): Promise<Response> {
+  if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET || !env.GITHUB_PRIVATE_KEY || !env.SESSAO_CHAVE) return json({ erro: 'o login ainda não foi configurado' }, 503);
+  const sessao = await lerSessao(req, env);
+  try {
+    return await rotear(req, env, sessao);
+  } catch (e) {
+    if (e instanceof Recusa) return json({ erro: e.message }, e.status);
+    // O GitHub não aceita mais o token: a pessoa saiu ou removeu o acesso por lá.
+    if (e instanceof ErroGithub && e.status === 401 && sessao) return json({ erro: 'entre de novo' }, 401, { 'Set-Cookie': cookie(req, 'sessao', '', 0) });
+    console.error(req.method, new URL(req.url).pathname, e);
+    return json({ erro: 'o GitHub não respondeu como esperado' }, e instanceof ErroGithub && [403, 429].includes(e.status) ? e.status : 502);
+  }
+}

@@ -9,7 +9,6 @@ interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = textos[idioma];
 const tipos = (Object.keys(t.tipos) as Tipo[]).filter((tipo) => porNumero.some((i) => i.tipo === tipo));
-const ligado = !!import.meta.env.PUBLIC_API_URL;
 const estados: Status[] = ['aberta', 'existe', 'arquivada'];
 ---
 <Base idioma={idioma} titulo={t.todas} atual="todas" alternativas={{ pt: rotas.todas('pt'), en: rotas.todas('en') }}>
@@ -25,13 +24,11 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
       {estados.map((s) => <label class="caixa"><input type="checkbox" name="status" value={s} checked={s !== 'arquivada'} /><span>{t.filtros[s]}</span></label>)}
       <label class="caixa so-favoritas"><input type="checkbox" name="favoritas" /><span>{t.favoritas}</span></label>
     </fieldset>
-    {ligado && (
-      <fieldset data-ordem hidden>
-        <legend>{t.ordem}</legend>
-        <label><input type="radio" name="ordem" value="numero" checked /><span>{t.ordens.numero}</span></label>
-        <label><input type="radio" name="ordem" value="votos" /><span>{t.ordens.votos}</span></label>
-      </fieldset>
-    )}
+    <fieldset data-ordem hidden>
+      <legend>{t.ordem}</legend>
+      <label><input type="radio" name="ordem" value="numero" checked /><span>{t.ordens.numero}</span></label>
+      <label><input type="radio" name="ordem" value="curtidas" /><span>{t.ordens.curtidas}</span></label>
+    </fieldset>
   </form>
   <ul class="mural" tabindex="-1">
     {porNumero.map((ideia) => (
@@ -50,7 +47,8 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
 </Base>
 <script>
   import { favoritos } from '../lib/cliente-favoritos';
-  import { buscarVotos } from '../lib/cliente-votos';
+  import { votos } from '../lib/cliente-api';
+  import { temRanking } from '../lib/participar';
   import { paginasVisiveis, POR_PAGINA, totalDePaginas } from '../lib/paginacao';
 
   const el = (seletor: string) => document.querySelector<HTMLElement>(seletor)!;
@@ -60,7 +58,7 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
   const faixa = el('[data-faixa]');
   const itens = [...mural.querySelectorAll<HTMLElement>(':scope > li')];
   const campos = [...form.querySelectorAll<HTMLInputElement>('input')];
-  const totais: Record<string, number> = {};
+  let totais: Record<string, number> = {};
   let pagina = 1;
 
   // O endereço guarda só o que difere do padrão.
@@ -70,7 +68,7 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
     if (dados.get('tipo')) q.set('tipo', String(dados.get('tipo')));
     if (campos.some((c) => c.name === 'status' && c.checked !== c.defaultChecked)) q.set('status', dados.getAll('status').join('.'));
     if (dados.has('favoritas')) q.set('favoritas', '1');
-    if (dados.get('ordem') === 'votos') q.set('ordem', 'votos');
+    if (dados.get('ordem') === 'curtidas') q.set('ordem', 'curtidas');
     if (destino > 1) q.set('pagina', String(destino));
     return `${location.pathname}${q.size ? `?${q}` : ''}`;
   };
@@ -114,7 +112,7 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
     const salvas = dados.has('favoritas') ? favoritos() : null;
     const lista = itens.filter((li) =>
       (!tipo || li.dataset.tipo === tipo) && (salvas ? salvas.includes(li.dataset.id!) : status.includes(li.dataset.status!)));
-    if (dados.get('ordem') === 'votos') lista.sort((a, b) => (totais[b.dataset.id!] ?? 0) - (totais[a.dataset.id!] ?? 0));
+    if (dados.get('ordem') === 'curtidas') lista.sort((a, b) => (totais[b.dataset.id!] ?? 0) - (totais[a.dataset.id!] ?? 0));
 
     const total = totalDePaginas(lista.length);
     pagina = Math.min(pagina, total);
@@ -146,17 +144,12 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
   form.addEventListener('change', refiltrar);
   for (const b of document.querySelectorAll('[data-limpar]')) b.addEventListener('click', () => { form.reset(); refiltrar(); });
 
-  const ordem = document.querySelector<HTMLElement>('[data-ordem]');
-  if (ordem)
-    buscarVotos().then((votos) => {
-      for (const [id, c] of Object.entries(votos)) totais[id] = c.usaria + c.faria;
-      for (const alvo of document.querySelectorAll<HTMLElement>('[data-contagem]')) {
-        const n = totais[alvo.dataset.contagem!];
-        if (n) alvo.textContent = `, ${n} ${n === 1 ? alvo.dataset.um : alvo.dataset.varios}`;
-      }
-      ordem.hidden = false;
-      mostrar();
-    }).catch(() => { /* sem a API, o mural segue por número */ });
+  votos().then((v) => {
+    if (!temRanking(v.totais)) return;
+    totais = v.totais;
+    el('[data-ordem]').hidden = false;
+    mostrar();
+  }).catch(() => { /* sem a contagem, o mural segue por número */ });
   lerEndereco();
   mostrar();
 </script>

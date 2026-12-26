@@ -38,31 +38,47 @@ No `npm run dev`, abra <http://localhost:4391/draw/>. Ela faz os passos 2 a 4: d
 
 O código está em `ferramentas/desenhar/` e não entra no site publicado.
 
-## Ideias enviadas
+## Login, joinha, comentários e ideias enviadas
 
-A página "Mandar ideia" abre, já preenchido, o formulário da categoria "Novas ideias" das Discussions, que a pessoa revisa e envia com a própria conta do GitHub. Para aprovar:
+Tudo fica nas Discussions do repositório, em nome de quem fez. O site só guarda no navegador os favoritos, o tema e um cookie de login.
+
+- **Joinha:** é a reação 👍 na conversa da ideia, uma por conta.
+- **Comentários:** ficam na mesma conversa, na categoria "Ideias". Quem quer responder a um comentário específico usa o link para o GitHub. O que for escondido por lá some do site.
+- **Mandar ideia:** cria uma conversa na categoria "Novas ideias".
+
+A ligação entre a ideia e a conversa é o começo do título, `Ideia nº 59: …`. Não mude esse trecho nem o `numero` da ideia.
+
+A API fica em `api/` e roda como Pages Function no mesmo endereço do site, em `/api`. Ela faz o login pelo GitHub App, guarda o acesso em um cookie cifrado que a página não consegue ler e repassa as ações ao GitHub. Não há banco de dados. O login dura 8 horas; depois, um clique entra de novo. Quem não entrou vê votos e comentários com até um minuto de atraso.
+
+No `npm run dev`, o GitHub é simulado com o [MSW](https://mswjs.io): dá para entrar como `ana-teste` ou `bia-teste`, e nada sai da sua máquina. Os dados somem quando o servidor reinicia. Acrescente `?simular=erro` ou `?simular=lento` ao endereço para ver essas situações. Os testes usam o mesmo simulador, em `ferramentas/github/simulado.ts`.
+
+### Aprovar uma ideia enviada
 
 1. Acrescente a ideia ao fim das duas listas e siga os passos acima, com o crédito em `autores.json`, se houver.
-2. Se a pessoa escolheu cores, copie a combinação de `src/data/paletas.json` para `wada`. O campo "Desenho" é uma pista para o doodle, que continua sendo feito no nosso traço.
-3. Informe em `discussao` o número da sugestão. Ela passa a ser a conversa da ideia no site, com os comentários que já tiver.
-
-## Votos
-
-A API fica em `api/`: um Worker da Cloudflare com banco D1. No `npm run dev`, ela é imitada pelo [MSW](https://mswjs.io), então dá para votar sem subir nada. Acrescente ao endereço `?simular=erro`, `?simular=lento` ou `?simular=vazio` para ver cada situação. Para zerar os votos falsos, limpe os dados do site no navegador.
-
-Para usar a API de verdade com um banco local, rode `npm run api` e `npm run dev:api`. Os testes passam pelas duas, para o imitador não se afastar da original.
-
-Cada navegador guarda um código aleatório para não contar o mesmo voto duas vezes. Não há login, e o IP só é usado como freio contra excesso, sem ser gravado. O site só mostra a votação quando `PUBLIC_API_URL` está definida no build.
-
-## Comentários
-
-Usam o [giscus](https://giscus.app/pt), com as conversas no GitHub Discussions. A seção aparece quando `categoriaId` está preenchido em `src/data/giscus.json`. O `slug` de uma ideia não pode mudar depois do primeiro comentário, porque ele identifica a conversa.
+2. Se a pessoa escolheu cores, copie a combinação de `src/data/paletas.json` para `wada`. A descrição do desenho é uma pista para o doodle, que continua sendo feito no nosso traço.
+3. Informe em `discussao` o número da conversa. Ela passa a ser a conversa da ideia no site, com os votos e comentários que já tiver.
 
 ## Publicação
 
-O workflow `site.yml`, na `main`, junta as duas branches, testa e publica. Ele roda quando a lista muda, quando a `site` recebe um push e todo dia à 0h05 de São Paulo, para trocar a ideia do dia. O endereço da API de votos vem da variável `PUBLIC_API_URL` do repositório. O GitHub desliga agendamentos de repositórios públicos após 60 dias sem atividade; nesse caso, reative o workflow na aba Actions.
+O site fica na Cloudflare Pages, em <https://awesome-ideas.pages.dev>. O workflow `site.yml`, na `main`, junta as duas branches, testa, cria as conversas que faltam e publica. Ele roda quando a lista muda, quando a `site` recebe um push e todo dia à 0h05 de São Paulo, para trocar a ideia do dia. O GitHub desliga agendamentos de repositórios públicos após 60 dias sem atividade; nesse caso, reative o workflow na aba Actions.
 
-A API é publicada à parte, com `npm run api:publicar`.
+### Preparar pela primeira vez
+
+1. **Discussions:** ative nas configurações do repositório e crie as categorias "Ideias" (formato Announcement) e "Novas ideias" (formato Open-ended discussion).
+2. **GitHub App:** crie em <https://github.com/settings/apps/new>.
+   - Callback URL: `https://awesome-ideas.pages.dev/api/voltar`. Para testar com o GitHub de verdade, acrescente `http://localhost:4391/api/voltar`.
+   - Desmarque Webhook > Active.
+   - Repository permissions: só Discussions, com Read and write.
+   - Where can this GitHub App be installed: Only on this account.
+   - Depois de criar, gere um client secret e uma private key, e instale o app só neste repositório.
+3. **Cloudflare:** crie o projeto com `npx wrangler pages project create awesome-ideas --production-branch main`. Ponha o Client ID em `wrangler.jsonc` e, em Settings > Variables and Secrets do projeto, cadastre como segredos `GITHUB_CLIENT_SECRET`, `GITHUB_PRIVATE_KEY` (o conteúdo do arquivo `.pem`) e `SESSAO_CHAVE` (um texto longo e aleatório, como o de `openssl rand -base64 32`).
+4. **GitHub Actions:** nos segredos do repositório, cadastre `CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN`, com a permissão Cloudflare Pages > Edit.
+
+Para usar o GitHub de verdade na sua máquina, ponha `GITHUB_CLIENT_ID` e os três segredos em um arquivo `.dev.vars` e rode `npm run dev:github`. O arquivo é ignorado pelo Git. Atenção: nesse modo, votos e comentários são públicos de verdade.
+
+### Trocar de domínio
+
+Atualize `site` em `astro.config.mjs`, a Callback URL do GitHub App e `SITE` em `ferramentas/github/criar-conversas.ts`. Quem estiver logado precisa entrar de novo.
 
 ## Status
 

@@ -3,6 +3,7 @@ import type { Ideia, Idioma } from '../lib/ideias';
 import { rotas, textos } from '../lib/i18n';
 import { estilo } from '../lib/estilo';
 import Doodle from './Doodle.astro';
+import Curtir from './Curtir.astro';
 import Favorito from './Favorito.astro';
 interface Props { ideia: Ideia; idioma: Idioma; nivel?: 'h2' | 'h3' }
 const { ideia, idioma, nivel: Titulo = 'h2' } = Astro.props;
@@ -15,8 +16,9 @@ const texto = ideia.textos[idioma];
   <p>{texto.descricao}</p>
   <p class="autor">{t.por} {ideia.autor.nome}</p>
   <span class="rodape">
-    <span>{t.tipos[ideia.tipo]}<span data-contagem={ideia.id} data-um={t.voto} data-varios={t.nvotos}></span></span>
+    <span>{t.tipos[ideia.tipo]}</span>
     {ideia.status !== 'aberta' && <span class="selo">{t.estados[ideia.status]}</span>}
+    <Curtir ideia={ideia} idioma={idioma} />
   </span>
   <Favorito ideia={ideia} idioma={idioma} />
 </article>

@@ -5,6 +5,7 @@ import { montarPaleta } from '../lib/cores';
 import { estilo } from '../lib/estilo';
 import type { Idioma, Tipo } from '../lib/ideias';
 import { rotas, textos } from '../lib/i18n';
+import { LIMITES } from '../lib/participar';
 import paletas from '../data/paletas.json';
 import lapis from '../doodles/extra/lapis.svg?raw';
 interface Props { idioma: Idioma }
@@ -16,11 +17,11 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
 ---
 <Base idioma={idioma} titulo={m.titulo} descricao={m.texto} atual="mandar" alternativas={{ pt: rotas.mandar('pt'), en: rotas.mandar('en') }}>
   <div class="mandar">
-    <form data-envio>
+    <form data-envio data-entrar={m.entrar} data-enviando={m.enviando} data-falhou={m.falhou}>
       <h1 class="titulo">{m.titulo}</h1>
       <p class="intro">{m.texto}</p>
-      <div class="campo"><label for="nome">{m.nome}</label><input id="nome" name="nome" required maxlength="60" autocomplete="off" /></div>
-      <div class="campo"><label for="descricao">{m.faz}</label><textarea id="descricao" name="descricao" required maxlength="200" rows="3" aria-describedby="ajuda"></textarea><p id="ajuda">{m.ajuda}</p></div>
+      <div class="campo"><label for="nome">{m.nome}</label><input id="nome" name="nome" required maxlength={LIMITES.nome} autocomplete="off" /></div>
+      <div class="campo"><label for="descricao">{m.faz}</label><textarea id="descricao" name="descricao" required maxlength={LIMITES.descricao} rows="3" aria-describedby="ajuda"></textarea><p id="ajuda">{m.ajuda}</p></div>
       <div class="filtros"><fieldset><legend>{t.tipo}</legend>
         {tipos.map((tipo, i) => <label><input type="radio" name="tipo" value={tipo} data-nome={t.tipos[tipo]} checked={i === 0} /><span>{t.tipos[tipo]}</span></label>)}
       </fieldset></div>
@@ -36,13 +37,19 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
           );
         })}
       </fieldset>
-      <div class="campo"><label for="desenho">{m.imagina}</label><input id="desenho" name="desenho" maxlength="140" placeholder={m.exemplo} autocomplete="off" aria-describedby="rascunho" /><p id="rascunho">{m.rascunho}</p></div>
-      <div class="campo"><label for="autor">{m.autor}</label><input id="autor" name="autor" maxlength="60" autocomplete="name" /></div>
-      <div class="campo"><label for="link">{m.link}</label><input id="link" name="link" type="url" placeholder="https://" autocomplete="url" /></div>
-      <label class="aceite"><input type="checkbox" required /> <span>{m.aceite} <a href={m.cc0}>CC0</a>{m.aceiteFim}</span></label>
-      <button class="botao">{m.enviar}</button>
+      <div class="campo"><label for="desenho">{m.imagina}</label><input id="desenho" name="desenho" maxlength={LIMITES.desenho} placeholder={m.exemplo} autocomplete="off" aria-describedby="rascunho" /><p id="rascunho">{m.rascunho}</p></div>
+      <div class="campo"><label for="autor">{m.autor}</label><input id="autor" name="autor" maxlength={LIMITES.autor} autocomplete="name" /></div>
+      <div class="campo"><label for="link">{m.link}</label><input id="link" name="link" type="url" maxlength={LIMITES.link} placeholder="https://" autocomplete="url" /></div>
+      <label class="aceite"><input type="checkbox" name="aceite" required /> <span>{m.aceite} <a href={m.cc0}>CC0</a>{m.aceiteFim}</span></label>
+      <button class="botao" data-enviar>{m.enviar}</button>
+      <p class="erro" role="alert" data-erro></p>
       <p class="nota">{m.nota}</p>
     </form>
+    <section class="recebida" data-recebida tabindex="-1" hidden>
+      <h1 class="titulo">{m.obrigado}</h1>
+      <p class="intro">{m.depois}</p>
+      <p class="acoes"><a class="botao" data-acompanhar>{m.acompanhar}</a><button type="button" class="ligacao" data-outra>{m.outra}</button></p>
+    </section>
     <div class="card previa" style={estilo(paleta)} aria-hidden="true" data-por={t.por}>
       <div class="vago"><Doodle svg={lapis} /><span>{m.desenho}</span></div>
       <p class="nome" data-previa="nome">{m.nome}</p>
@@ -53,7 +60,7 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
   </div>
 </Base>
 <script>
-  import { linkDoEnvio } from '../lib/envio';
+  import { enviarIdeia, entrar, ErroApi, eu, guardar, retomar } from '../lib/cliente-api';
 
   const form = document.querySelector<HTMLFormElement>('[data-envio]')!;
   const previa = document.querySelector<HTMLElement>('.previa')!;
@@ -69,8 +76,46 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
   };
   form.addEventListener('input', atualizar);
   addEventListener('pageshow', atualizar);
-  form.addEventListener('submit', (e) => {
+
+  const botao = form.querySelector<HTMLButtonElement>('[data-enviar]')!;
+  const erro = form.querySelector<HTMLElement>('[data-erro]')!;
+  const recebida = document.querySelector<HTMLElement>('[data-recebida]')!;
+  let rotulo = botao.textContent!;
+  const pedirLogin = () => { guardar('envio', [...new FormData(form)]); entrar(); };
+  eu().then((pessoa) => { if (!pessoa) botao.textContent = rotulo = form.dataset.entrar!; });
+
+  const guardado = retomar<[string, string][]>('envio');
+  if (guardado) {
+    for (const [nome, valor] of guardado) {
+      const alvo = form.elements.namedItem(nome);
+      if (alvo instanceof HTMLInputElement && alvo.type === 'checkbox') alvo.checked = true;
+      else if (alvo && 'value' in alvo) alvo.value = valor;
+    }
+    atualizar();
+    botao.scrollIntoView({ block: 'center' });
+    botao.focus({ preventScroll: true });
+  }
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    location.href = linkDoEnvio({ nome: campo('nome'), descricao: campo('descricao'), tipo: campo('tipo'), autor: campo('autor'), link: campo('link'), cores: campo('cores'), desenho: campo('desenho') });
+    if (botao.disabled) return;
+    if (!(await eu())) return pedirLogin();
+    botao.disabled = true;
+    botao.textContent = form.dataset.enviando!;
+    erro.textContent = '';
+    try {
+      const { url } = await enviarIdeia({ nome: campo('nome'), descricao: campo('descricao'), tipo: campo('tipo'), autor: campo('autor'), link: campo('link'), cores: campo('cores'), desenho: campo('desenho'), aceite: true });
+      recebida.querySelector<HTMLAnchorElement>('[data-acompanhar]')!.href = url;
+      form.hidden = true;
+      recebida.hidden = false;
+      recebida.focus();
+      scrollTo({ top: 0 });
+    } catch (falha) {
+      if (falha instanceof ErroApi && falha.status === 401) return pedirLogin();
+      erro.textContent = form.dataset.falhou!;
+    } finally {
+      botao.disabled = false;
+      botao.textContent = rotulo;
+    }
   });
+  recebida.querySelector('[data-outra]')!.addEventListener('click', () => { form.reset(); atualizar(); recebida.hidden = true; form.hidden = false; form.querySelector('input')!.focus(); });
 </script>

@@ -2,6 +2,7 @@
 import '@fontsource-variable/shantell-sans/full.css';
 import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import '../styles/global.css';
+import Conta from '../components/Conta.astro';
 import Tema from '../components/Tema.astro';
 import type { Idioma } from '../lib/ideias';
 import { rotas, textos } from '../lib/i18n';
@@ -47,9 +48,11 @@ const tituloFinal = titulo ? `${titulo} | ${t.site}` : t.site;
           <a href={alternativas.en} lang="en" hreflang="en" aria-label="English" aria-current={idioma === 'en' ? 'true' : undefined}>EN</a>
         </span>
         <Tema rotulo={t.tema} />
+        <Conta idioma={idioma} />
       </div>
     </header>
     <main id="conteudo"><slot /></main>
+    <p class="recado" role="status" data-recado></p>
     <footer class="pe">
       <p>{t.origem} <a href={t.enderecoLista}>{t.lista}</a></p>
       <p>{t.licencas} <a href="https://github.com/teles/awesome-ideas/blob/main/LICENCAS.md">{t.verLicencas}</a></p>

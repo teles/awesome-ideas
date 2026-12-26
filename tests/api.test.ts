@@ -1,0 +1,193 @@
+import { generateKeyPairSync, verify } from 'node:crypto';
+import { http, HttpResponse } from 'msw';
+import { setupServer } from 'msw/node';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { esquecerConversas } from '../api/conversas';
+import { esquecerToken } from '../api/github';
+import { responder, type Env } from '../api/index';
+import { criarGithub } from '../ferramentas/github/simulado';
+
+const SITE = 'https://awesome-ideas.pages.dev';
+const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+const env: Env = {
+  GITHUB_REPO: 'teles/awesome-ideas', GITHUB_CLIENT_ID: 'Iv1', GITHUB_CLIENT_SECRET: 'segredo', SESSAO_CHAVE: 'chave',
+  GITHUB_PRIVATE_KEY: privateKey.export({ type: 'pkcs1', format: 'pem' }) as string,
+};
+const servidor = setupServer();
+let github: ReturnType<typeof criarGithub>;
+
+beforeAll(() => servidor.listen({ onUnhandledFrame: 'error' }));
+beforeEach(() => {
+  esquecerConversas(); esquecerToken();
+  github = criarGithub({ vazio: true });
+  servidor.use(...github.handlers);
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+});
+afterEach(() => { servidor.resetHandlers(); vi.restoreAllMocks(); vi.useRealTimers(); });
+afterAll(() => servidor.close());
+
+/** Um navegador mínimo: guarda os cookies e manda a origem. */
+function navegador() {
+  const cookies = new Map<string, string>();
+  const pedir = async (caminho: string, { method = 'GET', corpo, origem = SITE }: { method?: string; corpo?: unknown; origem?: string | null } = {}) => {
+    const headers = new Headers({ Cookie: [...cookies].map(([k, v]) => `${k}=${v}`).join('; ') });
+    if (origem && method !== 'GET') headers.set('Origin', origem);
+    const r = await responder(new Request(`${SITE}/api/${caminho}`, { method, headers, body: corpo === undefined ? undefined : JSON.stringify(corpo) }), env);
+    for (const c of r.headers.getSetCookie()) {
+      const [, nome, valor] = c.match(/^([^=]+)=([^;]*)/)!;
+      if (c.includes('Max-Age=0')) cookies.delete(nome); else cookies.set(nome, valor);
+    }
+    return r;
+  };
+  const irAoGithub = async (voltar = '/ideias/miau/') => new URL((await pedir(`entrar?voltar=${encodeURIComponent(voltar)}`)).headers.get('Location')!);
+  const entrar = async (login: string, voltar?: string) => {
+    const tela = await irAoGithub(voltar);
+    const code = github.autorizar(login, tela.searchParams.get('code_challenge')!);
+    return pedir(`voltar?code=${code}&state=${tela.searchParams.get('state')}`);
+  };
+  return { cookies, pedir, irAoGithub, entrar };
+}
+const comoAna = async () => { const n = navegador(); await n.entrar('ana-teste'); return n; };
+
+describe('login', () => {
+  it('vai ao GitHub, volta para a mesma página e lembra quem é', async () => {
+    const n = navegador();
+    expect(await (await n.pedir('eu')).json()).toBeNull();
+    const tela = await n.irAoGithub();
+    expect(tela.origin + tela.pathname).toBe('https://github.com/login/oauth/authorize');
+    expect(tela.searchParams.get('redirect_uri')).toBe(`${SITE}/api/voltar`);
+    const volta = await n.entrar('ana-teste', '/ideias/?pagina=2');
+    expect(volta.headers.get('Location')).toBe('/ideias/?pagina=2');
+    expect(await (await n.pedir('eu')).json()).toMatchObject({ login: 'ana-teste' });
+    await n.pedir('sair', { method: 'POST' });
+    expect(await (await n.pedir('eu')).json()).toBeNull();
+  });
+  it('guarda a sessão em um cookie cifrado que a página não lê', async () => {
+    const n = navegador();
+    const volta = await n.entrar('ana-teste');
+    const sessao = volta.headers.getSetCookie().find((c) => c.startsWith('__Host-sessao='))!;
+    expect(sessao).toMatch(/HttpOnly; SameSite=Lax; Max-Age=28800; Secure$/);
+    expect(sessao).not.toMatch(/ghu_|ana/);
+  });
+  it.each(['https://outro.site/', '//outro.site/', '/\\outro.site', '/api/sair', 'javascript:alert(1)'])('não volta para %s', async (destino) => {
+    expect((await navegador().entrar('ana-teste', destino)).headers.get('Location')).toBe('/');
+  });
+  it('recusa estado trocado, desistência e cookie adulterado', async () => {
+    const n = navegador();
+    const tela = await n.irAoGithub();
+    await n.pedir(`voltar?code=${github.autorizar('ana-teste', tela.searchParams.get('code_challenge')!)}&state=outro`);
+    await n.irAoGithub();
+    expect((await n.pedir('voltar?error=access_denied')).headers.get('Location')).toBe('/ideias/miau/');
+    n.cookies.set('__Host-sessao', 'AAAA.BBBB');
+    expect(await (await n.pedir('eu')).json()).toBeNull();
+  });
+  it('não aceita o cookie da entrada no lugar da sessão', async () => {
+    const n = navegador();
+    await n.irAoGithub();
+    n.cookies.set('__Host-sessao', n.cookies.get('__Host-entrada')!);
+    expect(await (await n.pedir('eu')).json()).toBeNull();
+  });
+  it('vence em 8 horas', async () => {
+    const n = await comoAna();
+    vi.useFakeTimers({ now: Date.now() + 8 * 3_600_000 + 1000, toFake: ['Date'] });
+    expect(await (await n.pedir('eu')).json()).toBeNull();
+  });
+});
+
+describe('joinha', () => {
+  it('conta um por pessoa, aparece para todos e pode ser desfeito', async () => {
+    const [ana, bia] = [await comoAna(), navegador()];
+    await bia.entrar('bia-teste');
+    const curtir = (n: typeof ana, ativo: boolean) => n.pedir('votos/miau', { method: 'PUT', corpo: { ativo } }).then((r) => r.json());
+    expect(await curtir(ana, true)).toEqual({ total: 1, meu: true });
+    expect(await curtir(ana, true)).toEqual({ total: 1, meu: true });
+    expect(await curtir(bia, true)).toEqual({ total: 2, meu: true });
+    expect(await (await ana.pedir('votos')).json()).toEqual({ totais: { miau: 2 }, meus: ['miau'] });
+    expect(await (await navegador().pedir('votos')).json()).toEqual({ totais: { miau: 2 }, meus: [] });
+    expect(await curtir(ana, false)).toEqual({ total: 1, meu: false });
+  });
+  it('acha a conversa mesmo depois da primeira página', async () => {
+    const ana = await comoAna();
+    const ultima = github.conversas.at(-1)!;
+    const slug = (await import('../src/data/ideias.json')).default.at(-1)!;
+    expect((await ana.pedir(`votos/${slug.slug}`, { method: 'PUT', corpo: { ativo: true } })).status).toBe(slug.status === 'arquivada' ? 409 : 200);
+    expect(ultima.titulo).toContain(String(slug.numero));
+  });
+  it.each([['nao-existe', { ativo: true }, 404], ['vuejs-styleguide', { ativo: true }, 409], ['pairmodoro', { ativo: true }, 200], ['miau', { ativo: 'sim' }, 400], ['miau', null, 400]])('%s com %j responde %i', async (ideia, corpo, status) => {
+    expect((await (await comoAna()).pedir(`votos/${ideia}`, { method: 'PUT', corpo })).status).toBe(status);
+  });
+});
+
+describe('comentários', () => {
+  it('publica como a pessoa e todos leem', async () => {
+    const ana = await comoAna();
+    const r = await ana.pedir('comentarios/miau', { method: 'POST', corpo: { texto: '  <b>oi</b> ' } });
+    expect(r.status).toBe(201);
+    const conversa = await (await navegador().pedir('comentarios/miau')).json();
+    expect(conversa).toMatchObject({ total: 1, comentarios: [{ texto: '<b>oi</b>', autor: { login: 'ana-teste' }, respostas: [] }] });
+  });
+  it('não mostra o que foi escondido no GitHub', async () => {
+    const ana = await comoAna();
+    await ana.pedir('comentarios/miau', { method: 'POST', corpo: { texto: 'spam' } });
+    github.de('miau').notas[0].escondido = true;
+    expect((await (await ana.pedir('comentarios/miau')).json()).comentarios).toEqual([]);
+  });
+  it.each([['miau', '   ', 400], ['miau', 'a'.repeat(5001), 400], ['vuejs-styleguide', 'oi', 409], ['nao-existe', 'oi', 404]])('recusa em %s', async (ideia, texto, status) => {
+    expect((await (await comoAna()).pedir(`comentarios/${ideia}`, { method: 'POST', corpo: { texto } })).status).toBe(status);
+  });
+});
+
+describe('mandar ideia', () => {
+  const envio = { nome: 'Guarda-chuva\nfalante', descricao: 'Avisa que vai chover', tipo: 'dispositivo', autor: 'Ana', link: 'https://ana.dev', cores: '166', desenho: '', aceite: true };
+  it('cria a conversa em "Novas ideias" com a licença aceita', async () => {
+    const r = await (await comoAna()).pedir('ideias', { method: 'POST', corpo: envio });
+    expect(r.status).toBe(201);
+    expect((await r.json()).url).toMatch(/^https:\/\/github\.com\/teles\/awesome-ideas\/discussions\/\d+$/);
+    const nova = github.conversas.at(-1)!;
+    expect(nova).toMatchObject({ categoria: 'C_novas', titulo: 'Guarda-chuva falante' });
+    expect(nova.corpo).toContain('### O que ela faz\n\nAvisa que vai chover');
+    expect(nova.corpo).toContain('- [x] O texto é meu');
+    expect(nova.corpo).not.toContain('desenho');
+  });
+  it.each([{ nome: '' }, { descricao: 'a'.repeat(201) }, { tipo: 'outro' }, { link: 'javascript:alert(1)' }, { cores: '999' }, { aceite: false }])('recusa %j', async (troca) => {
+    const antes = github.conversas.length;
+    expect((await (await comoAna()).pedir('ideias', { method: 'POST', corpo: { ...envio, ...troca } })).status).toBe(400);
+    expect(github.conversas.length).toBe(antes);
+  });
+});
+
+describe('proteções', () => {
+  const escritas: [string, string, unknown][] = [['votos/miau', 'PUT', { ativo: true }], ['comentarios/miau', 'POST', { texto: 'oi' }], ['ideias', 'POST', {}]];
+  it.each(escritas)('%s exige login e a origem do site', async (caminho, method, corpo) => {
+    expect((await navegador().pedir(caminho, { method, corpo })).status).toBe(401);
+    const ana = await comoAna();
+    expect((await ana.pedir(caminho, { method, corpo, origem: 'https://outro.site' })).status).toBe(403);
+    expect((await ana.pedir(caminho, { method, corpo, origem: null })).status).toBe(403);
+  });
+  it('sai da conta quando o GitHub não aceita mais o acesso', async () => {
+    const ana = await comoAna();
+    for (const [t, login] of github.tokens) if (login === 'ana-teste') github.tokens.delete(t);
+    expect((await ana.pedir('votos')).status).toBe(401);
+    expect(await (await ana.pedir('eu')).json()).toBeNull();
+  });
+  it('não entrega detalhes quando o GitHub falha', async () => {
+    servidor.use(http.post('https://api.github.com/graphql', () => HttpResponse.json({ message: 'segredo interno' }, { status: 500 })));
+    const r = await navegador().pedir('votos');
+    expect(r.status).toBe(502);
+    expect(await r.text()).not.toContain('segredo');
+  });
+  it('responde 503 sem configuração e 404 fora das rotas', async () => {
+    expect((await responder(new Request(`${SITE}/api/eu`), { ...env, GITHUB_CLIENT_SECRET: '' })).status).toBe(503);
+    expect((await navegador().pedir('outra')).status).toBe(404);
+    expect((await navegador().pedir('votos/miau/mais', { method: 'PUT', corpo: {} })).status).toBe(404);
+  });
+  it.each(['pkcs1', 'pkcs8'] as const)('assina como o app com chave %s', async (type) => {
+    let assinado = '';
+    servidor.use(http.get('https://api.github.com/repos/:d/:n/installation', ({ request }) => { assinado = request.headers.get('Authorization')!.slice(7); return HttpResponse.json({ id: 1 }); }));
+    const pem = privateKey.export({ type, format: 'pem' }) as string;
+    await responder(new Request(`${SITE}/api/votos`), { ...env, GITHUB_PRIVATE_KEY: pem.replace(/\n/g, '\\n') });
+    const [cabeca, corpo, assinatura] = assinado.split('.');
+    expect(verify('RSA-SHA256', Buffer.from(`${cabeca}.${corpo}`), publicKey, Buffer.from(assinatura, 'base64url'))).toBe(true);
+    expect(JSON.parse(Buffer.from(corpo, 'base64url').toString()).iss).toBe('Iv1');
+  });
+});

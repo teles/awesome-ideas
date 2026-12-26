@@ -1,12 +1,11 @@
 import { defineConfig } from 'astro/config';
-import { msw } from 'msw/vite';
 import { desenhar } from './ferramentas/desenhar/integracao.mjs';
+import { api } from './ferramentas/github/integracao.mjs';
 
 export default defineConfig({
-  site: 'https://ideias.teles.dev.br',
+  site: 'https://awesome-ideas.pages.dev',
   trailingSlash: 'always',
-  server: { port: 4391 }, // a API local só aceita esta origem
+  server: { port: 4391 },
   devToolbar: { enabled: false },
-  integrations: [desenhar()],
-  vite: { plugins: [msw()] },
+  integrations: [desenhar(), api()],
 });

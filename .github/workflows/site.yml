@@ -32,11 +32,15 @@ jobs:
       - run: npm run aprovar
         env:
           GH_TOKEN: ${{ github.token }}
+      - run: npm run parecidas
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - run: npm test
       - name: Guardar a lista
         working-directory: lista
         run: |
-          git add ideias.json README.md README-en.md
+          git add ideias.json parecidas.json README.md README-en.md
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Atualiza a lista de ideias'
           git push origin HEAD:main

@@ -1,3 +1,4 @@
+import type { Ordem } from './busca';
 import type { Idioma, Ideia, Status, Tamanho, Tipo } from './ideias';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -24,7 +25,8 @@ const pt = {
   projeto: 'Conhecer o projeto', saiu: 'Essa ideia saiu do papel.', parecidas: 'Ideias parecidas',
   entrar: 'Entrar com GitHub', sair: 'Sair', conta: 'Conta, idioma e tema', curtir: 'Curtir', curtida: 'curtida', curtidas: 'curtidas', erroCurtir: 'Não deu para registrar. Tente de novo.', curtiu: 'Você curtiu {nome}.',
   entrou: 'Você entrou como {nome}.', voceSaiu: 'Você saiu da conta.', erroSair: 'Não deu para sair. Tente de novo.',
-  ordem: 'Ordem', ordens: { recentes: 'Mais recentes', curtidas: 'Mais curtidas' },
+  ordem: 'Ordenar', ordens: { recentes: 'Mais recentes', antigas: 'Mais antigas', curtidas: 'Mais curtidas', menores: 'Menor projeto primeiro', nome: 'De A a Z', acaso: 'Surpreenda-me' } as Record<Ordem, string>,
+  busca: { rotulo: 'Buscar ideias', limpar: 'Limpar busca', achou: { uma: '1 ideia com “{q}”', varias: '{n} ideias com “{q}”' }, nada: 'Nenhuma ideia com “{q}”', nadaFiltros: 'Nenhuma ideia com “{q}” nesses filtros', mandar: 'Mandar essa ideia' },
   comentarios: 'Comentários',
   conversa: {
     seu: 'Seu comentário', enviar: 'Comentar', entrar: 'Entrar com GitHub e comentar', publico: 'Fica público, com seu nome e foto do GitHub.',
@@ -32,7 +34,7 @@ const pt = {
     falhou: 'Não deu para carregar os comentários.', denovo: 'Tentar de novo', enviado: 'Comentário publicado.', naoFoi: 'Seu comentário não foi publicado. Tente de novo.',
     noGithub: 'Ver ou responder no GitHub', apagada: 'Conta apagada', jaExiste: 'Isso já existe: ',
   },
-  comDesenho: 'Com desenho', convite: 'Estas ainda não têm desenho. As mais curtidas ganham primeiro.', semDesenho: 'Ainda sem desenho. As ideias mais curtidas ganham primeiro.',
+  comDesenho: 'Com desenho', semDesenho: 'Ainda sem desenho. As ideias mais curtidas ganham primeiro.',
   favoritar: 'Favoritar', favoritas: 'Favoritas', semFavoritas: 'Nenhuma favorita ainda', verTodas: 'Ver todas as ideias',
   comoFavoritar: 'Toque no coração de uma ideia para guardar aqui. Fica salvo só neste navegador.',
   por: 'por', ideiaDe: 'Ideia de', usarClaro: 'Usar tema claro', usarEscuro: 'Usar tema escuro', menuMandar: 'Mandar ideia',
@@ -68,7 +70,8 @@ const en: typeof pt = {
   projeto: 'Visit the project', saiu: 'This idea became real.', parecidas: 'Similar ideas',
   entrar: 'Sign in with GitHub', sair: 'Sign out', conta: 'Account, language and theme', curtir: 'Like', curtida: 'like', curtidas: 'likes', erroCurtir: 'That was not saved. Try again.', curtiu: 'You liked {nome}.',
   entrou: 'You are signed in as {nome}.', voceSaiu: 'You signed out.', erroSair: 'Could not sign out. Try again.',
-  ordem: 'Order', ordens: { recentes: 'Newest', curtidas: 'Most liked' },
+  ordem: 'Sort', ordens: { recentes: 'Newest', antigas: 'Oldest', curtidas: 'Most liked', menores: 'Smallest project first', nome: 'A to Z', acaso: 'Surprise me' },
+  busca: { rotulo: 'Search ideas', limpar: 'Clear search', achou: { uma: '1 idea with “{q}”', varias: '{n} ideas with “{q}”' }, nada: 'No ideas with “{q}”', nadaFiltros: 'No ideas with “{q}” in these filters', mandar: 'Send this idea' },
   comentarios: 'Comments',
   conversa: {
     seu: 'Your comment', enviar: 'Comment', entrar: 'Sign in with GitHub and comment', publico: 'It is public, with your GitHub name and photo.',
@@ -76,7 +79,7 @@ const en: typeof pt = {
     falhou: 'Could not load the comments.', denovo: 'Try again', enviado: 'Comment posted.', naoFoi: 'Your comment was not posted. Try again.',
     noGithub: 'See or reply on GitHub', apagada: 'Deleted account', jaExiste: 'This already exists: ',
   },
-  comDesenho: 'With drawing', convite: 'These have no drawing yet. The most liked get one first.', semDesenho: 'No drawing yet. The most liked ideas get one first.',
+  comDesenho: 'With drawing', semDesenho: 'No drawing yet. The most liked ideas get one first.',
   favoritar: 'Favorite', favoritas: 'Favorites', semFavoritas: 'No favorites yet', verTodas: 'See all ideas',
   comoFavoritar: 'Tap the heart on an idea to keep it here. It is saved in this browser only.',
   por: 'by', ideiaDe: 'Idea by', usarClaro: 'Use light theme', usarEscuro: 'Use dark theme', menuMandar: 'Send an idea',

@@ -88,6 +88,11 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
   const pedirLogin = () => { guardar('envio', [...new FormData(form)]); entrar(); };
   eu().then((pessoa) => { if (!pessoa) botao.textContent = rotulo = form.dataset.entrar!; });
 
+  // Quem buscou e não achou chega aqui com o nome já escrito.
+  const nomeBuscado = new URLSearchParams(location.search).get('name');
+  const nome = form.querySelector<HTMLInputElement>('[name=nome]')!;
+  if (nomeBuscado && !nome.value) { nome.value = nomeBuscado.slice(0, nome.maxLength); atualizar(); }
+
   const guardado = retomar<[string, string][]>('envio');
   if (guardado) {
     for (const [nome, valor] of guardado) {

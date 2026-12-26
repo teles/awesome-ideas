@@ -787,5 +787,7 @@
     "wada": { "combinacao": 238, "fundo": "Cotinga Purple", "traco": "Ochraceous Salmon", "detalhe": "Warm Gray" } },
   { "slug": "delivery-tracking", "tamanho": 3, "status": "aberta",
     "resumo": { "pt": "Acompanha os entregadores: a moto, a entrega e a hora em que saiu", "en": "Keeps track of couriers: the motorbike, the delivery and when it left" },
-    "wada": { "combinacao": 179, "fundo": "Golden Yellow", "traco": "Deep Lyons Blue", "detalhe": "Red Orange" } }
+    "wada": { "combinacao": 179, "fundo": "Golden Yellow", "traco": "Deep Lyons Blue", "detalhe": "Red Orange" } },
+  { "slug": "devotional-lock", "tamanho": 2, "status": "aberta",
+    "wada": { "combinacao": 166, "fundo": "Deep Slate Green", "traco": "Naples Yellow", "detalhe": "Grenadine Pink" } }
 ]

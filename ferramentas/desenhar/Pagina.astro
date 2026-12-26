@@ -66,6 +66,7 @@ const grupos = [['Sem desenho', ideias.filter((i) => !i.noSite)], ['Já no site'
         </div>
         <p class="dica">Segure <kbd>Shift</kbd> e deslize o dedo no touchpad, sem clicar. Solte para terminar o traço. Clicar e arrastar também funciona.</p>
         <div class="ajustes-mesa">
+          <label data-ajuste="traco">Tamanho do traço <input type="range" min="1.5" max="14" step="0.5" value="5.5" data-espessura /></label>
           <label data-ajuste="traco mancha">Suavizar <input type="range" min="0" max="10" value="4" data-suavidade /></label>
           <label data-ajuste="ponto" hidden>Tamanho do ponto <input type="range" min="2" max="20" step="0.5" value="4" data-raio /></label>
         </div>

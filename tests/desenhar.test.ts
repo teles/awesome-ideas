@@ -36,6 +36,12 @@ describe('formas', () => {
     expect(svg).toContain('class="d c3"');
     expect(lerFormas(svg)).toEqual(formas);
   });
+  it('guarda a espessura só quando não é a normal', () => {
+    const fino: Forma = { tipo: 'traco', d: 'M0 0L9 9', espessura: 3 };
+    expect(lerFormas(montarSvg([fino]))).toEqual([fino]);
+    expect(montarSvg([{ ...fino, espessura: 5.5 }])).not.toContain('stroke-width');
+    expect(() => montarSvg([{ ...fino, espessura: 99 }])).toThrow();
+  });
   it('põe a mancha atrás dos traços e recusa código no caminho', () => {
     const [a, b]: Forma[] = [{ tipo: 'traco', d: 'M0 0L9 9' }, { tipo: 'mancha', d: 'M1 1L5 5Z' }];
     expect(acrescentar([a], b)).toEqual([b, a]);

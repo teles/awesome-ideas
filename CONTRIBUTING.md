@@ -20,7 +20,7 @@ npm run dev
 1. Confira se ela está no fim do `README.md` e do `README-en.md` da `main`, na mesma posição e no formato `1. Nome - Descrição`.
 2. Acrescente um registro em `src/data/ideias.json`. O `nome` precisa ser igual ao do README, e o `numero` nunca muda depois de publicado.
 3. Escolha a combinação de Sanzo Wada em `wada`: número da combinação e nomes das cores de `fundo`, `traco`, `detalhe` e `detalhe2` (as duas últimas são opcionais).
-4. Desenhe `src/doodles/<slug>.svg` em um `viewBox` de 200 x 160. Tudo é traço; use `class="d"` para manchas na cor de detalhe e `class="p"` para pontos preenchidos. Acrescente `c1`, `c2` ou `c3` para trocar a cor da forma por `traco`, `detalhe` ou `detalhe2`.
+4. Desenhe `src/doodles/<slug>.svg` em um `viewBox` de 200 x 160. Tudo é traço; use `class="d"` para manchas na cor de detalhe e `class="p"` para pontos preenchidos. Use `stroke-width` só para fugir da espessura normal, que é 5.5. Acrescente `c1`, `c2` ou `c3` para trocar a cor da forma por `traco`, `detalhe` ou `detalhe2`.
 5. Rode `npm test`. Os testes barram cores sem contraste e dados incompletos.
 
 `resumo` é opcional e substitui, no site, a descrição do README.

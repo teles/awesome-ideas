@@ -1,7 +1,10 @@
+/** A espessura dos doodles, definida em global.css. Só vai para o arquivo quando é outra. */
+export const ESPESSURA = 5.5;
+
 /** 1 é a cor do traço; 2 e 3 são as de detalhe. */
 export type NumeroCor = 1 | 2 | 3;
 export type Forma = { cor?: NumeroCor } & (
-  | { tipo: 'traco' | 'mancha'; d: string }
+  | { tipo: 'traco' | 'mancha'; d: string; espessura?: number }
   | { tipo: 'ponto' | 'circulo'; cx: number; cy: number; r: number });
 
 const corPadrao = (tipo: Forma['tipo']): NumeroCor => (tipo === 'mancha' ? 2 : 1);
@@ -17,7 +20,8 @@ export function lerFormas(svg: string): Forma[] {
     const classe = classes.find((c) => c === 'd' || c === 'p');
     const cor = classes.find((c) => /^c[123]$/.test(c));
     const extra = cor ? { cor: Number(cor[1]) } : {};
-    if (nome === 'path') return { tipo: classe === 'd' ? 'mancha' : 'traco', d: atributo(tag, 'd') ?? '', ...extra } as Forma;
+    const espessura = atributo(tag, 'stroke-width');
+    if (nome === 'path') return { tipo: classe === 'd' ? 'mancha' : 'traco', d: atributo(tag, 'd') ?? '', ...extra, ...(espessura && { espessura: Number(espessura) }) } as Forma;
     if (nome === 'circle' && classe !== 'd')
       return { tipo: classe === 'p' ? 'ponto' : 'circulo', cx: Number(atributo(tag, 'cx')), cy: Number(atributo(tag, 'cy')), r: Number(atributo(tag, 'r')), ...extra } as Forma;
     throw new Error(`forma desconhecida no doodle: ${tag}`);
@@ -31,7 +35,9 @@ export function marcar(f: Forma): string {
   const classe = classes && ` class="${classes}"`;
   if ('d' in f) {
     if (!CAMINHO.test(f.d)) throw new Error('traço inválido');
-    return `<path${classe} d="${f.d}"/>`;
+    const { espessura = ESPESSURA } = f;
+    if (!(espessura >= 1 && espessura <= 20)) throw new Error('espessura inválida');
+    return `<path${classe}${f.tipo === 'traco' && espessura !== ESPESSURA ? ` stroke-width="${espessura}"` : ''} d="${f.d}"/>`;
   }
   if (![f.cx, f.cy, f.r].every(Number.isFinite)) throw new Error('ponto inválido');
   return `<circle${classe} cx="${f.cx}" cy="${f.cy}" r="${f.r}"/>`;

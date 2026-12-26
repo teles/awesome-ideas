@@ -1,7 +1,7 @@
 import { montarPaleta, type EscolhaWada } from '../../src/lib/cores';
 import { estilo } from '../../src/lib/estilo';
 import { combinacoes } from './combinacoes';
-import { acrescentar, corDe, marcar, type Forma, type NumeroCor } from './formas';
+import { acrescentar, corDe, ESPESSURA, marcar, type Forma, type NumeroCor } from './formas';
 import { tracar, type Ponto } from './traco';
 
 interface Ideia { numero: number; nome: string; noSite: boolean; slug?: string; arquivada: boolean; tipo: string; texto: string; textoEn: string; wada?: EscolhaWada; formas: Forma[] }
@@ -14,8 +14,10 @@ const [tela, svg, grupo, previa] = [el('[data-tela]'), el<SVGSVGElement>('[data-
 const [seletor, tipo, texto, textoEn] = [el<HTMLSelectElement>('[data-ideia]'), el<HTMLSelectElement>('[data-tipo]'), el<HTMLTextAreaElement>('[data-texto]'), el<HTMLTextAreaElement>('[data-texto-en]')];
 const [suavidade, raio, aviso, descartar] = [el<HTMLInputElement>('[data-suavidade]'), el<HTMLInputElement>('[data-raio]'), el('[data-aviso]'), el('[data-descartar]')];
 
+const espessura = el<HTMLInputElement>('[data-espessura]');
 const fantasma = el<SVGCircleElement>('[data-fantasma]');
 let mouse: { x: number; y: number } | null = null;
+let rastro: Ponto[] | null = null;
 
 let ideia = ideias[0];
 let formas: Forma[] = [];
@@ -63,14 +65,15 @@ function pintar() {
   el<HTMLButtonElement>('[data-desfazer]').disabled = !passado.length;
   el<HTMLButtonElement>('[data-refazer]').disabled = !futuro.length;
 }
-/** Mostra o próximo ponto no tamanho e na cor certos: sob o cursor ou, ao mexer no controle, no meio da tela. */
+/** Mostra o próximo ponto ou a ponta do traço no tamanho e na cor certos: sob o cursor ou, ao mexer no controle, no meio da tela. */
 function mostrarFantasma(noMeio = false) {
   const onde = noMeio ? [100, 80] : mouse && naTela(mouse.x, mouse.y);
-  const visivel = ferramenta() === 'ponto' && !!onde;
+  const tamanho = { ponto: Number(raio.value), traco: Number(espessura.value) / 2 }[ferramenta()];
+  const visivel = !!tamanho && !!onde && !rastro;
   fantasma.setAttribute('visibility', visivel ? 'visible' : 'hidden');
   if (!visivel) return;
   fantasma.setAttribute('class', `p c${cor()}`);
-  for (const [nome, v] of Object.entries({ cx: onde![0], cy: onde![1], r: raio.value })) fantasma.setAttribute(nome, String(v));
+  for (const [nome, v] of Object.entries({ cx: onde![0], cy: onde![1], r: tamanho })) fantasma.setAttribute(nome, String(v));
 }
 function guardarRascunho() {
   const estado: Estado = { formas, wada, tipo: tipo.value, texto: texto.value, textoEn: textoEn.value };
@@ -113,7 +116,6 @@ function abrir(numero: number) {
 }
 
 // Desenho: com Shift basta deslizar; com clique, arrastar.
-let rastro: Ponto[] | null = null;
 let modo: 'shift' | 'clique' = 'clique';
 
 const naTela = (x: number, y: number): Ponto => {
@@ -135,6 +137,7 @@ function comecar(x: number, y: number, como: typeof modo) {
   rastro = [naTela(x, y)];
   if (uso === 'borracha') return apagarEm(x, y);
   previa.setAttribute('class', `${uso === 'mancha' ? 'd ' : ''}c${cor()}`);
+  previa.setAttribute('stroke-width', espessura.value);
 }
 function continuar(e: PointerEvent) {
   if (!rastro) return;
@@ -150,7 +153,9 @@ function terminar() {
   previa.removeAttribute('d');
   if (uso === 'borracha') return;
   const d = tracar(pontos, Number(suavidade.value), uso === 'mancha');
-  if (d) mudar(acrescentar(formas, { tipo: uso as 'traco' | 'mancha', cor: cor(), d }));
+  if (!d) return;
+  const grossura = Number(espessura.value);
+  mudar(acrescentar(formas, { tipo: uso as 'traco' | 'mancha', cor: cor(), d, ...(uso === 'traco' && grossura !== ESPESSURA && { espessura: grossura }) }));
 }
 
 tela.addEventListener('pointerdown', (e) => {
@@ -166,7 +171,7 @@ tela.addEventListener('pointermove', (e) => {
   mostrarFantasma();
 });
 tela.addEventListener('pointerleave', () => { mouse = null; mostrarFantasma(); });
-raio.addEventListener('input', () => mostrarFantasma(true));
+for (const controle of [raio, espessura]) controle.addEventListener('input', () => mostrarFantasma(true));
 for (const nome of ['pointerup', 'pointercancel'] as const) tela.addEventListener(nome, () => { if (modo === 'clique') terminar(); });
 addEventListener('blur', terminar);
 

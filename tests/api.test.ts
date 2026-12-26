@@ -221,8 +221,8 @@ describe('minhas ideias', () => {
     const [ana, bia] = [await comoAna(), navegador()];
     await bia.entrar('bia-teste');
     await ana.pedir('ideas', { method: 'POST', corpo: envio });
-    expect(await minhas(ana)).toMatchObject({ publicadas: [], enviadas: [{ estado: 'analise', textos: { pt: { nome: 'Guarda-chuva falante', texto: 'Avisa que vai chover' } } }] });
-    expect(await minhas(bia)).toEqual({ publicadas: [], enviadas: [] });
+    expect(await minhas(ana)).toMatchObject({ publicadas: [], arquivadas: [], enviadas: [{ estado: 'analise', textos: { pt: { nome: 'Guarda-chuva falante', texto: 'Avisa que vai chover' } } }] });
+    expect(await minhas(bia)).toEqual({ publicadas: [], arquivadas: [], enviadas: [] });
     const conversa = github.conversas.at(-1)!;
     conversa.etiquetas.push('approved');
     expect((await minhas(ana)).enviadas[0].estado).toBe('aprovada');
@@ -233,12 +233,14 @@ describe('minhas ideias', () => {
   });
   it('junta as que estão no site: as que a pessoa abriu e as creditadas a ela', async () => {
     github.de('pac-maps').autor = 'ana-teste';
-    expect(await minhas(await comoAna())).toEqual({ publicadas: ['pac-maps'], enviadas: [] });
+    expect(await minhas(await comoAna())).toEqual({ publicadas: ['pac-maps'], arquivadas: [], enviadas: [] });
     const [dono, outro] = [navegador(), navegador()];
     await dono.entrar('teles');
     await outro.entrar('BrPeccerini');
     expect((await minhas(dono)).publicadas).toContain('meow');
     expect((await minhas(dono)).publicadas).not.toContain('food-maps');
+    expect((await minhas(dono)).publicadas).not.toContain('vuejs-styleguide');
+    expect((await minhas(dono)).arquivadas).toContain('vuejs-styleguide');
     expect((await minhas(outro)).publicadas).toEqual(['no-more-badges', 'food-maps']);
   });
   it('exige login', async () => expect((await navegador().pedir('mine')).status).toBe(401));

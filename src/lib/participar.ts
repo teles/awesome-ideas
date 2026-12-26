@@ -7,7 +7,7 @@ export interface Comentario { id: string; autor: Pessoa | null; data: string; te
 export interface Conversa { url: string; total: number; autor: string | null; fixado: string | null; comentarios: Comentario[] }
 /** Uma ideia enviada que ainda não está no site. `recado` é o último comentário de quem revisa. */
 export interface Enviada { url: string; data: string; estado: 'analise' | 'aprovada' | 'recusada'; textos: Partial<Record<'pt' | 'en', { nome: string; texto: string }>>; recado?: string }
-export interface Minhas { publicadas: string[]; enviadas: Enviada[] }
+export interface Minhas { publicadas: string[]; arquivadas: string[]; enviadas: Enviada[] }
 export interface Envio { idioma: 'pt' | 'en'; nome: string; descricao: string; outroNome?: string; outroDescricao?: string; tipo: string; autor?: string; link?: string; cores?: string; desenho?: string; aceite: boolean }
 
 export const LIMITES = { nome: 60, descricao: 200, outroNome: 60, outroDescricao: 200, desenho: 140, autor: 60, link: 200, cores: 3, comentario: 5000 } as const;

@@ -71,12 +71,12 @@ const paraOCliente = { ...m, idioma, status: { open: m.noAr, exists: t.estados.e
     estado.textContent = t.carregando;
     if (!(await eu())) { estado.textContent = ''; parte('[data-fora]').hidden = false; return; }
     try {
-      const { publicadas, enviadas } = await minhas();
+      const { publicadas, arquivadas, enviadas } = await minhas();
       const totais = publicadas.length ? await votos().then((v) => v.totais, () => ({}) as Record<string, number>) : {};
-      const cards = await Promise.all(publicadas.slice(0, NO_AR).map((slug) => montarPublicada(slug, totais[slug] ?? 0).catch(() => null)));
+      const cards = await Promise.all([...publicadas.slice(0, NO_AR), ...arquivadas].map((slug) => montarPublicada(slug, totais[slug] ?? 0).catch(() => null)));
       const [fechadas, vivas] = [enviadas.filter((e) => e.estado === 'recusada'), enviadas.filter((e) => e.estado !== 'recusada')];
       lista.replaceChildren(...vivas.map(montarEnviada), ...cards.filter((c) => c !== null), ...fechadas.map(montarEnviada));
-      const alguma = publicadas.length + enviadas.length > 0;
+      const alguma = publicadas.length + arquivadas.length + enviadas.length > 0;
       parte('[data-nenhuma]').hidden = alguma;
       parte('[data-outra]').hidden = !alguma;
       estado.textContent = publicadas.length > NO_AR ? t.maisNoAr.replace('{n}', publicadas.length).replace('{k}', NO_AR) : '';

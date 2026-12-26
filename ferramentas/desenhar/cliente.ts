@@ -33,11 +33,6 @@ const cor = () => corDaFerramenta[ferramenta()];
 const disponiveis = () => (ideia.arquivada || !wada?.detalhe ? 1 : wada.detalhe2 ? 3 : 2);
 const faltaCor = () => Math.max(0, ...formas.map(corDe)) > disponiveis() && !ideia.arquivada;
 const chave = () => `desenho:${ideia.slug}`;
-// Até dezembro de 2026 o rascunho era guardado pela posição na lista, que tinha 263 ideias. As novas entram no topo, então a conta é a partir do fim.
-for (const antiga of Object.keys(localStorage).filter((k) => /^desenho:\d+$/.test(k))) {
-  const dona = ideias.at(Number(antiga.slice(8)) - 264);
-  if (dona && !localStorage.getItem(`desenho:${dona.slug}`)) { localStorage.setItem(`desenho:${dona.slug}`, localStorage.getItem(antiga)!); localStorage.removeItem(antiga); }
-}
 const sortear = <T>(lista: T[]) => lista[Math.floor(Math.random() * lista.length)];
 
 // Tela e prévias

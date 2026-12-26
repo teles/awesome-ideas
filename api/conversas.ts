@@ -125,7 +125,8 @@ export async function lerMinhas(token: string, repo: string, eu: string, ideias:
     'query Minhas($repositorio: ID!) { viewer { repositoryDiscussions(first: 50, repositoryId: $repositorio, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { number title body url createdAt closed category { slug } labels(first: 10) { nodes { name } } comments(last: 20) { nodes { bodyText isMinimized author { login } } } } } } }', { repositorio });
   const abertas = viewer.repositoryDiscussions.nodes.filter((d) => d.category.slug === 'ideas');
   const numeros = new Set(abertas.map((d) => d.number));
-  const publicadas = ideias.filter((i) => mesmo(autorDa(i, numeros.has(i.discussao ?? 0) ? eu : null, dono), eu)).map((i) => i.slug);
+  const dela = ideias.filter((i) => mesmo(autorDa(i, numeros.has(i.discussao ?? 0) ? eu : null, dono), eu));
+  const [publicadas, arquivadas] = [false, true].map((sim) => dela.filter((i) => (i.status === 'arquivada') === sim).map((i) => i.slug));
   const enviadas = abertas.filter((d) => !ideias.some((i) => i.discussao === d.number)).map((d): Enviada => {
     const { pt, en } = lerTexto(d.title, d.body);
     const recado = d.comments.nodes.findLast((c) => !c.isMinimized && [dono, ROBO].some((quem) => mesmo(c.author?.login, quem)))?.bodyText;
@@ -134,7 +135,7 @@ export async function lerMinhas(token: string, repo: string, eu: string, ideias:
       textos: pt || en ? { ...(pt && { pt }), ...(en && { en }) } : { pt: { nome: d.title, texto: '' } }, ...(recado && { recado }),
     };
   });
-  return { publicadas, enviadas };
+  return { publicadas, arquivadas, enviadas };
 }
 
 export async function comentar(token: string, repo: string, ideia: Ideia, texto: string): Promise<Comentario> {

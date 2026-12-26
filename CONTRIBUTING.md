@@ -118,7 +118,7 @@ Atualize `site` em `astro.config.mjs` e a Callback URL do GitHub App. Quem estiv
 
 - `aberta`: entra no rodízio da ideia do dia.
 - `existe`: informe o link em `projeto`.
-- `arquivada`: informe `motivo` em português e inglês e deixe `wada` de fora.
+- `arquivada`: informe `motivo` em português e inglês e deixe `wada` de fora. A ideia mantém a página, mas sai do total e das setas de anterior e próxima.
 
 ## Licenças
 

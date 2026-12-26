@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import paletas from '../src/data/paletas.json';
 import { contraste, montarPaleta } from '../src/lib/cores';
 import { escolherDoDia, hojeEmSaoPaulo } from '../src/lib/dia';
-import { desenhadas as ideias, noMural, parecidas, recentes, TAMANHOS, temDesenho } from '../src/lib/ideias';
+import { desenhadas as ideias, noMural, parecidas, recentes, TAMANHOS, temDesenho, totalDaLista } from '../src/lib/ideias';
 import { paginasVisiveis, totalDePaginas } from '../src/lib/paginacao';
 
 describe('dados', () => {
@@ -17,6 +17,7 @@ describe('dados', () => {
     expect(i.paleta.combinacao === null).toBe(i.status === 'arquivada');
   });
   it('credita o Teles quando a lista não diz de quem é', () => expect(ideias.find((i) => i.id === 'meow')!.autor.nome).toBe('Teles'));
+  it('não conta as arquivadas no total', () => expect(totalDaLista).toBe(recentes.filter((i) => i.status !== 'arquivada').length));
   it('não sugere a própria ideia nem arquivadas', () => {
     for (const i of recentes) expect(parecidas(i).some((p) => p.id === i.id || p.status === 'arquivada')).toBe(false);
   });

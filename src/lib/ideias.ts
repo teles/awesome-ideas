@@ -23,7 +23,6 @@ export interface Ideia {
 }
 
 const TELES: Autor = { nome: 'Teles', link: 'https://github.com/teles' };
-export const totalDaLista = lista.length;
 export const META = 501;
 const doodles = import.meta.glob<string>('../doodles/*.svg', { query: '?raw', import: 'default', eager: true });
 
@@ -43,6 +42,9 @@ export const recentes: Ideia[] = lista.map((item) => {
     textos: { pt: { nome: item.pt.nome, descricao: r?.resumo?.pt ?? semLinks(item.pt.texto) }, en: { nome: item.en.nome, descricao: r?.resumo?.en ?? semLinks(item.en.texto) } },
   };
 });
+/** As arquivadas têm página, mas não contam. */
+export const ativas = recentes.filter((i) => i.status !== 'arquivada');
+export const totalDaLista = ativas.length;
 export const temDesenho = (i: Ideia) => !!i.doodle;
 /** As com desenho, na ordem em que foram desenhadas: é a fila da ideia do dia. */
 export const desenhadas = [...registros.keys()].map((slug) => recentes.find((i) => i.id === slug)!);

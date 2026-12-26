@@ -6,7 +6,7 @@ import Medida from '../components/Medida.astro';
 import Favorito from '../components/Favorito.astro';
 import Curtir from '../components/Curtir.astro';
 import Doodle from '../components/Doodle.astro';
-import { parecidas, recentes, type Ideia, type Idioma } from '../lib/ideias';
+import { ativas, parecidas, recentes, type Ideia, type Idioma } from '../lib/ideias';
 import { rotas, textos } from '../lib/i18n';
 import { estilo } from '../lib/estilo';
 interface Props { idioma: Idioma; ideia: Ideia }
@@ -14,10 +14,10 @@ const { idioma, ideia } = Astro.props;
 const t = textos[idioma];
 const texto = ideia.textos[idioma];
 const { paleta } = ideia;
+// As setas pulam as arquivadas.
 const posicao = recentes.indexOf(ideia);
-const total = recentes.length;
-const anterior = recentes[(posicao - 1 + total) % total];
-const proxima = recentes[(posicao + 1) % total];
+const anterior = recentes.slice(0, posicao).findLast((i) => ativas.includes(i)) ?? ativas.at(-1)!;
+const proxima = recentes.slice(posicao + 1).find((i) => ativas.includes(i)) ?? ativas[0];
 ---
 <Base idioma={idioma} titulo={texto.nome} descricao={texto.descricao} imagem={rotas.imagem(idioma, ideia)} alternativas={{ pt: rotas.ideia('pt', ideia), en: rotas.ideia('en', ideia) }}>
   <article class:list={['ideia', !ideia.doodle && 'simples']} style={ideia.doodle && estilo(paleta)}>

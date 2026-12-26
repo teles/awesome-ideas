@@ -6,7 +6,7 @@ import { desenhadas, parecidas, recentes, type Ideia } from './ideias';
 
 const CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/';
 /** Textos enviados antes de a lista ter licença, à espera do ok de quem escreveu. Veja LICENCAS.md, na main. */
-export const FORA_DA_CC0 = ['no-more-badges', 'food-maps', 'noelfunding', 'dengue-map', 'telegram-developers-groups'];
+export const FORA_DA_CC0 = ['project-16-00', 'extinction-project', 'youtube-player', 'hairdresser-project', 'delivery-tracking', 'no-more-badges', 'food-maps', 'noelfunding', 'dengue-map', 'telegram-developers-groups'];
 export const CAMINHOS = { todas: '/ideas.json', hoje: '/today.json', ideia: (i: Ideia) => `/ideas/${i.id}.json`, desenho: (i: Ideia) => `/drawings/${i.id}.svg` };
 
 export interface Curtidas { em: string; totais: Record<string, number> }

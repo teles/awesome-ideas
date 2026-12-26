@@ -790,5 +790,20 @@
     "motivo": { "pt": "Usa o nome de uma pessoa real. Fica aqui só como registro.", "en": "It uses a real person's name. Kept here only for the record." } },
   { "slug": "no-more-badges", "tamanho": 2, "status": "aberta",
     "resumo": { "pt": "Tira as bolinhas de notificação de todos os apps do celular", "en": "Removes the notification badges from every app on your phone" },
-    "wada": { "combinacao": 232, "fundo": "Pinkish Cinnamon", "traco": "Deep Indigo", "detalhe": "Carmine" } }
+    "wada": { "combinacao": 232, "fundo": "Pinkish Cinnamon", "traco": "Deep Indigo", "detalhe": "Carmine" } },
+  { "slug": "project-16-00", "tamanho": 2, "status": "aberta",
+    "resumo": { "pt": "Avise onde e quando vai tomar café, e quem quiser aparece", "en": "Say when and where you are having coffee, and anyone can join" },
+    "wada": { "combinacao": 190, "fundo": "Ivory Buff", "traco": "Black", "detalhe": "English Red" } },
+  { "slug": "extinction-project", "tamanho": 3, "status": "aberta",
+    "resumo": { "pt": "Mostra as espécies extintas no último ano e as que correm risco perto de você", "en": "Shows the species lost in the last year and the ones at risk near you" },
+    "wada": { "combinacao": 237, "fundo": "Salvia Blue", "traco": "Madder Brown", "detalhe": "Carmine Red" } },
+  { "slug": "youtube-player", "tamanho": 2, "status": "aberta",
+    "resumo": { "pt": "Toque suas playlists do YouTube e troque de música sem procurar a aba", "en": "Play your YouTube playlists and skip songs without hunting for the tab" },
+    "wada": { "combinacao": 289, "fundo": "Lemon Yellow", "traco": "Dull Violet Black", "detalhe": "Violet Blue" } },
+  { "slug": "hairdresser-project", "tamanho": 3, "status": "aberta",
+    "resumo": { "pt": "Converse com o cabeleireiro e marque seu horário no mesmo app", "en": "Chat with your hairdresser and book a time in the same app" },
+    "wada": { "combinacao": 238, "fundo": "Cotinga Purple", "traco": "Ochraceous Salmon", "detalhe": "Warm Gray" } },
+  { "slug": "delivery-tracking", "tamanho": 3, "status": "aberta",
+    "resumo": { "pt": "Acompanha os entregadores: a moto, a entrega e a hora em que saiu", "en": "Keeps track of couriers: the motorbike, the delivery and when it left" },
+    "wada": { "combinacao": 179, "fundo": "Golden Yellow", "traco": "Deep Lyons Blue", "detalhe": "Red Orange" } }
 ]

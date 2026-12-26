@@ -1,0 +1,57 @@
+/** Os textos de Sobre e Privacidade. Se o site passar a guardar ou enviar algo novo, mude a Privacidade (e a data) junto. */
+import type { Idioma } from '../lib/ideias';
+import { rotas } from '../lib/i18n';
+
+export interface Pagina { titulo: string; abertura: string; data?: string; partes: { titulo: string; texto: string[] }[] }
+const repo = 'https://github.com/teles/awesome-ideas';
+const link = (url: string, texto: string) => `<a href="${url}">${texto}</a>`;
+const licencas = `${repo}/blob/main/LICENCAS.md`;
+const autorizacoes = 'https://github.com/settings/apps/authorizations';
+
+export const sobre: Record<Idioma, Pagina> = {
+  pt: {
+    titulo: 'Sobre', abertura: 'Uma ideia de aplicativo por dia, de graça. Pode pegar.',
+    partes: [
+      { titulo: 'De onde veio', texto: [`Em 2016, o ${link('https://github.com/teles', 'Teles')} começou a juntar ideias de aplicativos em ${link(repo, 'uma lista no GitHub')}. A lista cresceu e ganhou ideias de outras pessoas. Aqui, cada ideia tem uma página e, quase sempre, um desenho.`] },
+      { titulo: 'Como funciona', texto: ['Pegue uma ideia e faça do seu jeito.', `${link(rotas.mandar('pt'), 'Mande a sua')} pelo formulário, com desenho se quiser.`, 'O Teles lê todas antes de publicar.'] },
+      { titulo: 'O que quer dizer CC0', texto: [`Que é de todos: você pode usar, mudar e vender, sem pedir e sem dar crédito. Vale para os desenhos e para quase todos os textos. As exceções estão na ${link(licencas, 'página de licenças')}.`] },
+      { titulo: 'Créditos', texto: ['As cores vêm das combinações do artista japonês Sanzo Wada. Cada ideia mostra o nome de quem mandou.'] },
+    ],
+  },
+  en: {
+    titulo: 'About', abertura: 'One app idea a day, for free. Go ahead and take it.',
+    partes: [
+      { titulo: 'Where it came from', texto: [`In 2016, ${link('https://github.com/teles', 'Teles')} started collecting app ideas in ${link(`${repo}/blob/main/README-en.md`, 'a list on GitHub')}. The list grew, with ideas from other people too. Here, each idea has its own page and, almost always, a drawing.`] },
+      { titulo: 'How it works', texto: ['Take an idea and build it your way.', `${link(rotas.mandar('en'), 'Send yours')} through the form, with a drawing if you like.`, 'Teles reads every one before it goes live.'] },
+      { titulo: 'What CC0 means', texto: [`It belongs to everyone: you can use it, change it and sell it, without asking or giving credit. That covers the drawings and almost all of the texts. The exceptions are on the ${link(licencas, 'licenses page')}.`] },
+      { titulo: 'Credits', texto: ['The colors come from combinations by the Japanese artist Sanzo Wada. Each idea shows the name of who sent it.'] },
+    ],
+  },
+};
+
+export const privacidade: Record<Idioma, Pagina> = {
+  pt: {
+    titulo: 'Privacidade', abertura: 'O site não tem anúncios, não mede sua navegação e não tem banco de dados próprio.', data: 'Atualizada em 26 de dezembro de 2026',
+    partes: [
+      { titulo: 'Só para ler', texto: ['Você não precisa de conta, e o site não cria cookies. A Cloudflare, que hospeda o site, recebe os dados técnicos de qualquer acesso, como o seu IP. As fotos de quem comenta vêm do GitHub, que também recebe esses dados quando elas carregam.'] },
+      { titulo: 'Quando você entra com o GitHub', texto: ['O site recebe seu nome de usuário, sua foto e uma autorização para agir por você só nas conversas deste projeto. Ele não recebe sua senha nem pede seu e-mail. Isso fica em um cookie cifrado, que vale por 8 horas ou até você sair.'] },
+      { titulo: 'O que fica público', texto: ['Curtidas, comentários, ideias e desenhos ficam no GitHub, ligados à sua conta. O nome e o link que você põe no crédito aparecem no site, na lista e nos dados abertos.'] },
+      { titulo: 'O que fica no seu navegador', texto: ['Favoritas, tema claro ou escuro, rascunhos e cópias temporárias que deixam o site mais rápido. Limpar os dados do navegador apaga tudo isso.'] },
+      { titulo: 'Inteligência artificial', texto: ['O título e o texto de uma ideia passam por um modelo de IA da Cloudflare, só para achar ideias parecidas.'] },
+      { titulo: 'Como apagar', texto: [`Você pode editar ou apagar seus comentários no GitHub e ${link(autorizacoes, 'tirar a autorização do site')} quando quiser. Para tirar do ar uma ideia, um desenho ou o seu nome, ${link(`${repo}/issues/new`, 'peça em uma issue')}. O que já foi copiado por outras pessoas com a licença CC0 continua livre.`] },
+      { titulo: 'Dúvidas', texto: [`Quem cuida do site é o ${link('https://github.com/teles', 'Teles')}. ${link(`${repo}/issues/new`, 'Abra uma issue')} para perguntar. Ela é pública: se o assunto for pessoal, peça só um contato, sem contar os detalhes.`] },
+    ],
+  },
+  en: {
+    titulo: 'Privacy', abertura: 'This site has no ads, does not track your browsing and has no database of its own.', data: 'Updated on December 26, 2026',
+    partes: [
+      { titulo: 'Just reading', texto: ['You don’t need an account, and the site sets no cookies. Cloudflare, which hosts the site, receives the technical data of every visit, such as your IP address. Commenters’ photos come from GitHub, which also receives that data when they load.'] },
+      { titulo: 'When you sign in with GitHub', texto: ['The site receives your username, your photo and permission to act for you only in this project’s conversations. It never receives your password and doesn’t ask for your email. This stays in an encrypted cookie that lasts 8 hours or until you sign out.'] },
+      { titulo: 'What is public', texto: ['Likes, comments, ideas and drawings live on GitHub, tied to your account. The name and link you enter for credit appear on the site, in the list and in the open data.'] },
+      { titulo: 'What stays in your browser', texto: ['Favorites, light or dark theme, drafts and temporary copies that make the site faster. Clearing your browser data erases all of it.'] },
+      { titulo: 'Artificial intelligence', texto: ['The title and text of an idea go through a Cloudflare AI model, only to find similar ideas.'] },
+      { titulo: 'How to delete things', texto: [`You can edit or delete your comments on GitHub and ${link(autorizacoes, 'revoke the site’s access')} at any time. To take down an idea, a drawing or your name, ${link(`${repo}/issues/new`, 'ask in an issue')}. Anything other people already copied under CC0 stays free to use.`] },
+      { titulo: 'Questions', texto: [`${link('https://github.com/teles', 'Teles')} runs this site. ${link(`${repo}/issues/new`, 'Open an issue')} to ask. Issues are public: if it’s personal, just ask for a way to get in touch, without the details.`] },
+    ],
+  },
+};

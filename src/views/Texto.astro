@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Doodle from '../components/Doodle.astro';
+import lampada from '../doodles/extra/lampada-acesa.svg?raw';
+import { privacidade, sobre } from '../data/paginas';
+import paletas from '../data/paletas.json';
+import { montarPaleta } from '../lib/cores';
+import { estilo } from '../lib/estilo';
+import type { Idioma } from '../lib/ideias';
+import { rotas, textos } from '../lib/i18n';
+interface Props { idioma: Idioma; pagina: 'sobre' | 'privacidade' }
+const { idioma, pagina } = Astro.props;
+const t = textos[idioma];
+const ehSobre = pagina === 'sobre';
+const p = (ehSobre ? sobre : privacidade)[idioma];
+---
+<Base idioma={idioma} titulo={p.titulo} descricao={p.abertura} alternativas={{ pt: rotas[pagina]('pt'), en: rotas[pagina]('en') }}>
+  <article class="prosa">
+    <div class:list={['abertura', { 'com-card': ehSobre }]}>
+      <div>
+        <h1 class="titulo">{p.titulo}</h1>
+        <p>{p.abertura}</p>
+        {p.data && <p class="suave">{p.data}</p>}
+      </div>
+      {ehSobre && <div class="card" style={estilo(montarPaleta(paletas[0]))} aria-hidden="true"><Doodle svg={lampada} /></div>}
+    </div>
+    {p.partes.map((parte) => <section><h2 class="nome">{parte.titulo}</h2>{parte.texto.map((texto) => <p set:html={texto} />)}</section>)}
+    {ehSobre && <p class="acoes-texto"><a class="botao" href={rotas.mandar(idioma)}>{t.menuMandar}</a><a class="botao leve" href="https://github.com/teles/awesome-ideas/tree/site">{t.verCodigo}</a></p>}
+  </article>
+</Base>

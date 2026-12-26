@@ -53,7 +53,7 @@ const paleta = montarPaleta(padrao);
       <div class="parecidas" data-parecidas tabindex="-1" data-uma={m.parecida} data-varias={m.parecidasTitulo} data-mesmo-assim={m.mesmoAssim} data-raiz={rotas.todas(idioma)} data-nova-aba={m.novaAba} role="region" aria-label={m.parecidasTitulo} hidden><h2 class="nome"></h2><ul></ul><p>{m.parecidaAjuda}</p></div>
       <button class="botao" data-enviar>{m.enviar}</button>
       <p class="erro" role="alert" data-erro></p>
-      <p class="nota">{m.nota}</p>
+      <p class="nota">{m.nota} <a href={rotas.privacidade(idioma)}>{t.linkPrivacidade}</a></p>
     </form>
     <section class="recebida" data-recebida tabindex="-1" hidden>
       <Doodle svg={carta} />

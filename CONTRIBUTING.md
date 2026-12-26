@@ -42,6 +42,10 @@ A lista fica em `lista/ideias.json`, na `main`, da mais nova para a mais antiga.
 
 O botão Acompanhar abre a conversa no GitHub, onde a pessoa clica em Subscribe. O GitHub não deixa um app fazer essa inscrição, então o site só mostra se ela está ligada. Os avisos são os do próprio GitHub.
 
+## Sobre e Privacidade
+
+Os textos ficam em `src/data/paginas.ts`, nas duas línguas. Se o site passar a guardar, enviar ou publicar algum dado novo, atualize a Privacidade e a data dela na mesma mudança.
+
 ## Desenhos feitos no formulário
 
 Quem manda uma ideia pode desenhar ali mesmo. O desenho vai na conversa como uma lista de formas, nunca como SVG, com um aceite de CC0 só dele. A API confere essa lista no envio e o robô confere de novo na aprovação (`src/lib/desenho.ts`).

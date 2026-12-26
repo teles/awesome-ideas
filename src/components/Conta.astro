@@ -21,6 +21,7 @@ const t = textos[idioma];
       <a href={alternativas.pt} lang="pt-BR" hreflang="pt-BR" aria-current={idioma === 'pt' ? 'true' : undefined}>Português</a>
       <a href={alternativas.en} lang="en" hreflang="en" aria-current={idioma === 'en' ? 'true' : undefined}>English</a>
     </span>
+    <a class="linha" href={rotas.privacidade(idioma)}>{t.linkPrivacidade}</a>
     <Tema claro={t.usarClaro} escuro={t.usarEscuro} />
     <button type="button" class="linha" data-sair hidden>{t.sair}</button>
   </div>

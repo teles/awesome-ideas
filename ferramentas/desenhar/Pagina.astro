@@ -11,11 +11,11 @@ import { adivinharTipo, lerLista } from './lista';
 // Lê do disco, porque logo depois de salvar o Vite ainda não conhece o arquivo novo.
 const ler = (caminho: string) => readFileSync(caminho, 'utf8');
 const dados: any[] = JSON.parse(ler('src/data/ideias.json'));
-const ingles = new Map(lerLista(ler('lista/README-en.md')).map((i) => [i.numero, i]));
-const ideias = lerLista(ler('lista/README.md')).filter((i) => ingles.has(i.numero)).map((i) => {
+const ingles = new Map(lerLista(ler('lista/README-en.md'), true).map((i) => [i.numero, i]));
+const ideias = lerLista(ler('lista/README.md'), true).filter((i) => ingles.has(i.numero)).map((i) => {
   const d = dados.find((r) => r.numero === i.numero);
   return {
-    numero: i.numero, nome: i.nome, noSite: !!d, slug: d?.slug, arquivada: d?.status === 'arquivada', tipo: d?.tipo ?? adivinharTipo(`${i.nome} ${i.descricao}`),
+    numero: i.numero, nome: i.nome, semNome: i.semNome, noSite: !!d, slug: d?.slug, arquivada: d?.status === 'arquivada', tipo: d?.tipo ?? adivinharTipo(`${i.nome} ${i.descricao}`),
     texto: d?.resumo ?? i.descricao, textoEn: d?.en.descricao ?? ingles.get(i.numero)!.descricao, wada: d?.wada,
     formas: d ? lerFormas(ler(`src/doodles/${d.slug}.svg`)) : [],
   };
@@ -35,7 +35,7 @@ const grupos = [['Sem desenho', ideias.filter((i) => !i.noSite)], ['Já no site'
       <h1 class="marca">Desenhar</h1>
       <label class="escolha">Ideia
         <select data-ideia>
-          {grupos.map(([nome, lista]) => <optgroup label={`${nome} (${lista.length})`}>{lista.map((i) => <option value={i.numero}>{i.numero}. {i.nome}</option>)}</optgroup>)}
+          {grupos.map(([nome, lista]) => <optgroup label={`${nome} (${lista.length})`}>{lista.map((i) => <option value={i.numero}>{i.numero}. {i.nome}{i.semNome && ' (falta o nome)'}</option>)}</optgroup>)}
         </select>
       </label>
       <button type="button" class="botao leve" data-sortear>Sortear sem desenho</button>

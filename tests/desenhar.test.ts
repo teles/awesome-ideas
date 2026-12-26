@@ -72,6 +72,11 @@ describe('salvar', () => {
   });
   afterEach(() => rmSync(raiz, { recursive: true }));
 
+  it('mostra as ideias sem nome, mas não salva', () => {
+    const lista = '1. Miau - gatos\n1. Um site que faz algo: e mais';
+    expect(lerLista(lista)).toHaveLength(1);
+    expect(lerLista(lista, true)[1]).toMatchObject({ numero: 2, nome: 'Um site que faz algo', semNome: true });
+  });
   it('mantém o formato do arquivo', () => expect(escreverIdeias(JSON.parse(original))).toBe(original));
   it('acrescenta uma ideia sem mexer nas outras', () => {
     const { slug } = salvar(pedido, raiz);

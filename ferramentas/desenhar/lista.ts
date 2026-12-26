@@ -1,10 +1,12 @@
-export interface Item { numero: number; nome: string; descricao: string }
+export interface Item { numero: number; nome: string; descricao: string; semNome?: boolean }
 
-/** Ideias na ordem da lista. As que não têm nome ficam de fora, porque o site precisa dele. */
-export function lerLista(markdown: string): Item[] {
+/** Ideias na ordem da lista. As sem nome só entram com `todas`: dá para rascunhar, mas o site precisa de um nome. */
+export function lerLista(markdown: string, todas = false): Item[] {
   return markdown.split('\n').filter((l) => /^\d+\.\s/.test(l)).flatMap((linha, i) => {
     const m = linha.match(/^\d+\.\s+(.+?)\s+-\s+(.+)$/);
-    return m ? [{ numero: i + 1, nome: m[1].trim(), descricao: m[2].trim() }] : [];
+    if (m) return [{ numero: i + 1, nome: m[1].trim(), descricao: m[2].trim() }];
+    const texto = linha.replace(/^\d+\.\s+/, '').trim();
+    return todas ? [{ numero: i + 1, nome: texto.split(/[:,]/)[0], descricao: texto, semNome: true }] : [];
   });
 }
 

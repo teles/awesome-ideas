@@ -4,7 +4,7 @@ import { combinacoes } from './combinacoes';
 import { acrescentar, corDe, ESPESSURA, marcar, type Forma, type NumeroCor } from './formas';
 import { tracar, type Ponto } from './traco';
 
-interface Ideia { numero: number; nome: string; noSite: boolean; slug?: string; arquivada: boolean; tipo: string; tamanho: number; texto: string; textoEn: string; wada?: EscolhaWada; formas: Forma[] }
+interface Ideia { slug: string; nome: string; noSite: boolean; arquivada: boolean; tipo: string; tamanho: number; texto: string; textoEn: string; wada?: EscolhaWada; formas: Forma[] }
 interface Estado { formas: Forma[]; wada?: EscolhaWada; tipo: string; tamanho?: number; texto: string; textoEn: string }
 
 const el = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
@@ -32,7 +32,12 @@ const corDaFerramenta: Record<string, NumeroCor> = { traco: 1, mancha: 2, ponto:
 const cor = () => corDaFerramenta[ferramenta()];
 const disponiveis = () => (ideia.arquivada || !wada?.detalhe ? 1 : wada.detalhe2 ? 3 : 2);
 const faltaCor = () => Math.max(0, ...formas.map(corDe)) > disponiveis() && !ideia.arquivada;
-const chave = () => `desenho:${ideia.numero}`;
+const chave = () => `desenho:${ideia.slug}`;
+// Até dezembro de 2026 o rascunho era guardado pela posição na lista, que tinha 263 ideias. As novas entram no topo, então a conta é a partir do fim.
+for (const antiga of Object.keys(localStorage).filter((k) => /^desenho:\d+$/.test(k))) {
+  const dona = ideias.at(Number(antiga.slice(8)) - 264);
+  if (dona && !localStorage.getItem(`desenho:${dona.slug}`)) { localStorage.setItem(`desenho:${dona.slug}`, localStorage.getItem(antiga)!); localStorage.removeItem(antiga); }
+}
 const sortear = <T>(lista: T[]) => lista[Math.floor(Math.random() * lista.length)];
 
 // Tela e prévias
@@ -100,8 +105,8 @@ function voltar(de: Forma[][], para: Forma[][]) {
 const completar = (w?: EscolhaWada) =>
   w && (todas.find((c) => c.numero === w.combinacao)?.opcoes.find((o) => o.fundo === w.fundo && o.traco === w.traco && o.detalhe === w.detalhe) ?? w);
 
-function abrir(numero: number) {
-  ideia = ideias.find((i) => i.numero === numero) ?? ideias.find((i) => !i.noSite)!;
+function abrir(slug: string | null) {
+  ideia = ideias.find((i) => i.slug === slug) ?? ideias.find((i) => !i.noSite)!;
   const rascunho = localStorage.getItem(chave());
   const estado: Estado = rascunho ? JSON.parse(rascunho) : ideia;
   formas = estado.formas;
@@ -109,10 +114,10 @@ function abrir(numero: number) {
   [tipo.value, texto.value, textoEn.value] = [estado.tipo, estado.texto, estado.textoEn];
   tamanho.value = String(estado.tamanho ?? ideia.tamanho);
   [passado, futuro] = [[], []];
-  seletor.value = String(ideia.numero);
+  seletor.value = ideia.slug;
   descartar.hidden = !rascunho;
   aviso.textContent = rascunho ? 'Rascunho recuperado.' : '';
-  history.replaceState(null, '', `?idea=${ideia.numero}`);
+  history.replaceState(null, '', `?idea=${ideia.slug}`);
   pintar();
   document.querySelector('[aria-pressed=true][data-numero]')?.scrollIntoView({ block: 'nearest' });
 }
@@ -228,16 +233,16 @@ el('[data-desfazer]').addEventListener('click', () => voltar(passado, futuro));
 el('[data-refazer]').addEventListener('click', () => voltar(futuro, passado));
 el('[data-limpar]').addEventListener('click', () => { if (formas.length) mudar([]); });
 for (const campo of [tipo, tamanho, texto, textoEn]) campo.addEventListener('input', () => { guardarRascunho(); pintar(); });
-seletor.addEventListener('change', () => abrir(Number(seletor.value)));
-el('[data-sortear]').addEventListener('click', () => abrir(sortear(ideias.filter((i) => !i.noSite)).numero));
-descartar.addEventListener('click', () => { localStorage.removeItem(chave()); abrir(ideia.numero); });
+seletor.addEventListener('change', () => abrir(seletor.value));
+el('[data-sortear]').addEventListener('click', () => abrir(sortear(ideias.filter((i) => !i.noSite)).slug));
+descartar.addEventListener('click', () => { localStorage.removeItem(chave()); abrir(ideia.slug); });
 
 el('[data-salvar]').addEventListener('click', async () => {
   aviso.textContent = 'Salvando…';
   try {
     const r = await fetch('/__draw', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ numero: ideia.numero, formas, wada, tipo: tipo.value, tamanho: Number(tamanho.value), texto: texto.value, textoEn: textoEn.value }),
+      body: JSON.stringify({ slug: ideia.slug, formas, wada, tipo: tipo.value, tamanho: Number(tamanho.value), texto: texto.value, textoEn: textoEn.value }),
     });
     const corpo = await r.json();
     if (!r.ok) throw new Error(corpo.erro);
@@ -247,7 +252,7 @@ el('[data-salvar]').addEventListener('click', async () => {
   } catch (e) { aviso.textContent = `Não salvou: ${(e as Error).message}`; }
 });
 
-abrir(Number(new URLSearchParams(location.search).get('idea')));
+abrir(new URLSearchParams(location.search).get('idea'));
 const salvo = sessionStorage.getItem('salvo');
 if (salvo) {
   const { slug, nome } = JSON.parse(salvo);

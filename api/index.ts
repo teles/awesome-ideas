@@ -1,5 +1,6 @@
 import dados from '../src/data/ideias.json';
 import paletas from '../src/data/paletas.json';
+import { lista } from '../src/lib/lista';
 import { LIMITES, type Envio, type Pessoa } from '../src/lib/participar';
 import { comentar, enviarIdeia, lerConversa, lerVotos, votar, type Ideia } from './conversas';
 import { ErroGithub, graphql, tokenDoApp, trocarCodigo, type ConfigGithub } from './github';
@@ -14,7 +15,7 @@ class Recusa extends Error {
   constructor(public status: number, mensagem: string) { super(mensagem); }
 }
 
-const ideias = dados as Ideia[];
+const ideias: Ideia[] = dados.map(({ slug, status }) => ({ slug, status, discussao: lista.find((i) => i.slug === slug)?.discussao }));
 const TIPOS = ['app', 'site', 'bookmarklet', 'extensao', 'jogo', 'bot', 'dispositivo'];
 const ESPERA = 60; // segundos que votos e comentários ficam guardados para quem não entrou
 
@@ -112,7 +113,7 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
   if (rota === 'GET callback') return voltar(req, env);
   if (rota === 'GET me') return json(sessao?.eu ?? (null as Pessoa | null));
   if (rota === 'GET likes') return ler(req, env, sessao, (token) => lerVotos(token, repo, ideias));
-  if (rota === 'GET comments/:ideia') { const ideia = acharIdeia(slug); return ler(req, env, sessao, (token) => lerConversa(token, repo, ideias, ideia)); }
+  if (rota === 'GET comments/:ideia') { const ideia = acharIdeia(slug); return ler(req, env, sessao, (token) => lerConversa(token, repo, ideia)); }
 
   const escritas = ['POST logout', 'PUT likes/:ideia', 'POST comments/:ideia', 'POST ideas'];
   if (!escritas.includes(rota)) throw new Recusa(404, 'não encontrado');
@@ -125,13 +126,13 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
     const ideia = aberta(acharIdeia(slug));
     const { ativo } = await lerCorpo(req);
     if (typeof ativo !== 'boolean') throw new Recusa(400, 'pedido inválido');
-    return json(await votar(sessao.token, repo, ideias, ideia, ativo));
+    return json(await votar(sessao.token, repo, ideia, ativo));
   }
   if (rota === 'POST comments/:ideia') {
     const ideia = aberta(acharIdeia(slug));
     const { texto } = await lerCorpo(req);
     if (typeof texto !== 'string' || !texto.trim() || texto.length > LIMITES.comentario) throw new Recusa(400, 'campo inválido: texto');
-    return json(await comentar(sessao.token, repo, ideias, ideia, texto.trim()), 201);
+    return json(await comentar(sessao.token, repo, ideia, texto.trim()), 201);
   }
   return json(await enviarIdeia(sessao.token, repo, validarEnvio(await lerCorpo(req))), 201);
 }

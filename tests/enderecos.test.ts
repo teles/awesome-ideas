@@ -6,7 +6,7 @@ import { ideias, TAMANHOS } from '../src/lib/ideias';
 describe('endereços', () => {
   it('usa o mesmo caminho em inglês nos dois idiomas', () => {
     for (const criar of [rotas.dia, rotas.todas, rotas.mandar]) expect(criar('pt')).toBe(`/pt-br${criar('en')}`);
-    const miau = ideias.find((i) => i.numero === 59)!;
+    const miau = ideias.find((i) => i.id === 'meow')!;
     expect([rotas.ideia('en', miau), rotas.ideia('pt', miau)]).toEqual(['/ideas/meow/', '/pt-br/ideas/meow/']);
   });
   it('traduz os filtros na ida e na volta', () => {

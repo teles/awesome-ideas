@@ -4,9 +4,9 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { combinacoes } from '../ferramentas/desenhar/combinacoes';
 import { acrescentar, lerFormas, montarSvg, type Forma } from '../ferramentas/desenhar/formas';
-import { criarSlug, lerLista } from '../ferramentas/desenhar/lista';
 import { escreverIdeias, salvar, type Pedido } from '../ferramentas/desenhar/salvar';
 import { tracar, type Ponto } from '../ferramentas/desenhar/traco';
+import { lista } from '../src/lib/lista';
 import dados from '../src/data/ideias.json';
 
 describe('traço', () => {
@@ -60,31 +60,29 @@ describe('salvar', () => {
   let raiz: string;
   const json = () => readFileSync(join(raiz, 'src/data/ideias.json'), 'utf8');
   const original = readFileSync('src/data/ideias.json', 'utf8');
-  const livre = lerLista(readFileSync('lista/README.md', 'utf8')).find((i) => !dados.some((d) => d.numero === i.numero))!;
-  const livreEn = lerLista(readFileSync('lista/README-en.md', 'utf8')).find((i) => i.numero === livre.numero)!;
+  const livre = lista.find((i) => !dados.some((d) => d.slug === i.slug))!;
   const pedido: Pedido = {
-    numero: livre.numero, tipo: 'app', tamanho: 1, texto: 'Texto curto', textoEn: 'Short text', formas: [{ tipo: 'traco', d: 'M10 10L90 90' }],
+    slug: livre.slug, tipo: 'app', tamanho: 1, texto: 'Texto curto', textoEn: 'Short text', formas: [{ tipo: 'traco', d: 'M10 10L90 90' }],
     wada: { combinacao: 164, fundo: 'Orange Yellow', traco: 'Violet', detalhe: 'Red Orange' },
   };
   beforeEach(() => {
     raiz = mkdtempSync(join(tmpdir(), 'desenhar-'));
     for (const p of ['src/data', 'src/doodles', 'lista']) mkdirSync(join(raiz, p), { recursive: true });
-    for (const f of ['src/data/ideias.json', 'src/doodles/meow.svg', 'lista/README.md', 'lista/README-en.md']) cpSync(f, join(raiz, f));
+    for (const f of ['src/data/ideias.json', 'src/doodles/meow.svg', 'lista/ideias.json']) cpSync(f, join(raiz, f));
   });
   afterEach(() => rmSync(raiz, { recursive: true }));
 
-  it('mostra as ideias sem nome, mas não salva', () => {
-    const lista = '1. Miau - gatos\n1. Um site que faz algo: e mais';
-    expect(lerLista(lista)).toHaveLength(1);
-    expect(lerLista(lista, true)[1]).toMatchObject({ numero: 2, nome: 'Um site que faz algo', semNome: true });
-  });
   it('mantém o formato do arquivo', () => expect(escreverIdeias(JSON.parse(original))).toBe(original));
   it('acrescenta uma ideia sem mexer nas outras', () => {
     const { slug } = salvar(pedido, raiz);
-    expect(slug).toBe(criarSlug(livreEn.nome));
+    expect(slug).toBe(livre.slug);
     expect(json().startsWith(original.trimEnd().slice(0, -2))).toBe(true);
-    expect(JSON.parse(json()).at(-1)).toMatchObject({ numero: livre.numero, nome: livre.nome, status: 'aberta', resumo: 'Texto curto' });
+    expect(JSON.parse(json()).at(-1)).toMatchObject({ slug, status: 'aberta', resumo: { pt: 'Texto curto', en: 'Short text' } });
     expect(readFileSync(join(raiz, `src/doodles/${slug}.svg`), 'utf8')).toContain('M10 10L90 90');
+  });
+  it('não repete o texto que já está na lista', () => {
+    salvar({ ...pedido, texto: livre.pt.texto, textoEn: livre.en.texto }, raiz);
+    expect(JSON.parse(json()).at(-1)).not.toHaveProperty('resumo');
   });
   it('grava a terceira cor só quando o desenho usa', () => {
     const wada = combinacoes().find((c) => c.cores === 4)!.opcoes[0];
@@ -95,14 +93,14 @@ describe('salvar', () => {
   });
   it('atualiza uma ideia que já existe e guarda o resto dela', () => {
     const antes = dados.find((d) => d.slug === 'pairmodoro')!;
-    salvar({ ...pedido, numero: antes.numero }, raiz);
+    salvar({ ...pedido, slug: antes.slug }, raiz);
     const depois = JSON.parse(json());
     expect(depois).toHaveLength(dados.length);
     expect(depois.find((d: { slug: string }) => d.slug === 'pairmodoro')).toMatchObject({ status: 'existe', projeto: antes.projeto, wada: pedido.wada });
   });
   it.each([
     ['sem desenho', { formas: [] }], ['sem contraste', { wada: { combinacao: 164, fundo: 'Orange Yellow', traco: 'Red Orange' } }],
-    ['cor de outra combinação', { wada: { combinacao: 164, fundo: 'Black', traco: 'Violet' } }], ['número inexistente', { numero: 9999 }], ['sem texto', { texto: ' ' }],
+    ['cor de outra combinação', { wada: { combinacao: 164, fundo: 'Black', traco: 'Violet' } }], ['ideia fora da lista', { slug: 'nao-existe' }], ['sem texto', { texto: ' ' }],
     ['tamanho desconhecido', { tamanho: 4 }],
     ['cor que a combinação não tem', { formas: [{ tipo: 'traco', d: 'M1 1L5 5', cor: 3 }] }],
   ])('recusa %s e não grava nada', (_, erro) => {

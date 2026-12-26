@@ -4,12 +4,12 @@ import Doodle from '../components/Doodle.astro';
 import vazioSvg from '../doodles/extra/quadro-vazio.svg?raw';
 import Card from '../components/Card.astro';
 import Medida from '../components/Medida.astro';
-import { porNumero, TAMANHOS, type Idioma, type Status, type Tipo } from '../lib/ideias';
+import { recentes, TAMANHOS, type Idioma, type Status, type Tipo } from '../lib/ideias';
 import { rotas, textos } from '../lib/i18n';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = textos[idioma];
-const tipos = (Object.keys(t.tipos) as Tipo[]).filter((tipo) => porNumero.some((i) => i.tipo === tipo));
+const tipos = (Object.keys(t.tipos) as Tipo[]).filter((tipo) => recentes.some((i) => i.tipo === tipo));
 const estados: Status[] = ['aberta', 'existe', 'arquivada'];
 ---
 <Base idioma={idioma} titulo={t.todas} atual="todas" alternativas={{ pt: rotas.todas('pt'), en: rotas.todas('en') }}>
@@ -45,14 +45,14 @@ const estados: Status[] = ['aberta', 'existe', 'arquivada'];
       <details class="menu ordem" data-menu="ordem" hidden>
         <summary class="pilula">{t.ordem}<span data-valor></span></summary>
         <fieldset aria-label={t.ordem}>
-          <label><input type="radio" name="ordem" value="numero" checked /><span>{t.ordens.numero}</span></label>
+          <label><input type="radio" name="ordem" value="recentes" checked /><span>{t.ordens.recentes}</span></label>
           <label><input type="radio" name="ordem" value="curtidas" /><span>{t.ordens.curtidas}</span></label>
         </fieldset>
       </details>
     </form>
   </div>
   <ul class="mural" tabindex="-1">
-    {porNumero.map((ideia) => (
+    {recentes.map((ideia) => (
       <li data-id={ideia.id} data-tipo={ideia.tipo} data-tamanho={ideia.tamanho} data-status={ideia.status} hidden={ideia.status === 'arquivada'}><Card ideia={ideia} idioma={idioma} /></li>
     ))}
   </ul>

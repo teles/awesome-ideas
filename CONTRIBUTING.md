@@ -2,10 +2,10 @@
 
 O repositório tem duas branches que não se misturam:
 
-- `main`: a lista de ideias, em `README.md` e `README-en.md`.
+- `main`: a lista de ideias, em `ideias.json`, e os READMEs montados a partir dela.
 - `site`: este código. Abra os PRs do site para ela.
 
-O site mostra as ideias da lista que também estão em `src/data/ideias.json`. Para trabalhar nele, deixe a `main` aberta na pasta `lista/`:
+O site mostra as ideias da lista que também têm desenho e estão em `src/data/ideias.json`. Para trabalhar nele, deixe a `main` aberta na pasta `lista/`:
 
 ```sh
 git clone -b site https://github.com/teles/awesome-ideas.git
@@ -15,18 +15,32 @@ npm install
 npm run dev
 ```
 
+## Acrescentar uma ideia à lista
+
+A lista mora em `lista/ideias.json`, na `main`, da mais nova para a mais antiga. Os dois READMEs são montados a partir dela, então não os edite: o que vem depois do aviso é refeito.
+
+1. Acrescente a ideia **no topo** de `ideias.json`:
+   ```json
+   {
+     "slug": "meow",
+     "pt": { "nome": "Miau", "texto": "Bookmarklet que troca imagens do site por fotos de gatinhos" },
+     "en": { "nome": "Meow", "texto": "A bookmarklet that swaps every image on a site for kitten photos" }
+   }
+   ```
+   O `slug` é o endereço da ideia, em inglês, e não muda depois de publicado. Se ela não for do Teles, acrescente `"autor": { "nome": "...", "link": "https://..." }`.
+2. Rode `npm run lista` para refazer os READMEs. Se esquecer, a publicação faz isso.
+3. Envie para a `main`. A publicação cria a conversa da ideia no GitHub e anota o número dela em `discussao`. Esse é o número da ideia no README e no site. Depois, traga a anotação com `git -C lista pull`.
+
 ## Colocar uma ideia no site
 
-1. Confira se ela está no fim do `README.md` e do `README-en.md` da `main`, na mesma posição e no formato `1. Nome - Descrição`.
-2. Acrescente um registro em `src/data/ideias.json`. O `nome` precisa ser igual ao do README, e o `numero` nunca muda depois de publicado. O `slug` é o endereço da ideia, em inglês, e vale para os dois idiomas.
+1. Confira se ela está em `lista/ideias.json`.
+2. Acrescente um registro em `src/data/ideias.json` com o mesmo `slug`.
    O `tamanho` é o tempo até a primeira versão: `1` um fim de semana, `2` algumas semanas, `3` projeto grande, que precisa de muita gente usando, de um aparelho ou de dados difíceis.
 3. Escolha a combinação de Sanzo Wada em `wada`: número da combinação e nomes das cores de `fundo`, `traco`, `detalhe` e `detalhe2` (as duas últimas são opcionais).
 4. Desenhe `src/doodles/<slug>.svg` em um `viewBox` de 200 x 160. Tudo é traço; use `class="d"` para manchas na cor de detalhe e `class="p"` para pontos preenchidos. Use `stroke-width` só para fugir da espessura normal, que é 5.5. Acrescente `c1`, `c2` ou `c3` para trocar a cor da forma por `traco`, `detalhe` ou `detalhe2`.
 5. Rode `npm test`. Os testes barram cores sem contraste e dados incompletos.
 
-`resumo` é opcional e substitui, no site, a descrição do README.
-
-A autoria fica em `src/data/autores.json`, pelo nome da ideia no README: `{ "nome": "...", "link": "https://..." }`. O que não está lá é creditado ao Teles.
+`resumo` é opcional, em `pt` e `en`, e substitui no site o texto da lista.
 
 ### Com a ferramenta de desenho
 
@@ -45,10 +59,10 @@ Tudo fica nas Discussions do repositório, em nome de quem fez. O site só guard
 
 - **Joinha:** é a reação 👍 na conversa da ideia, uma por conta.
 - **Cache:** quem não entrou recebe uma cópia de até um minuto, guardada na Cloudflare. A contagem de curtidas também vale por um minuto no navegador. No `npm run dev:github` não há a cópia da Cloudflare.
-- **Comentários:** ficam na mesma conversa, na categoria "Published ideas". Quem quer responder a um comentário específico usa o link para o GitHub. O que for escondido por lá some do site.
-- **Mandar ideia:** cria uma conversa na categoria "Suggestions".
+- **Comentários:** ficam na mesma conversa. Quem quer responder a um comentário específico usa o link para o GitHub. O que for escondido por lá some do site.
+- **Mandar ideia:** cria uma conversa na categoria "Ideas", que só entra na lista depois de aprovada.
 
-A ligação entre a ideia e a conversa é o começo do título, `Ideia nº 59: …`. Não mude esse trecho nem o `numero` da ideia.
+Todas as conversas ficam na categoria "Ideas", aberta a qualquer pessoa. Uma ideia é aprovada quando está em `lista/ideias.json`, e `discussao` diz qual é a conversa dela. O título pode mudar à vontade.
 
 A API fica em `api/` e roda como Pages Function no mesmo endereço do site, em `/api`. Ela faz o login pelo GitHub App, guarda o acesso em um cookie cifrado que a página não consegue ler e repassa as ações ao GitHub. Não há banco de dados. O login dura 8 horas; depois, um clique entra de novo. Quem não entrou vê votos e comentários com até um minuto de atraso.
 
@@ -56,17 +70,16 @@ No `npm run dev`, o GitHub é simulado com o [MSW](https://mswjs.io): dá para e
 
 ### Aprovar uma ideia enviada
 
-1. Acrescente a ideia ao fim das duas listas e siga os passos acima, com o crédito em `autores.json`, se houver.
-2. Se a pessoa escolheu cores, copie a combinação de `src/data/paletas.json` para `wada`. A descrição do desenho é uma pista para o doodle, que continua sendo feito no nosso traço.
-3. Informe em `discussao` o número da conversa. Ela passa a ser a conversa da ideia no site, com os votos e comentários que já tiver.
+1. Acrescente a ideia à lista, como acima, já com o número da conversa em `discussao` e o crédito em `autor`, se houver. Os votos e comentários que ela já tiver continuam valendo.
+2. Para colocá-la no site, siga os passos acima. Se a pessoa escolheu cores, copie a combinação de `src/data/paletas.json` para `wada`. A descrição do desenho é uma pista para o doodle, que continua sendo feito no nosso traço.
 
 ## Publicação
 
-O site fica na Cloudflare Pages, em <https://awesome-ideas.pages.dev>. O workflow `site.yml`, na `main`, junta as duas branches, testa, cria as conversas que faltam e publica. Ele roda quando a lista muda, quando a `site` recebe um push e todo dia à 0h05 de São Paulo, para trocar a ideia do dia. O GitHub desliga agendamentos de repositórios públicos após 60 dias sem atividade; nesse caso, reative o workflow na aba Actions.
+O site fica na Cloudflare Pages, em <https://awesome-ideas.pages.dev>. O workflow `site.yml`, na `main`, junta as duas branches, monta os READMEs, testa, cria as conversas que faltam (até 10 por vez) e publica. Ele roda quando a lista muda, quando a `site` recebe um push e todo dia à 0h05 de São Paulo, para trocar a ideia do dia. O GitHub desliga agendamentos de repositórios públicos após 60 dias sem atividade; nesse caso, reative o workflow na aba Actions.
 
 ### Preparar pela primeira vez
 
-1. **Discussions:** ative nas configurações do repositório e crie as categorias "Published ideas" (formato Announcement) e "Suggestions" (formato Open-ended discussion).
+1. **Discussions:** ative nas configurações do repositório e crie a categoria "Ideas" (formato Open-ended discussion).
 2. **GitHub App:** crie em <https://github.com/settings/apps/new>.
    - GitHub App name: `Awesome Ideas Site`. O nome `Awesome Ideas` já está em uso no GitHub.
    - Callback URL: `https://awesome-ideas.pages.dev/api/callback`. Para testar com o GitHub de verdade, acrescente `http://localhost:4391/api/callback`.
@@ -85,7 +98,7 @@ Todos os endereços são em inglês. A versão principal fica na raiz (`/ideas/m
 
 ### Trocar de domínio
 
-Atualize `site` em `astro.config.mjs`, a Callback URL do GitHub App e `SITE` em `ferramentas/github/criar-conversas.ts`. Quem estiver logado precisa entrar de novo.
+Atualize `site` em `astro.config.mjs`, a Callback URL do GitHub App e `SITE` em `ferramentas/github/corpo.ts`. Quem estiver logado precisa entrar de novo.
 
 ## Status
 

@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw';
-import ideias from '../../src/data/ideias.json';
+import dados from '../../src/data/ideias.json';
+import { lista } from '../../src/lib/lista';
 
 /** Um GitHub de mentira, com o mínimo que a API do site usa. Serve ao `npm run dev` e aos testes. */
 export const PESSOAS = ['ana-teste', 'bia-teste'];
@@ -12,12 +13,15 @@ interface Conversa { id: string; numero: number; categoria: string; titulo: stri
 
 const VISITAS: Record<string, number> = { 'pac-maps': 42, 'rooster-alarm': 18, meow: 12, 'fast-car': 9, emojilingo: 8, blockedgram: 7, 'just-say-no': 6, 'maybe-later': 5, 'heads-or-tails': 4, pairmodoro: 3, 'vuejs-styleguide': 5 };
 
+/** As ideias do site que têm conversa; se nenhuma tiver, como numa cópia nova do projeto, ele não inventa. */
+const ideias = dados.flatMap(({ slug }) => { const i = lista.find((x) => x.slug === slug); return i?.discussao ? [{ slug, numero: i.discussao, nome: i.pt.nome }] : []; });
+
 export function criarGithub({ vazio = false, repo = 'teles/awesome-ideas' } = {}) {
   let contador = 0;
   const nota = (login: string | null, texto: string, dias = 0, respostas: Nota[] = []): Nota =>
     ({ id: `DC_${++contador}`, autor: login, texto, data: new Date(Date.now() - dias * 86_400_000).toISOString(), respostas });
   const conversas: Conversa[] = ideias.map((i, n) => ({
-    id: `D_${n + 1}`, numero: n + 1, categoria: 'C_ideias', titulo: `Ideia nº ${i.numero}: ${i.nome}`, corpo: '', visitas: vazio ? 0 : VISITAS[i.slug] ?? 0, votos: new Set(), notas: [],
+    id: `D_${n + 1}`, numero: i.numero, categoria: 'C_ideias', titulo: i.nome, corpo: '', visitas: vazio ? 0 : VISITAS[i.slug] ?? 0, votos: new Set(), notas: [],
   }));
   const de = (slug: string) => conversas[ideias.findIndex((i) => i.slug === slug)];
   if (!vazio) de('meow').notas.push(
@@ -36,7 +40,7 @@ export function criarGithub({ vazio = false, repo = 'teles/awesome-ideas' } = {}
   const naoEntrou = () => HttpResponse.json({ message: 'Bad credentials' }, { status: 401 });
   const erro = (message: string, type = 'NOT_FOUND') => HttpResponse.json({ errors: [{ type, message }] });
   const reacoes = (c: Conversa, eu: string) => [{ content: 'THUMBS_UP', viewerHasReacted: c.votos.has(eu), reactors: { totalCount: c.visitas + c.votos.size } }, { content: 'HEART', viewerHasReacted: false, reactors: { totalCount: 1 } }];
-  const verConversa = (c: Conversa, eu: string) => ({ id: c.id, number: c.numero, title: c.titulo, reactionGroups: reacoes(c, eu) });
+  const verConversa = (c: Conversa, eu: string) => ({ id: c.id, reactionGroups: reacoes(c, eu) });
   const url = (c: Conversa) => `https://github.com/${repo}/discussions/${c.numero}`;
   const verNota = (c: Conversa, n: Nota): Record<string, unknown> => ({
     id: n.id, url: `${url(c)}#discussioncomment-${n.id.slice(3)}`, createdAt: n.data, bodyText: n.texto, isMinimized: !!n.escondido, author: n.autor && autor(n.autor), replies: { nodes: n.respostas.map((r) => verNota(c, r)) },
@@ -45,16 +49,13 @@ export function criarGithub({ vazio = false, repo = 'teles/awesome-ideas' } = {}
   type Resolver = (v: Record<string, any>, eu: string, query: string) => unknown;
   const operacoes: Record<string, Resolver> = {
     Eu: (_, eu) => ({ viewer: autor(eu) }),
-    Lugar: () => ({ repository: { id: 'R_1', discussionCategories: { nodes: [{ id: 'C_ideias', slug: 'published-ideas' }, { id: 'C_novas', slug: 'suggestions' }] } } }),
-    // Páginas de 5 em vez de 100, para a API provar que sabe pedir a próxima.
-    Conversas: ({ categoria, cursor }, eu) => {
-      const lista = conversas.filter((c) => c.categoria === categoria);
-      const inicio = Number(cursor ?? 0);
-      return { repository: { discussions: { pageInfo: { hasNextPage: inicio + 5 < lista.length, endCursor: String(inicio + 5) }, nodes: lista.slice(inicio, inicio + 5).map((c) => verConversa(c, eu)) } } };
+    Lugar: () => ({ repository: { id: 'R_1', discussionCategories: { nodes: [{ id: 'C_ideias', slug: 'ideas' }] } } }),
+    // Como o GitHub: responde as que existem e avisa das que faltam.
+    Conversas: (_, eu, query) => {
+      const pedidas = [...query.matchAll(/d(\d+): discussion/g)].map(([, n]) => [n, conversas.find((c) => c.numero === Number(n))] as const);
+      const errors = pedidas.filter(([, c]) => !c).map(([n]) => ({ type: 'NOT_FOUND', message: `Could not resolve to a Discussion with the number of ${n}.` }));
+      return HttpResponse.json({ data: { repository: Object.fromEntries(pedidas.map(([n, c]) => [`d${n}`, c ? verConversa(c, eu) : null])) }, ...(errors.length && { errors }) });
     },
-    Sugestoes: (_, eu, query) => ({
-      repository: Object.fromEntries([...query.matchAll(/s(\d+): discussion/g)].map(([, n]) => { const c = conversas.find((x) => x.numero === Number(n)); return [`s${n}`, c ? verConversa(c, eu) : null]; })),
-    }),
     Conversa: ({ numero }) => {
       const c = conversas.find((x) => x.numero === numero)!;
       return { repository: { discussion: { url: url(c), comments: { totalCount: c.notas.length, nodes: c.notas.map((n) => verNota(c, n)) } } } };
@@ -74,7 +75,7 @@ export function criarGithub({ vazio = false, repo = 'teles/awesome-ideas' } = {}
       return { addDiscussionComment: { comment: verNota(c, n) } };
     },
     Enviar: ({ categoria, titulo, corpo }) => {
-      const c: Conversa = { id: `D_${conversas.length + 1}`, numero: conversas.length + 1, categoria, titulo, corpo, visitas: 0, votos: new Set(), notas: [] };
+      const c: Conversa = { id: `D_${conversas.length + 1}`, numero: Math.max(0, ...conversas.map((c) => c.numero)) + 1, categoria, titulo, corpo, visitas: 0, votos: new Set(), notas: [] };
       conversas.push(c);
       return { createDiscussion: { discussion: { url: url(c) } } };
     },

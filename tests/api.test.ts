@@ -117,12 +117,12 @@ describe('joinha', () => {
       expect(await segunda.json()).toEqual(await primeira.json());
     } finally { vi.unstubAllGlobals(); }
   });
-  it('acha a conversa mesmo depois da primeira página', async () => {
+  it('uma conversa apagada no GitHub não derruba as outras', async () => {
     const ana = await comoAna();
-    const ultima = github.conversas.at(-1)!;
-    const slug = (await import('../src/data/ideias.json')).default.at(-1)!;
-    expect((await ana.pedir(`likes/${slug.slug}`, { method: 'PUT', corpo: { ativo: true } })).status).toBe(slug.status === 'arquivada' ? 409 : 200);
-    expect(ultima.titulo).toContain(String(slug.numero));
+    github.conversas.splice(github.conversas.indexOf(github.de('emojilingo')), 1);
+    expect((await ana.pedir('likes/meow', { method: 'PUT', corpo: { ativo: true } })).status).toBe(200);
+    expect(await (await ana.pedir('likes')).json()).toEqual({ totais: { meow: 1 }, meus: ['meow'] });
+    expect((await ana.pedir('likes/emojilingo', { method: 'PUT', corpo: { ativo: true } })).status).toBe(502);
   });
   it.each([['nao-existe', { ativo: true }, 404], ['vuejs-styleguide', { ativo: true }, 409], ['pairmodoro', { ativo: true }, 200], ['meow', { ativo: 'sim' }, 400], ['meow', null, 400]])('%s com %j responde %i', async (ideia, corpo, status) => {
     expect((await (await comoAna()).pedir(`likes/${ideia}`, { method: 'PUT', corpo })).status).toBe(status);
@@ -150,12 +150,12 @@ describe('comentários', () => {
 
 describe('mandar ideia', () => {
   const envio = { nome: 'Guarda-chuva\nfalante', descricao: 'Avisa que vai chover', tipo: 'dispositivo', autor: 'Ana', link: 'https://ana.dev', cores: '166', desenho: '', aceite: true };
-  it('cria a conversa em "Suggestions" com a licença aceita', async () => {
+  it('cria a conversa em "Ideas" com a licença aceita', async () => {
     const r = await (await comoAna()).pedir('ideas', { method: 'POST', corpo: envio });
     expect(r.status).toBe(201);
     expect((await r.json()).url).toMatch(/^https:\/\/github\.com\/teles\/awesome-ideas\/discussions\/\d+$/);
     const nova = github.conversas.at(-1)!;
-    expect(nova).toMatchObject({ categoria: 'C_novas', titulo: 'Guarda-chuva falante' });
+    expect(nova).toMatchObject({ categoria: 'C_ideias', titulo: 'Guarda-chuva falante' });
     expect(nova.corpo).toContain('### O que ela faz\n\nAvisa que vai chover');
     expect(nova.corpo).toContain('- [x] O texto é meu');
     expect(nova.corpo).not.toContain('desenho');

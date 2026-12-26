@@ -6,17 +6,18 @@ import '../../src/styles/global.css';
 import './estilo.css';
 import { textos } from '../../src/lib/i18n';
 import { lerFormas } from './formas';
-import { adivinharTipo, lerLista } from './lista';
+import type { ItemDaLista } from '../../src/lib/lista';
+import { adivinharTipo } from './lista';
 
 // Lê do disco, porque logo depois de salvar o Vite ainda não conhece o arquivo novo.
 const ler = (caminho: string) => readFileSync(caminho, 'utf8');
 const dados: any[] = JSON.parse(ler('src/data/ideias.json'));
-const ingles = new Map(lerLista(ler('lista/README-en.md'), true).map((i) => [i.numero, i]));
-const ideias = lerLista(ler('lista/README.md'), true).filter((i) => ingles.has(i.numero)).map((i) => {
-  const d = dados.find((r) => r.numero === i.numero);
+const lista: ItemDaLista[] = JSON.parse(ler('lista/ideias.json'));
+const ideias = lista.map((i) => {
+  const d = dados.find((r) => r.slug === i.slug);
   return {
-    numero: i.numero, nome: i.nome, semNome: i.semNome, noSite: !!d, slug: d?.slug, arquivada: d?.status === 'arquivada', tamanho: d?.tamanho ?? 1, tipo: d?.tipo ?? adivinharTipo(`${i.nome} ${i.descricao}`),
-    texto: d?.resumo ?? i.descricao, textoEn: d?.en.descricao ?? ingles.get(i.numero)!.descricao, wada: d?.wada,
+    slug: i.slug, discussao: i.discussao, nome: i.pt.nome, noSite: !!d, arquivada: d?.status === 'arquivada', tamanho: d?.tamanho ?? 1, tipo: d?.tipo ?? adivinharTipo(`${i.pt.nome} ${i.pt.texto}`),
+    texto: d?.resumo?.pt ?? i.pt.texto, textoEn: d?.resumo?.en ?? i.en.texto, wada: d?.wada,
     formas: d ? lerFormas(ler(`src/doodles/${d.slug}.svg`)) : [],
   };
 });
@@ -35,7 +36,7 @@ const grupos = [['Sem desenho', ideias.filter((i) => !i.noSite)], ['Já no site'
       <h1 class="marca">Desenhar</h1>
       <label class="escolha">Ideia
         <select data-ideia>
-          {grupos.map(([nome, lista]) => <optgroup label={`${nome} (${lista.length})`}>{lista.map((i) => <option value={i.numero}>{i.numero}. {i.nome}{i.semNome && ' (falta o nome)'}</option>)}</optgroup>)}
+          {grupos.map(([nome, lista]) => <optgroup label={`${nome} (${lista.length})`}>{lista.map((i) => <option value={i.slug}>{i.discussao && `#${i.discussao} - `}{i.nome}</option>)}</optgroup>)}
         </select>
       </label>
       <button type="button" class="botao leve" data-sortear>Sortear sem desenho</button>

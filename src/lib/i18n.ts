@@ -14,14 +14,14 @@ export const rotas = {
 const pt = {
   site: 'Awesome Ideas', slogan: 'uma ideia de app por dia, de graça', dia: 'Ideia do dia', todas: 'Todas as ideias',
   sobre: 'Uma ideia de aplicativo por dia, de graça. Pode pegar.', pular: 'Pular para o conteúdo',
-  numero: 'Ideia nº', ver: 'Ver ideia', anterior: 'Anterior', aleatoria: 'Aleatória', proxima: 'Próxima',
+  numero: 'Ideia #', ver: 'Ver ideia', anterior: 'Anterior', aleatoria: 'Aleatória', proxima: 'Próxima',
   tipo: 'Tipo', status: 'Mostrar', tudo: 'Tudo', filtrar: 'Filtros', limparTudo: 'Limpar', verN: { nenhuma: 'Nenhuma ideia', uma: 'Ver 1 ideia', varias: 'Ver {n} ideias' }, vazio: 'Nenhuma ideia com esses filtros.', limpar: 'Limpar filtros',
   compartilhar: 'Compartilhar', copiado: 'Link copiado.', naoCopiou: 'Não deu para copiar o link.', existe: 'Isso já existe? Avise',
   pedido: 'Um pedido:', pedidoTexto: 'se você é uma big tech, deixe esta para alguém menor. Não é uma regra, a ideia continua livre.',
   projeto: 'Conhecer o projeto', saiu: 'Essa ideia saiu do papel.', parecidas: 'Ideias parecidas',
   entrar: 'Entrar com GitHub', sair: 'Sair', conta: 'Conta, idioma e tema', curtir: 'Curtir', curtida: 'curtida', curtidas: 'curtidas', erroCurtir: 'Não deu para registrar. Tente de novo.', curtiu: 'Você curtiu {nome}.',
   entrou: 'Você entrou como {nome}.', voceSaiu: 'Você saiu da conta.', erroSair: 'Não deu para sair. Tente de novo.',
-  ordem: 'Ordem', ordens: { numero: 'Número', curtidas: 'Mais curtidas' },
+  ordem: 'Ordem', ordens: { recentes: 'Mais recentes', curtidas: 'Mais curtidas' },
   comentarios: 'Comentários',
   conversa: {
     seu: 'Seu comentário', enviar: 'Comentar', entrar: 'Entrar com GitHub e comentar', publico: 'Fica público, com seu nome e foto do GitHub.',
@@ -56,14 +56,14 @@ const pt = {
 const en: typeof pt = {
   site: 'Awesome Ideas', slogan: 'one free app idea a day', dia: 'Idea of the day', todas: 'All ideas',
   sobre: 'One app idea a day, for free. Go ahead and take it.', pular: 'Skip to content',
-  numero: 'Idea no.', ver: 'See idea', anterior: 'Previous', aleatoria: 'Random', proxima: 'Next',
+  numero: 'Idea #', ver: 'See idea', anterior: 'Previous', aleatoria: 'Random', proxima: 'Next',
   tipo: 'Type', status: 'Show', tudo: 'All', filtrar: 'Filters', limparTudo: 'Clear', verN: { nenhuma: 'No ideas', uma: 'See 1 idea', varias: 'See {n} ideas' }, vazio: 'No ideas match these filters.', limpar: 'Clear filters',
   compartilhar: 'Share', copiado: 'Link copied.', naoCopiou: 'Could not copy the link.', existe: 'Does this already exist? Let us know',
   pedido: 'A request:', pedidoTexto: 'if you are big tech, leave this one to someone smaller. It is not a rule, the idea is still free.',
   projeto: 'Visit the project', saiu: 'This idea became real.', parecidas: 'Similar ideas',
   entrar: 'Sign in with GitHub', sair: 'Sign out', conta: 'Account, language and theme', curtir: 'Like', curtida: 'like', curtidas: 'likes', erroCurtir: 'That was not saved. Try again.', curtiu: 'You liked {nome}.',
   entrou: 'You are signed in as {nome}.', voceSaiu: 'You signed out.', erroSair: 'Could not sign out. Try again.',
-  ordem: 'Order', ordens: { numero: 'Number', curtidas: 'Most liked' },
+  ordem: 'Order', ordens: { recentes: 'Newest', curtidas: 'Most liked' },
   comentarios: 'Comments',
   conversa: {
     seu: 'Your comment', enviar: 'Comment', entrar: 'Sign in with GitHub and comment', publico: 'It is public, with your GitHub name and photo.',

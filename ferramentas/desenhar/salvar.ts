@@ -3,13 +3,13 @@ import { join } from 'node:path';
 import { montarPaleta, type EscolhaWada } from '../../src/lib/cores';
 import { legivel } from './combinacoes';
 import { corDe, montarSvg, type Forma } from './formas';
-import { criarSlug, lerLista } from './lista';
+import type { ItemDaLista } from '../../src/lib/lista';
 
-export interface Pedido { numero: number; tipo: string; tamanho: number; formas: Forma[]; wada: EscolhaWada; texto: string; textoEn: string }
+export interface Pedido { slug: string; tipo: string; tamanho: number; formas: Forma[]; wada: EscolhaWada; texto: string; textoEn: string }
 type Registro = Record<string, any>;
 
 const TIPOS = ['app', 'site', 'bookmarklet', 'extensao', 'jogo', 'bot', 'dispositivo'];
-const ORDEM = ['slug', 'numero', 'nome', 'tipo', 'tamanho', 'status', 'projeto', 'discussao', 'resumo', 'motivo', 'wada', 'en'];
+const ORDEM = ['slug', 'tipo', 'tamanho', 'status', 'projeto', 'resumo', 'motivo', 'wada'];
 
 const valor = (v: unknown): string =>
   v && typeof v === 'object' ? `{ ${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${valor(x)}`).join(', ')} }` : JSON.stringify(v);
@@ -19,16 +19,16 @@ export function escreverIdeias(ideias: Registro[]): string {
   const blocos = ideias.map((ideia) => {
     const campos = Object.keys(ideia).filter((k) => ideia[k] !== undefined).sort((a, b) => ORDEM.indexOf(a) - ORDEM.indexOf(b))
       .map((k) => `${JSON.stringify(k)}: ${valor(ideia[k])}`);
-    return `  { ${campos.slice(0, 6).join(', ')},\n    ${campos.slice(6).join(',\n    ')} }`;
+    return `  { ${campos.slice(0, 4).join(', ')},\n    ${campos.slice(4).join(',\n    ')} }`;
   });
   return `[\n${blocos.join(',\n')}\n]\n`;
 }
 
 export function salvar(p: Pedido, raiz: string) {
   const ler = (caminho: string) => readFileSync(join(raiz, caminho), 'utf8');
-  const item = lerLista(ler('lista/README.md')).find((i) => i.numero === p.numero);
-  const itemEn = lerLista(ler('lista/README-en.md')).find((i) => i.numero === p.numero);
-  if (!item || !itemEn) throw new Error('Essa ideia precisa de um nome nas duas listas.');
+  const { slug } = p;
+  const item = (JSON.parse(ler('lista/ideias.json')) as ItemDaLista[]).find((i) => i.slug === slug);
+  if (!item) throw new Error('Essa ideia não está em lista/ideias.json.');
   if (!TIPOS.includes(p.tipo)) throw new Error('Tipo desconhecido.');
   if (![1, 2, 3].includes(p.tamanho)) throw new Error('Tamanho desconhecido.');
   if (!Array.isArray(p.formas) || !p.formas.length) throw new Error('Falta o desenho.');
@@ -36,9 +36,7 @@ export function salvar(p: Pedido, raiz: string) {
   if (!texto || !textoEn) throw new Error('Faltam os textos em português e inglês.');
 
   const ideias: Registro[] = JSON.parse(ler('src/data/ideias.json'));
-  const antiga = ideias.find((i) => i.numero === p.numero);
-  const slug = antiga?.slug ?? criarSlug(itemEn.nome);
-  if (ideias.some((i) => i !== antiga && i.slug === slug)) throw new Error(`Já existe uma ideia com o endereço "${slug}".`);
+  const antiga = ideias.find((i) => i.slug === slug);
 
   const arquivada = antiga?.status === 'arquivada';
   let wada: EscolhaWada | undefined;
@@ -51,9 +49,10 @@ export function salvar(p: Pedido, raiz: string) {
     if (!legivel(paleta.fundo.hex, paleta.traco.hex)) throw new Error('Essas cores não têm contraste suficiente.');
     wada = { combinacao, fundo, traco, ...(detalhe && { detalhe }), ...(detalhe2 && { detalhe2 }) };
   }
+  // Só guarda o texto quando ele é diferente do da lista.
+  const resumo = { ...(texto !== item.pt.texto && { pt: texto }), ...(textoEn !== item.en.texto && { en: textoEn }) };
   const nova: Registro = {
-    status: 'aberta', ...antiga, slug, numero: p.numero, nome: item.nome, tipo: p.tipo, tamanho: p.tamanho,
-    resumo: texto === item.descricao ? undefined : texto, wada, en: { nome: itemEn.nome, descricao: textoEn },
+    status: 'aberta', ...antiga, slug, tipo: p.tipo, tamanho: p.tamanho, resumo: Object.keys(resumo).length ? resumo : undefined, wada,
   };
   const svg = montarSvg(p.formas);
   writeFileSync(join(raiz, `src/doodles/${slug}.svg`), svg);

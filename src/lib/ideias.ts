@@ -1,8 +1,6 @@
-import readme from '../../lista/README.md?raw';
-import autores from '../data/autores.json';
 import dados from '../data/ideias.json';
 import { montarPaleta, type EscolhaWada, type Paleta } from './cores';
-import { contarIdeias, lerReadme } from './readme';
+import { lista, type Autor } from './lista';
 
 export type Idioma = 'pt' | 'en';
 export type Status = 'aberta' | 'existe' | 'arquivada';
@@ -12,41 +10,36 @@ export type Tipo = 'app' | 'site' | 'bookmarklet' | 'extensao' | 'jogo' | 'bot' 
 export type Tamanho = 1 | 2 | 3;
 export const TAMANHOS: Tamanho[] = [1, 2, 3];
 
-export interface Autor { nome: string; link?: string }
-
 interface Registro {
-  slug: string; numero: number; nome: string; tipo: Tipo; tamanho: Tamanho; status: Status;
-  resumo?: string; discussao?: number; projeto?: string; motivo?: Record<Idioma, string>;
-  wada?: EscolhaWada; en: { nome: string; descricao: string };
+  slug: string; tipo: Tipo; tamanho: Tamanho; status: Status;
+  /** Texto mais curto que o da lista, só para o site. */
+  resumo?: Partial<Record<Idioma, string>>; projeto?: string; motivo?: Record<Idioma, string>; wada?: EscolhaWada;
 }
 export interface Texto { nome: string; descricao: string }
 export interface Ideia {
-  id: string; numero: number; tipo: Tipo; tamanho: Tamanho; status: Status; projeto?: string; autor: Autor; discussao?: number;
+  id: string; tipo: Tipo; tamanho: Tamanho; status: Status; projeto?: string; autor: Autor; discussao?: number;
   motivo?: Record<Idioma, string>; paleta: Paleta; doodle: string; textos: Record<Idioma, Texto>;
 }
 
 const TELES: Autor = { nome: 'Teles', link: 'https://github.com/teles' };
-/** Quem escreveu a ideia. O que não está em autores.json é do Teles. */
-export const autorDe = (nome: string): Autor => (autores as Record<string, Autor>)[nome] ?? TELES;
-
-const doReadme = lerReadme(readme);
-export const totalDaLista = contarIdeias(readme);
+export const totalDaLista = lista.length;
 export const META = 501;
 const doodles = import.meta.glob<string>('../doodles/*.svg', { query: '?raw', import: 'default', eager: true });
 
 export const ideias: Ideia[] = (dados as Registro[]).map((r) => {
-  const original = doReadme.get(r.nome);
-  if (!original) throw new Error(`"${r.nome}" não está no README`);
+  const item = lista.find((i) => i.slug === r.slug);
+  if (!item) throw new Error(`"${r.slug}" não está em lista/ideias.json`);
   const doodle = doodles[`../doodles/${r.slug}.svg`];
   if (!doodle) throw new Error(`Falta o doodle src/doodles/${r.slug}.svg`);
   return {
-    id: r.slug, numero: r.numero, tipo: r.tipo, tamanho: r.tamanho, status: r.status, projeto: r.projeto, autor: autorDe(r.nome), discussao: r.discussao, motivo: r.motivo,
+    id: r.slug, tipo: r.tipo, tamanho: r.tamanho, status: r.status, projeto: r.projeto, autor: item.autor ?? TELES, discussao: item.discussao, motivo: r.motivo,
     paleta: montarPaleta(r.wada), doodle,
-    textos: { pt: { nome: r.nome, descricao: r.resumo ?? original }, en: r.en },
+    textos: { pt: { nome: item.pt.nome, descricao: r.resumo?.pt ?? item.pt.texto }, en: { nome: item.en.nome, descricao: r.resumo?.en ?? item.en.texto } },
   };
 });
 
-export const porNumero = [...ideias].sort((a, b) => a.numero - b.numero);
+/** Da mais nova para a mais antiga, como na lista. */
+export const recentes = lista.flatMap((i) => ideias.find((x) => x.id === i.slug) ?? []);
 
 export function parecidas(ideia: Ideia, quantidade = 3) {
   const outras = ideias.filter((i) => i.id !== ideia.id && i.status !== 'arquivada');

@@ -1,6 +1,8 @@
-/** Garante que cada ideia do site tenha a sua conversa na categoria "Published ideas". Roda antes de publicar e pode ser repetido.
- *  Para criar só algumas, passe os números: `npm run conversas -- 59`. */
-import { readFileSync } from 'node:fs';
+/** Cria a conversa de cada ideia que ainda não tem uma, da mais antiga para a mais nova, e anota o número em lista/ideias.json.
+ *  Anota a cada conversa criada e reaproveita as que este mesmo usuário já abriu, então pode ser interrompido e repetido.
+ *  Passe quantas podem ser criadas: `npm run conversas -- 263`. Sem o número, para se faltarem mais de 10. */
+import { gravar, lerIdeias } from '../lista/montar.ts';
+import { corpoDaConversa } from './corpo.ts';
 
 const [repo, token] = [process.env.GITHUB_REPOSITORY ?? 'teles/awesome-ideas', process.env.GH_TOKEN];
 const [dono, nome] = repo.split('/');
@@ -13,24 +15,31 @@ async function pedir(query: string, variables: Record<string, unknown>) {
   return data;
 }
 
-const { repository } = await pedir('query($dono: String!, $nome: String!) { repository(owner: $dono, name: $nome) { id discussionCategories(first: 25) { nodes { id slug } } } }', { dono, nome });
-const categoria = repository.discussionCategories.nodes.find((c: { slug: string }) => c.slug === 'published-ideas')?.id;
-if (!categoria) throw new Error('Ative as Discussions e crie a categoria "Published ideas" (formato Announcement).');
+const ideias = lerIdeias();
+const faltam = ideias.filter((i) => !i.discussao).reverse();
+const limite = Number(process.argv[2] ?? 10);
+if (faltam.length > limite && process.argv[2] === undefined) throw new Error(`Faltam ${faltam.length} conversas. Para criar tantas, rode "npm run conversas -- ${faltam.length}".`);
 
-const prontas = new Set<number>();
-let cursor: string | null = null;
-do {
-  const { discussions }: { discussions: any } = (await pedir('query($dono: String!, $nome: String!, $categoria: ID!, $cursor: String) { repository(owner: $dono, name: $nome) { discussions(first: 100, after: $cursor, categoryId: $categoria) { pageInfo { hasNextPage endCursor } nodes { title } } } }', { dono, nome, categoria, cursor })).repository;
-  for (const { title } of discussions.nodes) prontas.add(Number(title.match(/^Ideia nº (\d+)\b/)?.[1]));
-  cursor = discussions.pageInfo.hasNextPage ? discussions.pageInfo.endCursor : null;
-} while (cursor);
+if (faltam.length) {
+  const { repository } = await pedir('query($dono: String!, $nome: String!) { repository(owner: $dono, name: $nome) { id discussionCategories(first: 25) { nodes { id slug } } } }', { dono, nome });
+  const categoria = repository.discussionCategories.nodes.find((c: { slug: string }) => c.slug === 'ideas')?.id;
+  if (!categoria) throw new Error('Ative as Discussions e crie a categoria "Ideas" (formato Open-ended discussion).');
 
-const site = process.env.SITE ?? 'https://awesome-ideas.pages.dev';
-const ideias = JSON.parse(readFileSync(new URL('../../src/data/ideias.json', import.meta.url), 'utf8')) as { slug: string; numero: number; nome: string; discussao?: number }[];
-const so = process.argv.slice(2).map(Number);
-for (const i of ideias.filter((x) => (!so.length || so.includes(x.numero)) && !x.discussao && !prontas.has(x.numero))) {
-  await pedir('mutation($repo: ID!, $categoria: ID!, $titulo: String!, $corpo: String!) { createDiscussion(input: { repositoryId: $repo, categoryId: $categoria, title: $titulo, body: $corpo }) { discussion { number } } }',
-    { repo: repository.id, categoria, titulo: `Ideia nº ${i.numero}: ${i.nome}`, corpo: `Likes and comments for this idea: ${site}/ideas/${i.slug}/\n\nJoinhas e comentários desta ideia: ${site}/pt-br/ideas/${i.slug}/` });
-  console.log(`Conversa criada: ${i.nome}`);
-  await new Promise((ok) => setTimeout(ok, 1500)); // o GitHub pede calma ao criar conteúdo
+  const usados = new Set(ideias.map((i) => i.discussao));
+  const prontas = new Map<string, number>();
+  let cursor: string | null = null;
+  do {
+    const { discussions }: { discussions: any } = (await pedir('query($dono: String!, $nome: String!, $categoria: ID!, $cursor: String) { repository(owner: $dono, name: $nome) { discussions(first: 100, after: $cursor, categoryId: $categoria) { pageInfo { hasNextPage endCursor } nodes { number title viewerDidAuthor } } } }', { dono, nome, categoria, cursor })).repository;
+    for (const d of discussions.nodes) if (d.viewerDidAuthor && !usados.has(d.number)) prontas.set(d.title, d.number);
+    cursor = discussions.pageInfo.hasNextPage ? discussions.pageInfo.endCursor : null;
+  } while (cursor);
+
+  for (const i of faltam.slice(0, limite)) {
+    const pronta = prontas.get(i.pt.nome);
+    i.discussao = pronta ?? (await pedir('mutation($repo: ID!, $categoria: ID!, $titulo: String!, $corpo: String!) { createDiscussion(input: { repositoryId: $repo, categoryId: $categoria, title: $titulo, body: $corpo }) { discussion { number } } }',
+      { repo: repository.id, categoria, titulo: i.pt.nome, corpo: corpoDaConversa(i) })).createDiscussion.discussion.number;
+    gravar(ideias);
+    console.log(`#${i.discussao} ${i.pt.nome}${pronta ? ' (já existia)' : ''}`);
+    if (!pronta) await new Promise((ok) => setTimeout(ok, 8000)); // o GitHub aceita até 500 criações por hora
+  }
 }

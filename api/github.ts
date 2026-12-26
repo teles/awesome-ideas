@@ -14,11 +14,12 @@ async function rest<T>(caminho: string, token: string, method = 'GET'): Promise<
   return r.json() as Promise<T>;
 }
 
-export async function graphql<T>(token: string, query: string, variables: Record<string, unknown> = {}): Promise<T> {
+export async function graphql<T>(token: string, query: string, variables: Record<string, unknown> = {}, aceitaFaltas = false): Promise<T> {
   const r = await fetch(`${API}/graphql`, { method: 'POST', headers: cabecalhos(token), body: JSON.stringify({ query, variables }) });
   if (!r.ok) throw new ErroGithub(r.status, `GitHub respondeu ${r.status}`);
   const { data, errors } = (await r.json()) as { data?: T; errors?: { type?: string; message: string }[] };
-  if (errors?.length) throw new ErroGithub(errors[0].type === 'FORBIDDEN' ? 403 : errors[0].type === 'RATE_LIMITED' ? 429 : 502, errors[0].message);
+  const [erro] = (errors ?? []).filter((e) => !(aceitaFaltas && data && e.type === 'NOT_FOUND'));
+  if (erro) throw new ErroGithub(erro.type === 'FORBIDDEN' ? 403 : erro.type === 'RATE_LIMITED' ? 429 : 502, erro.message);
   return data!;
 }
 

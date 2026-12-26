@@ -6,7 +6,7 @@ import Medida from '../components/Medida.astro';
 import Favorito from '../components/Favorito.astro';
 import Curtir from '../components/Curtir.astro';
 import Doodle from '../components/Doodle.astro';
-import { parecidas, porNumero, type Ideia, type Idioma } from '../lib/ideias';
+import { parecidas, recentes, type Ideia, type Idioma } from '../lib/ideias';
 import { rotas, textos } from '../lib/i18n';
 import { estilo } from '../lib/estilo';
 interface Props { idioma: Idioma; ideia: Ideia }
@@ -14,16 +14,16 @@ const { idioma, ideia } = Astro.props;
 const t = textos[idioma];
 const texto = ideia.textos[idioma];
 const { paleta } = ideia;
-const posicao = porNumero.indexOf(ideia);
-const total = porNumero.length;
-const anterior = porNumero[(posicao - 1 + total) % total];
-const proxima = porNumero[(posicao + 1) % total];
+const posicao = recentes.indexOf(ideia);
+const total = recentes.length;
+const anterior = recentes[(posicao - 1 + total) % total];
+const proxima = recentes[(posicao + 1) % total];
 ---
 <Base idioma={idioma} titulo={texto.nome} descricao={texto.descricao} alternativas={{ pt: rotas.ideia('pt', ideia), en: rotas.ideia('en', ideia) }}>
   <article class="ideia" style={estilo(paleta)}>
     <div class="quadro"><Doodle svg={ideia.doodle} /></div>
     <div class="ficha">
-      <p class="meta">{t.numero} {ideia.numero}, {t.tipos[ideia.tipo].toLowerCase()}</p>
+      <p class="meta">{ideia.discussao ? `${t.numero}${ideia.discussao}, ${t.tipos[ideia.tipo].toLowerCase()}` : t.tipos[ideia.tipo]}</p>
       <h1 class="nome">{texto.nome}</h1>
       <p class="descricao">{texto.descricao}</p>
       <p class="nota">{t.ideiaDe} {ideia.autor.link ? <a href={ideia.autor.link} rel="nofollow ugc">{ideia.autor.nome}</a> : ideia.autor.nome}</p>

@@ -44,8 +44,8 @@ O código está em `ferramentas/desenhar/` e não entra no site publicado.
 Tudo fica nas Discussions do repositório, em nome de quem fez. O site só guarda no navegador os favoritos, o tema e um cookie de login.
 
 - **Joinha:** é a reação 👍 na conversa da ideia, uma por conta.
-- **Comentários:** ficam na mesma conversa, na categoria "Ideias". Quem quer responder a um comentário específico usa o link para o GitHub. O que for escondido por lá some do site.
-- **Mandar ideia:** cria uma conversa na categoria "Novas ideias".
+- **Comentários:** ficam na mesma conversa, na categoria "Published ideas". Quem quer responder a um comentário específico usa o link para o GitHub. O que for escondido por lá some do site.
+- **Mandar ideia:** cria uma conversa na categoria "Suggestions".
 
 A ligação entre a ideia e a conversa é o começo do título, `Ideia nº 59: …`. Não mude esse trecho nem o `numero` da ideia.
 
@@ -65,7 +65,7 @@ O site fica na Cloudflare Pages, em <https://awesome-ideas.pages.dev>. O workflo
 
 ### Preparar pela primeira vez
 
-1. **Discussions:** ative nas configurações do repositório e crie as categorias "Ideias" (formato Announcement) e "Novas ideias" (formato Open-ended discussion).
+1. **Discussions:** ative nas configurações do repositório e crie as categorias "Published ideas" (formato Announcement) e "Suggestions" (formato Open-ended discussion).
 2. **GitHub App:** crie em <https://github.com/settings/apps/new>.
    - GitHub App name: `Awesome Ideas Site`. O nome `Awesome Ideas` já está em uso no GitHub.
    - Callback URL: `https://awesome-ideas.pages.dev/api/callback`. Para testar com o GitHub de verdade, acrescente `http://localhost:4391/api/callback`.

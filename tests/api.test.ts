@@ -139,7 +139,7 @@ describe('comentários', () => {
 
 describe('mandar ideia', () => {
   const envio = { nome: 'Guarda-chuva\nfalante', descricao: 'Avisa que vai chover', tipo: 'dispositivo', autor: 'Ana', link: 'https://ana.dev', cores: '166', desenho: '', aceite: true };
-  it('cria a conversa em "Novas ideias" com a licença aceita', async () => {
+  it('cria a conversa em "Suggestions" com a licença aceita', async () => {
     const r = await (await comoAna()).pedir('ideas', { method: 'POST', corpo: envio });
     expect(r.status).toBe(201);
     expect((await r.json()).url).toMatch(/^https:\/\/github\.com\/teles\/awesome-ideas\/discussions\/\d+$/);

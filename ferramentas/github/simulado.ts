@@ -45,7 +45,7 @@ export function criarGithub({ vazio = false, repo = 'teles/awesome-ideas' } = {}
   type Resolver = (v: Record<string, any>, eu: string, query: string) => unknown;
   const operacoes: Record<string, Resolver> = {
     Eu: (_, eu) => ({ viewer: autor(eu) }),
-    Lugar: () => ({ repository: { id: 'R_1', discussionCategories: { nodes: [{ id: 'C_ideias', slug: 'ideias' }, { id: 'C_novas', slug: 'novas-ideias' }] } } }),
+    Lugar: () => ({ repository: { id: 'R_1', discussionCategories: { nodes: [{ id: 'C_ideias', slug: 'published-ideas' }, { id: 'C_novas', slug: 'suggestions' }] } } }),
     // Páginas de 5 em vez de 100, para a API provar que sabe pedir a próxima.
     Conversas: ({ categoria, cursor }, eu) => {
       const lista = conversas.filter((c) => c.categoria === categoria);

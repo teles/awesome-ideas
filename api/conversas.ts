@@ -37,7 +37,7 @@ async function lugar(token: string, repo: string, categoria: string) {
 
 /** Todas as conversas das ideias, pelo endereço da ideia no site. */
 async function listar(token: string, repo: string, ideias: Ideia[]) {
-  const { categoria } = await lugar(token, repo, 'ideias');
+  const { categoria } = await lugar(token, repo, 'published-ideas');
   const porNumero = new Map<number, Discussao>();
   let cursor: string | null = null;
   do {
@@ -110,7 +110,7 @@ export function corpoDoEnvio(e: Envio) {
   return [...campos.filter(([, v]) => v).map(([nome, v]) => `### ${nome}\n\n${v}`), `### Licença\n\n- [x] ${licenca}`].join('\n\n');
 }
 export async function enviarIdeia(token: string, repo: string, envio: Envio): Promise<{ url: string }> {
-  const { repositorio, categoria } = await lugar(token, repo, 'novas-ideias');
+  const { repositorio, categoria } = await lugar(token, repo, 'suggestions');
   const r = await graphql<{ createDiscussion: { discussion: { url: string } } }>(token,
     'mutation Enviar($repositorio: ID!, $categoria: ID!, $titulo: String!, $corpo: String!) { createDiscussion(input: { repositoryId: $repositorio, categoryId: $categoria, title: $titulo, body: $corpo }) { discussion { url } } }',
     { repositorio, categoria, titulo: envio.nome, corpo: corpoDoEnvio(envio) });

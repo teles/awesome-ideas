@@ -1,11 +1,11 @@
 {
-  "versao": "recalcular",
+  "versao": "323fff40415c7b17",
   "parecidas": {
     "water-level-detector": ["smartflower","dr-online","score-alert","occupied","air-fryer","verify","seen-on-a-blog","maybe-later"],
     "cltools": ["git-tomato","1-congressperson-a-day","clocks-ticking","canivetejs","zen-to-done-this","link-builders","bigben","travel-by-blogs"],
     "pairmodoro": ["clocks-ticking","step-counter","does-it-match","pomodoro-music","homologue-me","happily-married","split-it","gikovate"],
     "emojilingo": ["learn-portuguese-with-emojis","the-game-of-adult-life","pokenem","song-poems","text-only","meow","didie","dicpedia"],
-    "just-say-no": ["tinderfy","a-site-called-recommend-here","call-me-that","not-here-to-make-friends","dryf-dont-repeat-your-form","introvert-friendly","remind-me-when","avoid-acquaintances"],
+    "just-say-no": ["tinderfy","a-site-called-recommend-here","call-me-that","not-here-to-make-friends","introvert-friendly","dryf-dont-repeat-your-form","remind-me-when","avoid-acquaintances"],
     "whatsapp-spreadsheet-bot": ["zapshare","whatsapp-quiz-bot","video-on-readme","share-my-notes","share-a-gif","facegit","you-could-use-es6","markpad"],
     "whatsapp-quiz-bot": ["whatsapp-spreadsheet-bot","the-fallacy-game","call-me-that","a-site-called-recommend-here","zapshare","word-catcher","name-picker","recommendation-helper"],
     "husbands-friend": ["take-care-of-yourself-man","dr-online","more-than-match","review-my-code","verify","split-it","check-my-readme","spoilers-only"],
@@ -26,7 +26,7 @@
     "3-buttons": ["clicked","dont-push-the-button","mobile-mental","mental-diet","dev-papi-3","how-i-feel","checkpoint","mark-stories"],
     "isbn-scanner": ["seo-helper","image-size-checker","reading-pace","a-site-called-recommend-here","is-it-true","card-holder","i18n-commits","check-my-readme"],
     "xml-transform": ["shopper","dryf-dont-repeat-your-form","give-my-svg","video-on-readme","text-only","porn-repeat","you-could-use-es6","prerender-amp"],
-    "similar-synopses": ["mixed-characters","movie-magnifier","dicpedia","does-it-match","show-my-support","think-different","reading-comments","share-a-gif"],
+    "similar-synopses": ["mixed-characters","movie-magnifier","does-it-match","dicpedia","show-my-support","think-different","reading-comments","share-a-gif"],
     "karaoke-with-wrong-lyrics": ["didie","word-catcher","spoilers-only","song-poems","call-me-that","the-fallacy-game","mixed-characters","blockedgram"],
     "css-selector-to-regex": ["give-my-svg","you-could-use-es6","dryf-dont-repeat-your-form","canivetejs","xml-transform","seo-helper","wordpress-to-pdf","text-only"],
     "difference-between": ["front-end-jobs","which-front-end-am-i","dev-career","tech-mashup","talentinder","dev-stuff-or-pokemon","think-different","reclamondays"],

@@ -1,0 +1,18 @@
+# Licenças
+
+| O quê | Licença |
+|---|---|
+| Textos das ideias, em `README.md` e `README-en.md` | [CC0 1.0](LICENSE) |
+| Desenhos do site, em `src/doodles` na branch `site` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), com crédito a Teles |
+| Código do site, na branch `site` | MIT |
+
+## Fora da CC0, por enquanto
+
+Estas ideias foram enviadas por outras pessoas antes de a lista ter licença. Os textos delas só entram na CC0 com o ok de quem escreveu:
+
+- Food Maps, de [brpeccerini](https://github.com/brpeccerini)
+- Noelfunding, de [Roberto Pereira da Costa](https://github.com/robertopc)
+- Mapa da dengue, de [Marcos Borges](https://github.com/marcosabb)
+- Telegram developers groups, de [Ronaldo Cesar Paggi](https://github.com/rpaggi)
+
+A licença não dá direito sobre as marcas citadas nas ideias.

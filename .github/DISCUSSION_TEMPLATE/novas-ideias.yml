@@ -1,0 +1,54 @@
+# O nome do arquivo precisa ser igual ao endereço da categoria "Novas ideias".
+# A página "Mandar ideia" do site preenche os campos de texto pelo id. Listas de
+# opções não aceitam esse preenchimento, por isso tipo e cores também são texto.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pode ser simples, estranha ou inútil. No título, ponha só o nome da ideia.
+        *It can be simple, odd or useless. Use only the idea name as the title.*
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que ela faz / What it does
+      description: Uma ou duas frases. / One or two sentences.
+    validations:
+      required: true
+  - type: input
+    id: tipo
+    attributes:
+      label: Tipo / Type
+      description: App, site, bookmarklet, extensão, jogo, bot ou dispositivo.
+      placeholder: App
+    validations:
+      required: true
+  - type: input
+    id: cores
+    attributes:
+      label: Cores / Colors
+      description: Opcional. Número de uma combinação do dicionário de cores de Sanzo Wada. / Optional.
+      placeholder: "166"
+  - type: textarea
+    id: desenho
+    attributes:
+      label: Como você imagina o desenho? / How do you picture the drawing?
+      description: Opcional. Descreva ou anexe um rascunho. / Optional. Describe it or attach a sketch.
+      placeholder: Um galo gritando para o sol
+  - type: input
+    id: autor
+    attributes:
+      label: Nome para o crédito / Name for the credit
+      description: Opcional. / Optional.
+  - type: input
+    id: link
+    attributes:
+      label: Link para o crédito / Link for the credit
+      description: Opcional. / Optional.
+      placeholder: https://
+  - type: checkboxes
+    id: licenca
+    attributes:
+      label: Licença / License
+      options:
+        - label: O texto é meu e eu o libero em [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br). Qualquer pessoa pode usar, até para vender, sem pedir nem dar crédito. / I wrote this text and release it under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+          required: true

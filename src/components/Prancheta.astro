@@ -1,0 +1,41 @@
+---
+import type { Idioma } from '../lib/ideias';
+import { textos } from '../lib/i18n';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const m = textos[idioma].mandar;
+const p = m.prancheta;
+const icones = { traco: 'M4 17C8 6 11 6 12 12C13 18 17 16 20 7', mancha: 'M12 4C18 4 21 8 20 13C19 18 15 20 11 19C6 19 3 15 4 11C5 7 8 4 12 4Z', ponto: 'M12 9.500C13.500 9.500 14.500 10.500 14.500 12C14.500 13.500 13.500 14.500 12 14.500C10.500 14.500 9.500 13.500 9.500 12C9.500 10.500 10.500 9.500 12 9.500Z', borracha: 'M9 19L4 14L14 4L20 10L11 19ZM9 9L15 15M9 19L20 19' };
+const ferramentas = ['traco', 'mancha', 'ponto', 'borracha'] as const;
+---
+<fieldset class="desenhar" data-desenhar data-cheio={p.cheio}>
+  <legend>{p.titulo}</legend>
+  <div data-convite>
+    <button type="button" class="botao leve com-icone" data-abrir><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L6 14.500L16 4.500L19.500 8L9.500 18ZM13.500 7L17 10.500" /></svg>{p.abrir}</button>
+    <p class="suave">{p.semDesenho}</p>
+  </div>
+  <dialog class="prancheta" aria-label={p.nome}>
+    <div class="topo-prancheta"><button type="button" class="ligacao" data-cancelar>{p.cancelar}</button><strong>{p.nome}</strong><button type="button" class="botao" data-pronto>{p.pronto}</button></div>
+    <div class="utensilios" role="group" aria-label={p.ferramentas}>
+      {ferramentas.map((f) => <button type="button" data-ferramenta={f} aria-pressed="false"><svg class={f} viewBox="0 0 24 24" aria-hidden="true"><path d={icones[f]} /></svg><span>{p[f]}</span></button>)}
+    </div>
+    <div class="tintas" role="group" aria-label={p.cores}>{[1, 2, 3].map((n) => <button type="button" data-cor={n} aria-pressed="false" aria-label={`${p.cor} ${n}`}></button>)}</div>
+    <div class="historico">
+      <button type="button" data-desfazer aria-label={p.desfazer} title={p.desfazer}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9L8 13M4.500 9L14 9C18 9 20 11.500 20 14.500C20 17.500 18 19.500 14 19.500L10 19.500" /></svg></button>
+      <button type="button" data-refazer aria-label={p.refazer} title={p.refazer}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5L20 9L16 13M19.500 9L10 9C6 9 4 11.500 4 14.500C4 17.500 6 19.500 10 19.500L14 19.500" /></svg></button>
+    </div>
+    <div class="tela" data-tela><span class="doodle"><svg viewBox="0 0 200 160" role="img" aria-label={p.nome}><g data-formas></g><path data-rastro /></svg></span></div>
+    <label class="grossura">{p.tamanho} <input type="range" step="0.5" data-medida /></label>
+    <button type="button" class="ligacao" data-limpar>{p.limpar}</button>
+    <button type="button" class="botao so-largo" data-pronto>{p.pronto}</button>
+    <p class="erro" role="status" data-recado-desenho></p>
+  </dialog>
+  <div class="feito" data-feito hidden>
+    <span class="miniatura doodle" data-miniatura aria-hidden="true"></span>
+    <p><button type="button" class="ligacao" data-mudar>{p.mudar}</button><button type="button" class="ligacao" data-tirar>{p.tirar}</button></p>
+    <div>
+      <label class="aceite"><input type="checkbox" name="aceiteDesenho" /> <span>{p.aceite} <a href={m.cc0}>CC0</a>.</span></label>
+      <p class="suave">{p.credito}</p>
+    </div>
+  </div>
+</fieldset>

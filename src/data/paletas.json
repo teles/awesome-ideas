@@ -1,10 +1,11 @@
 [
-  { "combinacao": 166, "fundo": "Grenadine Pink", "traco": "Deep Slate Green", "detalhe": "Naples Yellow" },
-  { "combinacao": 179, "fundo": "Golden Yellow", "traco": "Deep Lyons Blue", "detalhe": "Red Orange" },
-  { "combinacao": 156, "fundo": "Cobalt Green", "traco": "Violet", "detalhe": "Olive Ocher" },
-  { "combinacao": 152, "fundo": "Light Glaucous Blue", "traco": "Hay's Russet", "detalhe": "Etruscan Red" },
-  { "combinacao": 232, "fundo": "Pinkish Cinnamon", "traco": "Deep Indigo", "detalhe": "Carmine" },
-  { "combinacao": 171, "fundo": "Glaucous Green", "traco": "Pale Burnt Lake", "detalhe": "Yellow Orange" },
-  { "combinacao": 170, "fundo": "Red Violet", "traco": "Orange Yellow", "detalhe": "Rosolanc Purple" },
-  { "combinacao": 168, "fundo": "Vandar Poel's Blue", "traco": "Lemon Yellow", "detalhe": "Veronia Purple" }
+  { "combinacao": 286, "fundo": "Orange Yellow", "traco": "Violet Blue", "detalhe": "Burnt Sienna", "detalhe2": "Peacock Blue" },
+  { "combinacao": 256, "fundo": "Vinaceous Cinnamon", "traco": "Black", "detalhe": "Orange", "detalhe2": "Dull Viridian Green" },
+  { "combinacao": 295, "fundo": "Cream Yellow", "traco": "Dull Violet Black", "detalhe": "Blue", "detalhe2": "Yellow" },
+  { "combinacao": 271, "fundo": "Cobalt Green", "traco": "Deep Slate Green", "detalhe": "Pomegranite Purple", "detalhe2": "Green Blue" },
+  { "combinacao": 307, "fundo": "Grayish Lavender - A", "traco": "Cotinga Purple", "detalhe": "Carmine", "detalhe2": "Aconite Violet" },
+  { "combinacao": 303, "fundo": "Naples Yellow", "traco": "Deep Slate Olive", "detalhe": "Peach Red", "detalhe2": "Neutral Gray" },
+  { "combinacao": 261, "fundo": "Red", "traco": "Pale Lemon Yellow", "detalhe": "Calamine BLue", "detalhe2": "Warm Gray" },
+  { "combinacao": 341, "fundo": "Deep Slate Olive", "traco": "Light Glaucous Blue", "detalhe": "Grenadine Pink", "detalhe2": "Cossack Green" },
+  { "combinacao": 253, "fundo": "Lemon Yellow", "traco": "Cotinga Purple", "detalhe": "Apricot Orange", "detalhe2": "Slate Color" }
 ]

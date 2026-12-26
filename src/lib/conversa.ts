@@ -4,14 +4,20 @@ export interface NomeETexto { nome: string; texto: string }
 export interface Credito { nome: string; link?: string }
 export interface DadosDaIdeia {
   pt?: NomeETexto; en?: NomeETexto; tipo?: string; autor?: Credito; cores?: string; desenho?: string; aceite?: boolean;
+  /** O desenho feito no site: os dados em JSON e o aceite da licença dele. */
+  feito?: { dados: string; aceite: boolean };
 }
 
 export const TIPOS: Record<string, [pt: string, en: string]> = {
   app: ['App', 'App'], site: ['Site', 'Website'], bookmarklet: ['Bookmarklet', 'Bookmarklet'], extensao: ['Extensão', 'Extension'],
   jogo: ['Jogo', 'Game'], bot: ['Bot', 'Bot'], dispositivo: ['Dispositivo', 'Device'], ferramenta: ['Ferramenta', 'Tool'],
 };
-const TITULOS = { pt: 'Português', en: 'English', tipo: 'Tipo / Type', autor: 'Crédito / Credit', cores: 'Cores / Colors', desenho: 'Desenho / Drawing', licenca: 'Licença / License' };
+const TITULOS = { pt: 'Português', en: 'English', tipo: 'Tipo / Type', autor: 'Crédito / Credit', cores: 'Cores / Colors', desenho: 'Desenho / Drawing', feito: 'Desenho feito no site / Drawing made on the site', licenca: 'Licença / License' };
 const LICENCA = '- [x] O texto é meu e eu o libero em [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br). / I wrote this text and release it under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).';
+
+const DESENHOS = 'https://awesome-ideas.pages.dev/pending-drawings/';
+const escreverFeito = ({ dados, aceite }: { dados: string; aceite: boolean }) =>
+  `[Ver o desenho / See the drawing](${DESENHOS})\n\n- [${aceite ? 'x' : ' '}] Eu fiz este desenho e o libero em CC0. / I made this drawing and release it under CC0.\n\n<details><summary>Dados do desenho / Drawing data</summary>\n\n\`\`\`json\n${dados}\n\`\`\`\n\n</details>`;
 
 export function escreverConversa(d: DadosDaIdeia) {
   const texto = (t?: NomeETexto) => t && `**${t.nome}**\n\n${t.texto}`;
@@ -19,7 +25,7 @@ export function escreverConversa(d: DadosDaIdeia) {
   const partes: [string, string | false | undefined][] = [
     [TITULOS.pt, texto(d.pt)], [TITULOS.en, texto(d.en)], [TITULOS.tipo, tipo && [...new Set(tipo)].join(' / ')],
     [TITULOS.autor, d.autor && (d.autor.link ? `[${d.autor.nome}](${d.autor.link})` : d.autor.nome)],
-    [TITULOS.cores, d.cores], [TITULOS.desenho, d.desenho], [TITULOS.licenca, d.aceite && LICENCA],
+    [TITULOS.cores, d.cores], [TITULOS.desenho, d.desenho], [TITULOS.feito, d.feito && escreverFeito(d.feito)], [TITULOS.licenca, d.aceite && LICENCA],
   ];
   return partes.filter(([, v]) => v).map(([titulo, v]) => `### ${titulo}\n\n${v}`).join('\n\n');
 }
@@ -45,9 +51,12 @@ export function lerConversa(titulo: string, corpo: string): DadosDaIdeia {
     const [, nome, resto] = secao(idioma)?.match(/^(?:\*\*(.+?)\*\*[ \t]*(?:\n|$))?([\s\S]*)$/) ?? [];
     return resto?.trim() ? { nome: umaLinha(nome ?? titulo), texto: umaLinha(resto) } : undefined;
   };
+  const feito = secao('feito');
+  const dados = feito?.match(/^```json\n(.*)\n```$/m)?.[1];
   const tipo = semAcento(secao('tipo') ?? '').split('/')[0].trim();
   return {
     pt: texto('pt'), en: texto('en'), autor: lerCredito(secao('autor')), cores: secao('cores'), desenho: secao('desenho'), aceite: /- \[x\]/i.test(secao('licenca') ?? ''),
+    ...(dados && { feito: { dados, aceite: /^- \[x\]/im.test(feito!) } }),
     tipo: Object.keys(TIPOS).find((k) => TIPOS[k].some((n) => semAcento(n) === tipo)),
   };
 }

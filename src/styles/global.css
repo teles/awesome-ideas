@@ -295,6 +295,46 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .vago { display: grid; place-items: center; align-content: center; gap: 4px; aspect-ratio: 5 / 4; margin-bottom: 28px; border: 2px dashed currentColor; border-radius: 20px; font-size: 1rem; }
 .vago .doodle { width: 110px; margin: 0; }
 
+.desenhar { min-width: 0; margin-bottom: 26px; }
+.desenhar legend { margin-bottom: 8px; }
+.desenhar .suave { margin-top: 8px; }
+.com-icone { display: inline-flex; align-items: center; gap: 10px; }
+.desenhar button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.desenhar button :is(.mancha, .ponto) { fill: currentColor; }
+.desenhar button:disabled { opacity: .4; cursor: default; }
+.prancheta { width: 100%; padding: 0; border: 0; background: none; color: inherit; }
+.prancheta[open] { position: static; display: grid; grid-template: 'uso cor volta' auto 'tela tela tela' auto 'medida limpar pronto' auto 'recado recado recado' auto / 1fr auto auto; align-items: center; gap: 14px 20px; }
+.topo-prancheta { display: none; }
+.utensilios { grid-area: uso; display: flex; flex-wrap: wrap; gap: 6px; }
+.utensilios button { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 99px; background: none; box-shadow: inset 0 0 0 1px var(--borda-campo); color: inherit; font: 600 1rem/1.4 var(--leitura); cursor: pointer; }
+.utensilios svg { display: none; }
+.utensilios [aria-pressed='true'] { background: var(--acao); color: var(--sobre); }
+.tintas { grid-area: cor; display: flex; gap: 12px; }
+.tintas button { width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--amostra); box-shadow: inset 0 0 0 1px var(--borda-campo); cursor: pointer; }
+.tintas [data-cor='1'] { --amostra: var(--traco); }
+.tintas [data-cor='2'] { --amostra: var(--detalhe); }
+.tintas [data-cor='3'] { --amostra: var(--detalhe2); }
+.tintas [aria-pressed='true'] { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.historico { grid-area: volta; display: flex; gap: 4px; }
+.historico button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.historico button:hover:enabled { background: color-mix(in srgb, currentColor 12%, transparent); }
+.prancheta .tela { grid-area: tela; border-radius: var(--raio); background: var(--fundo); box-shadow: var(--borda-card); overflow: hidden; cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
+.tela[data-usando='borracha'] [data-i] { cursor: pointer; }
+.tela[data-usando='borracha'] [data-i]:hover { opacity: .35; }
+.grossura { grid-area: medida; display: flex; align-items: center; gap: 12px; }
+.grossura input { flex: 0 1 180px; width: 180px; min-width: 60px; min-height: 44px; accent-color: var(--tinta); }
+.prancheta [data-limpar] { grid-area: limpar; }
+.so-largo { grid-area: pronto; }
+.prancheta .erro { grid-area: recado; }
+.prancheta .erro:empty { display: none; }
+.feito { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 16px 24px; }
+.miniatura { border-radius: 20px; background: var(--fundo); box-shadow: var(--borda-card); overflow: hidden; }
+.feito > p { display: grid; justify-items: start; }
+.feito > div { grid-column: 1 / -1; }
+.feito .aceite { margin-block: 0; }
+.pendente { display: grid; gap: 10px; align-content: start; }
+.pendente .card { height: auto; }
+
 @media (prefers-reduced-motion: no-preference) {
   .recado:not(:empty) { animation: chegar .25s ease-out; }
   [data-carregando] svg { animation: pulsar 1s ease-in-out infinite alternate; }
@@ -311,6 +351,19 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
   .dia .meta { padding-inline: 40px; text-wrap: balance; }
   .comentarios ol ol { padding-left: 24px; }
   .mandar { grid-template-columns: 1fr; }
+  .prancheta:modal { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; padding: max(12px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); background: var(--pagina); overscroll-behavior: contain;
+    grid-template: 'topo topo' auto 'tela tela' 1fr 'recado recado' auto 'cor volta' auto 'uso uso' auto 'medida limpar' auto / minmax(0, 1fr) auto; gap: 14px 12px; }
+  .prancheta:modal .tela { align-self: center; justify-self: center; width: min(100%, calc((100dvh - 330px) * 1.25)); }
+  .topo-prancheta { grid-area: topo; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .topo-prancheta strong { font: 700 1.25rem var(--mao); }
+  .topo-prancheta .ligacao { justify-self: start; }
+  .topo-prancheta .botao { justify-self: end; padding: 10px 20px; }
+  .so-largo { display: none; }
+  .tintas { gap: 18px; padding-left: 6px; }
+  .tintas button { width: 44px; height: 44px; }
+  .utensilios { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .utensilios button { display: grid; justify-items: center; gap: 2px; min-height: 60px; padding: 8px 4px; border-radius: 18px; font-size: .9375rem; }
+  .utensilios svg { display: block; }
   .previa { position: relative; top: 0; }
   .ideia { grid-template-columns: 1fr; }
   .quadro { aspect-ratio: 5 / 4; }

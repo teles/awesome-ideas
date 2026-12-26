@@ -11,15 +11,17 @@ export type Tamanho = 1 | 2 | 3;
 export const TAMANHOS: Tamanho[] = [1, 2, 3];
 
 interface Registro {
-  slug: string; tamanho: Tamanho; status: Status;
+  slug: string; tamanho?: Tamanho; status: Status;
   /** Texto mais curto que o da lista, só para o site. */
   resumo?: Partial<Record<Idioma, string>>; projeto?: string; motivo?: Record<Idioma, string>; wada?: EscolhaWada;
+  /** Quem fez o desenho, quando não foi o Teles. */
+  desenhista?: Autor;
 }
 export interface Texto { nome: string; descricao: string }
-/** As que ainda não têm desenho vêm sem `doodle` e sem `tamanho`. */
+/** As que ainda não têm desenho vêm sem `doodle` e sem `tamanho`. As desenhadas no formulário também podem estar sem `tamanho`. */
 export interface Ideia {
   id: string; tipo: Tipo; tamanho?: Tamanho; status: Status; projeto?: string; autor: Autor; discussao?: number;
-  motivo?: Record<Idioma, string>; paleta: Paleta; doodle?: string; textos: Record<Idioma, Texto>;
+  motivo?: Record<Idioma, string>; paleta: Paleta; doodle?: string; desenhista?: Autor; textos: Record<Idioma, Texto>;
 }
 
 const TELES: Autor = { nome: 'Teles', link: 'https://github.com/teles' };
@@ -38,7 +40,7 @@ export const recentes: Ideia[] = lista.map((item) => {
   if (r && !doodle) throw new Error(`Falta o doodle src/doodles/${item.slug}.svg`);
   return {
     id: item.slug, tipo: item.tipo as Tipo, tamanho: r?.tamanho, status: r?.status ?? 'aberta', projeto: r?.projeto, autor: item.autor ?? TELES, discussao: item.discussao, motivo: r?.motivo,
-    paleta: montarPaleta(r?.wada), doodle,
+    paleta: montarPaleta(r?.wada), doodle, desenhista: r?.desenhista,
     textos: { pt: { nome: item.pt.nome, descricao: r?.resumo?.pt ?? semLinks(item.pt.texto) }, en: { nome: item.en.nome, descricao: r?.resumo?.en ?? semLinks(item.en.texto) } },
   };
 });

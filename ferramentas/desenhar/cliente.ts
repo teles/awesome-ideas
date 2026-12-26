@@ -1,8 +1,8 @@
 import { montarPaleta, type EscolhaWada } from '../../src/lib/cores';
 import { estilo } from '../../src/lib/estilo';
 import { combinacoes } from './combinacoes';
-import { acrescentar, corDe, ESPESSURA, marcar, type Forma, type NumeroCor } from './formas';
-import { tracar, type Ponto } from './traco';
+import { acrescentar, corDe, ESPESSURA, marcar, type Forma, type NumeroCor } from '../../src/lib/formas';
+import { tracar, type Ponto } from '../../src/lib/traco';
 
 interface Ideia { slug: string; nome: string; noSite: boolean; arquivada: boolean; tipo: string; tamanho: number; texto: string; textoEn: string; wada?: EscolhaWada; formas: Forma[] }
 interface Estado { formas: Forma[]; wada?: EscolhaWada; tamanho?: number; texto: string; textoEn: string }

@@ -1,4 +1,6 @@
 /** O que o site e a API trocam entre si. */
+import type { Desenho } from './desenho';
+
 export interface Pessoa { login: string; avatar: string }
 export interface Votos { totais: Record<string, number>; meus: string[] }
 export interface Voto { total: number; meu: boolean }
@@ -8,7 +10,10 @@ export interface Conversa { url: string; acompanha: boolean; total: number; auto
 /** Uma ideia enviada que ainda não está no site. `recado` é o último comentário de quem revisa. */
 export interface Enviada { url: string; data: string; estado: 'analise' | 'aprovada' | 'recusada'; textos: Partial<Record<'pt' | 'en', { nome: string; texto: string }>>; recado?: string }
 export interface Minhas { publicadas: string[]; arquivadas: string[]; enviadas: Enviada[] }
-export interface Envio { idioma: 'pt' | 'en'; nome: string; descricao: string; outroNome?: string; outroDescricao?: string; tipo: string; autor?: string; link?: string; cores?: string; desenho?: string; aceite: boolean }
+export interface Envio { idioma: 'pt' | 'en'; nome: string; descricao: string; outroNome?: string; outroDescricao?: string; tipo: string; autor?: string; link?: string; cores?: string; desenho?: string; feito?: Desenho; aceite: boolean; aceiteDesenho?: boolean }
+/** Um desenho enviado que ainda não está no site. Só o Teles e quem o fez conseguem ver. */
+export interface Pendente { numero: number; url: string; nome: string; texto: string; tipo?: string; autor: string; aprovado: boolean; ideiaNoAr: boolean; desenho: Desenho }
+export interface Pendentes { revisa: boolean; desenhos: Pendente[] }
 
 export const LIMITES = { nome: 60, descricao: 200, outroNome: 60, outroDescricao: 200, desenho: 140, autor: 60, link: 200, cores: 3, comentario: 5000 } as const;
 

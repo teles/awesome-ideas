@@ -1,6 +1,7 @@
 import { escreverConversa, lerConversa as lerTexto } from '../src/lib/conversa';
+import { lerDesenho } from '../src/lib/desenho';
 import type { Autor } from '../src/lib/lista';
-import type { Comentario, Conversa, Enviada, Envio, Minhas, Pessoa, Voto, Votos } from '../src/lib/participar';
+import type { Comentario, Conversa, Enviada, Envio, Minhas, Pendente, Pendentes, Pessoa, Voto, Votos } from '../src/lib/participar';
 import { ErroGithub, graphql } from './github';
 
 export interface Ideia { slug: string; status: string; discussao?: number; autor?: Autor }
@@ -138,6 +139,26 @@ export async function lerMinhas(token: string, repo: string, eu: string, ideias:
   return { publicadas, arquivadas, enviadas };
 }
 
+interface NoPendente { number: number; title: string; body: string; url: string; closed: boolean; author: { login: string } | null; labels: { nodes: { name: string }[] } | null }
+/** Os desenhos enviados que ainda não estão no site: todos para o dono do repositório, só os próprios para as outras pessoas. */
+export async function lerDesenhos(token: string, repo: string, eu: string, ideias: Ideia[], comDesenho: Set<string>, combinacoes: number[]): Promise<Pendentes> {
+  const { categoria } = await lugar(token, repo, 'ideas');
+  const { repository } = await graphql<{ repository: { discussions: { nodes: NoPendente[] } } }>(token,
+    'query Pendentes($dono: String!, $nome: String!, $categoria: ID!) { repository(owner: $dono, name: $nome) { discussions(first: 100, categoryId: $categoria, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { number title body url closed author { login } labels(first: 10) { nodes { name } } } } } }', { ...partes(repo), categoria });
+  const revisa = mesmo(eu, partes(repo).dono);
+  const desenhos = repository.discussions.nodes.flatMap((d): Pendente[] => {
+    if (d.closed || !(revisa || mesmo(d.author?.login, eu))) return [];
+    const ideia = ideias.find((i) => i.discussao === d.number);
+    const { pt, en, tipo, autor, feito } = lerTexto(d.title, d.body);
+    if (!feito || (ideia && comDesenho.has(ideia.slug))) return [];
+    try {
+      return [{ numero: d.number, url: d.url, nome: (pt ?? en)?.nome ?? d.title, texto: (pt ?? en)?.texto ?? '', ...(tipo && { tipo }), autor: autor?.nome ?? d.author?.login ?? '',
+        aprovado: !!d.labels?.nodes.some((l) => l.name === 'approved-drawing'), ideiaNoAr: !!ideia, desenho: lerDesenho(feito, combinacoes) }];
+    } catch { return []; }
+  });
+  return { revisa, desenhos };
+}
+
 export async function comentar(token: string, repo: string, ideia: Ideia, texto: string): Promise<Comentario> {
   const id = await achar(token, repo, ideia);
   const r = await graphql<{ addDiscussionComment: { comment: NoComentario } }>(token,
@@ -149,7 +170,7 @@ export function corpoDoEnvio(e: Envio) {
   const outro = e.outroDescricao && { nome: e.outroNome ?? e.nome, texto: e.outroDescricao };
   const [este, aquele] = e.idioma === 'pt' ? (['pt', 'en'] as const) : (['en', 'pt'] as const);
   return escreverConversa({
-    [este]: { nome: e.nome, texto: e.descricao }, ...(outro && { [aquele]: outro }), tipo: e.tipo, cores: e.cores, desenho: e.desenho,
+    [este]: { nome: e.nome, texto: e.descricao }, ...(outro && { [aquele]: outro }), tipo: e.tipo, cores: e.cores, desenho: e.desenho, feito: e.feito && { dados: JSON.stringify(e.feito), aceite: true },
     autor: e.autor ? { nome: e.autor, link: e.link } : undefined, aceite: true,
   });
 }

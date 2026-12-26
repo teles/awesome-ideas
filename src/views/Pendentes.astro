@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { montarPaleta } from '../lib/cores';
+import { estilo } from '../lib/estilo';
+import type { Idioma } from '../lib/ideias';
+import { rotas, textos } from '../lib/i18n';
+import paletas from '../data/paletas.json';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = textos[idioma];
+const m = t.pendentes;
+const estilos = Object.fromEntries(paletas.map((p) => [p.combinacao, estilo(montarPaleta(p))]));
+---
+<Base idioma={idioma} titulo={m.titulo} alternativas={{ pt: rotas.pendentes('pt'), en: rotas.pendentes('en') }} privada>
+  <div class="minhas"><h1 class="titulo">{m.titulo}</h1></div>
+  <p class="suave" role="status" data-estado>{m.carregando}</p>
+  <button type="button" class="botao" data-entrar-aqui hidden>{t.entrar}</button>
+  <ul class="mural" data-pendentes data-textos={JSON.stringify({ ...m, tipos: t.tipos, por: t.por, estilos })}></ul>
+  <template><li class="pendente"><article class="card"><span class="doodle"></span><h2 class="nome"></h2><p></p><p class="autor"></p><span class="rodape"></span></article><p class="suave"></p><a></a></li></template>
+</Base>
+<script>
+  import { desenhosPendentes, entrar, ErroApi } from '../lib/cliente-api';
+  import { desenhoEmSvg } from '../lib/prancheta';
+
+  const lista = document.querySelector<HTMLElement>('[data-pendentes]')!;
+  const estado = document.querySelector<HTMLElement>('[data-estado]')!;
+  const botao = document.querySelector<HTMLElement>('[data-entrar-aqui]')!;
+  const t = JSON.parse(lista.dataset.textos!);
+  botao.addEventListener('click', () => entrar());
+  desenhosPendentes().then(({ revisa, desenhos }) => {
+    estado.textContent = desenhos.length ? (revisa ? t.comoAprovar : t.espera) : t.nenhum;
+    lista.append(...desenhos.map((d) => {
+      const li = document.querySelector('template')!.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      const escrever = (s: string, texto: string) => { li.querySelector(s)!.textContent = texto; };
+      li.querySelector('.card')!.setAttribute('style', t.estilos[d.desenho.combinacao]);
+      li.querySelector('.doodle')!.innerHTML = desenhoEmSvg(d.desenho.formas); // só formas já conferidas pela API
+      escrever('.nome', d.nome);
+      escrever('.card > p', d.texto);
+      escrever('.autor', `${t.por} ${d.autor}`);
+      escrever('.rodape', t.tipos[d.tipo ?? ''] ?? '');
+      li.querySelector(':scope > .suave')!.textContent = d.aprovado ? (d.ideiaNoAr ? t.publicando : t.esperaIdeia) : d.ideiaNoAr ? t.ideiaNoAr : t.analise;
+      Object.assign(li.querySelector(':scope > a')!, { href: d.url, textContent: `${t.conversa} #${d.numero}` });
+      return li;
+    }));
+  }, (falha) => {
+    const semLogin = falha instanceof ErroApi && falha.status === 401;
+    estado.textContent = semLogin ? t.entre : t.falhou;
+    botao.hidden = !semLogin;
+  });
+</script>

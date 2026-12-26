@@ -13,7 +13,8 @@ interface Props { idioma: Idioma; ideia: Ideia }
 const { idioma, ideia } = Astro.props;
 const t = textos[idioma];
 const texto = ideia.textos[idioma];
-const { paleta } = ideia;
+const { paleta, desenhista } = ideia;
+const mesmaPessoa = !!desenhista && desenhista.nome === ideia.autor.nome && desenhista.link === ideia.autor.link;
 // As setas pulam as arquivadas.
 const posicao = recentes.indexOf(ideia);
 const anterior = recentes.slice(0, posicao).findLast((i) => ativas.includes(i)) ?? ativas.at(-1)!;
@@ -26,7 +27,8 @@ const proxima = recentes.slice(posicao + 1).find((i) => ativas.includes(i)) ?? a
       <p class="meta">{ideia.discussao ? `${t.numero}${ideia.discussao}, ${t.tipos[ideia.tipo].toLowerCase()}` : t.tipos[ideia.tipo]}</p>
       <h1 class="nome">{texto.nome}</h1>
       <p class="descricao">{texto.descricao}</p>
-      <p class="nota">{t.ideiaDe} {ideia.autor.link ? <a href={ideia.autor.link} rel="nofollow ugc">{ideia.autor.nome}</a> : ideia.autor.nome}</p>
+      <p class="nota">{mesmaPessoa ? t.ideiaEDesenhoDe : t.ideiaDe} {ideia.autor.link ? <a href={ideia.autor.link} rel="nofollow ugc">{ideia.autor.nome}</a> : ideia.autor.nome}</p>
+      {desenhista && !mesmaPessoa && <p class="nota">{t.desenhoDe} {desenhista.link ? <a href={desenhista.link} rel="nofollow ugc">{desenhista.nome}</a> : desenhista.nome}</p>}
       {ideia.status === 'aberta' && ideia.tamanho && <p class="nota"><span class="tamanho"><Medida tamanho={ideia.tamanho} /><strong>{t.tamanhos[ideia.tamanho]}.</strong></span> {t.explicaTamanho[ideia.tamanho]}.</p>}
       {ideia.status === 'existe' && <p class="nota"><strong>{t.estados.existe}.</strong> {t.saiu}</p>}
       {ideia.status === 'arquivada' && <p class="nota"><strong>{t.estados.arquivada}.</strong> {ideia.motivo?.[idioma]}</p>}

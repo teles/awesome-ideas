@@ -3,6 +3,7 @@ import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { esquecerConversas } from '../api/conversas';
+import { lerConversa } from '../src/lib/conversa';
 import { esquecerUsos } from '../api/limite';
 import { esquecerBase } from '../api/parecidas';
 import { esquecerToken } from '../api/github';
@@ -153,7 +154,7 @@ describe('comentários', () => {
 });
 
 describe('mandar ideia', () => {
-  const envio = { idioma: 'pt', nome: 'Guarda-chuva\nfalante', descricao: 'Avisa que vai chover', tipo: 'dispositivo', autor: 'Ana', link: 'https://ana.dev', cores: '166', desenho: '', aceite: true };
+  const envio = { idioma: 'pt', nome: 'Guarda-chuva\nfalante', descricao: 'Avisa que vai chover', tipo: 'dispositivo', autor: 'Ana', link: 'https://ana.dev', cores: '256', desenho: '', aceite: true };
   it('cria a conversa em "Ideas" com a licença aceita', async () => {
     const r = await (await comoAna()).pedir('ideas', { method: 'POST', corpo: envio });
     expect(r.status).toBe(201);
@@ -277,6 +278,44 @@ describe('ideia repetida', () => {
   it('não mostra os avisos do robô junto dos comentários', async () => {
     github.de('meow').notas.push({ id: 'x', autor: 'github-actions', texto: 'parecidas', data: '', foguetes: new Map(), respostas: [] });
     expect((await (await navegador().pedir('comments/meow')).json()).comentarios).toEqual([]);
+  });
+});
+
+describe('desenho', () => {
+  const formas = [{ tipo: 'mancha', cor: 2, d: 'M10 10C11 10 12 11 13 12Z' }, { tipo: 'traco', cor: 3, d: 'M10 10C11 10 12 11 13.5 12', espessura: 8 }, { tipo: 'ponto', cor: 1, cx: 20, cy: 30, r: 4 }];
+  const envio = { idioma: 'pt', nome: 'Com desenho', descricao: 'Um gato', tipo: 'app', aceite: true, feito: { combinacao: 286, formas }, aceiteDesenho: true };
+  const mandar = async (n: ReturnType<typeof navegador>, troca = {}) => (await n.pedir('ideas', { method: 'POST', corpo: { ...envio, ...troca } })).status;
+  const ler = async (n: ReturnType<typeof navegador>) => (await n.pedir('drawings')).json();
+  it('vai junto com a ideia, e só quem mandou e o dono veem', async () => {
+    const [ana, bia, dono] = [await comoAna(), navegador(), navegador()];
+    await bia.entrar('bia-teste');
+    await dono.entrar('teles');
+    expect(await mandar(ana)).toBe(201);
+    const c = github.conversas.at(-1)!;
+    expect(lerConversa(c.titulo, c.corpo)).toMatchObject({ aceite: true, feito: { aceite: true } });
+    expect(await ler(ana)).toMatchObject({ revisa: false, desenhos: [{ nome: 'Com desenho', autor: 'ana-teste', aprovado: false, ideiaNoAr: false, desenho: { combinacao: 286, formas } }] });
+    expect((await ler(dono))).toMatchObject({ revisa: true, desenhos: [{ numero: c.numero }] });
+    expect(await ler(bia)).toEqual({ revisa: false, desenhos: [] });
+    expect((await navegador().pedir('drawings')).status).toBe(401);
+  });
+  it('recusa sem o aceite, com cor ou forma desconhecida e com código', async () => {
+    const ana = await comoAna();
+    const antes = github.conversas.length;
+    const com = (...f: unknown[]) => ({ feito: { combinacao: 286, formas: f } });
+    for (const troca of [{ aceiteDesenho: false }, { feito: { combinacao: 1, formas } }, com(), com({ tipo: 'svg', d: 'x' }), com({ tipo: 'traco', d: 'M1 1C1 1 1 1 1 1"/><script>' }), com({ tipo: 'traco', d: formas[1].d, espessura: 99 }), com({ tipo: 'ponto', cx: 'a', cy: 1, r: 2 }), com({ ...formas[0], cor: 9 }), com(...Array(151).fill(formas[2]))])
+      expect(await mandar(ana, troca)).toBe(400);
+    expect(github.conversas.length).toBe(antes);
+  });
+  it('some quando a conversa é fechada ou alguém estraga os dados', async () => {
+    const ana = await comoAna();
+    await mandar(ana);
+    const c = github.conversas.at(-1)!;
+    const bom = c.corpo;
+    c.corpo = bom.replace('"tipo":"ponto"', '"tipo":"foto"');
+    expect((await ler(ana)).desenhos).toEqual([]);
+    c.corpo = bom;
+    c.fechada = true;
+    expect((await ler(ana)).desenhos).toEqual([]);
   });
 });
 

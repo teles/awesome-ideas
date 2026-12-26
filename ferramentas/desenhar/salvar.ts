@@ -2,26 +2,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { montarPaleta, type EscolhaWada } from '../../src/lib/cores';
 import { legivel } from './combinacoes';
-import { corDe, montarSvg, type Forma } from './formas';
+import { corDe, montarSvg, type Forma } from '../../src/lib/formas';
 import type { ItemDaLista } from '../../src/lib/lista';
+import { escreverIdeias, type Registro } from './registros';
 
 export interface Pedido { slug: string; tamanho: number; formas: Forma[]; wada: EscolhaWada; texto: string; textoEn: string }
-type Registro = Record<string, any>;
-
-const ORDEM = ['slug', 'tamanho', 'status', 'projeto', 'resumo', 'motivo', 'wada'];
-
-const valor = (v: unknown): string =>
-  v && typeof v === 'object' ? `{ ${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${valor(x)}`).join(', ')} }` : JSON.stringify(v);
-
-/** Mantém o formato compacto do arquivo, para o diff mostrar só a ideia que mudou. */
-export function escreverIdeias(ideias: Registro[]): string {
-  const blocos = ideias.map((ideia) => {
-    const campos = Object.keys(ideia).filter((k) => ideia[k] !== undefined).sort((a, b) => ORDEM.indexOf(a) - ORDEM.indexOf(b))
-      .map((k) => `${JSON.stringify(k)}: ${valor(ideia[k])}`);
-    return `  { ${campos.slice(0, 3).join(', ')},\n    ${campos.slice(3).join(',\n    ')} }`;
-  });
-  return `[\n${blocos.join(',\n')}\n]\n`;
-}
 
 export function salvar(p: Pedido, raiz: string) {
   const ler = (caminho: string) => readFileSync(join(raiz, caminho), 'utf8');

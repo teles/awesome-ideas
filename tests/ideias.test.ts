@@ -13,7 +13,7 @@ describe('dados', () => {
   });
   it.each(ideias)('$id tem status coerente', (i) => {
     if (i.status === 'arquivada') expect(i.motivo?.pt && i.motivo.en).toBeTruthy();
-    expect(TAMANHOS).toContain(i.tamanho);
+    if (i.tamanho || !i.desenhista) expect(TAMANHOS).toContain(i.tamanho);
     expect(i.paleta.combinacao === null).toBe(i.status === 'arquivada');
   });
   it('credita o Teles quando a lista não diz de quem é', () => expect(ideias.find((i) => i.id === 'meow')!.autor.nome).toBe('Teles'));

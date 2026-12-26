@@ -3,9 +3,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { combinacoes } from '../ferramentas/desenhar/combinacoes';
-import { acrescentar, lerFormas, montarSvg, type Forma } from '../ferramentas/desenhar/formas';
-import { escreverIdeias, salvar, type Pedido } from '../ferramentas/desenhar/salvar';
-import { tracar, type Ponto } from '../ferramentas/desenhar/traco';
+import { acrescentar, lerFormas, montarSvg, type Forma } from '../src/lib/formas';
+import { escreverIdeias } from '../ferramentas/desenhar/registros';
+import { salvar, type Pedido } from '../ferramentas/desenhar/salvar';
+import { tracar, type Ponto } from '../src/lib/traco';
 import { lista } from '../src/lib/lista';
 import dados from '../src/data/ideias.json';
 

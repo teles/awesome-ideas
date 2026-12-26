@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Doodle from '../components/Doodle.astro';
+import Prancheta from '../components/Prancheta.astro';
 import { montarPaleta } from '../lib/cores';
 import { estilo } from '../lib/estilo';
 import { META, totalDaLista, type Idioma, type Tipo } from '../lib/ideias';
@@ -14,7 +15,9 @@ const { idioma } = Astro.props;
 const t = textos[idioma];
 const m = t.mandar;
 const tipos = Object.keys(t.tipos) as Tipo[];
-const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'Violet', detalhe: 'Red Orange' });
+// A primeira é a de quem não escolhe.
+const [padrao, ...escolhas] = paletas;
+const paleta = montarPaleta(padrao);
 ---
 <Base idioma={idioma} titulo={m.titulo} descricao={m.texto} atual="mandar" alternativas={{ pt: rotas.mandar('pt'), en: rotas.mandar('en') }}>
   <div class="mandar">
@@ -31,18 +34,19 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
         {tipos.map((tipo, i) => <label><input type="radio" name="tipo" value={tipo} data-nome={t.tipos[tipo]} checked={i === 0} /><span>{t.tipos[tipo]}</span></label>)}
       </fieldset></div>
       <fieldset class="paletas"><legend>{m.cores}</legend>
-        <label class="qualquer"><input type="radio" name="cores" value="" data-estilo={estilo(paleta)} checked /><span>{m.tantoFaz}</span></label>
-        {paletas.map((escolha) => {
+        <label class="qualquer"><input type="radio" name="cores" value="" data-combinacao={padrao.combinacao} data-estilo={estilo(paleta)} checked /><span>{m.tantoFaz}</span></label>
+        {escolhas.map((escolha) => {
           const p = montarPaleta(escolha);
           return (
             <label title={`${p.fundo.nome}, ${p.traco.nome}, ${p.detalhe!.nome}`}>
-              <input type="radio" name="cores" value={escolha.combinacao} data-estilo={estilo(p)} aria-label={`${t.wada} ${escolha.combinacao}: ${p.fundo.nome}, ${p.traco.nome}, ${p.detalhe!.nome}`} />
+              <input type="radio" name="cores" value={escolha.combinacao} data-combinacao={escolha.combinacao} data-estilo={estilo(p)} aria-label={`${t.wada} ${escolha.combinacao}: ${p.fundo.nome}, ${p.traco.nome}, ${p.detalhe!.nome}`} />
               <span class="tinta" style={estilo(p)}></span>
             </label>
           );
         })}
       </fieldset>
-      <div class="campo"><label for="desenho">{m.imagina}</label><input id="desenho" name="desenho" maxlength={LIMITES.desenho} placeholder={m.exemplo} autocomplete="off" aria-describedby="rascunho" /><p id="rascunho">{m.rascunho}</p></div>
+      <Prancheta idioma={idioma} />
+      <div class="campo" data-descrever><label for="desenho">{m.imagina}</label><input id="desenho" name="desenho" maxlength={LIMITES.desenho} placeholder={m.exemplo} autocomplete="off" aria-describedby="rascunho" /><p id="rascunho">{m.rascunho}</p></div>
       <div class="campo"><label for="autor">{m.autor}</label><input id="autor" name="autor" maxlength={LIMITES.autor} autocomplete="name" /></div>
       <div class="campo"><label for="link">{m.link}</label><input id="link" name="link" type="url" maxlength={LIMITES.link} placeholder="https://" autocomplete="url" /></div>
       <label class="aceite"><input type="checkbox" name="aceite" required /> <span>{m.aceite} <a href={m.cc0}>CC0</a>{m.aceiteFim}</span></label>
@@ -58,6 +62,7 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
       <p class="acoes"><a class="botao" href={rotas.minhas(idioma)}>{m.acompanhar}</a><button type="button" class="ligacao" data-outra>{m.outra}</button></p>
     </section>
     <div class="card previa" style={estilo(paleta)} aria-hidden="true" data-por={t.por}>
+      <span class="doodle" data-previa-desenho hidden></span>
       <div class="vago"><Doodle svg={lapis} /><span>{m.desenho}</span></div>
       <p class="nome" data-previa="nome">{m.nome}</p>
       <p data-previa="descricao">{m.aparece}</p>
@@ -68,17 +73,27 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
 </Base>
 <script>
   import { enviarIdeia, entrar, ErroApi, eu, guardar, parecidasCom, retomar } from '../lib/cliente-api';
+  import { desenhoEmSvg, montarPrancheta } from '../lib/prancheta';
 
   const form = document.querySelector<HTMLFormElement>('[data-envio]')!;
   const previa = document.querySelector<HTMLElement>('.previa')!;
   const alvo = (nome: string) => previa.querySelector<HTMLElement>(`[data-previa="${nome}"]`)!;
   const padrao = { nome: alvo('nome').textContent, descricao: alvo('descricao').textContent };
   const campo = (nome: string) => String(new FormData(form).get(nome) ?? '').trim();
+  const cores = () => form.querySelector<HTMLInputElement>('[name=cores]:checked')!;
+  const prancheta = montarPrancheta(form.querySelector<HTMLElement>('[data-desenhar]')!, (formas) => {
+    const desenho = previa.querySelector<HTMLElement>('[data-previa-desenho]')!;
+    desenho.hidden = !formas.length;
+    desenho.innerHTML = formas.length ? desenhoEmSvg(formas) : '';
+    previa.querySelector<HTMLElement>('.vago')!.hidden = !!formas.length;
+    form.querySelector<HTMLElement>('[data-descrever]')!.hidden = !!formas.length; // quem desenhou não precisa descrever
+  });
   const atualizar = () => {
     alvo('nome').textContent = campo('nome') || padrao.nome;
     alvo('descricao').textContent = campo('descricao') || padrao.descricao;
     alvo('autor').textContent = campo('autor') && `${previa.dataset.por} ${campo('autor')}`;
-    previa.setAttribute('style', form.querySelector<HTMLInputElement>('[name=cores]:checked')!.dataset.estilo!);
+    previa.setAttribute('style', cores().dataset.estilo!);
+    prancheta.pintarCom(cores().dataset.estilo!);
     alvo('tipo').textContent = form.querySelector<HTMLInputElement>('[name=tipo]:checked')!.dataset.nome!;
   };
   form.addEventListener('input', atualizar);
@@ -149,6 +164,7 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (botao.disabled) return;
+    if (prancheta.aberta()) { prancheta.fechar(false); if (!form.reportValidity()) return; }
     if (!(await eu())) return pedirLogin();
     const jaTinhaVisto = avisada === chave();
     botao.disabled = true;
@@ -160,8 +176,10 @@ const paleta = montarPaleta({ combinacao: 164, fundo: 'Orange Yellow', traco: 'V
       botao.textContent = form.dataset.enviando!;
       avisada = chave(); // demorou: não avisa no meio do envio
     }
+    const formas = prancheta.formas();
     try {
-      await enviarIdeia({ idioma: form.dataset.idioma as 'pt' | 'en', outroNome: campo('outroNome'), outroDescricao: campo('outroDescricao'), nome: campo('nome'), descricao: campo('descricao'), tipo: campo('tipo'), autor: campo('autor'), link: campo('link'), cores: campo('cores'), desenho: campo('desenho'), aceite: true });
+      await enviarIdeia({ idioma: form.dataset.idioma as 'pt' | 'en', outroNome: campo('outroNome'), outroDescricao: campo('outroDescricao'), nome: campo('nome'), descricao: campo('descricao'), tipo: campo('tipo'), autor: campo('autor'), link: campo('link'), cores: campo('cores'), desenho: formas.length ? '' : campo('desenho'), aceite: true, ...(formas.length && { feito: { combinacao: Number(cores().dataset.combinacao), formas }, aceiteDesenho: true }) });
+      prancheta.tirar();
       form.hidden = true;
       recebida.hidden = false;
       recebida.focus();

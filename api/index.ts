@@ -1,9 +1,10 @@
 import dados from '../src/data/ideias.json';
 import paletas from '../src/data/paletas.json';
 import { TIPOS } from '../src/lib/conversa';
+import { conferirDesenho } from '../src/lib/desenho';
 import { lista } from '../src/lib/lista';
 import { LIMITES, type Envio, type Pessoa } from '../src/lib/participar';
-import { comentar, enviarIdeia, enviouDemais, fixar, lerConversa, lerMinhas, lerVotos, votar, type Ideia } from './conversas';
+import { comentar, enviarIdeia, enviouDemais, fixar, lerConversa, lerDesenhos, lerMinhas, lerVotos, votar, type Ideia } from './conversas';
 import { ErroGithub, graphql, tokenDoApp, trocarCodigo, type ConfigGithub } from './github';
 import { passouDoLimite } from './limite';
 import { parecidasCom, type EnvIA } from './parecidas';
@@ -19,6 +20,8 @@ class Recusa extends Error {
 }
 
 const ideias: Ideia[] = lista.map(({ slug, discussao, autor }) => ({ slug, discussao, autor, status: dados.find((d) => d.slug === slug)?.status ?? 'aberta' }));
+const combinacoes = paletas.map((p) => p.combinacao);
+const comDesenho = new Set(dados.map((d) => d.slug));
 const ESPERA = 60; // segundos que votos e comentários ficam guardados para quem não entrou
 
 const json = (corpo: unknown, status = 200, extras: Record<string, string> = {}) => Response.json(corpo, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...extras } });
@@ -105,7 +108,12 @@ function validarEnvio(corpo: Record<string, unknown>): Envio {
   if (!Object.hasOwn(TIPOS, tipo)) throw new Recusa(400, 'campo inválido: tipo');
   if (corpo.aceite !== true) throw new Recusa(400, 'falta aceitar a licença');
   if (corpo.idioma !== 'pt' && corpo.idioma !== 'en') throw new Recusa(400, 'campo inválido: idioma');
-  return { idioma: corpo.idioma, outroNome: campo('outroNome'), outroDescricao: campo('outroDescricao'), nome: campo('nome', true)!, descricao: campo('descricao', true)!, tipo, link, cores, desenho: campo('desenho'), autor: campo('autor'), aceite: true };
+  let feito: Envio['feito'];
+  if (corpo.feito !== undefined) {
+    if (corpo.aceiteDesenho !== true) throw new Recusa(400, 'falta aceitar a licença do desenho');
+    try { feito = conferirDesenho(corpo.feito, combinacoes); } catch (e) { throw new Recusa(400, (e as Error).message); }
+  }
+  return { idioma: corpo.idioma, feito, outroNome: campo('outroNome'), outroDescricao: campo('outroDescricao'), nome: campo('nome', true)!, descricao: campo('descricao', true)!, tipo, link, cores, desenho: campo('desenho'), autor: campo('autor'), aceite: true };
 }
 
 async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Response> {
@@ -121,6 +129,11 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
   if (rota === 'GET mine') {
     if (!sessao) throw new Recusa(401, 'entre com o GitHub');
     return json(await lerMinhas(sessao.token, repo, sessao.eu.login, ideias));
+  }
+
+  if (rota === 'GET drawings') {
+    if (!sessao) throw new Recusa(401, 'entre com o GitHub');
+    return json(await lerDesenhos(sessao.token, repo, sessao.eu.login, ideias, comDesenho, combinacoes));
   }
 
   const escritas = ['POST logout', 'PUT likes/:ideia', 'POST comments/:ideia', 'PUT pins/:ideia', 'POST similar', 'POST ideas'];

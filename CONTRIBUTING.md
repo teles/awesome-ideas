@@ -42,6 +42,16 @@ A lista fica em `lista/ideias.json`, na `main`, da mais nova para a mais antiga.
 
 O botão Acompanhar abre a conversa no GitHub, onde a pessoa clica em Subscribe. O GitHub não deixa um app fazer essa inscrição, então o site só mostra se ela está ligada. Os avisos são os do próprio GitHub.
 
+## Desenhos feitos no formulário
+
+Quem manda uma ideia pode desenhar ali mesmo. O desenho vai na conversa como uma lista de formas, nunca como SVG, com um aceite de CC0 só dele. A API confere essa lista no envio e o robô confere de novo na aprovação (`src/lib/desenho.ts`).
+
+1. Veja os desenhos enviados em `/pending-drawings/`. O Teles vê todos; as outras pessoas veem só os seus.
+2. Ponha a etiqueta `approved-drawing` na conversa. A ideia também precisa da `approved`; com só ela, a ideia entra sem o desenho.
+3. O robô grava `src/doodles/<slug>.svg` e o registro em `src/data/ideias.json`, direto na branch `site`. Faça `git pull origin site` antes de mexer nela.
+
+Uma ideia que já tem desenho nunca é trocada por esse caminho. As combinações do formulário ficam em `src/data/paletas.json`, todas com quatro cores. Antes de tirar uma de lá, veja se nenhum desenho em análise a usa.
+
 ## Dar um desenho a uma ideia
 
 1. Confira se ela está em `lista/ideias.json`.
@@ -85,7 +95,7 @@ O site fica na Cloudflare Pages, em <https://awesome-ideas.pages.dev>. O workflo
 
 ### Preparar pela primeira vez
 
-1. **Discussions:** ative nas configurações do repositório e crie a categoria "Ideas" (formato Open-ended discussion) e a etiqueta `approved`.
+1. **Discussions:** ative nas configurações do repositório e crie a categoria "Ideas" (formato Open-ended discussion) e as etiquetas `approved` e `approved-drawing`.
 2. **GitHub App:** crie em <https://github.com/settings/apps/new>.
    - GitHub App name: `Awesome Ideas Site`. O nome `Awesome Ideas` já está em uso no GitHub.
    - Callback URL: `https://awesome-ideas.pages.dev/api/callback`. Para testar com o GitHub de verdade, acrescente `http://localhost:4391/api/callback`.

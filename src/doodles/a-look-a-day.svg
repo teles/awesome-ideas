@@ -1,0 +1,11 @@
+<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path class="d" d="M79 52L89 72L121 71L131 52L143 58L131 94L159 148L51 149L79 95L67 58Z"/>
+<path d="M74 48L84 68L116 67L126 48L138 54L126 90L154 144L46 145L74 91L62 54Z"/>
+<path d="M100 34C100 22 114 24 112 12C110 2 92 4 93 14"/>
+<path d="M100 34L62 54M100 34L138 54"/>
+<path d="M74 91L126 90"/>
+<path d="M89 122C95 130 105 130 111 121"/>
+<path d="M40 70L40 82M34 76L46 76M160 70L160 82M154 76L166 76"/>
+<circle class="p" cx="86" cy="112" r="4"/>
+<circle class="p" cx="114" cy="112" r="4"/>
+</svg>

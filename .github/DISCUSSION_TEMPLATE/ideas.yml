@@ -23,6 +23,13 @@ body:
       options: [App, Site / Website, Bookmarklet, Extensão / Extension, Jogo / Game, Bot, Dispositivo / Device, Ferramenta / Tool]
     validations:
       required: true
+  - type: dropdown
+    id: assuntos
+    attributes:
+      label: Assuntos / Topics
+      description: Opcional. Até 3. / Optional. Up to 3.
+      multiple: true
+      options: [Bichos / Animals, Blogs e sites / Blogs & websites, Casa e família / Home & family, Casa inteligente / Smart home, Causas sociais / Social causes, Comida / Food, Compras e dinheiro / Shopping & money, Emprego / Jobs, Estudo / Learning, Filmes e séries / Movies & TV, GitHub, Idiomas e palavras / Languages & words, Imagens e design / Images & design, Jogos / Games, Livros e leitura / Books & reading, Mapas e lugares / Maps & places, Moda e beleza / Fashion & beauty, Música / Music, Notícias e fatos / News & facts, Pessoas e encontros / People & dating, Pokémon, Política / Politics, Pomodoro, Programação / Programming, Redes sociais / Social media, Saúde e bem-estar / Health & wellness, São Paulo, Tempo e produtividade / Time & productivity]
   - type: input
     id: autor
     attributes:

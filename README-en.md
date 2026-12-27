@@ -4,6 +4,8 @@
 
 <!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.dev/pt-br/submit/ -->
 
+- [#321](https://github.com/teles/awesome-ideas/discussions/321) - Open Discs - An open, JAMstack-style API built on Discogs open data
+- [#320](https://github.com/teles/awesome-ideas/discussions/320) - Color Registry - A site where people pick a hex color and vote on the best name for it, comparing with names that already exist
 - [#319](https://github.com/teles/awesome-ideas/discussions/319) - Devotional Lock - An app that locks social media every X minutes and shows a Bible verse or a passage from Marcus Aurelius’ Meditations
 - [#317](https://github.com/teles/awesome-ideas/discussions/317) - Delivery Tracking - An app that tracks couriers to keep deliveries under control: it records the motorbike, the delivery and the time it left
 - [#316](https://github.com/teles/awesome-ideas/discussions/316) - Hairdresser Project - An app for contacting your hairdresser and booking a time, with chat, message history, alerts and a calendar for both the client and the salon

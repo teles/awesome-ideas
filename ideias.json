@@ -1,8 +1,45 @@
 [
   {
+    "slug": "open-discs",
+    "discussao": 321,
+    "tipo": "ferramenta",
+    "assuntos": [
+      "music",
+      "programming"
+    ],
+    "pt": {
+      "nome": "Open Discs",
+      "texto": "API aberta, no estilo JAMstack, feita com os dados abertos do Discogs"
+    },
+    "en": {
+      "nome": "Open Discs",
+      "texto": "An open, JAMstack-style API built on Discogs open data"
+    }
+  },
+  {
+    "slug": "color-registry",
+    "discussao": 320,
+    "tipo": "site",
+    "assuntos": [
+      "images",
+      "languages"
+    ],
+    "pt": {
+      "nome": "Cartório de Cores",
+      "texto": "Site em que as pessoas escolhem uma cor em hexadecimal e votam no melhor nome para ela, comparando com os nomes que já existem"
+    },
+    "en": {
+      "nome": "Color Registry",
+      "texto": "A site where people pick a hex color and vote on the best name for it, comparing with names that already exist"
+    }
+  },
+  {
     "slug": "devotional-lock",
     "discussao": 319,
     "tipo": "app",
+    "assuntos": [
+      "health"
+    ],
     "pt": {
       "nome": "Bloqueio Devocional",
       "texto": "Aplicativo que bloqueia redes sociais a cada X minutos e exibe um versículo da Bíblia ou trecho do Meditações, do Marco Aurélio"
@@ -16,6 +53,10 @@
     "slug": "delivery-tracking",
     "discussao": 317,
     "tipo": "app",
+    "assuntos": [
+      "shopping",
+      "maps"
+    ],
     "pt": {
       "nome": "Monitoramento de entregas",
       "texto": "Aplicativo com monitoramento dos entregadores para manter controle das entregas: cadastra a moto, a entrega e o horário em que saiu"
@@ -33,6 +74,9 @@
     "slug": "hairdresser-project",
     "discussao": 316,
     "tipo": "app",
+    "assuntos": [
+      "fashion"
+    ],
     "pt": {
       "nome": "Projeto para Cabeleireiro",
       "texto": "Aplicativo para entrar em contato com o cabeleireiro e marcar horário, com chat, histórico de mensagens, alertas e agenda para o cliente e para o salão"
@@ -50,6 +94,9 @@
     "slug": "youtube-player",
     "discussao": 315,
     "tipo": "app",
+    "assuntos": [
+      "music"
+    ],
     "pt": {
       "nome": "Projeto YouTube Player",
       "texto": "App ou extensão para ouvir música como no Spotify, mas usando a API do YouTube, com botões de próxima e anterior mais fáceis do que abrir a aba que está tocando a playlist"
@@ -67,6 +114,11 @@
     "slug": "extinction-project",
     "discussao": 314,
     "tipo": "site",
+    "assuntos": [
+      "maps",
+      "pets",
+      "causes"
+    ],
     "pt": {
       "nome": "Projeto extinção",
       "texto": "Alerta com todas as espécies que foram extintas no último ano, relatórios antigos com as causas não naturais, como poluição e caça, e um mapa das espécies em risco perto do usuário"
@@ -84,6 +136,9 @@
     "slug": "project-16-00",
     "discussao": 313,
     "tipo": "app",
+    "assuntos": [
+      "relationships"
+    ],
     "pt": {
       "nome": "Projeto 16:00",
       "texto": "App para combinar cafés coletivos, em que os usuários avisam que vão tomar café em determinado horário e local e outras pessoas podem participar"
@@ -101,6 +156,9 @@
     "slug": "no-more-badges",
     "discussao": 312,
     "tipo": "app",
+    "assuntos": [
+      "health"
+    ],
     "pt": {
       "nome": "Sem bolinhas",
       "texto": "Aplicativo que remove todas as bolinhas de notificação dos outros apps instalados no celular"
@@ -116,7 +174,12 @@
   },
   {
     "slug": "water-level-detector",
+    "discussao": 311,
     "tipo": "dispositivo",
+    "assuntos": [
+      "home-and-family",
+      "smart-home"
+    ],
     "pt": {
       "nome": "Detector de nível de água",
       "texto": "Detector doméstico que é instalado no interior do filtro de barro e avisa quando ele precisar ser abastecido"
@@ -124,12 +187,17 @@
     "en": {
       "nome": "Water Level Detector",
       "texto": "A home sensor that sits inside a clay water filter and tells you when it needs a refill"
-    },
-    "discussao": 311
+    }
   },
   {
     "slug": "cltools",
+    "discussao": 310,
     "tipo": "site",
+    "assuntos": [
+      "productivity",
+      "pomodoro",
+      "jobs"
+    ],
     "pt": {
       "nome": "CLTools",
       "texto": "Mini ferramentas web para acompanhamento de trabalho CLT: ponto, férias, pomodoro, diário, etc"
@@ -137,12 +205,17 @@
     "en": {
       "nome": "CLTools",
       "texto": "Small web tools to keep track of a formal job in Brazil (CLT): time clock, vacation, pomodoro, journal, etc"
-    },
-    "discussao": 310
+    }
   },
   {
     "slug": "pairmodoro",
+    "discussao": 309,
     "tipo": "app",
+    "assuntos": [
+      "programming",
+      "productivity",
+      "pomodoro"
+    ],
     "pt": {
       "nome": "Pairmodoro",
       "texto": "Aplicativo para organizar pair programming dividindo os temas em sessões de pair programming"
@@ -150,12 +223,16 @@
     "en": {
       "nome": "Pairmodoro",
       "texto": "An app to organize pair programming by splitting topics into sessions"
-    },
-    "discussao": 309
+    }
   },
   {
     "slug": "emojilingo",
+    "discussao": 308,
     "tipo": "site",
+    "assuntos": [
+      "learning",
+      "languages"
+    ],
     "pt": {
       "nome": "Emojilingo",
       "texto": "Site para aprendizado de inglês utilizando quase exclusivamente emojis e gamificação"
@@ -163,12 +240,15 @@
     "en": {
       "nome": "Emojilingo",
       "texto": "A site for learning English using almost nothing but emojis and gamification"
-    },
-    "discussao": 308
+    }
   },
   {
     "slug": "just-say-no",
+    "discussao": 307,
     "tipo": "app",
+    "assuntos": [
+      "relationships"
+    ],
     "pt": {
       "nome": "App Diga Não",
       "texto": "Aplicativo que ajuda a declinar convites dos mais variados tipos das mais variadas formas respondendo perguntas sobre tipo de convite"
@@ -176,12 +256,15 @@
     "en": {
       "nome": "Just Say No",
       "texto": "An app that helps you turn down all kinds of invitations in all kinds of ways, by answering questions about the invitation"
-    },
-    "discussao": 307
+    }
   },
   {
     "slug": "whatsapp-spreadsheet-bot",
+    "discussao": 306,
     "tipo": "bot",
+    "assuntos": [
+      "productivity"
+    ],
     "pt": {
       "nome": "Bot de Planilha no WhatsApp",
       "texto": "Um bot que permite visualizar e editar itens de planilhas Google via conversa no WhatsApp"
@@ -189,11 +272,11 @@
     "en": {
       "nome": "WhatsApp Spreadsheet Bot",
       "texto": "A bot that lets you view and edit Google Sheets items in a WhatsApp chat"
-    },
-    "discussao": 306
+    }
   },
   {
     "slug": "whatsapp-quiz-bot",
+    "discussao": 305,
     "tipo": "bot",
     "pt": {
       "nome": "Bot de Quiz no WhatsApp",
@@ -202,12 +285,15 @@
     "en": {
       "nome": "WhatsApp Quiz Bot",
       "texto": "A bot with a collection of quizzes to answer on WhatsApp, such as DISC, Political Compass, etc"
-    },
-    "discussao": 305
+    }
   },
   {
     "slug": "husbands-friend",
+    "discussao": 304,
     "tipo": "app",
+    "assuntos": [
+      "home-and-family"
+    ],
     "pt": {
       "nome": "Amigo do marido",
       "texto": "serviço de marido de aluguel que só verifica se reparos feitos pelo próprio marido estão certos"
@@ -215,12 +301,15 @@
     "en": {
       "nome": "Husband's Friend",
       "texto": "A handyman service that only checks whether the repairs your husband made were done right"
-    },
-    "discussao": 304
+    }
   },
   {
     "slug": "song-poems",
+    "discussao": 303,
     "tipo": "site",
+    "assuntos": [
+      "music"
+    ],
     "pt": {
       "nome": "Song poems",
       "texto": "Site em que é possível montar poemas e textos usando apenas títulos de música e montar uma playlist no final"
@@ -228,12 +317,16 @@
     "en": {
       "nome": "Song poems",
       "texto": "A site where you write poems and texts using only song titles and get a playlist at the end"
-    },
-    "discussao": 303
+    }
   },
   {
     "slug": "geoguessr-assistant",
+    "discussao": 302,
     "tipo": "site",
+    "assuntos": [
+      "maps",
+      "games"
+    ],
     "pt": {
       "nome": "GeoGuessr Assistant",
       "texto": "Site em que usuário responde perguntas rápidas sobre uma localização para descobrir onde fica"
@@ -241,12 +334,15 @@
     "en": {
       "nome": "GeoGuessr Assistant",
       "texto": "A site where you answer quick questions about a location to find out where it is"
-    },
-    "discussao": 302
+    }
   },
   {
     "slug": "new-words",
+    "discussao": 301,
     "tipo": "site",
+    "assuntos": [
+      "languages"
+    ],
     "pt": {
       "nome": "Novas Palavras",
       "texto": "Um site com dicionário de novas palavras inventadas em português"
@@ -254,12 +350,15 @@
     "en": {
       "nome": "New Words",
       "texto": "A site with a dictionary of new made-up words in Portuguese"
-    },
-    "discussao": 301
+    }
   },
   {
     "slug": "daily-soundtrack",
+    "discussao": 300,
     "tipo": "bot",
+    "assuntos": [
+      "music"
+    ],
     "pt": {
       "nome": "Trilha do dia",
       "texto": "Bot de slack que sugere trilhas sonoras para o dia"
@@ -267,13 +366,16 @@
     "en": {
       "nome": "Daily Soundtrack",
       "texto": "A Slack bot that suggests soundtracks for the day"
-    },
-    "discussao": 300
+    }
   },
   {
     "slug": "dryf-dont-repeat-your-form",
     "discussao": 295,
     "tipo": "extensao",
+    "assuntos": [
+      "programming",
+      "productivity"
+    ],
     "pt": {
       "nome": "DRYF Don't Repeat Your Form",
       "texto": "Extensão de navegador para facilitar preenchimento de formulários repetidos para devs"
@@ -287,6 +389,9 @@
     "slug": "reading-comments",
     "discussao": 294,
     "tipo": "app",
+    "assuntos": [
+      "reading"
+    ],
     "pt": {
       "nome": "Comentários de leitura",
       "texto": "aplicativo com playlists com comentários sobre leituras do tipo \"Na página X do livro Y <tal comentário>\""
@@ -300,6 +405,9 @@
     "slug": "blockedgram",
     "discussao": 293,
     "tipo": "app",
+    "assuntos": [
+      "social-media"
+    ],
     "pt": {
       "nome": "Blockedgram",
       "texto": "Versão do instagram onde todos os outros usuários são inicialmente bloqueados, incluindo anunciantes"
@@ -313,6 +421,9 @@
     "slug": "smartflower",
     "discussao": 292,
     "tipo": "dispositivo",
+    "assuntos": [
+      "smart-home"
+    ],
     "pt": {
       "nome": "Smartflower",
       "texto": "Dispositivo inteligente em formato de flor que capta dados sobre umidade do ar, temperatura e similares"
@@ -326,6 +437,10 @@
     "slug": "donate-to-play",
     "discussao": 291,
     "tipo": "app",
+    "assuntos": [
+      "health",
+      "causes"
+    ],
     "pt": {
       "nome": "Donate to play",
       "texto": "Aplicativo que bloqueia outros apps depois de X tempo de uso e só desbloqueia mediante doação para entidades"
@@ -339,6 +454,9 @@
     "slug": "reclamondays",
     "discussao": 290,
     "tipo": "site",
+    "assuntos": [
+      "jobs"
+    ],
     "pt": {
       "nome": "Reclamondays",
       "texto": "Site mistura de reclame aqui com love mondays onde funcionários podem ir para fazer reclamações sobre onde trabalham"
@@ -352,6 +470,9 @@
     "slug": "wordpress-to-pdf",
     "discussao": 289,
     "tipo": "ferramenta",
+    "assuntos": [
+      "blogs"
+    ],
     "pt": {
       "nome": "WordPress to PDF",
       "texto": "Ferramenta que transforma posts de um blog WordPress em um PDF para impressão"
@@ -365,6 +486,11 @@
     "slug": "mark-stories",
     "discussao": 288,
     "tipo": "site",
+    "assuntos": [
+      "programming",
+      "blogs",
+      "images"
+    ],
     "pt": {
       "nome": "Mark stories",
       "texto": "Criador de [web stories](https://amp.dev/about/stories/) usando markdown"
@@ -378,6 +504,9 @@
     "slug": "movie-magnifier",
     "discussao": 287,
     "tipo": "site",
+    "assuntos": [
+      "movies"
+    ],
     "pt": {
       "nome": "Lupa de Cinema",
       "texto": "Buscador de filmes por características incomuns: duração, quantidade de cenas, cortes, cor predominante etc"
@@ -391,6 +520,10 @@
     "slug": "mixed-characters",
     "discussao": 286,
     "tipo": "site",
+    "assuntos": [
+      "reading",
+      "movies"
+    ],
     "pt": {
       "nome": "Mixed characters",
       "texto": "site para criar personagens misturando histórias de outros personagens conhecidos automaticamente"
@@ -417,6 +550,9 @@
     "slug": "isbn-scanner",
     "discussao": 284,
     "tipo": "app",
+    "assuntos": [
+      "reading"
+    ],
     "pt": {
       "nome": "Leitor de ISBN",
       "texto": "Aplicativo que escaneia ISBN no código de barras de livros e procura os dados em Amazon, Guia dos quadrinhos, estante virtual, etc"
@@ -430,6 +566,9 @@
     "slug": "xml-transform",
     "discussao": 283,
     "tipo": "extensao",
+    "assuntos": [
+      "programming"
+    ],
     "pt": {
       "nome": "XML Transform",
       "texto": "Plugin do chrome que aplica um XSLT sob demanda em arquivos XML abertos no navegador"
@@ -443,6 +582,10 @@
     "slug": "similar-synopses",
     "discussao": 282,
     "tipo": "site",
+    "assuntos": [
+      "reading",
+      "movies"
+    ],
     "pt": {
       "nome": "Sinopses parecidas",
       "texto": "Um site que agrupa obras (filmes, livros, quadrinhos) por suas sinopses parecidas"
@@ -456,6 +599,9 @@
     "slug": "karaoke-with-wrong-lyrics",
     "discussao": 281,
     "tipo": "app",
+    "assuntos": [
+      "music"
+    ],
     "pt": {
       "nome": "Karaokê com letras erradas",
       "texto": "Um aplicativo com músicas de karaokê onde as letras são propositalmente erradas, por exemplo 'Is mai la' (It's my life)"
@@ -469,6 +615,9 @@
     "slug": "css-selector-to-regex",
     "discussao": 280,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming"
+    ],
     "pt": {
       "nome": "CSS selector to regex",
       "texto": "Uma função que transforma seletores css em regex, útil para manipular html sem usar querySelector"
@@ -482,6 +631,9 @@
     "slug": "difference-between",
     "discussao": 279,
     "tipo": "site",
+    "assuntos": [
+      "jobs"
+    ],
     "pt": {
       "nome": "Diferença entre",
       "texto": "Um site que mostra diferença entre duas profissões, exemplo: front x back, tech lead x staff engineer"
@@ -495,6 +647,10 @@
     "slug": "give-my-svg",
     "discussao": 278,
     "tipo": "site",
+    "assuntos": [
+      "programming",
+      "images"
+    ],
     "pt": {
       "nome": "Give My SVG",
       "texto": "Site em que você cadastra um svg e os parâmetros que ele pode receber via url e recebe url para usá-lo"
@@ -508,6 +664,11 @@
     "slug": "miffledin",
     "discussao": 277,
     "tipo": "extensao",
+    "assuntos": [
+      "jobs",
+      "social-media",
+      "movies"
+    ],
     "pt": {
       "nome": "Miffledin",
       "texto": "Extensão que troca o feed do LinkedIn por conteúdo relacionado a Dunder Mifflin"
@@ -521,6 +682,10 @@
     "slug": "learn-portuguese-with-emojis",
     "discussao": 276,
     "tipo": "app",
+    "assuntos": [
+      "learning",
+      "languages"
+    ],
     "pt": {
       "nome": "Aprenda português com emojis",
       "texto": "Aprenda os nomes dos emojis em português e em seguida forme frases unindo esses emojis"
@@ -534,6 +699,10 @@
     "slug": "nan-developer-manifesto",
     "discussao": 275,
     "tipo": "site",
+    "assuntos": [
+      "programming",
+      "health"
+    ],
     "pt": {
       "nome": "Manifesto NaN Developer",
       "texto": "Um site com o manifesto \"Not A Ninja Developer\" sobre ser desenvolvedor e manter o equilíbrio mental"
@@ -547,6 +716,10 @@
     "slug": "a-site-called-recommend-here",
     "discussao": 274,
     "tipo": "site",
+    "assuntos": [
+      "jobs",
+      "social-media"
+    ],
     "pt": {
       "nome": "Site chamado Recomende Aqui",
       "texto": "Você entra, responde algumas perguntas e ele te ajuda a escrever uma recomendação do linkedin"
@@ -573,6 +746,10 @@
     "slug": "schemapress",
     "discussao": 272,
     "tipo": "extensao",
+    "assuntos": [
+      "programming",
+      "blogs"
+    ],
     "pt": {
       "nome": "SchemaPress",
       "texto": "Criar um plugin WordPress com formatos de posts customizados baseados em Schema.org"
@@ -586,6 +763,10 @@
     "slug": "newsstands",
     "discussao": 271,
     "tipo": "app",
+    "assuntos": [
+      "reading",
+      "sao-paulo"
+    ],
     "pt": {
       "nome": "Bancas",
       "texto": "Aplicativo para reservar revistas em bancas de jornal do centro de SP"
@@ -599,6 +780,9 @@
     "slug": "right-pronunciation",
     "discussao": 270,
     "tipo": "site",
+    "assuntos": [
+      "languages"
+    ],
     "pt": {
       "nome": "Pronúncia Certa",
       "texto": "Site com áudio da pronúncia correta do nome de pessoas e palavras famosas"
@@ -612,6 +796,10 @@
     "slug": "food-maps",
     "discussao": 269,
     "tipo": "app",
+    "assuntos": [
+      "food",
+      "maps"
+    ],
     "pt": {
       "nome": "Food Maps",
       "texto": "Aplicativo que te mostra os novos lugares para comer perto do trabalho"
@@ -629,6 +817,9 @@
     "slug": "font-size",
     "discussao": 268,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "images"
+    ],
     "pt": {
       "nome": "Tamanho da fonte",
       "texto": "Bookmarklet que aumenta/diminui fonte do texto"
@@ -642,6 +833,9 @@
     "slug": "john-doe-generator",
     "discussao": 267,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "programming"
+    ],
     "pt": {
       "nome": "John Doe Generator",
       "texto": "Bookmarklet que gera dados de uma pessoa falsa"
@@ -655,6 +849,9 @@
     "slug": "now-showing",
     "discussao": 266,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "movies"
+    ],
     "pt": {
       "nome": "Em cartaz",
       "texto": "Bookmarklet que abre páginas dos seus cinemas preferidos"
@@ -668,6 +865,9 @@
     "slug": "heads-or-tails",
     "discussao": 265,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "games"
+    ],
     "pt": {
       "nome": "Cara ou coroa",
       "texto": "Bookmarklet que joga cara ou coroa"
@@ -681,6 +881,9 @@
     "slug": "rock-paper-scissors",
     "discussao": 264,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "games"
+    ],
     "pt": {
       "nome": "Pedra, papel, tesoura",
       "texto": "Bookmarklet que joga pedra/papel/tesoura"
@@ -694,6 +897,10 @@
     "slug": "social-style",
     "discussao": 263,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "social-media",
+      "images"
+    ],
     "pt": {
       "nome": "Social style",
       "texto": "Bookmarklet que altera aparência de rede social / troca cores do facebook"
@@ -707,6 +914,10 @@
     "slug": "vacation-countdown",
     "discussao": 262,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "productivity",
+      "jobs"
+    ],
     "pt": {
       "nome": "Regressiva para férias",
       "texto": "Bookmarklet que conta os dias para suas férias"
@@ -720,6 +931,9 @@
     "slug": "easy-exchange",
     "discussao": 261,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "shopping"
+    ],
     "pt": {
       "nome": "Câmbio Fácil",
       "texto": "Bookmarklet que converte moeda"
@@ -733,6 +947,9 @@
     "slug": "shopper",
     "discussao": 260,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "shopping"
+    ],
     "pt": {
       "nome": "Comprador",
       "texto": "Bookmarklet que abre o mesmo produto em outros sites"
@@ -746,6 +963,9 @@
     "slug": "reading-pace",
     "discussao": 259,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "reading"
+    ],
     "pt": {
       "nome": "Ritmo de leitura",
       "texto": "Bookmarklet que revela o ritmo de leitura de um texto"
@@ -759,6 +979,10 @@
     "slug": "altgram",
     "discussao": 258,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "social-media",
+      "images"
+    ],
     "pt": {
       "nome": "Altgram",
       "texto": "Bookmarklet que troca as fotos do instagram pelo texto de descrição delas"
@@ -785,6 +1009,9 @@
     "slug": "edit-history",
     "discussao": 256,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "productivity"
+    ],
     "pt": {
       "nome": "Histórico de edição",
       "texto": "Bookmarklet que conta quanto tempo faz que a página foi alterada"
@@ -798,6 +1025,9 @@
     "slug": "just-looking",
     "discussao": 255,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "shopping"
+    ],
     "pt": {
       "nome": "Só dando uma olhadinha",
       "texto": "Bookmarklet que deleta botões de comprar nas páginas"
@@ -811,6 +1041,9 @@
     "slug": "lunch-luck",
     "discussao": 254,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "food"
+    ],
     "pt": {
       "nome": "Sorte no rango",
       "texto": "Bookmarklet que sorteia um restaurante pra almoçar"
@@ -837,6 +1070,9 @@
     "slug": "wait-a-moment",
     "discussao": 252,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "productivity"
+    ],
     "pt": {
       "nome": "Espera um pouco",
       "texto": "Bookmarklet que conta regressivamente de 10 a 0"
@@ -850,6 +1086,9 @@
     "slug": "image-size-checker",
     "discussao": 251,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "images"
+    ],
     "pt": {
       "nome": "Verificador de tamanhos de imagens",
       "texto": "Bookmarklet que revela as imagens com tamanho bom pra download em uma página"
@@ -863,6 +1102,10 @@
     "slug": "a-wild-pokemon-appears",
     "discussao": 250,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "games",
+      "pokemon"
+    ],
     "pt": {
       "nome": "A wild pokemon appears",
       "texto": "Bookmarklet que abre uma janela te permitindo tentar capturar um pokémon"
@@ -876,6 +1119,10 @@
     "slug": "meow",
     "discussao": 249,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "pets",
+      "images"
+    ],
     "pt": {
       "nome": "Miau",
       "texto": "Bookmarklet que troca imagens do site por fotos de gatinhos"
@@ -902,6 +1149,9 @@
     "slug": "is-it-true",
     "discussao": 247,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "news"
+    ],
     "pt": {
       "nome": "Será mesmo",
       "texto": "Bookmarklet que pesquisa título da página em sites de checagem de fatos"
@@ -915,6 +1165,9 @@
     "slug": "clicked",
     "discussao": 246,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "games"
+    ],
     "pt": {
       "nome": "Clicou",
       "texto": "Bookmarklet que conta quantas vezes você clicou no Bookmarklet"
@@ -928,6 +1181,9 @@
     "slug": "zapshare",
     "discussao": 245,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "social-media"
+    ],
     "pt": {
       "nome": "Zapshare",
       "texto": "Bookmarklet que envia um link para um contato no WhatsApp"
@@ -941,6 +1197,9 @@
     "slug": "seo-helper",
     "discussao": 244,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "blogs"
+    ],
     "pt": {
       "nome": "Ajudante SEO",
       "texto": "Bookmarklet que verifica características de SEO de uma página: imagem sem alt, título, meta description, etc"
@@ -954,6 +1213,9 @@
     "slug": "text-only",
     "discussao": 243,
     "tipo": "bookmarklet",
+    "assuntos": [
+      "reading"
+    ],
     "pt": {
       "nome": "Somente texto",
       "texto": "Bookmarklet que gera uma visualização somente texto de uma página"
@@ -967,6 +1229,10 @@
     "slug": "site-filters",
     "discussao": 242,
     "tipo": "extensao",
+    "assuntos": [
+      "social-media",
+      "images"
+    ],
     "pt": {
       "nome": "Site filters",
       "texto": "Aplique filtros do instagram em páginas da web"
@@ -980,6 +1246,10 @@
     "slug": "noelfunding",
     "discussao": 241,
     "tipo": "site",
+    "assuntos": [
+      "home-and-family",
+      "causes"
+    ],
     "pt": {
       "nome": "Noelfunding",
       "texto": "Crowdfunding para financiamento de presentes de Natal para crianças carentes"
@@ -997,6 +1267,11 @@
     "slug": "commit-light",
     "discussao": 240,
     "tipo": "app",
+    "assuntos": [
+      "programming",
+      "github",
+      "smart-home"
+    ],
     "pt": {
       "nome": "Commit light",
       "texto": "Aplicativo para lâmpada inteligente que faz a luz brilhar quando usuário faz um commit"
@@ -1010,6 +1285,10 @@
     "slug": "donate",
     "discussao": 239,
     "tipo": "extensao",
+    "assuntos": [
+      "shopping",
+      "causes"
+    ],
     "pt": {
       "nome": "Doa",
       "texto": "Plugin chrome que troca preço de produtos por quantas cestas básicas poderiam ser compradas com valor e indica instituições pra doação"
@@ -1023,6 +1302,11 @@
     "slug": "pomodoro-lamp",
     "discussao": 238,
     "tipo": "app",
+    "assuntos": [
+      "productivity",
+      "pomodoro",
+      "smart-home"
+    ],
     "pt": {
       "nome": "Pomodoro Lamp",
       "texto": "Aplicativo de pomodoro para lâmpada inteligente"
@@ -1036,6 +1320,11 @@
     "slug": "git-tomato",
     "discussao": 236,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "github",
+      "pomodoro"
+    ],
     "pt": {
       "nome": "Git tomato",
       "texto": "Programa com 3 comandos git: git tomato-timer para contar um pomodoro, git tomato-commit para commitar com 🍅 e git tomato-count para contar quantos pomodoros uma tarefa levou"
@@ -1049,6 +1338,9 @@
     "slug": "no-more-infinite-scroll",
     "discussao": 235,
     "tipo": "extensao",
+    "assuntos": [
+      "social-media"
+    ],
     "pt": {
       "nome": "No more infinite scroll",
       "texto": "Um plugin que mostra quais sites estão usando infinite-scroll e oferece versão sem essa feature"
@@ -1062,6 +1354,9 @@
     "slug": "talentinder",
     "discussao": 234,
     "tipo": "app",
+    "assuntos": [
+      "jobs"
+    ],
     "pt": {
       "nome": "Talentinder",
       "texto": "Um app com vagas internas de uma empresa disponibilizado para que seus funcionários tentem dar match nas vagas de acordo com critérios objetivos"
@@ -1075,6 +1370,10 @@
     "slug": "recommendation-helper",
     "discussao": 233,
     "tipo": "site",
+    "assuntos": [
+      "jobs",
+      "social-media"
+    ],
     "pt": {
       "nome": "Auxiliar de recomendação",
       "texto": "Um quiz que te ajuda a escrever uma boa recomendação para um colega de trabalho no linkedin"
@@ -1088,6 +1387,10 @@
     "slug": "the-great-counter",
     "discussao": 232,
     "tipo": "app",
+    "assuntos": [
+      "productivity",
+      "games"
+    ],
     "pt": {
       "nome": "O Grande Contador",
       "texto": "Aplicativo para escrever um número por vez de forma sequencial"
@@ -1101,6 +1404,11 @@
     "slug": "dev-stuff-or-pokemon",
     "discussao": 231,
     "tipo": "jogo",
+    "assuntos": [
+      "programming",
+      "games",
+      "pokemon"
+    ],
     "pt": {
       "nome": "Dev stuff or pokemon",
       "texto": "Lista com nomes de pokémons e tecnologias de desenvolvimento: Adivinhe qual é qual."
@@ -1114,6 +1422,9 @@
     "slug": "dont-push-the-button",
     "discussao": 230,
     "tipo": "site",
+    "assuntos": [
+      "games"
+    ],
     "pt": {
       "nome": "Don't push the button",
       "texto": "Página com um botão com texto configurável. Te diz quanto tempo vc não clica no botão e qual seu recorde."
@@ -1127,6 +1438,10 @@
     "slug": "wallpaper-for-ads",
     "discussao": 229,
     "tipo": "site",
+    "assuntos": [
+      "shopping",
+      "images"
+    ],
     "pt": {
       "nome": "Wallpaper for ads",
       "texto": "Site em que você pode vender para empresas o direito de escolher seu papel de parede"
@@ -1140,6 +1455,9 @@
     "slug": "slow-down",
     "discussao": 228,
     "tipo": "app",
+    "assuntos": [
+      "maps"
+    ],
     "pt": {
       "nome": "Vai mais devagar",
       "texto": "Aplicativo que faz celular vibrar no bolso em determinadas velocidades"
@@ -1153,6 +1471,10 @@
     "slug": "fast-car",
     "discussao": 227,
     "tipo": "app",
+    "assuntos": [
+      "social-media",
+      "relationships"
+    ],
     "pt": {
       "nome": "Fast car",
       "texto": "Rede social para encontrar pessoas próximas que só funciona quando se está em movimento rápido (em um carro, por exemplo)"
@@ -1166,6 +1488,10 @@
     "slug": "pedigree",
     "discussao": 226,
     "tipo": "site",
+    "assuntos": [
+      "languages",
+      "pets"
+    ],
     "pt": {
       "nome": "Pedigree",
       "texto": "Um site para ajudar a dar nomes para cachorros. Imagens aqui"
@@ -1179,6 +1505,9 @@
     "slug": "before-8am",
     "discussao": 225,
     "tipo": "app",
+    "assuntos": [
+      "productivity"
+    ],
     "pt": {
       "nome": "Before 8am",
       "texto": "Aplicativo que lista 8 coisas para fazer logo pela manhã"
@@ -1192,6 +1521,10 @@
     "slug": "dev-career",
     "discussao": 224,
     "tipo": "app",
+    "assuntos": [
+      "programming",
+      "jobs"
+    ],
     "pt": {
       "nome": "Carreira dev",
       "texto": "Aplicativo para ajudar no processo seletivo de dev. Cada habilidade de nova contratação é dividida entre \"Imprescindível\", \"Desejável\", \"Bônus\"."
@@ -1205,6 +1538,9 @@
     "slug": "rooster-alarm",
     "discussao": 223,
     "tipo": "app",
+    "assuntos": [
+      "productivity"
+    ],
     "pt": {
       "nome": "Galo Alarme",
       "texto": "Aplicativo de alarme que acorda o usuário na hora do nascer do sol"
@@ -1218,6 +1554,9 @@
     "slug": "by-length",
     "discussao": 222,
     "tipo": "site",
+    "assuntos": [
+      "movies"
+    ],
     "pt": {
       "nome": "Pela metragem",
       "texto": "Site que lista os filmes do Netflix de acordo com a sua duração"
@@ -1231,6 +1570,9 @@
     "slug": "shipping-buddies",
     "discussao": 221,
     "tipo": "site",
+    "assuntos": [
+      "shopping"
+    ],
     "pt": {
       "nome": "Amigos de frete",
       "texto": "Site para pessoas fazerem compras em conjunto com a intenção de atingir valores mínimos de frete grátis"
@@ -1244,6 +1586,9 @@
     "slug": "tfm-at-home",
     "discussao": 220,
     "tipo": "app",
+    "assuntos": [
+      "health"
+    ],
     "pt": {
       "nome": "TFM em casa",
       "texto": "Aplicativo para simular um TFM (treinamento físico militar)"
@@ -1257,6 +1602,10 @@
     "slug": "are-you-there",
     "discussao": 219,
     "tipo": "extensao",
+    "assuntos": [
+      "productivity",
+      "health"
+    ],
     "pt": {
       "nome": "Você tá aí",
       "texto": "Plugin do chrome que te pergunta a cada X de tempo: \"Valeu a pena passar X de tempo no site Y? Sim x Não\""
@@ -1270,6 +1619,10 @@
     "slug": "mental-diet",
     "discussao": 218,
     "tipo": "extensao",
+    "assuntos": [
+      "social-media",
+      "health"
+    ],
     "pt": {
       "nome": "Regime mental",
       "texto": "Plugin que conta quantas informações foram vistas pelo usuário nas redes sociais e cria um regime para controlar essa frequência"
@@ -1283,6 +1636,9 @@
     "slug": "share-my-notes",
     "discussao": 217,
     "tipo": "app",
+    "assuntos": [
+      "social-media"
+    ],
     "pt": {
       "nome": "Share my notes",
       "texto": "Diário online em que usuário pode decidir por compartilhar parágrafos de seu diário"
@@ -1296,6 +1652,9 @@
     "slug": "remind-me-when",
     "discussao": 216,
     "tipo": "app",
+    "assuntos": [
+      "productivity"
+    ],
     "pt": {
       "nome": "Me lembre quando",
       "texto": "Aplicativo que permite cadastrar to-dos contextuais do tipo: lembre-me de X quando eu estiver no lugar Y por N tempo, ou lembre-me de X sempre que a pessoa Y me ligar"
@@ -1322,6 +1681,11 @@
     "slug": "didie",
     "discussao": 214,
     "tipo": "app",
+    "assuntos": [
+      "languages",
+      "relationships",
+      "music"
+    ],
     "pt": {
       "nome": "Didie",
       "texto": "Chat em que usuários precisam se comunicar com letras de música"
@@ -1335,6 +1699,9 @@
     "slug": "1-congressperson-a-day",
     "discussao": 213,
     "tipo": "app",
+    "assuntos": [
+      "politics"
+    ],
     "pt": {
       "nome": "1 deputado por dia",
       "texto": "Aplicativo que mostra dados de um deputado por dia"
@@ -1348,6 +1715,10 @@
     "slug": "call-me-that",
     "discussao": 212,
     "tipo": "site",
+    "assuntos": [
+      "relationships",
+      "politics"
+    ],
     "pt": {
       "nome": "Me chame de",
       "texto": "site em que o usuário responde algumas perguntas para saber se pode chamar alguém de determinado adjetivo como \"comunista\", \"fascista\", \"neoliberal\", \"racista\"."
@@ -1361,6 +1732,10 @@
     "slug": "state-fighters",
     "discussao": 211,
     "tipo": "jogo",
+    "assuntos": [
+      "games",
+      "politics"
+    ],
     "pt": {
       "nome": "State fighters",
       "texto": "Clone de street fighter em que os lutadores são os chefes de Estado de vários países"
@@ -1374,6 +1749,10 @@
     "slug": "word-catcher",
     "discussao": 210,
     "tipo": "jogo",
+    "assuntos": [
+      "languages",
+      "games"
+    ],
     "pt": {
       "nome": "Cata palavras",
       "texto": "Jogo online que te dá um grupo limitado de palavras e te pede para formar uma frase. Similar a montar frases com ímãs de geladeira"
@@ -1387,6 +1766,11 @@
     "slug": "the-fallacy-game",
     "discussao": 209,
     "tipo": "jogo",
+    "assuntos": [
+      "learning",
+      "news",
+      "games"
+    ],
     "pt": {
       "nome": "Jogo da falácia",
       "texto": "Um quiz que apresenta trechos de textos jornalísticos e pergunta ao usuário qual falácia está sendo apresentada no trecho"
@@ -1400,6 +1784,9 @@
     "slug": "buzzfeedfy",
     "discussao": 208,
     "tipo": "site",
+    "assuntos": [
+      "reading"
+    ],
     "pt": {
       "nome": "Buzzfeedfy",
       "texto": "Transforme textos longos em listas de itens, cada item tendo 1 título, 1 imagem principal, 1 parágrafo após imagem e resto do texto"
@@ -1413,6 +1800,9 @@
     "slug": "fallacy-hunters",
     "discussao": 207,
     "tipo": "extensao",
+    "assuntos": [
+      "news"
+    ],
     "pt": {
       "nome": "Caçadores de falácias",
       "texto": "Extensão de navegador que mostra falácias presentes em conteúdo online"
@@ -1426,6 +1816,10 @@
     "slug": "git-game",
     "discussao": 206,
     "tipo": "jogo",
+    "assuntos": [
+      "github",
+      "games"
+    ],
     "pt": {
       "nome": "Git Game",
       "texto": "Joguinho em que o mundo é formado pelas contribuições do github, áreas verdes são andáveis e brancas são armadilhas, personagem tem que chegar do lado direito"
@@ -1439,6 +1833,10 @@
     "slug": "bombermon",
     "discussao": 205,
     "tipo": "jogo",
+    "assuntos": [
+      "games",
+      "pokemon"
+    ],
     "pt": {
       "nome": "Bombermon",
       "texto": "Clone de bomberman com os personagens e características dos pokémons"
@@ -1452,6 +1850,9 @@
     "slug": "piggy-bank",
     "discussao": 204,
     "tipo": "app",
+    "assuntos": [
+      "shopping"
+    ],
     "pt": {
       "nome": "Caixinha",
       "texto": "Aplicativo para celular que notifica quando um rendimento de renda fixa (incluindo poupança) entra na conta do usuário"
@@ -1465,6 +1866,10 @@
     "slug": "fad-hider",
     "discussao": 203,
     "tipo": "extensao",
+    "assuntos": [
+      "news",
+      "social-media"
+    ],
     "pt": {
       "nome": "Ocultador de modinhas",
       "texto": "Extensão para navegador que esconde posts de modinha nas redes sociais, como o 9 verdades e 1 mentira."
@@ -1478,6 +1883,10 @@
     "slug": "avoid-acquaintances",
     "discussao": 202,
     "tipo": "app",
+    "assuntos": [
+      "relationships",
+      "maps"
+    ],
     "pt": {
       "nome": "Evite conhecidos",
       "texto": "Aplicativo que te mostra a chance de encontrar conhecidos nos lugares em que você vai"
@@ -1491,6 +1900,10 @@
     "slug": "chef-salgados",
     "discussao": 201,
     "tipo": "app",
+    "assuntos": [
+      "food",
+      "sao-paulo"
+    ],
     "pt": {
       "nome": "Chef Salgados",
       "texto": "Aplicativo para listar as melhores coxinhas e pastéis de SP classificados por: cremosidade, temperatura, densidade do recheio, acompanhamentos disponíveis, textura e sabor."
@@ -1504,6 +1917,10 @@
     "slug": "street-names",
     "discussao": 200,
     "tipo": "app",
+    "assuntos": [
+      "maps",
+      "sao-paulo"
+    ],
     "pt": {
       "nome": "Nomes de ruas",
       "texto": "Aplicativo que lista o nome das ruas de SP. Quem cada rua homenageia, quando recebeu esse nome"
@@ -1517,6 +1934,9 @@
     "slug": "verify",
     "discussao": 199,
     "tipo": "app",
+    "assuntos": [
+      "politics"
+    ],
     "pt": {
       "nome": "Verifica",
       "texto": "aplicativo que permite ao usuário quando entrar em um espaço público ver o histórico de gastos públicos e manutenção recente desse espaço"
@@ -1530,6 +1950,9 @@
     "slug": "maybe-later",
     "discussao": 198,
     "tipo": "app",
+    "assuntos": [
+      "shopping"
+    ],
     "pt": {
       "nome": "Compro na volta",
       "texto": "Aplicativo em que o usuário cadastra coisas que teve vontade de comprar e recebe um aviso em X tempo perguntando se ainda quer comprar"
@@ -1543,6 +1966,9 @@
     "slug": "1000-poster",
     "discussao": 197,
     "tipo": "app",
+    "assuntos": [
+      "images"
+    ],
     "pt": {
       "nome": "1000 Poster",
       "texto": "Aplicativo para listar/categorizar/procurar pelos 1000 pôsteres em alta resolução"
@@ -1556,6 +1982,10 @@
     "slug": "pokekarma",
     "discussao": 196,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "pokemon"
+    ],
     "pt": {
       "nome": "Pokekarma",
       "texto": "Linha de comando javascript que organiza testes do karmajs por nomes de pokémons"
@@ -1569,6 +1999,9 @@
     "slug": "think-different",
     "discussao": 195,
     "tipo": "extensao",
+    "assuntos": [
+      "social-media"
+    ],
     "pt": {
       "nome": "Think different",
       "texto": "Extensão para navegador que te mostra itens da timeline de pessoas que pensam diferente de você na sua timeline"
@@ -1595,6 +2028,10 @@
     "slug": "travel-by-blogs",
     "discussao": 193,
     "tipo": "app",
+    "assuntos": [
+      "blogs",
+      "maps"
+    ],
     "pt": {
       "nome": "Travel By blogs",
       "texto": "Aplicativo que coloca posts de blogs com dicas de viagem no mapa"
@@ -1608,6 +2045,10 @@
     "slug": "you-could-use-es6",
     "discussao": 192,
     "tipo": "bot",
+    "assuntos": [
+      "programming",
+      "github"
+    ],
     "pt": {
       "nome": "You could use ES6",
       "texto": "Organização do github que recebe mentions com seu nome e monta lista com trechos de código javascript que poderiam ser escritos em ES6"
@@ -1621,6 +2062,10 @@
     "slug": "sneaker-assistant",
     "discussao": 191,
     "tipo": "app",
+    "assuntos": [
+      "health",
+      "fashion"
+    ],
     "pt": {
       "nome": "Sneaker Assistant",
       "texto": "Aplicativo para registrar quantos quilômetros já foram caminhados com cada tênis do usuário"
@@ -1634,6 +2079,11 @@
     "slug": "sp-home-office",
     "discussao": 190,
     "tipo": "app",
+    "assuntos": [
+      "jobs",
+      "maps",
+      "sao-paulo"
+    ],
     "pt": {
       "nome": "SP Home Office",
       "texto": "Aplicativo com lista de lugares para fazer home office em SP"
@@ -1647,6 +2097,10 @@
     "slug": "anti-consumerism-playlists",
     "discussao": 189,
     "tipo": "app",
+    "assuntos": [
+      "shopping",
+      "music"
+    ],
     "pt": {
       "nome": "Playlists Anticonsumismo",
       "texto": "Aplicativo com lista de músicas que desestimulam a compra por impulso para ouvir ao entrar em magazines"
@@ -1660,6 +2114,9 @@
     "slug": "money-reader",
     "discussao": 188,
     "tipo": "app",
+    "assuntos": [
+      "shopping"
+    ],
     "pt": {
       "nome": "Money Reader",
       "texto": "Aplicativo de realidade aumentada que converte moedas quando a câmera é apontada para um preço"
@@ -1673,6 +2130,9 @@
     "slug": "zero-click-news",
     "discussao": 187,
     "tipo": "extensao",
+    "assuntos": [
+      "news"
+    ],
     "pt": {
       "nome": "Zero click news",
       "texto": "Plugin que exibe um resumo de notícias logo abaixo da chamada da notícia evitando cliques por curiosidade"
@@ -1686,6 +2146,10 @@
     "slug": "mock-interview",
     "discussao": 186,
     "tipo": "site",
+    "assuntos": [
+      "jobs",
+      "languages"
+    ],
     "pt": {
       "nome": "Mock Interview",
       "texto": "Rede social para simulação de entrevistas com recrutadores estrangeiros"
@@ -1699,6 +2163,10 @@
     "slug": "theyre-hiring",
     "discussao": 185,
     "tipo": "app",
+    "assuntos": [
+      "jobs",
+      "maps"
+    ],
     "pt": {
       "nome": "Tem vaga aqui",
       "texto": "Aplicativo que avisa quando uma empresa pela qual você passou perto está contratando"
@@ -1712,6 +2180,9 @@
     "slug": "homologue-me",
     "discussao": 184,
     "tipo": "site",
+    "assuntos": [
+      "programming"
+    ],
     "pt": {
       "nome": "Homologue.me",
       "texto": "Plataforma para organização da homologação manual de sistemas web"
@@ -1725,6 +2196,9 @@
     "slug": "video-on-readme",
     "discussao": 183,
     "tipo": "extensao",
+    "assuntos": [
+      "github"
+    ],
     "pt": {
       "nome": "Video on Readme",
       "texto": "Plugin chrome que permite visualização de vídeos em arquivos markdown do github"
@@ -1738,6 +2212,9 @@
     "slug": "canivetejs",
     "discussao": 182,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming"
+    ],
     "pt": {
       "nome": "Canivetejs",
       "texto": "Coleção pública de funções úteis para js"
@@ -1751,6 +2228,11 @@
     "slug": "breathe",
     "discussao": 181,
     "tipo": "extensao",
+    "assuntos": [
+      "reading",
+      "blogs",
+      "health"
+    ],
     "pt": {
       "nome": "Respira",
       "texto": "Plugin para WordPress e/ou Chrome que faz highlight de ritmo de texto"
@@ -1764,6 +2246,9 @@
     "slug": "i-have-to-go",
     "discussao": 180,
     "tipo": "app",
+    "assuntos": [
+      "relationships"
+    ],
     "pt": {
       "nome": "Tenho que ir",
       "texto": "Aplicativo que sugere ao usuário quanto tempo depois do início de um evento social é seguro ele ir embora sem sofrer reprovação"
@@ -1777,6 +2262,9 @@
     "slug": "check-my-readme",
     "discussao": 179,
     "tipo": "bot",
+    "assuntos": [
+      "github"
+    ],
     "pt": {
       "nome": "Check my readme",
       "texto": "Usuário do github que recebe requisições de teste de readme, verificando propriedades básicas e pedindo nota para outros usuários"
@@ -1790,6 +2278,11 @@
     "slug": "sampa-trunfo",
     "discussao": 178,
     "tipo": "jogo",
+    "assuntos": [
+      "maps",
+      "sao-paulo",
+      "games"
+    ],
     "pt": {
       "nome": "Sampa trunfo",
       "texto": "Super trunfo de lugares para se visitar na cidade de São Paulo"
@@ -1803,6 +2296,9 @@
     "slug": "github-compare-export",
     "discussao": 177,
     "tipo": "extensao",
+    "assuntos": [
+      "github"
+    ],
     "pt": {
       "nome": "Github compare export",
       "texto": "botão para exportar resultado de compare do github para ser colado em outros lugares como o Jira."
@@ -1816,6 +2312,9 @@
     "slug": "wiki2gitbook",
     "discussao": 176,
     "tipo": "ferramenta",
+    "assuntos": [
+      "github"
+    ],
     "pt": {
       "nome": "Wiki2Gitbook",
       "texto": "Conversor de gitbook para wiki do github e de wiki do github para gitbook"
@@ -1829,6 +2328,10 @@
     "slug": "seen-on-a-blog",
     "discussao": 175,
     "tipo": "extensao",
+    "assuntos": [
+      "blogs",
+      "shopping"
+    ],
     "pt": {
       "nome": "Tem num blog",
       "texto": "Plugin chrome que avisa nas lojas online quando um item já apareceu em algum post de blog"
@@ -1842,6 +2345,10 @@
     "slug": "fatobook",
     "discussao": 174,
     "tipo": "extensao",
+    "assuntos": [
+      "news",
+      "social-media"
+    ],
     "pt": {
       "nome": "Fatobook",
       "texto": "Plugin chrome para dizer que uma notícia no facebook é mentira"
@@ -1855,6 +2362,9 @@
     "slug": "zen-to-done-this",
     "discussao": 173,
     "tipo": "app",
+    "assuntos": [
+      "productivity"
+    ],
     "pt": {
       "nome": "Zen to Done This",
       "texto": "Aplicativo para registrar tarefas mais importantes do dia e da semana, estilo zen to done"
@@ -1868,6 +2378,9 @@
     "slug": "stay-alert",
     "discussao": 172,
     "tipo": "app",
+    "assuntos": [
+      "maps"
+    ],
     "pt": {
       "nome": "Fique atento",
       "texto": "Aplicativo de celular que mostra % de chance de ser assaltado por onde o usuário anda"
@@ -1894,6 +2407,10 @@
     "slug": "prerender-amp",
     "discussao": 170,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "blogs"
+    ],
     "pt": {
       "nome": "Prerender AMP",
       "texto": "um serviço de prerenderização que mantém scripts amp"
@@ -1907,6 +2424,10 @@
     "slug": "quick-one",
     "discussao": 169,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "github"
+    ],
     "pt": {
       "nome": "Rapidinho",
       "texto": "Repositório de listagem de contribuições rápidas e não urgentes para o github"
@@ -1920,6 +2441,10 @@
     "slug": "personadevs",
     "discussao": 168,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "github"
+    ],
     "pt": {
       "nome": "Personadevs",
       "texto": "Site com lista de projetos GitHub pela personalidade do dono do repositório + badge como essa"
@@ -1933,6 +2458,9 @@
     "slug": "government-plan-for-your-own-life",
     "discussao": 167,
     "tipo": "site",
+    "assuntos": [
+      "productivity"
+    ],
     "pt": {
       "nome": "Plano de governo da própria vida",
       "texto": "Site em que usuário recebe dicas de como organizar sua própria vida como um plano de governo"
@@ -1946,6 +2474,11 @@
     "slug": "i18n-commits",
     "discussao": 166,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "github",
+      "languages"
+    ],
     "pt": {
       "nome": "i18n commits",
       "texto": "Ferramenta de linha de comando para traduzir commits pushados para outra língua + plugin chrome para ver o commit na sua língua"
@@ -1959,6 +2492,10 @@
     "slug": "spoilers-only",
     "discussao": 165,
     "tipo": "site",
+    "assuntos": [
+      "movies",
+      "games"
+    ],
     "pt": {
       "nome": "Só spoilers",
       "texto": "Site com lista de spoilers aleatórios que podem ou não ser verdadeiros"
@@ -1972,6 +2509,10 @@
     "slug": "step-counter",
     "discussao": 164,
     "tipo": "app",
+    "assuntos": [
+      "health",
+      "maps"
+    ],
     "pt": {
       "nome": "Conta passos",
       "texto": "Aplicativo para fazer um planejamento de lugares para ir e caminhar tantos passos ao dia"
@@ -1985,6 +2526,11 @@
     "slug": "progressive-developers",
     "discussao": 163,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "github",
+      "politics"
+    ],
     "pt": {
       "nome": "Desenvolvedores Progressistas",
       "texto": "Um repositório github com um manifesto e uma badge para indicar programadores progressistas politicamente"
@@ -1998,6 +2544,9 @@
     "slug": "awesome-1-year-of-bookmarks",
     "discussao": 162,
     "tipo": "site",
+    "assuntos": [
+      "learning"
+    ],
     "pt": {
       "nome": "Awesome 1 ano de favoritos",
       "texto": "Assine e Receba 1 ano de favoritos de profissionais da sua área. Exemplo: 1 ano de links de front end pleno"
@@ -2011,6 +2560,10 @@
     "slug": "how-much-does-it-cost",
     "discussao": 161,
     "tipo": "site",
+    "assuntos": [
+      "home-and-family",
+      "shopping"
+    ],
     "pt": {
       "nome": "Quanto custa",
       "texto": "Site/app com informações do tipo: Quanto custa cada vez que se abre a geladeira? Quanto custa ligar o carro?"
@@ -2024,6 +2577,10 @@
     "slug": "dengue-map",
     "discussao": 160,
     "tipo": "app",
+    "assuntos": [
+      "health",
+      "maps"
+    ],
     "pt": {
       "nome": "Mapa da dengue",
       "texto": "App para mapear/listar casos/focos de dengue."
@@ -2041,6 +2598,9 @@
     "slug": "telegram-developers-groups",
     "discussao": 159,
     "tipo": "bot",
+    "assuntos": [
+      "programming"
+    ],
     "pt": {
       "nome": "Telegram developers groups",
       "texto": "Bot para Telegram para concentrar grupos de Desenvolvimento no Telegram."
@@ -2058,6 +2618,9 @@
     "slug": "should-i-take-a-break",
     "discussao": 158,
     "tipo": "site",
+    "assuntos": [
+      "learning"
+    ],
     "pt": {
       "nome": "Devo ou não trancar",
       "texto": "Responda perguntas e descubra se compensa ou não trancar a faculdade"
@@ -2071,6 +2634,9 @@
     "slug": "renewal-meter",
     "discussao": 157,
     "tipo": "site",
+    "assuntos": [
+      "politics"
+    ],
     "pt": {
       "nome": "Renovômetro",
       "texto": "Gráficos sobre índice de renovação política de cidades/estados brasileiros"
@@ -2084,6 +2650,10 @@
     "slug": "awesome-repository",
     "discussao": 156,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "github"
+    ],
     "pt": {
       "nome": "Awesome repository",
       "texto": "Repositório com static man para criar repositórios awesome"
@@ -2097,6 +2667,9 @@
     "slug": "body-composition-history",
     "discussao": 155,
     "tipo": "app",
+    "assuntos": [
+      "health"
+    ],
     "pt": {
       "nome": "Histórico de bioimpedância",
       "texto": "Aplicativo para registrar histórico pessoal de medição em balança de bioimpedância"
@@ -2110,6 +2683,10 @@
     "slug": "camisetinder",
     "discussao": 154,
     "tipo": "app",
+    "assuntos": [
+      "fashion",
+      "images"
+    ],
     "pt": {
       "nome": "Camisetinder",
       "texto": "Tinder like para estampas de camisetas"
@@ -2123,6 +2700,10 @@
     "slug": "night-owl-watch",
     "discussao": 153,
     "tipo": "app",
+    "assuntos": [
+      "shopping",
+      "maps"
+    ],
     "pt": {
       "nome": "Coruja Vigia",
       "texto": "Push notificação de passagens aéreas de madrugada"
@@ -2136,6 +2717,10 @@
     "slug": "custom-dev-stickers",
     "discussao": 152,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "images"
+    ],
     "pt": {
       "nome": "Custom Dev Stickers",
       "texto": "Repositório para desenvolvedores fazerem seus próprios stickers"
@@ -2149,6 +2734,9 @@
     "slug": "cheap-at-dawn",
     "discussao": 151,
     "tipo": "app",
+    "assuntos": [
+      "shopping"
+    ],
     "pt": {
       "nome": "Tá barato na madruga",
       "texto": "Aplicativo com ofertas válidas apenas durante a madrugada"
@@ -2162,6 +2750,9 @@
     "slug": "online-wall",
     "discussao": 150,
     "tipo": "app",
+    "assuntos": [
+      "politics"
+    ],
     "pt": {
       "nome": "Muro Online",
       "texto": "Aponte celular para muro de candidato e saiba dados sobre ele, antes das eleições"
@@ -2175,6 +2766,10 @@
     "slug": "manifesta",
     "discussao": 149,
     "tipo": "app",
+    "assuntos": [
+      "maps",
+      "politics"
+    ],
     "pt": {
       "nome": "Manifesta",
       "texto": "Aplicativo que permite saber onde e por que estão ocorrendo manifestos populares"
@@ -2188,6 +2783,11 @@
     "slug": "my-first-game",
     "discussao": 148,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "learning",
+      "games"
+    ],
     "pt": {
       "nome": "Meu primeiro game",
       "texto": "Repositório para orientar desenvolvedores que querem criar seu primeiro jogo"
@@ -2201,6 +2801,9 @@
     "slug": "be-a-local",
     "discussao": 147,
     "tipo": "app",
+    "assuntos": [
+      "maps"
+    ],
     "pt": {
       "nome": "Be a Local",
       "texto": "Aplicativo para compartilhar dicas sobre como usar sua cidade perto do local onde você está"
@@ -2214,6 +2817,9 @@
     "slug": "air-fryer",
     "discussao": 146,
     "tipo": "app",
+    "assuntos": [
+      "food"
+    ],
     "pt": {
       "nome": "Fritadeira a ar",
       "texto": "Aplicativo de receitas para fritadeira a ar, acompanha e avisa tempo de cozimento e sugere receitas por ingredientes"
@@ -2227,6 +2833,10 @@
     "slug": "reclamenos",
     "discussao": 145,
     "tipo": "app",
+    "assuntos": [
+      "productivity",
+      "health"
+    ],
     "pt": {
       "nome": "Reclamenos",
       "texto": "Aplicativo gerenciador de hábitos ruins"
@@ -2240,6 +2850,9 @@
     "slug": "card-holder",
     "discussao": 144,
     "tipo": "app",
+    "assuntos": [
+      "shopping"
+    ],
     "pt": {
       "nome": "Carteirinha",
       "texto": "Aplicativo para armazenar informações de cartões magnéticos (crédito, débito, cpf, plano de saúde)"
@@ -2253,6 +2866,9 @@
     "slug": "vereatinder",
     "discussao": 143,
     "tipo": "app",
+    "assuntos": [
+      "politics"
+    ],
     "pt": {
       "nome": "Vereatinder",
       "texto": "Um tinder para candidatos a vereador e prefeito: onde o match é o voto."
@@ -2266,6 +2882,9 @@
     "slug": "bigben",
     "discussao": 142,
     "tipo": "app",
+    "assuntos": [
+      "productivity"
+    ],
     "pt": {
       "nome": "BigBen",
       "texto": "Aplicativo de pontualidade, cadastre seus desafios de pontualidade e acompanhe"
@@ -2279,6 +2898,10 @@
     "slug": "mobile-mental",
     "discussao": 141,
     "tipo": "site",
+    "assuntos": [
+      "productivity",
+      "learning"
+    ],
     "pt": {
       "nome": "Mobile Mental",
       "texto": "Site para transformar qualquer mapa mental em uma página mobile"
@@ -2292,6 +2915,9 @@
     "slug": "life-quest",
     "discussao": 140,
     "tipo": "jogo",
+    "assuntos": [
+      "games"
+    ],
     "pt": {
       "nome": "Life Quest",
       "texto": "Jogo estilo scroll up (Dash Quest) mas com roteiro baseado no Jogo da Vida"
@@ -2305,6 +2931,9 @@
     "slug": "dr-online",
     "discussao": 139,
     "tipo": "app",
+    "assuntos": [
+      "relationships"
+    ],
     "pt": {
       "nome": "DR Online",
       "texto": "Aplicativo para medir saúde do relacionamento de um casal - instalado para ambos, verifica atividades/sentimentos e sugere atitude"
@@ -2318,6 +2947,10 @@
     "slug": "slidegram",
     "discussao": 138,
     "tipo": "site",
+    "assuntos": [
+      "social-media",
+      "images"
+    ],
     "pt": {
       "nome": "Slidegram",
       "texto": "Site/addon para criar e compartilhar slideshows com fotos do instagram"
@@ -2331,6 +2964,10 @@
     "slug": "checkpoint",
     "discussao": 137,
     "tipo": "app",
+    "assuntos": [
+      "productivity",
+      "maps"
+    ],
     "pt": {
       "nome": "Checkpoint",
       "texto": "Aplicativo mobile para alarmes que toca quando se chega em um ponto via GPS"
@@ -2344,6 +2981,9 @@
     "slug": "not-here-to-make-friends",
     "discussao": 136,
     "tipo": "extensao",
+    "assuntos": [
+      "social-media"
+    ],
     "pt": {
       "nome": "Não quero fazer amigos",
       "texto": "Plugin do chrome que remove as opções de amigos sugeridos das redes sociais mais famosas"
@@ -2357,6 +2997,10 @@
     "slug": "gitflix",
     "discussao": 135,
     "tipo": "site",
+    "assuntos": [
+      "programming",
+      "learning"
+    ],
     "pt": {
       "nome": "Gitflix",
       "texto": "Netflix de tutoriais de desenvolvimento de software"
@@ -2370,6 +3014,9 @@
     "slug": "dontnote",
     "discussao": 134,
     "tipo": "extensao",
+    "assuntos": [
+      "productivity"
+    ],
     "pt": {
       "nome": "Dontnote",
       "texto": "Um plugin para deixar o dontpad.com mais parecido com o evernote"
@@ -2383,6 +3030,9 @@
     "slug": "chocolate-recipes",
     "discussao": 132,
     "tipo": "site",
+    "assuntos": [
+      "food"
+    ],
     "pt": {
       "nome": "Receita de Chocolate",
       "texto": "site listando apenas receita com chocolate de diversas fontes possíveis"
@@ -2396,6 +3046,9 @@
     "slug": "github-bio-generator",
     "discussao": 131,
     "tipo": "site",
+    "assuntos": [
+      "github"
+    ],
     "pt": {
       "nome": "GitHub Bio Generator",
       "texto": "gerador de bio para github baseada no perfil do usuário"
@@ -2409,6 +3062,10 @@
     "slug": "introvert-friendly",
     "discussao": 130,
     "tipo": "site",
+    "assuntos": [
+      "relationships",
+      "maps"
+    ],
     "pt": {
       "nome": "Introvert friendly",
       "texto": "Lista online colaborativa de locais amigáveis para pessoas introvertidas"
@@ -2422,6 +3079,10 @@
     "slug": "social-tip",
     "discussao": 129,
     "tipo": "app",
+    "assuntos": [
+      "shopping",
+      "causes"
+    ],
     "pt": {
       "nome": "Gorjeta social",
       "texto": "Aplicativo para bares em que cliente decide dividir parte da taxa de serviço para instituições filantrópicas"
@@ -2435,6 +3096,9 @@
     "slug": "thinkbefore",
     "discussao": 128,
     "tipo": "app",
+    "assuntos": [
+      "shopping"
+    ],
     "pt": {
       "nome": "ThinkBefore",
       "texto": "Aplicativo para celular que te faz perguntas antes de uma compra para verificar se vc está comprando algo que precisa"
@@ -2448,6 +3112,9 @@
     "slug": "link-builders",
     "discussao": 127,
     "tipo": "site",
+    "assuntos": [
+      "blogs"
+    ],
     "pt": {
       "nome": "Link Builders",
       "texto": "Plataforma para apoio a coletivos de blogs, com sistema de pontuação para atividades de link building"
@@ -2461,6 +3128,9 @@
     "slug": "astronever",
     "discussao": 126,
     "tipo": "extensao",
+    "assuntos": [
+      "news"
+    ],
     "pt": {
       "nome": "Astronever",
       "texto": "Extensão do chrome que esconde matérias sobre signos"
@@ -2487,6 +3157,9 @@
     "slug": "nearest-police-station",
     "discussao": 124,
     "tipo": "app",
+    "assuntos": [
+      "maps"
+    ],
     "pt": {
       "nome": "Delegacia mais próxima",
       "texto": "Encontre a delegacia mais próxima e veja classificação dos usuários para tempo de atendimento"
@@ -2500,6 +3173,10 @@
     "slug": "where-are-we-having-lunch-today",
     "discussao": 123,
     "tipo": "app",
+    "assuntos": [
+      "relationships",
+      "food"
+    ],
     "pt": {
       "nome": "Onde vamos almoçar hoje",
       "texto": "Aplicativo que manda uma enquete meia hora antes da hora do almoço para um grupo de pessoas"
@@ -2513,6 +3190,10 @@
     "slug": "nutrition-slack-bot",
     "discussao": 122,
     "tipo": "bot",
+    "assuntos": [
+      "health",
+      "food"
+    ],
     "pt": {
       "nome": "Slack bot nutricional",
       "texto": "Slackbot que avisa para comer uma vez a cada 3 horas e gerencia a nutrição diária do usuário"
@@ -2539,6 +3220,10 @@
     "slug": "time2pay",
     "discussao": 119,
     "tipo": "extensao",
+    "assuntos": [
+      "productivity",
+      "shopping"
+    ],
     "pt": {
       "nome": "Time2Pay",
       "texto": "Converta preços de mercadorias online em tempo que você gastará para pagá-las"
@@ -2552,6 +3237,9 @@
     "slug": "more-than-match",
     "discussao": 118,
     "tipo": "app",
+    "assuntos": [
+      "relationships"
+    ],
     "pt": {
       "nome": "More than match",
       "texto": "aplicativo em que casais respondem perguntas sobre relacionamento e recebem dicas baseadas em índice de qualidade do relacionamento"
@@ -2565,6 +3253,11 @@
     "slug": "pomodoro-music",
     "discussao": 117,
     "tipo": "site",
+    "assuntos": [
+      "productivity",
+      "pomodoro",
+      "music"
+    ],
     "pt": {
       "nome": "Pomodoro music",
       "texto": "site com listas de músicas que duram 25 minutos cada lista"
@@ -2578,6 +3271,9 @@
     "slug": "good-idea",
     "discussao": 116,
     "tipo": "site",
+    "assuntos": [
+      "blogs"
+    ],
     "pt": {
       "nome": "Ideia boa",
       "texto": "Newsletter com ideias de post baseadas em perfil do usuário"
@@ -2591,6 +3287,9 @@
     "slug": "occupied",
     "discussao": 115,
     "tipo": "app",
+    "assuntos": [
+      "productivity"
+    ],
     "pt": {
       "nome": "Tem gente",
       "texto": "Serviço de push notifications para avisar quando o banheiro tá disponível e quem é o próximo interessado em usar"
@@ -2604,6 +3303,10 @@
     "slug": "name-picker",
     "discussao": 114,
     "tipo": "site",
+    "assuntos": [
+      "languages",
+      "home-and-family"
+    ],
     "pt": {
       "nome": "Escolhe nomes",
       "texto": "Responda um quiz e receba sugestões de nomes para seu filho"
@@ -2617,6 +3320,9 @@
     "slug": "legisle",
     "discussao": 113,
     "tipo": "app",
+    "assuntos": [
+      "politics"
+    ],
     "pt": {
       "nome": "Legisle",
       "texto": "Um aplicativo de crowdfunding para elaboração de projetos de lei"
@@ -2630,6 +3336,10 @@
     "slug": "filmz",
     "discussao": 112,
     "tipo": "app",
+    "assuntos": [
+      "relationships",
+      "movies"
+    ],
     "pt": {
       "nome": "Filmz",
       "texto": "aplicativo que descobre interseções entre filmes não vistos por N usuários diferentes"
@@ -2643,6 +3353,9 @@
     "slug": "democratize",
     "discussao": 111,
     "tipo": "app",
+    "assuntos": [
+      "politics"
+    ],
     "pt": {
       "nome": "Democratize",
       "texto": "aplicativo para gerenciar votações que viram regras para grupos de pessoas"
@@ -2656,6 +3369,10 @@
     "slug": "starhub",
     "discussao": 110,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "github"
+    ],
     "pt": {
       "nome": "Starhub",
       "texto": "Um site estilo tinder like para repositórios do github usando recurso de dar \"star\" no repositório"
@@ -2669,6 +3386,9 @@
     "slug": "repository-of-knowledge",
     "discussao": 109,
     "tipo": "ferramenta",
+    "assuntos": [
+      "learning"
+    ],
     "pt": {
       "nome": "Repositório do saber",
       "texto": "Template jekyll para repositório de trabalhos acadêmicos"
@@ -2682,6 +3402,9 @@
     "slug": "legal-match",
     "discussao": 108,
     "tipo": "app",
+    "assuntos": [
+      "politics"
+    ],
     "pt": {
       "nome": "Match Legal",
       "texto": "Tinder-like para projetos de lei"
@@ -2695,6 +3418,10 @@
     "slug": "facegit",
     "discussao": 107,
     "tipo": "app",
+    "assuntos": [
+      "github",
+      "social-media"
+    ],
     "pt": {
       "nome": "FaceGit",
       "texto": "Receba notificações do seu github nas notificações do seu facebook"
@@ -2708,6 +3435,11 @@
     "slug": "review-my-code",
     "discussao": 106,
     "tipo": "bot",
+    "assuntos": [
+      "programming",
+      "github",
+      "languages"
+    ],
     "pt": {
       "nome": "Review my code",
       "texto": "Organização do github que recebe mentions com seu nome e monta lista de issues para revisão de inglês"
@@ -2721,6 +3453,10 @@
     "slug": "github-poster",
     "discussao": 105,
     "tipo": "site",
+    "assuntos": [
+      "github",
+      "images"
+    ],
     "pt": {
       "nome": "Github poster",
       "texto": "Um aplicativo que se conecta no github e cria um poster customizado do perfil do usuário"
@@ -2734,6 +3470,10 @@
     "slug": "commit-challenge",
     "discussao": 104,
     "tipo": "site",
+    "assuntos": [
+      "github",
+      "games"
+    ],
     "pt": {
       "nome": "Commit challenge",
       "texto": "Desafie um amigo seu no github, cada commit dele você paga uma prenda"
@@ -2747,6 +3487,9 @@
     "slug": "pay-for-my-dare",
     "discussao": 103,
     "tipo": "site",
+    "assuntos": [
+      "games"
+    ],
     "pt": {
       "nome": "Paga meu mico",
       "texto": "Crowdfunding para financiamento de micos"
@@ -2760,6 +3503,9 @@
     "slug": "take-care-of-yourself-man",
     "discussao": 102,
     "tipo": "app",
+    "assuntos": [
+      "fashion"
+    ],
     "pt": {
       "nome": "Se cuida, homem",
       "texto": "Aplicativo para marcar corte de cabelo e serviços estéticos para homens"
@@ -2773,6 +3519,11 @@
     "slug": "social-imagery",
     "discussao": 100,
     "tipo": "site",
+    "assuntos": [
+      "blogs",
+      "social-media",
+      "images"
+    ],
     "pt": {
       "nome": "Social Imagery",
       "texto": "Um site que insere uma faixa \"compartilhe\" automaticamente nas imagens de exibição de um post pro facebook"
@@ -2786,6 +3537,10 @@
     "slug": "the-game-of-adult-life",
     "discussao": 99,
     "tipo": "jogo",
+    "assuntos": [
+      "home-and-family",
+      "games"
+    ],
     "pt": {
       "nome": "O jogo da vida adulta",
       "texto": "Aplicativo que gamifica a vida de quem começou recentemente a morar sozinho"
@@ -2799,6 +3554,9 @@
     "slug": "get-courses",
     "discussao": 98,
     "tipo": "site",
+    "assuntos": [
+      "learning"
+    ],
     "pt": {
       "nome": "Receba cursos",
       "texto": "Site/Aplicativo para newsletter de cursos gratuitos"
@@ -2812,6 +3570,10 @@
     "slug": "git-resume",
     "discussao": 97,
     "tipo": "ferramenta",
+    "assuntos": [
+      "github",
+      "jobs"
+    ],
     "pt": {
       "nome": "Git Resume",
       "texto": "Site para criação de currículos em formato de repositório do github"
@@ -2825,6 +3587,9 @@
     "slug": "easy-thesis",
     "discussao": 96,
     "tipo": "site",
+    "assuntos": [
+      "learning"
+    ],
     "pt": {
       "nome": "TCC Fácil",
       "texto": "Site que usa o gitbook para facilitar a criação de trabalhos acadêmicos no padrão abnt"
@@ -2838,6 +3603,9 @@
     "slug": "show-my-support",
     "discussao": 95,
     "tipo": "app",
+    "assuntos": [
+      "causes"
+    ],
     "pt": {
       "nome": "Show My Support",
       "texto": "Aplicativo em que o usuário suporta algumas causas publicamente e mostra quem também suporta as mesmas causas por perto"
@@ -2851,6 +3619,10 @@
     "slug": "lucid-dreaming",
     "discussao": 94,
     "tipo": "app",
+    "assuntos": [
+      "learning",
+      "health"
+    ],
     "pt": {
       "nome": "Sonhando Lúcido",
       "texto": "Aplicativo que ajuda a ter sonhos lúcidos"
@@ -2864,6 +3636,9 @@
     "slug": "mbti-match",
     "discussao": 93,
     "tipo": "site",
+    "assuntos": [
+      "relationships"
+    ],
     "pt": {
       "nome": "Combina MBTI",
       "texto": "Site que testa as combinações amorosas entre os 16 diferentes tipos de personalidades"
@@ -2877,6 +3652,9 @@
     "slug": "never-judge-by-the-face",
     "discussao": 92,
     "tipo": "site",
+    "assuntos": [
+      "relationships"
+    ],
     "pt": {
       "nome": "Quem vê cara",
       "texto": "Um site estilo tinder mas sem fotos, somente com descrições de personalidade baseada em MBTI"
@@ -2890,6 +3668,9 @@
     "slug": "tech-mashup",
     "discussao": 91,
     "tipo": "site",
+    "assuntos": [
+      "programming"
+    ],
     "pt": {
       "nome": "Tech mashup",
       "texto": "Um site que propõe mashups entre duas startups de tecnologia"
@@ -2903,6 +3684,9 @@
     "slug": "lembramor",
     "discussao": 90,
     "tipo": "app",
+    "assuntos": [
+      "relationships"
+    ],
     "pt": {
       "nome": "Lembramor",
       "texto": "Um aplicativo para não te deixar esquecer coisas que você prometeu para sua namorada"
@@ -2916,6 +3700,10 @@
     "slug": "share-a-gif",
     "discussao": 89,
     "tipo": "site",
+    "assuntos": [
+      "social-media",
+      "images"
+    ],
     "pt": {
       "nome": "Share a gif",
       "texto": "Uma rede social para pessoas guardarem links de gifs com descrição"
@@ -2929,6 +3717,10 @@
     "slug": "we-are-mothers",
     "discussao": 88,
     "tipo": "site",
+    "assuntos": [
+      "home-and-family",
+      "causes"
+    ],
     "pt": {
       "nome": "Somos Mães",
       "texto": "Site de financiamento coletivo de extensão para licença maternidade"
@@ -2942,6 +3734,9 @@
     "slug": "good-horoscope",
     "discussao": 87,
     "tipo": "site",
+    "assuntos": [
+      "health"
+    ],
     "pt": {
       "nome": "Horóscopo do bem",
       "texto": "Site/app agregador de horóscopos no qual o usuário escolhe só receber coisas boas"
@@ -2955,6 +3750,10 @@
     "slug": "dev-papi-3",
     "discussao": 86,
     "tipo": "site",
+    "assuntos": [
+      "programming",
+      "jobs"
+    ],
     "pt": {
       "nome": "Dev Papi 3",
       "texto": "Aplicativo para gerar gráfico tipo \"papi 3\" para competências em tecnologia front-end"
@@ -2968,6 +3767,9 @@
     "slug": "offensive-but-not-too-much",
     "discussao": 85,
     "tipo": "app",
+    "assuntos": [
+      "relationships"
+    ],
     "pt": {
       "nome": "Ofende mas nem tanto",
       "texto": "Aplicativo/site para ofender um estranho gratuitamente"
@@ -2981,6 +3783,11 @@
     "slug": "15-bucks",
     "discussao": 84,
     "tipo": "app",
+    "assuntos": [
+      "food",
+      "shopping",
+      "maps"
+    ],
     "pt": {
       "nome": "15 conto",
       "texto": "Encontre onde tem lanches até 15 reais perto de você"
@@ -2994,6 +3801,9 @@
     "slug": "a-look-a-day",
     "discussao": 82,
     "tipo": "extensao",
+    "assuntos": [
+      "fashion"
+    ],
     "pt": {
       "nome": "Look todo dia",
       "texto": "Nova aba do chrome com look do dia"
@@ -3007,6 +3817,9 @@
     "slug": "pet-doctor",
     "discussao": 81,
     "tipo": "app",
+    "assuntos": [
+      "pets"
+    ],
     "pt": {
       "nome": "Pet Doctor",
       "texto": "Aplicativo para acompanhamento da saúde de pets"
@@ -3020,6 +3833,9 @@
     "slug": "how-i-feel",
     "discussao": 80,
     "tipo": "app",
+    "assuntos": [
+      "health"
+    ],
     "pt": {
       "nome": "Como me sinto",
       "texto": "Aplicativo para registrar mudanças de humor do usuário"
@@ -3033,6 +3849,9 @@
     "slug": "fresh-bread",
     "discussao": 79,
     "tipo": "app",
+    "assuntos": [
+      "food"
+    ],
     "pt": {
       "nome": "Pão Quentinho",
       "texto": "Aplicativo que avisa quando o pão acabou de ficar pronto"
@@ -3046,6 +3865,9 @@
     "slug": "score-alert",
     "discussao": 78,
     "tipo": "app",
+    "assuntos": [
+      "news"
+    ],
     "pt": {
       "nome": "Alerta Placar",
       "texto": "Aplicativo que avisa quando sai um gol"
@@ -3059,6 +3881,9 @@
     "slug": "id-live-here",
     "discussao": 77,
     "tipo": "extensao",
+    "assuntos": [
+      "home-and-family"
+    ],
     "pt": {
       "nome": "Moraria Aqui",
       "texto": "Plugin para compartilhamento de lista de imóveis"
@@ -3072,6 +3897,9 @@
     "slug": "does-it-match",
     "discussao": 76,
     "tipo": "app",
+    "assuntos": [
+      "fashion"
+    ],
     "pt": {
       "nome": "Será que combina",
       "texto": "Aplicativo para combinar looks"
@@ -3085,6 +3913,9 @@
     "slug": "is-it-a-good-photo",
     "discussao": 75,
     "tipo": "site",
+    "assuntos": [
+      "images"
+    ],
     "pt": {
       "nome": "Is it a good photo",
       "texto": "Site de curadoria de fotos isitagoodphoto.com"
@@ -3098,6 +3929,9 @@
     "slug": "clocks-ticking",
     "discussao": 74,
     "tipo": "extensao",
+    "assuntos": [
+      "productivity"
+    ],
     "pt": {
       "nome": "Valendo",
       "texto": "Plugin para marcação de tempo no chrome"
@@ -3111,6 +3945,10 @@
     "slug": "light-soul",
     "discussao": 73,
     "tipo": "app",
+    "assuntos": [
+      "relationships",
+      "health"
+    ],
     "pt": {
       "nome": "Alma leve",
       "texto": "Aplicativo para desabafar com um desconhecido"
@@ -3124,6 +3962,10 @@
     "slug": "rent-or-buy",
     "discussao": 72,
     "tipo": "site",
+    "assuntos": [
+      "home-and-family",
+      "shopping"
+    ],
     "pt": {
       "nome": "Alugar ou Comprar",
       "texto": "Responda um quiz e saiba se é melhor alugar um imóvel ou comprar"
@@ -3137,6 +3979,9 @@
     "slug": "go-to-codepen",
     "discussao": 71,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming"
+    ],
     "pt": {
       "nome": "Go to Codepen",
       "texto": "Pacote nodejs para subir código para code pen"
@@ -3150,6 +3995,10 @@
     "slug": "split-it",
     "discussao": 70,
     "tipo": "app",
+    "assuntos": [
+      "relationships",
+      "shopping"
+    ],
     "pt": {
       "nome": "Rachadinha",
       "texto": "Aplicativo para controle de dívidas entre amigos"
@@ -3163,6 +4012,9 @@
     "slug": "dicpedia",
     "discussao": 69,
     "tipo": "site",
+    "assuntos": [
+      "languages"
+    ],
     "pt": {
       "nome": "Dicpedia",
       "texto": "Site para criação colaborativa de dicionários"
@@ -3176,6 +4028,10 @@
     "slug": "sing-me-a-song",
     "discussao": 68,
     "tipo": "site",
+    "assuntos": [
+      "relationships",
+      "music"
+    ],
     "pt": {
       "nome": "Sing me a song",
       "texto": "Site de recomendação de música para desconhecidos"
@@ -3189,6 +4045,9 @@
     "slug": "24-hours-of-discounts",
     "discussao": 66,
     "tipo": "site",
+    "assuntos": [
+      "shopping"
+    ],
     "pt": {
       "nome": "24 horas de desconto",
       "texto": "Site com 24 ofertas que só duram 24 horas"
@@ -3202,6 +4061,10 @@
     "slug": "happily-married",
     "discussao": 65,
     "tipo": "site",
+    "assuntos": [
+      "relationships",
+      "home-and-family"
+    ],
     "pt": {
       "nome": "Bem casados",
       "texto": "Crowdfunding para festas de casamento"
@@ -3215,6 +4078,10 @@
     "slug": "capture",
     "discussao": 64,
     "tipo": "site",
+    "assuntos": [
+      "maps",
+      "images"
+    ],
     "pt": {
       "nome": "Capture",
       "texto": "Mapa com fotos da região e inspiração para explorar o local"
@@ -3228,6 +4095,11 @@
     "slug": "pokenem",
     "discussao": 63,
     "tipo": "jogo",
+    "assuntos": [
+      "learning",
+      "games",
+      "pokemon"
+    ],
     "pt": {
       "nome": "Pokenem",
       "texto": "Jogo pokemon-like para preparação para o enem"
@@ -3241,6 +4113,9 @@
     "slug": "strool",
     "discussao": 62,
     "tipo": "site",
+    "assuntos": [
+      "movies"
+    ],
     "pt": {
       "nome": "Strool",
       "texto": "Site para manipulação de tempo de legendas .srt"
@@ -3254,6 +4129,10 @@
     "slug": "boytcott",
     "discussao": 61,
     "tipo": "site",
+    "assuntos": [
+      "shopping",
+      "causes"
+    ],
     "pt": {
       "nome": "Boytcott",
       "texto": "Site para gerenciar campanhas de boicote"
@@ -3267,6 +4146,10 @@
     "slug": "github-icons",
     "discussao": 60,
     "tipo": "ferramenta",
+    "assuntos": [
+      "github",
+      "images"
+    ],
     "pt": {
       "nome": "GitHub Icons",
       "texto": "Fonte de ícones para ser usada no github"
@@ -3280,6 +4163,9 @@
     "slug": "markpad",
     "discussao": 59,
     "tipo": "site",
+    "assuntos": [
+      "productivity"
+    ],
     "pt": {
       "nome": "Markpad",
       "texto": "Versão do site dontpad.com com suporte a edição markdown"
@@ -3293,6 +4179,9 @@
     "slug": "links-of-the-week",
     "discussao": 58,
     "tipo": "site",
+    "assuntos": [
+      "blogs"
+    ],
     "pt": {
       "nome": "Links da semana",
       "texto": "Aplicativo para gerar links da semana"
@@ -3306,6 +4195,9 @@
     "slug": "vuejs-styleguide",
     "discussao": 57,
     "tipo": "site",
+    "assuntos": [
+      "programming"
+    ],
     "pt": {
       "nome": "VueJS Styleguide",
       "texto": "Styleguide prático e em português de vuejs"
@@ -3319,6 +4211,10 @@
     "slug": "bombermaps",
     "discussao": 56,
     "tipo": "jogo",
+    "assuntos": [
+      "maps",
+      "games"
+    ],
     "pt": {
       "nome": "Bombermaps",
       "texto": "Jogo bomberman-like dentro do google maps"
@@ -3332,6 +4228,10 @@
     "slug": "pac-maps",
     "discussao": 55,
     "tipo": "jogo",
+    "assuntos": [
+      "maps",
+      "games"
+    ],
     "pt": {
       "nome": "Pac Maps",
       "texto": "Jogo 8 bits dentro do google maps"
@@ -3345,6 +4245,10 @@
     "slug": "rss-git",
     "discussao": 54,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "github"
+    ],
     "pt": {
       "nome": "RSS Git",
       "texto": "Histórico do git em formato rss"
@@ -3371,6 +4275,10 @@
     "slug": "mr-hyde",
     "discussao": 52,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "blogs"
+    ],
     "pt": {
       "nome": "Mr Hyde",
       "texto": "Página de admin para jekyll"
@@ -3384,6 +4292,10 @@
     "slug": "lewis",
     "discussao": 51,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "blogs"
+    ],
     "pt": {
       "nome": "Lewis",
       "texto": "Template jekyll com page speed 100%"
@@ -3397,6 +4309,9 @@
     "slug": "schema-for-bloggers",
     "discussao": 50,
     "tipo": "site",
+    "assuntos": [
+      "blogs"
+    ],
     "pt": {
       "nome": "Schema for Bloggers",
       "texto": "Site gerador de schema.org para blogs"
@@ -3410,6 +4325,9 @@
     "slug": "guest-posts",
     "discussao": 49,
     "tipo": "site",
+    "assuntos": [
+      "blogs"
+    ],
     "pt": {
       "nome": "Guest posts",
       "texto": "Site para blogueiros que procuram blogs para escrever guest posts"
@@ -3423,6 +4341,9 @@
     "slug": "which-front-end-am-i",
     "discussao": 48,
     "tipo": "site",
+    "assuntos": [
+      "programming"
+    ],
     "pt": {
       "nome": "Que front sou eu",
       "texto": "Site para perguntas e respostas sobre front end"
@@ -3436,6 +4357,10 @@
     "slug": "front-end-jobs",
     "discussao": 47,
     "tipo": "site",
+    "assuntos": [
+      "programming",
+      "jobs"
+    ],
     "pt": {
       "nome": "Vagas para front",
       "texto": "Site para publicação de vagas para desenvolvedores front end"
@@ -3449,6 +4374,10 @@
     "slug": "colorful-stripes",
     "discussao": 46,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "images"
+    ],
     "pt": {
       "nome": "Colorful Stripes",
       "texto": "Mixin de sass para background em faixas"
@@ -3462,6 +4391,10 @@
     "slug": "gridiota",
     "discussao": 45,
     "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "images"
+    ],
     "pt": {
       "nome": "Gridiota",
       "texto": "Sistema de grid para front end personalizável"

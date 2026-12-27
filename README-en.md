@@ -87,7 +87,7 @@
 - [#233](https://github.com/teles/awesome-ideas/discussions/233) - Recommendation Helper - A quiz that helps you write a good LinkedIn recommendation for a coworker
 - [#232](https://github.com/teles/awesome-ideas/discussions/232) - The Great Counter - An app for writing one number at a time, in sequence
 - [#231](https://github.com/teles/awesome-ideas/discussions/231) - Dev stuff or pokemon - A list of Pokémon names and development technologies: guess which is which
-- [#230](https://github.com/teles/awesome-ideas/discussions/230) - Dont push the button - A page with a button with customizable text. It tells you how long you have gone without clicking it and what your record is
+- [#230](https://github.com/teles/awesome-ideas/discussions/230) - Don't push the button - A page with a button with customizable text. It tells you how long you have gone without clicking it and what your record is
 - [#229](https://github.com/teles/awesome-ideas/discussions/229) - Wallpaper for ads - A site where you can sell companies the right to choose your wallpaper
 - [#228](https://github.com/teles/awesome-ideas/discussions/228) - Slow Down - An app that makes your phone vibrate in your pocket at certain speeds
 - [#227](https://github.com/teles/awesome-ideas/discussions/227) - Fast Car - A social network for meeting people nearby that only works while you are moving fast (in a car, for example)

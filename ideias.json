@@ -158,7 +158,7 @@
     "tipo": "site",
     "pt": {
       "nome": "Emojilingo",
-      "texto": "Site para aprendizado de inglês utilizando quase exclusivamente emojis e gameficação"
+      "texto": "Site para aprendizado de inglês utilizando quase exclusivamente emojis e gamificação"
     },
     "en": {
       "nome": "Emojilingo",
@@ -196,8 +196,8 @@
     "slug": "whatsapp-quiz-bot",
     "tipo": "bot",
     "pt": {
-      "nome": "Bot de Quizz no WhatsApp",
-      "texto": "Um bot com coleções de quiz que usuario pode responder no WhatsApp, como DISC, Political Compass, etc"
+      "nome": "Bot de Quiz no WhatsApp",
+      "texto": "Um bot com coleções de quiz que usuário pode responder no WhatsApp, como DISC, Political Compass, etc"
     },
     "en": {
       "nome": "WhatsApp Quiz Bot",
@@ -315,7 +315,7 @@
     "tipo": "dispositivo",
     "pt": {
       "nome": "Smartflower",
-      "texto": "Dispositivo inteligente em formato de flor que capta dados sobre umidades do ar, temperatura e similares"
+      "texto": "Dispositivo inteligente em formato de flor que capta dados sobre umidade do ar, temperatura e similares"
     },
     "en": {
       "nome": "Smartflower",
@@ -328,7 +328,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Donate to play",
-      "texto": "Aplicativo que bloqueia outros app depois de X tempo de uso e só desbloqueia mediante doação para entidades"
+      "texto": "Aplicativo que bloqueia outros apps depois de X tempo de uso e só desbloqueia mediante doação para entidades"
     },
     "en": {
       "nome": "Donate to play",
@@ -419,7 +419,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Leitor de ISBN",
-      "texto": "Aplicativo que escaneia ISBN no códigos de barras de livros e procura os dados em Amazon, Guia dos quadrinhos, estante virtual, etc"
+      "texto": "Aplicativo que escaneia ISBN no código de barras de livros e procura os dados em Amazon, Guia dos quadrinhos, estante virtual, etc"
     },
     "en": {
       "nome": "ISBN Scanner",
@@ -457,8 +457,8 @@
     "discussao": 281,
     "tipo": "app",
     "pt": {
-      "nome": "Karoke com letras erradas",
-      "texto": "Um aplicativo com músicas de karaoke onde as letras são propositalmente erradas, por exemplo 'Is mai la' (It's my life)"
+      "nome": "Karaokê com letras erradas",
+      "texto": "Um aplicativo com músicas de karaokê onde as letras são propositalmente erradas, por exemplo 'Is mai la' (It's my life)"
     },
     "en": {
       "nome": "Karaoke with Wrong Lyrics",
@@ -497,7 +497,7 @@
     "tipo": "site",
     "pt": {
       "nome": "Give My SVG",
-      "texto": "Site em que você cadastra um svg e os parâmetros que ele pode receber via url e recebe url para usa-lo"
+      "texto": "Site em que você cadastra um svg e os parâmetros que ele pode receber via url e recebe url para usá-lo"
     },
     "en": {
       "nome": "Give My SVG",
@@ -601,7 +601,7 @@
     "tipo": "site",
     "pt": {
       "nome": "Pronúncia Certa",
-      "texto": "Site com aúdio da pronúncia correta do nome de pessoas e palavras famosas"
+      "texto": "Site com áudio da pronúncia correta do nome de pessoas e palavras famosas"
     },
     "en": {
       "nome": "Right Pronunciation",
@@ -696,7 +696,7 @@
     "tipo": "bookmarklet",
     "pt": {
       "nome": "Social style",
-      "texto": "Bookmarklet que altera aparencia de rede social / troca cores do facebook"
+      "texto": "Bookmarklet que altera aparência de rede social / troca cores do facebook"
     },
     "en": {
       "nome": "Social style",
@@ -709,7 +709,7 @@
     "tipo": "bookmarklet",
     "pt": {
       "nome": "Regressiva para férias",
-      "texto": "Bookmarklet que conta os dias para suas ferias"
+      "texto": "Bookmarklet que conta os dias para suas férias"
     },
     "en": {
       "nome": "Vacation Countdown",
@@ -800,7 +800,7 @@
     "tipo": "bookmarklet",
     "pt": {
       "nome": "Só dando uma olhadinha",
-      "texto": "Bookmarklet que deleta botões de comprar nas paginas"
+      "texto": "Bookmarklet que deleta botões de comprar nas páginas"
     },
     "en": {
       "nome": "Just Looking",
@@ -865,7 +865,7 @@
     "tipo": "bookmarklet",
     "pt": {
       "nome": "A wild pokemon appears",
-      "texto": "Bookmarklet que abre uma janela te permitindo tentar capturar um pokemon"
+      "texto": "Bookmarklet que abre uma janela te permitindo tentar capturar um pokémon"
     },
     "en": {
       "nome": "A wild pokemon appears",
@@ -891,7 +891,7 @@
     "tipo": "bookmarklet",
     "pt": {
       "nome": "Bota na tela",
-      "texto": "Bookmarklet que busca video sobre o título da página"
+      "texto": "Bookmarklet que busca vídeo sobre o título da página"
     },
     "en": {
       "nome": "Put It on Screen",
@@ -904,7 +904,7 @@
     "tipo": "bookmarklet",
     "pt": {
       "nome": "Será mesmo",
-      "texto": "Bookmarklet que pesquisa título da pagina em sites de checagem de fatos"
+      "texto": "Bookmarklet que pesquisa título da página em sites de checagem de fatos"
     },
     "en": {
       "nome": "Is It True",
@@ -943,7 +943,7 @@
     "tipo": "bookmarklet",
     "pt": {
       "nome": "Ajudante SEO",
-      "texto": "Bookmarklet que verifica característica de SEO de uma pagina: imagem sem alt, titulo, meta description, etc"
+      "texto": "Bookmarklet que verifica características de SEO de uma página: imagem sem alt, título, meta description, etc"
     },
     "en": {
       "nome": "SEO Helper",
@@ -956,7 +956,7 @@
     "tipo": "bookmarklet",
     "pt": {
       "nome": "Somente texto",
-      "texto": "Bookmarklet que gera uma visualizacao somente texto de uma pagina"
+      "texto": "Bookmarklet que gera uma visualização somente texto de uma página"
     },
     "en": {
       "nome": "Text Only",
@@ -982,7 +982,7 @@
     "tipo": "site",
     "pt": {
       "nome": "Noelfunding",
-      "texto": "Crowdfunding para financiamento de presentes de natal para crianças carentes"
+      "texto": "Crowdfunding para financiamento de presentes de Natal para crianças carentes"
     },
     "en": {
       "nome": "Noelfunding",
@@ -999,7 +999,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Commit light",
-      "texto": "Aplicativo para lampada inteligente que faz a luz brilhar quando usuario faz um commit"
+      "texto": "Aplicativo para lâmpada inteligente que faz a luz brilhar quando usuário faz um commit"
     },
     "en": {
       "nome": "Commit light",
@@ -1025,7 +1025,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Pomodoro Lamp",
-      "texto": "Aplicativo de pomodoro para lampada inteligente"
+      "texto": "Aplicativo de pomodoro para lâmpada inteligente"
     },
     "en": {
       "nome": "Pomodoro Lamp",
@@ -1051,7 +1051,7 @@
     "tipo": "extensao",
     "pt": {
       "nome": "No more infinite scroll",
-      "texto": "Um plugin que mostra quais sites estao usando infinite-scroll e oferece versao sem essa feature"
+      "texto": "Um plugin que mostra quais sites estão usando infinite-scroll e oferece versão sem essa feature"
     },
     "en": {
       "nome": "No more infinite scroll",
@@ -1077,7 +1077,7 @@
     "tipo": "site",
     "pt": {
       "nome": "Auxiliar de recomendação",
-      "texto": "Um quizz que te ajuda a escrever uma boa recomendacao para um colega de trabalho no linkedin"
+      "texto": "Um quiz que te ajuda a escrever uma boa recomendação para um colega de trabalho no linkedin"
     },
     "en": {
       "nome": "Recommendation Helper",
@@ -1090,7 +1090,7 @@
     "tipo": "app",
     "pt": {
       "nome": "O Grande Contador",
-      "texto": "Aplicativo para escrever um numero por vez de forma sequencial"
+      "texto": "Aplicativo para escrever um número por vez de forma sequencial"
     },
     "en": {
       "nome": "The Great Counter",
@@ -1103,7 +1103,7 @@
     "tipo": "jogo",
     "pt": {
       "nome": "Dev stuff or pokemon",
-      "texto": "Lista com nomes de pokemóns e tecnologias de desenvolvimento: Advinhe qual é qual."
+      "texto": "Lista com nomes de pokémons e tecnologias de desenvolvimento: Adivinhe qual é qual."
     },
     "en": {
       "nome": "Dev stuff or pokemon",
@@ -1115,11 +1115,11 @@
     "discussao": 230,
     "tipo": "site",
     "pt": {
-      "nome": "Dont push the button",
-      "texto": "Página com um botão com texto configurável. Te diz quanto tempo vc nao clica no botao e qual seu recorde."
+      "nome": "Don't push the button",
+      "texto": "Página com um botão com texto configurável. Te diz quanto tempo vc não clica no botão e qual seu recorde."
     },
     "en": {
-      "nome": "Dont push the button",
+      "nome": "Don't push the button",
       "texto": "A page with a button with customizable text. It tells you how long you have gone without clicking it and what your record is"
     }
   },
@@ -1129,7 +1129,7 @@
     "tipo": "site",
     "pt": {
       "nome": "Wallpaper for ads",
-      "texto": "Site em que voce pode vender para empresas o direito de escolher seu papel de parede"
+      "texto": "Site em que você pode vender para empresas o direito de escolher seu papel de parede"
     },
     "en": {
       "nome": "Wallpaper for ads",
@@ -1194,7 +1194,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Carreira dev",
-      "texto": "Aplicativo para ajudar no processo seletivo de dev. Cada habilidade de nova contratacao e dividida entre \"Imprescindível\", \"Desejavel\", \"Bonus\"."
+      "texto": "Aplicativo para ajudar no processo seletivo de dev. Cada habilidade de nova contratação é dividida entre \"Imprescindível\", \"Desejável\", \"Bônus\"."
     },
     "en": {
       "nome": "Dev Career",
@@ -1246,7 +1246,7 @@
     "tipo": "app",
     "pt": {
       "nome": "TFM em casa",
-      "texto": "Aplicativo para simular um TFM (treinamento fsico militar)"
+      "texto": "Aplicativo para simular um TFM (treinamento físico militar)"
     },
     "en": {
       "nome": "TFM at Home",
@@ -1285,7 +1285,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Share my notes",
-      "texto": "Diário online em que usuários pode decidir por compartilhar parágrafos de seu diario"
+      "texto": "Diário online em que usuário pode decidir por compartilhar parágrafos de seu diário"
     },
     "en": {
       "nome": "Share my notes",
@@ -1298,7 +1298,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Me lembre quando",
-      "texto": "Aplicativo que permite cadastrar todos contextuais do tipo: lembre-me de X quando eu estiver no lugar Y por N tempo, ou lembre-me de X sempre que a pessoa Y me ligar"
+      "texto": "Aplicativo que permite cadastrar to-dos contextuais do tipo: lembre-me de X quando eu estiver no lugar Y por N tempo, ou lembre-me de X sempre que a pessoa Y me ligar"
     },
     "en": {
       "nome": "Remind Me When",
@@ -1311,7 +1311,7 @@
     "tipo": "app",
     "pt": {
       "nome": "O que meu ídolo faria",
-      "texto": "Aplicativo em que usuário diz uma situação que está passando e te mostra o que alguém famoso fez em situacao similar"
+      "texto": "Aplicativo em que usuário diz uma situação que está passando e te mostra o que alguém famoso fez em situação similar"
     },
     "en": {
       "nome": "What Would My Idol Do",
@@ -1324,7 +1324,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Didie",
-      "texto": "Chat em que usuários precisam se comunicar com letras de musica"
+      "texto": "Chat em que usuários precisam se comunicar com letras de música"
     },
     "en": {
       "nome": "Didie",
@@ -1350,7 +1350,7 @@
     "tipo": "site",
     "pt": {
       "nome": "Me chame de",
-      "texto": "site em que o usuario responde algumas perguntas para saber se pode chamar alguem de determinado adjetivo como \"comunista\", \"fascista\", \"neo-liberal\", \"racista\"."
+      "texto": "site em que o usuário responde algumas perguntas para saber se pode chamar alguém de determinado adjetivo como \"comunista\", \"fascista\", \"neoliberal\", \"racista\"."
     },
     "en": {
       "nome": "Call Me That",
@@ -1363,7 +1363,7 @@
     "tipo": "jogo",
     "pt": {
       "nome": "State fighters",
-      "texto": "Clone de street figther em que os lutadores sao os chefes de Estado de vários países"
+      "texto": "Clone de street fighter em que os lutadores são os chefes de Estado de vários países"
     },
     "en": {
       "nome": "State fighters",
@@ -1376,7 +1376,7 @@
     "tipo": "jogo",
     "pt": {
       "nome": "Cata palavras",
-      "texto": "Jogo online que te dá um grupo limitado de palavras e te pede para formar uma frase. Similar a montar frases com imas de geladeira"
+      "texto": "Jogo online que te dá um grupo limitado de palavras e te pede para formar uma frase. Similar a montar frases com ímãs de geladeira"
     },
     "en": {
       "nome": "Word Catcher",
@@ -1389,7 +1389,7 @@
     "tipo": "jogo",
     "pt": {
       "nome": "Jogo da falácia",
-      "texto": "Um quizz que apresenta trechos de textos jornalisticos e pergunta ao usuario qual falacia esta sendo apresentada no trecho"
+      "texto": "Um quiz que apresenta trechos de textos jornalísticos e pergunta ao usuário qual falácia está sendo apresentada no trecho"
     },
     "en": {
       "nome": "The Fallacy Game",
@@ -1402,7 +1402,7 @@
     "tipo": "site",
     "pt": {
       "nome": "Buzzfeedfy",
-      "texto": "Transforme textos longos em listas de itens, cada item tendo 1 título, 1 imagem principal, 1 parágrafo aps imagem e resto do texto"
+      "texto": "Transforme textos longos em listas de itens, cada item tendo 1 título, 1 imagem principal, 1 parágrafo após imagem e resto do texto"
     },
     "en": {
       "nome": "Buzzfeedfy",
@@ -1428,7 +1428,7 @@
     "tipo": "jogo",
     "pt": {
       "nome": "Git Game",
-      "texto": "Joguinho em que o mundo é formado pelas contribuicoes do github, areas verdes sao andaveis e brancas sao armadilhas, personagem tem que chegar do lado direito"
+      "texto": "Joguinho em que o mundo é formado pelas contribuições do github, áreas verdes são andáveis e brancas são armadilhas, personagem tem que chegar do lado direito"
     },
     "en": {
       "nome": "Git Game",
@@ -1441,7 +1441,7 @@
     "tipo": "jogo",
     "pt": {
       "nome": "Bombermon",
-      "texto": "Clone de bomberman com os personagens e caracteristicas dos pokemóns"
+      "texto": "Clone de bomberman com os personagens e características dos pokémons"
     },
     "en": {
       "nome": "Bombermon",
@@ -1454,7 +1454,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Caixinha",
-      "texto": "Aplicativo para celular que notifica quando um rendimento de renda fixa (incluindo poupança) entra na conta do usuario"
+      "texto": "Aplicativo para celular que notifica quando um rendimento de renda fixa (incluindo poupança) entra na conta do usuário"
     },
     "en": {
       "nome": "Piggy Bank",
@@ -1493,7 +1493,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Chef Salgados",
-      "texto": "Aplicativo para listar as melhores coxinhas e pastéis de SP classificados por: cremosidade, temperatura, densidade do recheio, acompanhamentos disponveis, textura e sabor."
+      "texto": "Aplicativo para listar as melhores coxinhas e pastéis de SP classificados por: cremosidade, temperatura, densidade do recheio, acompanhamentos disponíveis, textura e sabor."
     },
     "en": {
       "nome": "Chef Salgados",
@@ -1519,7 +1519,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Verifica",
-      "texto": "aplicativo que permite ao usuario quando entrar em um espaço público ver o historico de gastos píblicos e manutenção recente desse espaço"
+      "texto": "aplicativo que permite ao usuário quando entrar em um espaço público ver o histórico de gastos públicos e manutenção recente desse espaço"
     },
     "en": {
       "nome": "Verify",
@@ -1545,7 +1545,7 @@
     "tipo": "app",
     "pt": {
       "nome": "1000 Poster",
-      "texto": "Aplicativo para listar/categorizar/procurar pelos 1000 posteres em alta resolucao"
+      "texto": "Aplicativo para listar/categorizar/procurar pelos 1000 pôsteres em alta resolução"
     },
     "en": {
       "nome": "1000 Poster",
@@ -1558,7 +1558,7 @@
     "tipo": "ferramenta",
     "pt": {
       "nome": "Pokekarma",
-      "texto": "Linha de comando javascript que organiza testes do karmajs por nomes de pokemons"
+      "texto": "Linha de comando javascript que organiza testes do karmajs por nomes de pokémons"
     },
     "en": {
       "nome": "Pokekarma",
@@ -1597,7 +1597,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Travel By blogs",
-      "texto": "Aplicativo de coloca posts de blogs com dicas de viagem no mapa"
+      "texto": "Aplicativo que coloca posts de blogs com dicas de viagem no mapa"
     },
     "en": {
       "nome": "Travel By blogs",
@@ -1610,7 +1610,7 @@
     "tipo": "bot",
     "pt": {
       "nome": "You could use ES6",
-      "texto": "Organização do github que recebe mentions com seu nome e monta lista com trechos de codigo javascript que poderia ser escrito em ES6"
+      "texto": "Organização do github que recebe mentions com seu nome e monta lista com trechos de código javascript que poderiam ser escritos em ES6"
     },
     "en": {
       "nome": "You could use ES6",
@@ -1623,7 +1623,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Sneaker Assistant",
-      "texto": "Aplicativo para registrar quantos kilômetros já foram caminhados com cada tênis do usuário"
+      "texto": "Aplicativo para registrar quantos quilômetros já foram caminhados com cada tênis do usuário"
     },
     "en": {
       "nome": "Sneaker Assistant",
@@ -1648,7 +1648,7 @@
     "discussao": 189,
     "tipo": "app",
     "pt": {
-      "nome": "Playlists Anti consumismo",
+      "nome": "Playlists Anticonsumismo",
       "texto": "Aplicativo com lista de músicas que desestimulam a compra por impulso para ouvir ao entrar em magazines"
     },
     "en": {
@@ -1674,8 +1674,8 @@
     "discussao": 187,
     "tipo": "extensao",
     "pt": {
-      "nome": "Zero clik news",
-      "texto": "Plugin que exibe um resumo de noticias logo abaixo da chamada da noticia evitando cliques por curiosidade"
+      "nome": "Zero click news",
+      "texto": "Plugin que exibe um resumo de notícias logo abaixo da chamada da notícia evitando cliques por curiosidade"
     },
     "en": {
       "nome": "Zero click news",
@@ -1714,7 +1714,7 @@
     "tipo": "site",
     "pt": {
       "nome": "Homologue.me",
-      "texto": "Plataforma para organização homologação manual de sistemas web"
+      "texto": "Plataforma para organização da homologação manual de sistemas web"
     },
     "en": {
       "nome": "Homologue.me",
@@ -2098,7 +2098,7 @@
     "discussao": 155,
     "tipo": "app",
     "pt": {
-      "nome": "Histórido de bioimpedância",
+      "nome": "Histórico de bioimpedância",
       "texto": "Aplicativo para registrar histórico pessoal de medição em balança de bioimpedância"
     },
     "en": {
@@ -2125,7 +2125,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Coruja Vigia",
-      "texto": "Push notificação passagens aéreas de madrugada"
+      "texto": "Push notificação de passagens aéreas de madrugada"
     },
     "en": {
       "nome": "Night Owl Watch",
@@ -2177,7 +2177,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Manifesta",
-      "texto": "Aplicativo que permite saber onde e porquê estão ocorrendo manifestos populares"
+      "texto": "Aplicativo que permite saber onde e por que estão ocorrendo manifestos populares"
     },
     "en": {
       "nome": "Manifesta",
@@ -2475,8 +2475,8 @@
     "discussao": 125,
     "tipo": "site",
     "pt": {
-      "nome": "Idéia 10",
-      "texto": "Cadastre seu site ou negócio online, de 10 ideias para outra pessoa e receba 10 ideias de outra pessoa"
+      "nome": "Ideia 10",
+      "texto": "Cadastre seu site ou negócio online, dê 10 ideias para outra pessoa e receba 10 ideias de outra pessoa"
     },
     "en": {
       "nome": "Ten Ideas",
@@ -2606,7 +2606,7 @@
     "tipo": "site",
     "pt": {
       "nome": "Escolhe nomes",
-      "texto": "Responda um quizz e receba sugestões de nomes para seu filho"
+      "texto": "Responda um quiz e receba sugestões de nomes para seu filho"
     },
     "en": {
       "nome": "Name Picker",
@@ -2866,7 +2866,7 @@
     "tipo": "site",
     "pt": {
       "nome": "Combina MBTI",
-      "texto": "Site que testa a combinações amorosas entre os 16 diferentes tipos de personalidades"
+      "texto": "Site que testa as combinações amorosas entre os 16 diferentes tipos de personalidades"
     },
     "en": {
       "nome": "MBTI Match",
@@ -2878,7 +2878,7 @@
     "discussao": 92,
     "tipo": "site",
     "pt": {
-      "nome": "Quem ve cara",
+      "nome": "Quem vê cara",
       "texto": "Um site estilo tinder mas sem fotos, somente com descrições de personalidade baseada em MBTI"
     },
     "en": {
@@ -2944,7 +2944,7 @@
     "tipo": "site",
     "pt": {
       "nome": "Horóscopo do bem",
-      "texto": "Site app agregador de horóscopos no qual o usuário escolhe só receber coisas boas"
+      "texto": "Site/app agregador de horóscopos no qual o usuário escolhe só receber coisas boas"
     },
     "en": {
       "nome": "Good Horoscope",
@@ -3035,7 +3035,7 @@
     "tipo": "app",
     "pt": {
       "nome": "Pão Quentinho",
-      "texto": "Aplicativo qua avisa quando o pão acabou de ficar pronto"
+      "texto": "Aplicativo que avisa quando o pão acabou de ficar pronto"
     },
     "en": {
       "nome": "Fresh Bread",
@@ -3126,7 +3126,7 @@
     "tipo": "site",
     "pt": {
       "nome": "Alugar ou Comprar",
-      "texto": "Responda um quizz e saiba se é melhor alugar um imóvel ou comprar"
+      "texto": "Responda um quiz e saiba se é melhor alugar um imóvel ou comprar"
     },
     "en": {
       "nome": "Rent or Buy",

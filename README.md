@@ -14,10 +14,10 @@
 - [#311](https://github.com/teles/awesome-ideas/discussions/311) - Detector de nível de água - Detector doméstico que é instalado no interior do filtro de barro e avisa quando ele precisar ser abastecido
 - [#310](https://github.com/teles/awesome-ideas/discussions/310) - CLTools - Mini ferramentas web para acompanhamento de trabalho CLT: ponto, férias, pomodoro, diário, etc
 - [#309](https://github.com/teles/awesome-ideas/discussions/309) - Pairmodoro - Aplicativo para organizar pair programming dividindo os temas em sessões de pair programming
-- [#308](https://github.com/teles/awesome-ideas/discussions/308) - Emojilingo - Site para aprendizado de inglês utilizando quase exclusivamente emojis e gameficação
+- [#308](https://github.com/teles/awesome-ideas/discussions/308) - Emojilingo - Site para aprendizado de inglês utilizando quase exclusivamente emojis e gamificação
 - [#307](https://github.com/teles/awesome-ideas/discussions/307) - App Diga Não - Aplicativo que ajuda a declinar convites dos mais variados tipos das mais variadas formas respondendo perguntas sobre tipo de convite
 - [#306](https://github.com/teles/awesome-ideas/discussions/306) - Bot de Planilha no WhatsApp - Um bot que permite visualizar e editar itens de planilhas Google via conversa no WhatsApp
-- [#305](https://github.com/teles/awesome-ideas/discussions/305) - Bot de Quizz no WhatsApp - Um bot com coleções de quiz que usuario pode responder no WhatsApp, como DISC, Political Compass, etc
+- [#305](https://github.com/teles/awesome-ideas/discussions/305) - Bot de Quiz no WhatsApp - Um bot com coleções de quiz que usuário pode responder no WhatsApp, como DISC, Political Compass, etc
 - [#304](https://github.com/teles/awesome-ideas/discussions/304) - Amigo do marido - serviço de marido de aluguel que só verifica se reparos feitos pelo próprio marido estão certos
 - [#303](https://github.com/teles/awesome-ideas/discussions/303) - Song poems - Site em que é possível montar poemas e textos usando apenas títulos de música e montar uma playlist no final
 - [#302](https://github.com/teles/awesome-ideas/discussions/302) - GeoGuessr Assistant - Site em que usuário responde perguntas rápidas sobre uma localização para descobrir onde fica
@@ -26,21 +26,21 @@
 - [#295](https://github.com/teles/awesome-ideas/discussions/295) - DRYF Don't Repeat Your Form - Extensão de navegador para facilitar preenchimento de formulários repetidos para devs
 - [#294](https://github.com/teles/awesome-ideas/discussions/294) - Comentários de leitura - aplicativo com playlists com comentários sobre leituras do tipo "Na página X do livro Y <tal comentário>"
 - [#293](https://github.com/teles/awesome-ideas/discussions/293) - Blockedgram - Versão do instagram onde todos os outros usuários são inicialmente bloqueados, incluindo anunciantes
-- [#292](https://github.com/teles/awesome-ideas/discussions/292) - Smartflower - Dispositivo inteligente em formato de flor que capta dados sobre umidades do ar, temperatura e similares
-- [#291](https://github.com/teles/awesome-ideas/discussions/291) - Donate to play - Aplicativo que bloqueia outros app depois de X tempo de uso e só desbloqueia mediante doação para entidades
+- [#292](https://github.com/teles/awesome-ideas/discussions/292) - Smartflower - Dispositivo inteligente em formato de flor que capta dados sobre umidade do ar, temperatura e similares
+- [#291](https://github.com/teles/awesome-ideas/discussions/291) - Donate to play - Aplicativo que bloqueia outros apps depois de X tempo de uso e só desbloqueia mediante doação para entidades
 - [#290](https://github.com/teles/awesome-ideas/discussions/290) - Reclamondays - Site mistura de reclame aqui com love mondays onde funcionários podem ir para fazer reclamações sobre onde trabalham
 - [#289](https://github.com/teles/awesome-ideas/discussions/289) - WordPress to PDF - Ferramenta que transforma posts de um blog WordPress em um PDF para impressão
 - [#288](https://github.com/teles/awesome-ideas/discussions/288) - Mark stories - Criador de [web stories](https://amp.dev/about/stories/) usando markdown
 - [#287](https://github.com/teles/awesome-ideas/discussions/287) - Lupa de Cinema - Buscador de filmes por características incomuns: duração, quantidade de cenas, cortes, cor predominante etc
 - [#286](https://github.com/teles/awesome-ideas/discussions/286) - Mixed characters - site para criar personagens misturando histórias de outros personagens conhecidos automaticamente
 - [#285](https://github.com/teles/awesome-ideas/discussions/285) - 3 buttons - Site e app mobile q permite criar telas com 3 botões para usuários ir clicando e monitorando quantidade de cliques
-- [#284](https://github.com/teles/awesome-ideas/discussions/284) - Leitor de ISBN - Aplicativo que escaneia ISBN no códigos de barras de livros e procura os dados em Amazon, Guia dos quadrinhos, estante virtual, etc
+- [#284](https://github.com/teles/awesome-ideas/discussions/284) - Leitor de ISBN - Aplicativo que escaneia ISBN no código de barras de livros e procura os dados em Amazon, Guia dos quadrinhos, estante virtual, etc
 - [#283](https://github.com/teles/awesome-ideas/discussions/283) - XML Transform - Plugin do chrome que aplica um XSLT sob demanda em arquivos XML abertos no navegador
 - [#282](https://github.com/teles/awesome-ideas/discussions/282) - Sinopses parecidas - Um site que agrupa obras (filmes, livros, quadrinhos) por suas sinopses parecidas
-- [#281](https://github.com/teles/awesome-ideas/discussions/281) - Karoke com letras erradas - Um aplicativo com músicas de karaoke onde as letras são propositalmente erradas, por exemplo 'Is mai la' (It's my life)
+- [#281](https://github.com/teles/awesome-ideas/discussions/281) - Karaokê com letras erradas - Um aplicativo com músicas de karaokê onde as letras são propositalmente erradas, por exemplo 'Is mai la' (It's my life)
 - [#280](https://github.com/teles/awesome-ideas/discussions/280) - CSS selector to regex - Uma função que transforma seletores css em regex, útil para manipular html sem usar querySelector
 - [#279](https://github.com/teles/awesome-ideas/discussions/279) - Diferença entre - Um site que mostra diferença entre duas profissões, exemplo: front x back, tech lead x staff engineer
-- [#278](https://github.com/teles/awesome-ideas/discussions/278) - Give My SVG - Site em que você cadastra um svg e os parâmetros que ele pode receber via url e recebe url para usa-lo
+- [#278](https://github.com/teles/awesome-ideas/discussions/278) - Give My SVG - Site em que você cadastra um svg e os parâmetros que ele pode receber via url e recebe url para usá-lo
 - [#277](https://github.com/teles/awesome-ideas/discussions/277) - Miffledin - Extensão que troca o feed do LinkedIn por conteúdo relacionado a Dunder Mifflin
 - [#276](https://github.com/teles/awesome-ideas/discussions/276) - Aprenda português com emojis - Aprenda os nomes dos emojis em português e em seguida forme frases unindo esses emojis
 - [#275](https://github.com/teles/awesome-ideas/discussions/275) - Manifesto NaN Developer - Um site com o manifesto "Not A Ninja Developer" sobre ser desenvolvedor e manter o equilíbrio mental
@@ -48,92 +48,92 @@
 - [#273](https://github.com/teles/awesome-ideas/discussions/273) - Site chamado Reclame Ali - Você entra, diz qual seu problema e ele te redireciona pro lugar certo pra fazer a reclamação
 - [#272](https://github.com/teles/awesome-ideas/discussions/272) - SchemaPress - Criar um plugin WordPress com formatos de posts customizados baseados em Schema.org
 - [#271](https://github.com/teles/awesome-ideas/discussions/271) - Bancas - Aplicativo para reservar revistas em bancas de jornal do centro de SP
-- [#270](https://github.com/teles/awesome-ideas/discussions/270) - Pronúncia Certa - Site com aúdio da pronúncia correta do nome de pessoas e palavras famosas
+- [#270](https://github.com/teles/awesome-ideas/discussions/270) - Pronúncia Certa - Site com áudio da pronúncia correta do nome de pessoas e palavras famosas
 - [#269](https://github.com/teles/awesome-ideas/discussions/269) - Food Maps - Aplicativo que te mostra os novos lugares para comer perto do trabalho
 - [#268](https://github.com/teles/awesome-ideas/discussions/268) - Tamanho da fonte - Bookmarklet que aumenta/diminui fonte do texto
 - [#267](https://github.com/teles/awesome-ideas/discussions/267) - John Doe Generator - Bookmarklet que gera dados de uma pessoa falsa
 - [#266](https://github.com/teles/awesome-ideas/discussions/266) - Em cartaz - Bookmarklet que abre páginas dos seus cinemas preferidos
 - [#265](https://github.com/teles/awesome-ideas/discussions/265) - Cara ou coroa - Bookmarklet que joga cara ou coroa
 - [#264](https://github.com/teles/awesome-ideas/discussions/264) - Pedra, papel, tesoura - Bookmarklet que joga pedra/papel/tesoura
-- [#263](https://github.com/teles/awesome-ideas/discussions/263) - Social style - Bookmarklet que altera aparencia de rede social / troca cores do facebook
-- [#262](https://github.com/teles/awesome-ideas/discussions/262) - Regressiva para férias - Bookmarklet que conta os dias para suas ferias
+- [#263](https://github.com/teles/awesome-ideas/discussions/263) - Social style - Bookmarklet que altera aparência de rede social / troca cores do facebook
+- [#262](https://github.com/teles/awesome-ideas/discussions/262) - Regressiva para férias - Bookmarklet que conta os dias para suas férias
 - [#261](https://github.com/teles/awesome-ideas/discussions/261) - Câmbio Fácil - Bookmarklet que converte moeda
 - [#260](https://github.com/teles/awesome-ideas/discussions/260) - Comprador - Bookmarklet que abre o mesmo produto em outros sites
 - [#259](https://github.com/teles/awesome-ideas/discussions/259) - Ritmo de leitura - Bookmarklet que revela o ritmo de leitura de um texto
 - [#258](https://github.com/teles/awesome-ideas/discussions/258) - Altgram - Bookmarklet que troca as fotos do instagram pelo texto de descrição delas
 - [#257](https://github.com/teles/awesome-ideas/discussions/257) - Random Website - Bookmarklet que te redireciona para um site aleatório
 - [#256](https://github.com/teles/awesome-ideas/discussions/256) - Histórico de edição - Bookmarklet que conta quanto tempo faz que a página foi alterada
-- [#255](https://github.com/teles/awesome-ideas/discussions/255) - Só dando uma olhadinha - Bookmarklet que deleta botões de comprar nas paginas
+- [#255](https://github.com/teles/awesome-ideas/discussions/255) - Só dando uma olhadinha - Bookmarklet que deleta botões de comprar nas páginas
 - [#254](https://github.com/teles/awesome-ideas/discussions/254) - Sorte no rango - Bookmarklet que sorteia um restaurante pra almoçar
 - [#253](https://github.com/teles/awesome-ideas/discussions/253) - Respect my AdBlocker - Bookmarklet que fecha popup de bloqueio do adblocker
 - [#252](https://github.com/teles/awesome-ideas/discussions/252) - Espera um pouco - Bookmarklet que conta regressivamente de 10 a 0
 - [#251](https://github.com/teles/awesome-ideas/discussions/251) - Verificador de tamanhos de imagens - Bookmarklet que revela as imagens com tamanho bom pra download em uma página
-- [#250](https://github.com/teles/awesome-ideas/discussions/250) - A wild pokemon appears - Bookmarklet que abre uma janela te permitindo tentar capturar um pokemon
+- [#250](https://github.com/teles/awesome-ideas/discussions/250) - A wild pokemon appears - Bookmarklet que abre uma janela te permitindo tentar capturar um pokémon
 - [#249](https://github.com/teles/awesome-ideas/discussions/249) - Miau - Bookmarklet que troca imagens do site por fotos de gatinhos
-- [#248](https://github.com/teles/awesome-ideas/discussions/248) - Bota na tela - Bookmarklet que busca video sobre o título da página
-- [#247](https://github.com/teles/awesome-ideas/discussions/247) - Será mesmo - Bookmarklet que pesquisa título da pagina em sites de checagem de fatos
+- [#248](https://github.com/teles/awesome-ideas/discussions/248) - Bota na tela - Bookmarklet que busca vídeo sobre o título da página
+- [#247](https://github.com/teles/awesome-ideas/discussions/247) - Será mesmo - Bookmarklet que pesquisa título da página em sites de checagem de fatos
 - [#246](https://github.com/teles/awesome-ideas/discussions/246) - Clicou - Bookmarklet que conta quantas vezes você clicou no Bookmarklet
 - [#245](https://github.com/teles/awesome-ideas/discussions/245) - Zapshare - Bookmarklet que envia um link para um contato no WhatsApp
-- [#244](https://github.com/teles/awesome-ideas/discussions/244) - Ajudante SEO - Bookmarklet que verifica característica de SEO de uma pagina: imagem sem alt, titulo, meta description, etc
-- [#243](https://github.com/teles/awesome-ideas/discussions/243) - Somente texto - Bookmarklet que gera uma visualizacao somente texto de uma pagina
+- [#244](https://github.com/teles/awesome-ideas/discussions/244) - Ajudante SEO - Bookmarklet que verifica características de SEO de uma página: imagem sem alt, título, meta description, etc
+- [#243](https://github.com/teles/awesome-ideas/discussions/243) - Somente texto - Bookmarklet que gera uma visualização somente texto de uma página
 - [#242](https://github.com/teles/awesome-ideas/discussions/242) - Site filters - Aplique filtros do instagram em páginas da web
-- [#241](https://github.com/teles/awesome-ideas/discussions/241) - Noelfunding - Crowdfunding para financiamento de presentes de natal para crianças carentes
-- [#240](https://github.com/teles/awesome-ideas/discussions/240) - Commit light - Aplicativo para lampada inteligente que faz a luz brilhar quando usuario faz um commit
+- [#241](https://github.com/teles/awesome-ideas/discussions/241) - Noelfunding - Crowdfunding para financiamento de presentes de Natal para crianças carentes
+- [#240](https://github.com/teles/awesome-ideas/discussions/240) - Commit light - Aplicativo para lâmpada inteligente que faz a luz brilhar quando usuário faz um commit
 - [#239](https://github.com/teles/awesome-ideas/discussions/239) - Doa - Plugin chrome que troca preço de produtos por quantas cestas básicas poderiam ser compradas com valor e indica instituições pra doação
-- [#238](https://github.com/teles/awesome-ideas/discussions/238) - Pomodoro Lamp - Aplicativo de pomodoro para lampada inteligente
+- [#238](https://github.com/teles/awesome-ideas/discussions/238) - Pomodoro Lamp - Aplicativo de pomodoro para lâmpada inteligente
 - [#236](https://github.com/teles/awesome-ideas/discussions/236) - Git tomato - Programa com 3 comandos git: git tomato-timer para contar um pomodoro, git tomato-commit para commitar com 🍅 e git tomato-count para contar quantos pomodoros uma tarefa levou
-- [#235](https://github.com/teles/awesome-ideas/discussions/235) - No more infinite scroll - Um plugin que mostra quais sites estao usando infinite-scroll e oferece versao sem essa feature
+- [#235](https://github.com/teles/awesome-ideas/discussions/235) - No more infinite scroll - Um plugin que mostra quais sites estão usando infinite-scroll e oferece versão sem essa feature
 - [#234](https://github.com/teles/awesome-ideas/discussions/234) - Talentinder - Um app com vagas internas de uma empresa disponibilizado para que seus funcionários tentem dar match nas vagas de acordo com critérios objetivos
-- [#233](https://github.com/teles/awesome-ideas/discussions/233) - Auxiliar de recomendação - Um quizz que te ajuda a escrever uma boa recomendacao para um colega de trabalho no linkedin
-- [#232](https://github.com/teles/awesome-ideas/discussions/232) - O Grande Contador - Aplicativo para escrever um numero por vez de forma sequencial
-- [#231](https://github.com/teles/awesome-ideas/discussions/231) - Dev stuff or pokemon - Lista com nomes de pokemóns e tecnologias de desenvolvimento: Advinhe qual é qual.
-- [#230](https://github.com/teles/awesome-ideas/discussions/230) - Dont push the button - Página com um botão com texto configurável. Te diz quanto tempo vc nao clica no botao e qual seu recorde.
-- [#229](https://github.com/teles/awesome-ideas/discussions/229) - Wallpaper for ads - Site em que voce pode vender para empresas o direito de escolher seu papel de parede
+- [#233](https://github.com/teles/awesome-ideas/discussions/233) - Auxiliar de recomendação - Um quiz que te ajuda a escrever uma boa recomendação para um colega de trabalho no linkedin
+- [#232](https://github.com/teles/awesome-ideas/discussions/232) - O Grande Contador - Aplicativo para escrever um número por vez de forma sequencial
+- [#231](https://github.com/teles/awesome-ideas/discussions/231) - Dev stuff or pokemon - Lista com nomes de pokémons e tecnologias de desenvolvimento: Adivinhe qual é qual.
+- [#230](https://github.com/teles/awesome-ideas/discussions/230) - Don't push the button - Página com um botão com texto configurável. Te diz quanto tempo vc não clica no botão e qual seu recorde.
+- [#229](https://github.com/teles/awesome-ideas/discussions/229) - Wallpaper for ads - Site em que você pode vender para empresas o direito de escolher seu papel de parede
 - [#228](https://github.com/teles/awesome-ideas/discussions/228) - Vai mais devagar - Aplicativo que faz celular vibrar no bolso em determinadas velocidades
 - [#227](https://github.com/teles/awesome-ideas/discussions/227) - Fast car - Rede social para encontrar pessoas próximas que só funciona quando se está em movimento rápido (em um carro, por exemplo)
 - [#226](https://github.com/teles/awesome-ideas/discussions/226) - Pedigree - Um site para ajudar a dar nomes para cachorros. Imagens aqui
 - [#225](https://github.com/teles/awesome-ideas/discussions/225) - Before 8am - Aplicativo que lista 8 coisas para fazer logo pela manhã
-- [#224](https://github.com/teles/awesome-ideas/discussions/224) - Carreira dev - Aplicativo para ajudar no processo seletivo de dev. Cada habilidade de nova contratacao e dividida entre "Imprescindível", "Desejavel", "Bonus".
+- [#224](https://github.com/teles/awesome-ideas/discussions/224) - Carreira dev - Aplicativo para ajudar no processo seletivo de dev. Cada habilidade de nova contratação é dividida entre "Imprescindível", "Desejável", "Bônus".
 - [#223](https://github.com/teles/awesome-ideas/discussions/223) - Galo Alarme - Aplicativo de alarme que acorda o usuário na hora do nascer do sol
 - [#222](https://github.com/teles/awesome-ideas/discussions/222) - Pela metragem - Site que lista os filmes do Netflix de acordo com a sua duração
 - [#221](https://github.com/teles/awesome-ideas/discussions/221) - Amigos de frete - Site para pessoas fazerem compras em conjunto com a intenção de atingir valores mínimos de frete grátis
-- [#220](https://github.com/teles/awesome-ideas/discussions/220) - TFM em casa - Aplicativo para simular um TFM (treinamento fsico militar)
+- [#220](https://github.com/teles/awesome-ideas/discussions/220) - TFM em casa - Aplicativo para simular um TFM (treinamento físico militar)
 - [#219](https://github.com/teles/awesome-ideas/discussions/219) - Você tá aí - Plugin do chrome que te pergunta a cada X de tempo: "Valeu a pena passar X de tempo no site Y? Sim x Não"
 - [#218](https://github.com/teles/awesome-ideas/discussions/218) - Regime mental - Plugin que conta quantas informações foram vistas pelo usuário nas redes sociais e cria um regime para controlar essa frequência
-- [#217](https://github.com/teles/awesome-ideas/discussions/217) - Share my notes - Diário online em que usuários pode decidir por compartilhar parágrafos de seu diario
-- [#216](https://github.com/teles/awesome-ideas/discussions/216) - Me lembre quando - Aplicativo que permite cadastrar todos contextuais do tipo: lembre-me de X quando eu estiver no lugar Y por N tempo, ou lembre-me de X sempre que a pessoa Y me ligar
-- [#215](https://github.com/teles/awesome-ideas/discussions/215) - O que meu ídolo faria - Aplicativo em que usuário diz uma situação que está passando e te mostra o que alguém famoso fez em situacao similar
-- [#214](https://github.com/teles/awesome-ideas/discussions/214) - Didie - Chat em que usuários precisam se comunicar com letras de musica
+- [#217](https://github.com/teles/awesome-ideas/discussions/217) - Share my notes - Diário online em que usuário pode decidir por compartilhar parágrafos de seu diário
+- [#216](https://github.com/teles/awesome-ideas/discussions/216) - Me lembre quando - Aplicativo que permite cadastrar to-dos contextuais do tipo: lembre-me de X quando eu estiver no lugar Y por N tempo, ou lembre-me de X sempre que a pessoa Y me ligar
+- [#215](https://github.com/teles/awesome-ideas/discussions/215) - O que meu ídolo faria - Aplicativo em que usuário diz uma situação que está passando e te mostra o que alguém famoso fez em situação similar
+- [#214](https://github.com/teles/awesome-ideas/discussions/214) - Didie - Chat em que usuários precisam se comunicar com letras de música
 - [#213](https://github.com/teles/awesome-ideas/discussions/213) - 1 deputado por dia - Aplicativo que mostra dados de um deputado por dia
-- [#212](https://github.com/teles/awesome-ideas/discussions/212) - Me chame de - site em que o usuario responde algumas perguntas para saber se pode chamar alguem de determinado adjetivo como "comunista", "fascista", "neo-liberal", "racista".
-- [#211](https://github.com/teles/awesome-ideas/discussions/211) - State fighters - Clone de street figther em que os lutadores sao os chefes de Estado de vários países
-- [#210](https://github.com/teles/awesome-ideas/discussions/210) - Cata palavras - Jogo online que te dá um grupo limitado de palavras e te pede para formar uma frase. Similar a montar frases com imas de geladeira
-- [#209](https://github.com/teles/awesome-ideas/discussions/209) - Jogo da falácia - Um quizz que apresenta trechos de textos jornalisticos e pergunta ao usuario qual falacia esta sendo apresentada no trecho
-- [#208](https://github.com/teles/awesome-ideas/discussions/208) - Buzzfeedfy - Transforme textos longos em listas de itens, cada item tendo 1 título, 1 imagem principal, 1 parágrafo aps imagem e resto do texto
+- [#212](https://github.com/teles/awesome-ideas/discussions/212) - Me chame de - site em que o usuário responde algumas perguntas para saber se pode chamar alguém de determinado adjetivo como "comunista", "fascista", "neoliberal", "racista".
+- [#211](https://github.com/teles/awesome-ideas/discussions/211) - State fighters - Clone de street fighter em que os lutadores são os chefes de Estado de vários países
+- [#210](https://github.com/teles/awesome-ideas/discussions/210) - Cata palavras - Jogo online que te dá um grupo limitado de palavras e te pede para formar uma frase. Similar a montar frases com ímãs de geladeira
+- [#209](https://github.com/teles/awesome-ideas/discussions/209) - Jogo da falácia - Um quiz que apresenta trechos de textos jornalísticos e pergunta ao usuário qual falácia está sendo apresentada no trecho
+- [#208](https://github.com/teles/awesome-ideas/discussions/208) - Buzzfeedfy - Transforme textos longos em listas de itens, cada item tendo 1 título, 1 imagem principal, 1 parágrafo após imagem e resto do texto
 - [#207](https://github.com/teles/awesome-ideas/discussions/207) - Caçadores de falácias - Extensão de navegador que mostra falácias presentes em conteúdo online
-- [#206](https://github.com/teles/awesome-ideas/discussions/206) - Git Game - Joguinho em que o mundo é formado pelas contribuicoes do github, areas verdes sao andaveis e brancas sao armadilhas, personagem tem que chegar do lado direito
-- [#205](https://github.com/teles/awesome-ideas/discussions/205) - Bombermon - Clone de bomberman com os personagens e caracteristicas dos pokemóns
-- [#204](https://github.com/teles/awesome-ideas/discussions/204) - Caixinha - Aplicativo para celular que notifica quando um rendimento de renda fixa (incluindo poupança) entra na conta do usuario
+- [#206](https://github.com/teles/awesome-ideas/discussions/206) - Git Game - Joguinho em que o mundo é formado pelas contribuições do github, áreas verdes são andáveis e brancas são armadilhas, personagem tem que chegar do lado direito
+- [#205](https://github.com/teles/awesome-ideas/discussions/205) - Bombermon - Clone de bomberman com os personagens e características dos pokémons
+- [#204](https://github.com/teles/awesome-ideas/discussions/204) - Caixinha - Aplicativo para celular que notifica quando um rendimento de renda fixa (incluindo poupança) entra na conta do usuário
 - [#203](https://github.com/teles/awesome-ideas/discussions/203) - Ocultador de modinhas - Extensão para navegador que esconde posts de modinha nas redes sociais, como o 9 verdades e 1 mentira.
 - [#202](https://github.com/teles/awesome-ideas/discussions/202) - Evite conhecidos - Aplicativo que te mostra a chance de encontrar conhecidos nos lugares em que você vai
-- [#201](https://github.com/teles/awesome-ideas/discussions/201) - Chef Salgados - Aplicativo para listar as melhores coxinhas e pastéis de SP classificados por: cremosidade, temperatura, densidade do recheio, acompanhamentos disponveis, textura e sabor.
+- [#201](https://github.com/teles/awesome-ideas/discussions/201) - Chef Salgados - Aplicativo para listar as melhores coxinhas e pastéis de SP classificados por: cremosidade, temperatura, densidade do recheio, acompanhamentos disponíveis, textura e sabor.
 - [#200](https://github.com/teles/awesome-ideas/discussions/200) - Nomes de ruas - Aplicativo que lista o nome das ruas de SP. Quem cada rua homenageia, quando recebeu esse nome
-- [#199](https://github.com/teles/awesome-ideas/discussions/199) - Verifica - aplicativo que permite ao usuario quando entrar em um espaço público ver o historico de gastos píblicos e manutenção recente desse espaço
+- [#199](https://github.com/teles/awesome-ideas/discussions/199) - Verifica - aplicativo que permite ao usuário quando entrar em um espaço público ver o histórico de gastos públicos e manutenção recente desse espaço
 - [#198](https://github.com/teles/awesome-ideas/discussions/198) - Compro na volta - Aplicativo em que o usuário cadastra coisas que teve vontade de comprar e recebe um aviso em X tempo perguntando se ainda quer comprar
-- [#197](https://github.com/teles/awesome-ideas/discussions/197) - 1000 Poster - Aplicativo para listar/categorizar/procurar pelos 1000 posteres em alta resolucao
-- [#196](https://github.com/teles/awesome-ideas/discussions/196) - Pokekarma - Linha de comando javascript que organiza testes do karmajs por nomes de pokemons
+- [#197](https://github.com/teles/awesome-ideas/discussions/197) - 1000 Poster - Aplicativo para listar/categorizar/procurar pelos 1000 pôsteres em alta resolução
+- [#196](https://github.com/teles/awesome-ideas/discussions/196) - Pokekarma - Linha de comando javascript que organiza testes do karmajs por nomes de pokémons
 - [#195](https://github.com/teles/awesome-ideas/discussions/195) - Think different - Extensão para navegador que te mostra itens da timeline de pessoas que pensam diferente de você na sua timeline
 - [#194](https://github.com/teles/awesome-ideas/discussions/194) - 501 ideias gratuitas - Site com todas essas ideias em inglês e português e com missão de chegar em 501 ideias gratuitas
-- [#193](https://github.com/teles/awesome-ideas/discussions/193) - Travel By blogs - Aplicativo de coloca posts de blogs com dicas de viagem no mapa
-- [#192](https://github.com/teles/awesome-ideas/discussions/192) - You could use ES6 - Organização do github que recebe mentions com seu nome e monta lista com trechos de codigo javascript que poderia ser escrito em ES6
-- [#191](https://github.com/teles/awesome-ideas/discussions/191) - Sneaker Assistant - Aplicativo para registrar quantos kilômetros já foram caminhados com cada tênis do usuário
+- [#193](https://github.com/teles/awesome-ideas/discussions/193) - Travel By blogs - Aplicativo que coloca posts de blogs com dicas de viagem no mapa
+- [#192](https://github.com/teles/awesome-ideas/discussions/192) - You could use ES6 - Organização do github que recebe mentions com seu nome e monta lista com trechos de código javascript que poderiam ser escritos em ES6
+- [#191](https://github.com/teles/awesome-ideas/discussions/191) - Sneaker Assistant - Aplicativo para registrar quantos quilômetros já foram caminhados com cada tênis do usuário
 - [#190](https://github.com/teles/awesome-ideas/discussions/190) - SP Home Office - Aplicativo com lista de lugares para fazer home office em SP
-- [#189](https://github.com/teles/awesome-ideas/discussions/189) - Playlists Anti consumismo - Aplicativo com lista de músicas que desestimulam a compra por impulso para ouvir ao entrar em magazines
+- [#189](https://github.com/teles/awesome-ideas/discussions/189) - Playlists Anticonsumismo - Aplicativo com lista de músicas que desestimulam a compra por impulso para ouvir ao entrar em magazines
 - [#188](https://github.com/teles/awesome-ideas/discussions/188) - Money Reader - Aplicativo de realidade aumentada que converte moedas quando a câmera é apontada para um preço
-- [#187](https://github.com/teles/awesome-ideas/discussions/187) - Zero clik news - Plugin que exibe um resumo de noticias logo abaixo da chamada da noticia evitando cliques por curiosidade
+- [#187](https://github.com/teles/awesome-ideas/discussions/187) - Zero click news - Plugin que exibe um resumo de notícias logo abaixo da chamada da notícia evitando cliques por curiosidade
 - [#186](https://github.com/teles/awesome-ideas/discussions/186) - Mock Interview - Rede social para simulação de entrevistas com recrutadores estrangeiros
 - [#185](https://github.com/teles/awesome-ideas/discussions/185) - Tem vaga aqui - Aplicativo que avisa quando uma empresa pela qual você passou perto está contratando
-- [#184](https://github.com/teles/awesome-ideas/discussions/184) - Homologue.me - Plataforma para organização homologação manual de sistemas web
+- [#184](https://github.com/teles/awesome-ideas/discussions/184) - Homologue.me - Plataforma para organização da homologação manual de sistemas web
 - [#183](https://github.com/teles/awesome-ideas/discussions/183) - Video on Readme - Plugin chrome que permite visualização de vídeos em arquivos markdown do github
 - [#182](https://github.com/teles/awesome-ideas/discussions/182) - Canivetejs - Coleção pública de funções úteis para js
 - [#181](https://github.com/teles/awesome-ideas/discussions/181) - Respira - Plugin para WordPress e/ou Chrome que faz highlight de ritmo de texto
@@ -162,13 +162,13 @@
 - [#158](https://github.com/teles/awesome-ideas/discussions/158) - Devo ou não trancar - Responda perguntas e descubra se compensa ou não trancar a faculdade
 - [#157](https://github.com/teles/awesome-ideas/discussions/157) - Renovômetro - Gráficos sobre índice de renovação política de cidades/estados brasileiros
 - [#156](https://github.com/teles/awesome-ideas/discussions/156) - Awesome repository - Repositório com static man para criar repositórios awesome
-- [#155](https://github.com/teles/awesome-ideas/discussions/155) - Histórido de bioimpedância - Aplicativo para registrar histórico pessoal de medição em balança de bioimpedância
+- [#155](https://github.com/teles/awesome-ideas/discussions/155) - Histórico de bioimpedância - Aplicativo para registrar histórico pessoal de medição em balança de bioimpedância
 - [#154](https://github.com/teles/awesome-ideas/discussions/154) - Camisetinder - Tinder like para estampas de camisetas
-- [#153](https://github.com/teles/awesome-ideas/discussions/153) - Coruja Vigia - Push notificação passagens aéreas de madrugada
+- [#153](https://github.com/teles/awesome-ideas/discussions/153) - Coruja Vigia - Push notificação de passagens aéreas de madrugada
 - [#152](https://github.com/teles/awesome-ideas/discussions/152) - Custom Dev Stickers - Repositório para desenvolvedores fazerem seus próprios stickers
 - [#151](https://github.com/teles/awesome-ideas/discussions/151) - Tá barato na madruga - Aplicativo com ofertas válidas apenas durante a madrugada
 - [#150](https://github.com/teles/awesome-ideas/discussions/150) - Muro Online - Aponte celular para muro de candidato e saiba dados sobre ele, antes das eleições
-- [#149](https://github.com/teles/awesome-ideas/discussions/149) - Manifesta - Aplicativo que permite saber onde e porquê estão ocorrendo manifestos populares
+- [#149](https://github.com/teles/awesome-ideas/discussions/149) - Manifesta - Aplicativo que permite saber onde e por que estão ocorrendo manifestos populares
 - [#148](https://github.com/teles/awesome-ideas/discussions/148) - Meu primeiro game - Repositório para orientar desenvolvedores que querem criar seu primeiro jogo
 - [#147](https://github.com/teles/awesome-ideas/discussions/147) - Be a Local - Aplicativo para compartilhar dicas sobre como usar sua cidade perto do local onde você está
 - [#146](https://github.com/teles/awesome-ideas/discussions/146) - Fritadeira a ar - Aplicativo de receitas para fritadeira a ar, acompanha e avisa tempo de cozimento e sugere receitas por ingredientes
@@ -191,7 +191,7 @@
 - [#128](https://github.com/teles/awesome-ideas/discussions/128) - ThinkBefore - Aplicativo para celular que te faz perguntas antes de uma compra para verificar se vc está comprando algo que precisa
 - [#127](https://github.com/teles/awesome-ideas/discussions/127) - Link Builders - Plataforma para apoio a coletivos de blogs, com sistema de pontuação para atividades de link building
 - [#126](https://github.com/teles/awesome-ideas/discussions/126) - Astronever - Extensão do chrome que esconde matérias sobre signos
-- [#125](https://github.com/teles/awesome-ideas/discussions/125) - Idéia 10 - Cadastre seu site ou negócio online, de 10 ideias para outra pessoa e receba 10 ideias de outra pessoa
+- [#125](https://github.com/teles/awesome-ideas/discussions/125) - Ideia 10 - Cadastre seu site ou negócio online, dê 10 ideias para outra pessoa e receba 10 ideias de outra pessoa
 - [#124](https://github.com/teles/awesome-ideas/discussions/124) - Delegacia mais próxima - Encontre a delegacia mais próxima e veja classificação dos usuários para tempo de atendimento
 - [#123](https://github.com/teles/awesome-ideas/discussions/123) - Onde vamos almoçar hoje - Aplicativo que manda uma enquete meia hora antes da hora do almoço para um grupo de pessoas
 - [#122](https://github.com/teles/awesome-ideas/discussions/122) - Slack bot nutricional - Slackbot que avisa para comer uma vez a cada 3 horas e gerencia a nutrição diária do usuário
@@ -201,7 +201,7 @@
 - [#117](https://github.com/teles/awesome-ideas/discussions/117) - Pomodoro music - site com listas de músicas que duram 25 minutos cada lista
 - [#116](https://github.com/teles/awesome-ideas/discussions/116) - Ideia boa - Newsletter com ideias de post baseadas em perfil do usuário
 - [#115](https://github.com/teles/awesome-ideas/discussions/115) - Tem gente - Serviço de push notifications para avisar quando o banheiro tá disponível e quem é o próximo interessado em usar
-- [#114](https://github.com/teles/awesome-ideas/discussions/114) - Escolhe nomes - Responda um quizz e receba sugestões de nomes para seu filho
+- [#114](https://github.com/teles/awesome-ideas/discussions/114) - Escolhe nomes - Responda um quiz e receba sugestões de nomes para seu filho
 - [#113](https://github.com/teles/awesome-ideas/discussions/113) - Legisle - Um aplicativo de crowdfunding para elaboração de projetos de lei
 - [#112](https://github.com/teles/awesome-ideas/discussions/112) - Filmz - aplicativo que descobre interseções entre filmes não vistos por N usuários diferentes
 - [#111](https://github.com/teles/awesome-ideas/discussions/111) - Democratize - aplicativo para gerenciar votações que viram regras para grupos de pessoas
@@ -221,27 +221,27 @@
 - [#96](https://github.com/teles/awesome-ideas/discussions/96) - TCC Fácil - Site que usa o gitbook para facilitar a criação de trabalhos acadêmicos no padrão abnt
 - [#95](https://github.com/teles/awesome-ideas/discussions/95) - Show My Support - Aplicativo em que o usuário suporta algumas causas publicamente e mostra quem também suporta as mesmas causas por perto
 - [#94](https://github.com/teles/awesome-ideas/discussions/94) - Sonhando Lúcido - Aplicativo que ajuda a ter sonhos lúcidos
-- [#93](https://github.com/teles/awesome-ideas/discussions/93) - Combina MBTI - Site que testa a combinações amorosas entre os 16 diferentes tipos de personalidades
-- [#92](https://github.com/teles/awesome-ideas/discussions/92) - Quem ve cara - Um site estilo tinder mas sem fotos, somente com descrições de personalidade baseada em MBTI
+- [#93](https://github.com/teles/awesome-ideas/discussions/93) - Combina MBTI - Site que testa as combinações amorosas entre os 16 diferentes tipos de personalidades
+- [#92](https://github.com/teles/awesome-ideas/discussions/92) - Quem vê cara - Um site estilo tinder mas sem fotos, somente com descrições de personalidade baseada em MBTI
 - [#91](https://github.com/teles/awesome-ideas/discussions/91) - Tech mashup - Um site que propõe mashups entre duas startups de tecnologia
 - [#90](https://github.com/teles/awesome-ideas/discussions/90) - Lembramor - Um aplicativo para não te deixar esquecer coisas que você prometeu para sua namorada
 - [#89](https://github.com/teles/awesome-ideas/discussions/89) - Share a gif - Uma rede social para pessoas guardarem links de gifs com descrição
 - [#88](https://github.com/teles/awesome-ideas/discussions/88) - Somos Mães - Site de financiamento coletivo de extensão para licença maternidade
-- [#87](https://github.com/teles/awesome-ideas/discussions/87) - Horóscopo do bem - Site app agregador de horóscopos no qual o usuário escolhe só receber coisas boas
+- [#87](https://github.com/teles/awesome-ideas/discussions/87) - Horóscopo do bem - Site/app agregador de horóscopos no qual o usuário escolhe só receber coisas boas
 - [#86](https://github.com/teles/awesome-ideas/discussions/86) - Dev Papi 3 - Aplicativo para gerar gráfico tipo "papi 3" para competências em tecnologia front-end
 - [#85](https://github.com/teles/awesome-ideas/discussions/85) - Ofende mas nem tanto - Aplicativo/site para ofender um estranho gratuitamente
 - [#84](https://github.com/teles/awesome-ideas/discussions/84) - 15 conto - Encontre onde tem lanches até 15 reais perto de você
 - [#82](https://github.com/teles/awesome-ideas/discussions/82) - Look todo dia - Nova aba do chrome com look do dia
 - [#81](https://github.com/teles/awesome-ideas/discussions/81) - Pet Doctor - Aplicativo para acompanhamento da saúde de pets
 - [#80](https://github.com/teles/awesome-ideas/discussions/80) - Como me sinto - Aplicativo para registrar mudanças de humor do usuário
-- [#79](https://github.com/teles/awesome-ideas/discussions/79) - Pão Quentinho - Aplicativo qua avisa quando o pão acabou de ficar pronto
+- [#79](https://github.com/teles/awesome-ideas/discussions/79) - Pão Quentinho - Aplicativo que avisa quando o pão acabou de ficar pronto
 - [#78](https://github.com/teles/awesome-ideas/discussions/78) - Alerta Placar - Aplicativo que avisa quando sai um gol
 - [#77](https://github.com/teles/awesome-ideas/discussions/77) - Moraria Aqui - Plugin para compartilhamento de lista de imóveis
 - [#76](https://github.com/teles/awesome-ideas/discussions/76) - Será que combina - Aplicativo para combinar looks
 - [#75](https://github.com/teles/awesome-ideas/discussions/75) - Is it a good photo - Site de curadoria de fotos isitagoodphoto.com
 - [#74](https://github.com/teles/awesome-ideas/discussions/74) - Valendo - Plugin para marcação de tempo no chrome
 - [#73](https://github.com/teles/awesome-ideas/discussions/73) - Alma leve - Aplicativo para desabafar com um desconhecido
-- [#72](https://github.com/teles/awesome-ideas/discussions/72) - Alugar ou Comprar - Responda um quizz e saiba se é melhor alugar um imóvel ou comprar
+- [#72](https://github.com/teles/awesome-ideas/discussions/72) - Alugar ou Comprar - Responda um quiz e saiba se é melhor alugar um imóvel ou comprar
 - [#71](https://github.com/teles/awesome-ideas/discussions/71) - Go to Codepen - Pacote nodejs para subir código para code pen
 - [#70](https://github.com/teles/awesome-ideas/discussions/70) - Rachadinha - Aplicativo para controle de dívidas entre amigos
 - [#69](https://github.com/teles/awesome-ideas/discussions/69) - Dicpedia - Site para criação colaborativa de dicionários

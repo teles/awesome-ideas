@@ -29,6 +29,9 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .pe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; padding-block: 28px 40px; border-top: 1px solid var(--linha); color: var(--suave); font-size: 1rem; }
 .pe p { margin: 0; }
 .pe a { color: var(--tinta); }
+.com-estrela { flex-basis: 100%; margin-bottom: 14px !important; }
+.estrela { min-height: 44px; text-decoration: none; }
+.estrela b { font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .topo, .topo nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
 .topo { justify-content: space-between; padding-block: 24px; }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import paletas from '../src/data/paletas.json';
 import { contraste, montarPaleta } from '../src/lib/cores';
-import { escolherDoDia, hojeEmSaoPaulo } from '../src/lib/dia';
+import { escolherDoDia, hojeEmSaoPaulo, proximaEstreia } from '../src/lib/dia';
 import { desenhadas as ideias, noMural, parecidas, recentes, TAMANHOS, temDesenho, totalDaLista } from '../src/lib/ideias';
 import { paginasVisiveis, totalDePaginas } from '../src/lib/paginacao';
 
@@ -38,8 +38,17 @@ describe('ideia do dia', () => {
     expect(hojeEmSaoPaulo(new Date('2026-12-26T03:00:00Z'))).toBe(Date.UTC(2026, 11, 26));
   });
   it('percorre a lista e recomeça', () => {
-    const dias = [24, 25, 26, 27, 28].map((d) => escolherDoDia(['a', 'b', 'c'], Date.UTC(2026, 11, d)));
+    const dias = [24, 25, 26, 27, 28].map((d) => escolherDoDia(['a', 'b', 'c'].map((id) => ({ id } as { id: string; estreia?: string })), Date.UTC(2026, 11, d)).id);
     expect(dias).toEqual(['c', 'a', 'b', 'c', 'a']);
+  });
+  it('a estreia passa na frente, e a fila continua de onde parou', () => {
+    const lista = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'nova', estreia: '2026-12-26' }];
+    expect([25, 26, 27, 28].map((d) => escolherDoDia(lista, Date.UTC(2026, 11, d)).id)).toEqual(['a', 'nova', 'b', 'c']);
+  });
+  it('a estreia é no primeiro dia livre depois de hoje', () => {
+    const hoje = Date.UTC(2026, 11, 30);
+    expect(proximaEstreia([], hoje)).toBe('2026-12-31');
+    expect(proximaEstreia([{ estreia: '2026-12-31' }, { estreia: '2027-01-01' }, {}], hoje)).toBe('2027-01-02');
   });
 });
 

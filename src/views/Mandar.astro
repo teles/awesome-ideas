@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Estrela from '../components/Estrela.astro';
 import Doodle from '../components/Doodle.astro';
 import Prancheta from '../components/Prancheta.astro';
 import { ASSUNTOS, emOrdem, MAXIMO_DE_ASSUNTOS, nomeDoAssunto } from '../lib/assuntos';
@@ -68,6 +69,7 @@ const paleta = montarPaleta(padrao);
       <h1 class="titulo">{m.obrigado}</h1>
       <p class="intro">{m.depois}</p>
       <p class="acoes"><a class="botao" href={rotas.minhas(idioma)}>{m.acompanhar}</a><button type="button" class="ligacao" data-outra>{m.outra}</button></p>
+      <p class="acoes"><Estrela idioma={idioma} /></p>
     </section>
     <div class="card previa" style={estilo(paleta)} aria-hidden="true" data-por={t.por}>
       <span class="doodle" data-previa-desenho hidden></span>

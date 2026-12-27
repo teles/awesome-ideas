@@ -3,11 +3,12 @@
  *  Depois, põe no site os desenhos com a etiqueta "approved-drawing" das ideias que já estão na lista.
  *  Se algo não puder entrar, tira a etiqueta e explica o motivo na própria conversa. Pode ser repetido. */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { proximaEstreia } from '../../src/lib/dia.ts';
 import { escreverIdeias, type Registro } from '../desenhar/registros.ts';
 import { gravar, lerIdeias } from '../lista/montar.ts';
 import { atualizada, paraALista } from './aprovacao.ts';
 import { paraOSite } from './desenhos.ts';
-import { conectar, lerConversas, tem, tirarEtiqueta, type Conversa } from './pedir.ts';
+import { conectar, lerConversas, podeEntrar, tem, tirarEtiqueta, type Conversa } from './pedir.ts';
 
 const { dono, nome, pedir } = conectar();
 const ideias = lerIdeias();
@@ -15,7 +16,7 @@ const naLista = new Set(ideias.map((i) => i.discussao));
 const conversas = await lerConversas(pedir, dono, nome);
 const recusar = (c: Conversa, etiqueta: string, texto: string) => tirarEtiqueta(pedir, c, etiqueta, `${texto} Corrija o texto e ponha a etiqueta \`${etiqueta}\` de novo.`);
 
-const novas = conversas.filter((c) => !naLista.has(c.number) && tem(c, 'approved')).sort((a, b) => a.number - b.number);
+const novas = conversas.filter((c) => !naLista.has(c.number) && podeEntrar(c)).sort((a, b) => a.number - b.number);
 for (const c of novas) {
   try {
     const item = paraALista(c, ideias, dono);
@@ -56,7 +57,7 @@ for (const c of conversas.filter((c) => tem(c, 'approved-drawing')).sort((a, b) 
   try {
     const { registro, svg } = paraOSite(c, slug, dono, paletas);
     writeFileSync(`src/doodles/${slug}.svg`, svg);
-    registros.push(registro);
+    registros.push({ ...registro, estreia: proximaEstreia(registros) });
     writeFileSync(DADOS, escreverIdeias(registros));
     console.log(`#${c.number}: desenho de ${slug} no site.`);
   } catch (e) {

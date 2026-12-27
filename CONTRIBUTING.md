@@ -37,6 +37,16 @@ Se alguém mudar `ideias.json` à mão, a publicação para e explica o que faze
 
 Para recusar, comente o motivo e feche a conversa. Quem mandou acompanha tudo em `/my-ideas/`: **Em análise** (aberta, sem etiqueta), **No ar** (na lista) ou **Não entrou** (fechada), com o último comentário do Teles ou do robô como recado.
 
+### Quando fechar uma conversa
+
+Aberta quer dizer que a ideia está disponível ou em análise. Feche nos outros casos, com o motivo:
+
+- **Resolved:** a ideia já virou projeto (`existe`). Comente o link antes de fechar.
+- **Duplicate:** foi arquivada ou recusada por repetir outra.
+- **Outdated:** foi arquivada ou recusada por outro motivo.
+
+Fechar não muda o que já está no site, e a etiqueta `update` continua funcionando. Uma ideia que ainda não entrou fica de fora enquanto a conversa estiver fechada, mesmo com `approved`.
+
 ### Ideia repetida
 
 Quem está mandando uma ideia vê as parecidas antes de enviar e pode mandar mesmo assim. Na conversa nova, o workflow `parecidas.yml` comenta as mesmas sugestões para quem revisa. As duas coisas comparam o significado dos textos com a IA da Cloudflare (`src/lib/semelhanca.ts`, onde fica o corte). Os vetores da lista vão para `public/similar.bin` a cada publicação. Sem a IA, o envio funciona do mesmo jeito, só que sem o aviso.
@@ -165,7 +175,7 @@ Para criar um, acrescente a linha no arquivo e a opção em `.github/DISCUSSION_
 
 ## Status
 
-- `aberta`: entra no rodízio da ideia do dia.
+- `aberta`: entra no rodízio da ideia do dia, na ordem do arquivo. Com `estreia` (uma data, como `2026-12-28`), passa na frente e sai nesse dia; o robô escolhe o próximo dia livre para cada desenho aprovado.
 - `existe`: informe o link em `projeto`.
 - `arquivada`: informe `motivo` em português e inglês e deixe `wada` de fora. A ideia mantém a página, mas sai do total e das setas de anterior e próxima.
 

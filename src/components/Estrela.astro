@@ -1,0 +1,10 @@
+---
+import { estrelas, REPOSITORIO } from '../lib/estrelas';
+import { textos } from '../lib/i18n';
+import type { Idioma } from '../lib/ideias';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = textos[idioma];
+const n = await estrelas();
+---
+<a class="pilula estrela" href={REPOSITORIO}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L14.7 9L20.7 9.8L16.3 14L17.4 20L12 17.1L6.6 20L7.7 14L3.3 9.8L9.3 9Z" /></svg>{t.estrela}{n !== null && <b>{n.toLocaleString(idioma === 'pt' ? 'pt-BR' : 'en')}<span class="oculto"> {n === 1 ? t.estrelas.uma : t.estrelas.varias}</span></b>}</a>

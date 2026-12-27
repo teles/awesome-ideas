@@ -11,6 +11,7 @@
     "build": "astro build",
     "pages": "astro build && wrangler pages dev --port 8788",
     "lista": "node ferramentas/lista/montar.ts",
+    "trava": "node ferramentas/lista/trava.ts",
     "parecidas": "node ferramentas/lista/parecidas.ts",
     "aprovar": "node ferramentas/github/aprovar.ts",
     "avisar": "node ferramentas/github/avisar-publicadas.ts",

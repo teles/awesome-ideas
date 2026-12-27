@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { paraALista } from '../ferramentas/github/aprovacao';
+import { atualizada, paraALista } from '../ferramentas/github/aprovacao';
+import { conferirMudanca } from '../ferramentas/lista/trava';
 import { ARQUIVOS, AVISO, conferir, montarReadme } from '../ferramentas/lista/montar';
 import { escreverConversa, lerConversa } from '../src/lib/conversa';
 import { lista, type ItemDaLista } from '../src/lib/lista';
@@ -48,4 +49,21 @@ it('acha a lista mesmo quando o aviso tem o endereço antigo do site', () => {
   const antigo = AVISO.replace('awesome-ideas.dev', 'awesome-ideas.pages.dev');
   expect(antigo).not.toBe(AVISO);
   expect(montarReadme(`# Título\n\n${antigo}\n\n- velha\n`, [], 'pt', 'a/b')).toBe(`# Título\n\n${AVISO}\n\n\n`);
+});
+
+describe('atualizar uma ideia da lista', () => {
+  const conversa = (body: string) => ({ number: 32, title: 'Miau', body, author: { login: 'ana' } });
+  it('relê todas sem mudar nada quando a conversa não mudou', () => {
+    for (const i of lista) expect(atualizada({ number: i.discussao!, title: i.pt.nome, body: escreverConversa(i), author: { login: 'teles' } }, i, 'teles')).toEqual(i);
+  });
+  it('troca nome, texto, tipo e crédito, mas não o endereço', () => {
+    const nova = { pt: { nome: 'Miau 2', texto: 'gatões' }, en: { nome: 'Purr', texto: 'big cats' }, tipo: 'jogo', autor: { nome: 'Ana' } };
+    expect(atualizada(conversa(escreverConversa(nova)), miau, 'teles')).toEqual({ slug: miau.slug, discussao: 32, ...nova });
+  });
+  it('recusa uma conversa sem o texto', () => expect(() => atualizada(conversa('apaguei tudo'), miau, 'teles')).toThrow('não achei o texto'));
+});
+
+describe('trava da lista', () => {
+  const mudanca = (name: string, message = 'x') => ({ sha: 'a', html_url: 'https://github.com/a', commit: { message, author: { name } } });
+  it.each([[undefined, true], [mudanca('github-actions[bot]'), true], [mudanca('Ana', 'Tira uma ideia [manual]'), true], [mudanca('Ana'), false]])('%j', (m, passa) => expect(conferirMudanca(m) === null).toBe(passa));
 });

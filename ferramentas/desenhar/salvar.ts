@@ -18,7 +18,7 @@ export function salvar(p: Pedido, raiz: string) {
   const [texto, textoEn] = [p.texto, p.textoEn].map((t) => String(t).replace(/\s+/g, ' ').trim());
   if (!texto || !textoEn) throw new Error('Faltam os textos em português e inglês.');
 
-  const ideias: Registro[] = JSON.parse(ler('src/data/ideias.json'));
+  const ideias: Registro[] = JSON.parse(ler('src/data/apresentacao.json'));
   const antiga = ideias.find((i) => i.slug === slug);
 
   const arquivada = antiga?.status === 'arquivada';
@@ -39,6 +39,6 @@ export function salvar(p: Pedido, raiz: string) {
   };
   const svg = montarSvg(p.formas);
   writeFileSync(join(raiz, `src/doodles/${slug}.svg`), svg);
-  writeFileSync(join(raiz, 'src/data/ideias.json'), escreverIdeias(antiga ? ideias.map((i) => (i === antiga ? nova : i)) : [...ideias, nova]));
+  writeFileSync(join(raiz, 'src/data/apresentacao.json'), escreverIdeias(antiga ? ideias.map((i) => (i === antiga ? nova : i)) : [...ideias, nova]));
   return { slug };
 }

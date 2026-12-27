@@ -1,8 +1,13 @@
-/** Depois de cada publicação, avisa na conversa que a ideia está no ar. O GitHub manda o aviso a quem a enviou.
+/** Depois de cada publicação, avisa na conversa que a ideia está no ar ou foi atualizada. O GitHub manda o aviso a quem a enviou.
  *  Pode ser repetido: quem já recebeu não recebe de novo, e quem ficou para trás recebe na próxima. */
+import { readFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
 import { SITE } from '../../src/lib/endereco.ts';
 import type { ItemDaLista } from '../../src/lib/lista.ts';
+import type { Registro } from '../desenhar/registros.ts';
 import { lerIdeias } from '../lista/montar.ts';
+import { atualizada } from './aprovacao.ts';
+import { conectar, lerConversas, tem, tirarEtiqueta } from './pedir.ts';
 
 export const MARCA = '<!-- no-ar -->';
 /** As conversas anteriores a esta entraram antes de o aviso existir. */
@@ -13,22 +18,30 @@ const semMarcacao = (t: string) => t.replace(/[\\[\]*_`<>@#]/g, (c) => (c === '@
 export const montarRecado = ({ slug, pt, en }: ItemDaLista) =>
   `${MARCA}\nSua ideia está no ar: [${semMarcacao(pt.nome)}](${SITE}/pt-br/ideas/${slug}/). Obrigado!\n\nYour idea is live: [${semMarcacao(en.nome)}](${SITE}/ideas/${slug}/). Thank you!`;
 
+/** O card usa um resumo escrito à parte, que pode ficar para trás quando o texto muda. */
+export function montarAtualizada({ slug, pt }: ItemDaLista, resumo?: { pt?: string; en?: string }) {
+  const frases = [resumo?.pt, resumo?.en].filter((t) => t !== undefined).map((t) => `> ${semMarcacao(t)}`);
+  return `A lista e o site já têm o texto novo: [${semMarcacao(pt.nome)}](${SITE}/pt-br/ideas/${slug}/). / The list and the site now have the new text.${frases.length ? `\n\nO card usa este resumo, que não muda sozinho. Se ele ficou desatualizado, corrija em \`src/data/apresentacao.json\`, na branch \`site\`:\n\n${frases.join('\n>\n')}` : ''}`;
+}
+
 if (import.meta.main) {
-  const { GH_TOKEN, GITHUB_REPOSITORY = 'teles/awesome-ideas' } = process.env;
-  if (!GH_TOKEN) throw new Error('Falta GH_TOKEN');
-  const [dono, nome] = GITHUB_REPOSITORY.split('/');
-  const pedir = async (query: string, variables: Record<string, unknown>) => {
-    const r = await fetch('https://api.github.com/graphql', { method: 'POST', headers: { Authorization: `Bearer ${GH_TOKEN}`, 'User-Agent': 'awesome-ideas' }, body: JSON.stringify({ query, variables }) });
-    const { data, errors } = (await r.json()) as { data?: any; errors?: { message: string }[] };
-    if (!data || errors?.length) throw new Error(errors?.[0].message ?? `GitHub respondeu ${r.status}`);
-    return data;
-  };
-  for (const ideia of paraAvisar(lerIdeias())) {
+  const { dono, nome, pedir } = conectar();
+  const ideias = lerIdeias();
+  for (const ideia of paraAvisar(ideias)) {
     try {
       const { repository: { discussion: d } } = await pedir('query($dono: String!, $nome: String!, $numero: Int!) { repository(owner: $dono, name: $nome) { discussion(number: $numero) { id comments(first: 100) { nodes { body author { login } } } } } }', { dono, nome, numero: ideia.discussao });
       if (d.comments.nodes.some((c: { body: string; author: { login: string } | null }) => c.author?.login === 'github-actions' && c.body.startsWith(MARCA))) continue;
       await pedir('mutation($id: ID!, $texto: String!) { addDiscussionComment(input: { discussionId: $id, body: $texto }) { clientMutationId } }', { id: d.id, texto: montarRecado(ideia) });
       console.log(`#${ideia.discussao}: avisei que está no ar.`);
     } catch (e) { console.log(`::warning::#${ideia.discussao}: não deu para avisar: ${(e as Error).message}`); }
+  }
+
+  const resumos = JSON.parse(readFileSync('src/data/apresentacao.json', 'utf8')) as Registro[];
+  for (const c of (await lerConversas(pedir, dono, nome)).filter((c) => tem(c, 'update'))) {
+    const ideia = ideias.find((i) => i.discussao === c.number);
+    // Mudou de novo durante a publicação: fica com a etiqueta e entra na próxima.
+    if (!ideia || !isDeepStrictEqual(atualizada(c, ideia, dono), ideia)) continue;
+    await tirarEtiqueta(pedir, c, 'update', montarAtualizada(ideia, resumos.find((r) => r.slug === ideia.slug)?.resumo));
+    console.log(`#${c.number}: avisei que foi atualizada.`);
   }
 }

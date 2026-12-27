@@ -9,7 +9,7 @@ import type { ItemDaLista } from '../../src/lib/lista';
 
 // Lê do disco, porque logo depois de salvar o Vite ainda não conhece o arquivo novo.
 const ler = (caminho: string) => readFileSync(caminho, 'utf8');
-const dados: any[] = JSON.parse(ler('src/data/ideias.json'));
+const dados: any[] = JSON.parse(ler('src/data/apresentacao.json'));
 const lista: ItemDaLista[] = JSON.parse(ler('lista/ideias.json'));
 const ideias = lista.map((i) => {
   const d = dados.find((r) => r.slug === i.slug);

@@ -1,4 +1,4 @@
-import dados from '../src/data/ideias.json';
+import dados from '../src/data/apresentacao.json';
 import paletas from '../src/data/paletas.json';
 import { TIPOS } from '../src/lib/conversa';
 import { conferirDesenho, daApi } from '../src/lib/desenho';

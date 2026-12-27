@@ -8,7 +8,7 @@ import { escreverIdeias } from '../ferramentas/desenhar/registros';
 import { salvar, type Pedido } from '../ferramentas/desenhar/salvar';
 import { tracar, type Ponto } from '../src/lib/traco';
 import { lista } from '../src/lib/lista';
-import dados from '../src/data/ideias.json';
+import dados from '../src/data/apresentacao.json';
 
 describe('traço', () => {
   it('ignora um toque e encurta uma reta', () => {
@@ -59,7 +59,7 @@ describe('combinações', () => {
 
 describe('salvar', () => {
   let raiz: string;
-  const json = () => readFileSync(join(raiz, 'src/data/ideias.json'), 'utf8');
+  const json = () => readFileSync(join(raiz, 'src/data/apresentacao.json'), 'utf8');
   // Uma ideia sai dos dados para o teste ter o que acrescentar, mesmo com todas desenhadas.
   const livre = lista.find((i) => i.slug === 'gridiota')!;
   const original = escreverIdeias(dados.filter((d) => d.slug !== livre.slug));
@@ -71,11 +71,11 @@ describe('salvar', () => {
     raiz = mkdtempSync(join(tmpdir(), 'desenhar-'));
     for (const p of ['src/data', 'src/doodles', 'lista']) mkdirSync(join(raiz, p), { recursive: true });
     for (const f of ['src/doodles/meow.svg', 'lista/ideias.json']) cpSync(f, join(raiz, f));
-    writeFileSync(join(raiz, 'src/data/ideias.json'), original);
+    writeFileSync(join(raiz, 'src/data/apresentacao.json'), original);
   });
   afterEach(() => rmSync(raiz, { recursive: true }));
 
-  it('mantém o formato do arquivo', () => expect(escreverIdeias(dados)).toBe(readFileSync('src/data/ideias.json', 'utf8')));
+  it('mantém o formato do arquivo', () => expect(escreverIdeias(dados)).toBe(readFileSync('src/data/apresentacao.json', 'utf8')));
   it('acrescenta uma ideia sem mexer nas outras', () => {
     const { slug } = salvar(pedido, raiz);
     expect(slug).toBe(livre.slug);

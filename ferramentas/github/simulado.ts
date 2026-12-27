@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw';
-import dados from '../../src/data/ideias.json';
+import dados from '../../src/data/apresentacao.json';
 import { lista } from '../../src/lib/lista';
 
 /** Um GitHub de mentira, com o mínimo que a API do site usa. Serve ao `npm run dev` e aos testes. */

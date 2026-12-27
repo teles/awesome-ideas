@@ -5,7 +5,7 @@ O repositório tem duas branches que não se misturam:
 - `main`: a lista de ideias, em `ideias.json`, e os READMEs montados a partir dela.
 - `site`: este código. Abra os PRs do site para ela.
 
-O site mostra todas as ideias da lista. As que têm desenho também estão em `src/data/ideias.json`; as outras aparecem em um card só com texto. Para trabalhar nele, deixe a `main` aberta na pasta `lista/`:
+O site mostra todas as ideias da lista. As que têm desenho também estão em `src/data/apresentacao.json`, com as cores, o resumo do card e a situação; as outras aparecem em um card só com texto. Para trabalhar nele, deixe a `main` aberta na pasta `lista/`:
 
 ```sh
 git clone -b site https://github.com/teles/awesome-ideas.git
@@ -24,7 +24,16 @@ npm run dev
 
 Não há outro caminho, nem para as ideias do Teles. Se faltar o texto ou a licença, o robô tira a etiqueta e explica o motivo na conversa. Quem não preencheu o crédito é creditado pelo nome no GitHub, e o idioma que faltar repete o outro.
 
-O texto é copiado no momento da aprovação. Editar a conversa depois não muda a lista, para ninguém alterar o README sem revisão. Tirar a etiqueta também não tira a ideia da lista.
+### Corrigir uma ideia que já está na lista
+
+**O original é a conversa.** `ideias.json` é a cópia da última versão aprovada, e só o robô escreve nele.
+
+1. Edite o nome, o texto, o tipo ou o crédito na conversa. O nome que vale é o que está em negrito, em cada idioma.
+2. Ponha a etiqueta `update`. O robô relê a conversa, publica, tira a etiqueta e avisa ali mesmo.
+
+Sem a etiqueta, editar a conversa não muda nada, para ninguém alterar o site sem revisão. O endereço da página não muda, nem quando o nome muda. O card usa um resumo próprio, em `src/data/apresentacao.json`; o robô mostra o resumo no aviso, para você ver se ele ainda serve.
+
+Se alguém mudar `ideias.json` à mão, a publicação para e explica o que fazer (`ferramentas/lista/trava.ts`). Para o que não tem etiqueta, como tirar uma ideia, ponha `[manual]` na mensagem do commit. Tirar a etiqueta `approved` não tira a ideia da lista.
 
 Para recusar, comente o motivo e feche a conversa. Quem mandou acompanha tudo em `/my-ideas/`: **Em análise** (aberta, sem etiqueta), **No ar** (na lista) ou **Não entrou** (fechada), com o último comentário do Teles ou do robô como recado.
 
@@ -36,7 +45,7 @@ Quem está mandando uma ideia vê as parecidas antes de enviar e pode mandar mes
 
 Nos comentários do site, quem teve a ideia recebe o selo **Autor**: é quem abriu a conversa ou, nas abertas pelo Teles, quem está no crédito da lista. Só essa pessoa pode fixar um comentário. O GitHub não fixa comentários em Discussions, então o site guarda a escolha como uma reação 🚀 dessa pessoa no comentário; vale a mais recente. No GitHub, a ordem não muda.
 
-A lista fica em `lista/ideias.json`, na `main`, da mais nova para a mais antiga. É a memória do robô: só mexa nela para corrigir um texto, traduzir ou tirar uma ideia. Depois, rode `npm run lista` ou deixe a publicação refazer os READMEs. Antes de mexer, rode `git -C lista pull`, porque o robô também grava ali.
+A lista fica em `lista/ideias.json`, na `main`, da mais nova para a mais antiga. A publicação refaz os READMEs a partir dela. Rode `git -C lista pull` para ter a versão mais recente.
 
 ### Acompanhar uma ideia
 
@@ -56,14 +65,14 @@ Quem manda uma ideia pode desenhar ali mesmo. O desenho vai na conversa como uma
 
 1. Veja os desenhos enviados em `/pending-drawings/`. O Teles vê todos; as outras pessoas veem só os seus.
 2. Ponha a etiqueta `approved-drawing` na conversa. A ideia também precisa da `approved`; com só ela, a ideia entra sem o desenho.
-3. O robô grava `src/doodles/<slug>.svg` e o registro em `src/data/ideias.json`, direto na branch `site`. Faça `git pull origin site` antes de mexer nela.
+3. O robô grava `src/doodles/<slug>.svg` e o registro em `src/data/apresentacao.json`, direto na branch `site`. Faça `git pull origin site` antes de mexer nela.
 
 Uma ideia que já tem desenho nunca é trocada por esse caminho. As combinações do formulário ficam em `src/data/paletas.json`, todas com quatro cores. Antes de tirar uma de lá, veja se nenhum desenho em análise a usa.
 
 ## Dar um desenho a uma ideia
 
 1. Confira se ela está em `lista/ideias.json`.
-2. Acrescente um registro em `src/data/ideias.json` com o mesmo `slug`.
+2. Acrescente um registro em `src/data/apresentacao.json` com o mesmo `slug`.
    O `tamanho` é o tempo até a primeira versão: `1` um fim de semana, `2` algumas semanas, `3` projeto grande, que precisa de muita gente usando, de um aparelho ou de dados difíceis.
 3. Escolha a combinação de Sanzo Wada em `wada`: número da combinação e nomes das cores de `fundo`, `traco`, `detalhe` e `detalhe2` (as duas últimas são opcionais).
 4. Desenhe `src/doodles/<slug>.svg` em um `viewBox` de 200 x 160. Tudo é traço; use `class="d"` para manchas na cor de detalhe e `class="p"` para pontos preenchidos. Use `stroke-width` só para fugir da espessura normal, que é 5.5. Acrescente `c1`, `c2` ou `c3` para trocar a cor da forma por `traco`, `detalhe` ou `detalhe2`.
@@ -73,7 +82,7 @@ Uma ideia que já tem desenho nunca é trocada por esse caminho. As combinaçõe
 
 ### Com a ferramenta de desenho
 
-No `npm run dev`, abra <http://localhost:4391/draw/>. Ela faz os passos 2 a 4: desenha, escolhe as cores entre as combinações com contraste e grava `src/doodles/<slug>.svg` e `src/data/ideias.json`. Os doodles que já existem também podem ser editados; para voltar atrás, use o Git.
+No `npm run dev`, abra <http://localhost:4391/draw/>. Ela faz os passos 2 a 4: desenha, escolhe as cores entre as combinações com contraste e grava `src/doodles/<slug>.svg` e `src/data/apresentacao.json`. Os doodles que já existem também podem ser editados; para voltar atrás, use o Git.
 
 - Segure `Shift` e deslize no touchpad para desenhar sem clicar.
 - `1` a `4` trocam a ferramenta, e `Q`, `W` e `E` trocam a cor. A terceira cor só existe nas combinações de quatro cores.
@@ -105,7 +114,7 @@ O site fica na Cloudflare Pages, em <https://awesome-ideas.dev>. O endereço ant
 
 ### Preparar pela primeira vez
 
-1. **Discussions:** ative nas configurações do repositório e crie a categoria "Ideas" (formato Open-ended discussion) e as etiquetas `approved` e `approved-drawing`.
+1. **Discussions:** ative nas configurações do repositório e crie a categoria "Ideas" (formato Open-ended discussion) e as etiquetas `approved`, `approved-drawing` e `update`.
 2. **GitHub App:** crie em <https://github.com/settings/apps/new>.
    - GitHub App name: `Awesome Ideas Site`. O nome `Awesome Ideas` já está em uso no GitHub.
    - Callback URL: `https://awesome-ideas.dev/api/callback`. Para testar com o GitHub de verdade, acrescente `http://localhost:4391/api/callback`.

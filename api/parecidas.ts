@@ -1,4 +1,4 @@
-import dados from '../src/data/ideias.json';
+import dados from '../src/data/apresentacao.json';
 import { acharParecidas, decodificar, MODELO, prepararTexto, type Base } from '../src/lib/semelhanca';
 
 export interface EnvIA {

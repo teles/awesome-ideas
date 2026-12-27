@@ -1,4 +1,4 @@
-import dados from '../data/ideias.json';
+import dados from '../data/apresentacao.json';
 import { montarPaleta, type EscolhaWada, type Paleta } from './cores';
 import { lista, type Autor } from './lista';
 

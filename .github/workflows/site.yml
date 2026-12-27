@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: site
-      url: https://awesome-ideas.pages.dev
+      url: https://awesome-ideas.dev
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: site }
@@ -52,7 +52,7 @@ jobs:
           git push origin HEAD:site
       - run: npm run build
         env:
-          CURTIDAS_URL: https://awesome-ideas.pages.dev/api/likes # a contagem que vai nos dados abertos
+          CURTIDAS_URL: https://awesome-ideas.dev/api/likes # a contagem que vai nos dados abertos
       - run: npx wrangler pages deploy --branch main
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

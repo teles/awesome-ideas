@@ -2,7 +2,7 @@
 
 [Leia esta lista em português](README.md)
 
-<!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.pages.dev/pt-br/submit/ -->
+<!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.dev/pt-br/submit/ -->
 
 - [#319](https://github.com/teles/awesome-ideas/discussions/319) - Devotional Lock - An app that locks social media every X minutes and shows a Bible verse or a passage from Marcus Aurelius’ Meditations
 - [#317](https://github.com/teles/awesome-ideas/discussions/317) - Delivery Tracking - An app that tracks couriers to keep deliveries under control: it records the motorbike, the delivery and the time it left

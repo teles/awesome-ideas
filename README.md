@@ -2,7 +2,7 @@
 
 [Read this list in English](README-en.md)
 
-<!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.pages.dev/pt-br/submit/ -->
+<!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.dev/pt-br/submit/ -->
 
 - [#319](https://github.com/teles/awesome-ideas/discussions/319) - Bloqueio Devocional - Aplicativo que bloqueia redes sociais a cada X minutos e exibe um versículo da Bíblia ou trecho do Meditações, do Marco Aurélio
 - [#317](https://github.com/teles/awesome-ideas/discussions/317) - Monitoramento de entregas - Aplicativo com monitoramento dos entregadores para manter controle das entregas: cadastra a moto, a entrega e o horário em que saiu

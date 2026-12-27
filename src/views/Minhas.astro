@@ -21,12 +21,12 @@ const paraOCliente = { ...m, idioma, status: { open: m.noAr, exists: t.estados.e
 </Base>
 <script>
   import { entrar, ErroApi, eu, minhas, votos } from '../lib/cliente-api';
-  import { comLinks, type Enviada } from '../lib/participar';
+  import { comLinks, linguaDe, type Enviada } from '../lib/participar';
 
   const lista = document.querySelector<HTMLElement>('[data-minhas-ideias]')!;
   const parte = (seletor: string) => document.querySelector<HTMLElement>(seletor)!;
   const t = JSON.parse(lista.dataset.textos!);
-  const idioma = t.idioma as 'pt' | 'en';
+  const lingua = linguaDe(t.idioma);
   const estado = parte('main [data-estado]');
   const data = new Intl.DateTimeFormat(document.documentElement.lang, { day: 'numeric', month: 'long' });
   const NO_AR = 12;
@@ -35,16 +35,16 @@ const paraOCliente = { ...m, idioma, status: { open: m.noAr, exists: t.estados.e
   // Como nos comentários, o que alguém escreveu entra sempre como texto.
   const montarEnviada = (e: Enviada) => {
     const li = copiar('enviada');
-    const texto = (e.textos[idioma] ?? e.textos.pt ?? e.textos.en)!;
-    if (e.estado !== 'recusada') li.className = 'larga';
-    li.querySelector('.estado')!.textContent = t.estados[e.estado];
-    li.querySelector('.nome')!.textContent = texto.nome;
-    li.querySelector('[data-texto]')!.textContent = texto.texto;
-    li.querySelector('[data-explica]')!.textContent = t.explica[e.estado].replace('{data}', data.format(new Date(e.data)));
-    if (e.recado) {
+    const texto = (e.texts[lingua] ?? e.texts['pt-BR'] ?? e.texts.en)!;
+    if (e.status !== 'declined') li.className = 'larga';
+    li.querySelector('.estado')!.textContent = t.estados[e.status];
+    li.querySelector('.nome')!.textContent = texto.name;
+    li.querySelector('[data-texto]')!.textContent = texto.description;
+    li.querySelector('[data-explica]')!.textContent = t.explica[e.status].replace('{data}', data.format(new Date(e.createdAt)));
+    if (e.note) {
       const recado = li.querySelector<HTMLElement>('[data-recado-dele]')!;
       recado.hidden = false;
-      recado.querySelector('span')!.append(...comLinks(e.recado).map((p) => (p.link ? Object.assign(document.createElement('a'), { href: p.link, textContent: p.texto, rel: 'nofollow ugc noopener' }) : p.texto)));
+      recado.querySelector('span')!.append(...comLinks(e.note).map((p) => (p.link ? Object.assign(document.createElement('a'), { href: p.link, textContent: p.texto, rel: 'nofollow ugc noopener' }) : p.texto)));
     }
     li.querySelector<HTMLAnchorElement>('article > a')!.href = e.url;
     return li;
@@ -57,7 +57,6 @@ const paraOCliente = { ...m, idioma, status: { open: m.noAr, exists: t.estados.e
     const li = copiar('publicada');
     const card = li.querySelector<HTMLElement>('.card')!;
     if (d.colors) { card.style.setProperty('--fundo', d.colors.background); card.style.setProperty('--texto', d.colors.text); } else card.classList.add('simples');
-    const lingua = idioma === 'pt' ? 'pt-BR' : 'en';
     const img = card.querySelector('img')!;
     if (d.hasDrawing && d.colors) img.src = `/drawings/${slug}.svg`; else img.remove();
     Object.assign(card.querySelector('a')!, { href: `${t.raiz}${slug}/`, textContent: d.name[lingua] });
@@ -71,10 +70,10 @@ const paraOCliente = { ...m, idioma, status: { open: m.noAr, exists: t.estados.e
     estado.textContent = t.carregando;
     if (!(await eu())) { estado.textContent = ''; parte('[data-fora]').hidden = false; return; }
     try {
-      const { publicadas, arquivadas, enviadas } = await minhas();
-      const totais = publicadas.length ? await votos().then((v) => v.totais, () => ({}) as Record<string, number>) : {};
+      const { published: publicadas, archived: arquivadas, submitted: enviadas } = await minhas();
+      const totais = publicadas.length ? await votos().then((v) => v.totals, () => ({}) as Record<string, number>) : {};
       const cards = await Promise.all([...publicadas.slice(0, NO_AR), ...arquivadas].map((slug) => montarPublicada(slug, totais[slug] ?? 0).catch(() => null)));
-      const [fechadas, vivas] = [enviadas.filter((e) => e.estado === 'recusada'), enviadas.filter((e) => e.estado !== 'recusada')];
+      const [fechadas, vivas] = [enviadas.filter((e) => e.status === 'declined'), enviadas.filter((e) => e.status !== 'declined')];
       lista.replaceChildren(...vivas.map(montarEnviada), ...cards.filter((c) => c !== null), ...fechadas.map(montarEnviada));
       const alguma = publicadas.length + arquivadas.length + enviadas.length > 0;
       parte('[data-nenhuma]').hidden = alguma;

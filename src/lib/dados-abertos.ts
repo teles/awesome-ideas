@@ -15,8 +15,8 @@ export const buscarCurtidas = async (endereco = process.env.CURTIDAS_URL): Promi
   if (!endereco) return null;
   try {
     const r = await fetch(endereco, { signal: AbortSignal.timeout(10_000) });
-    const { totais } = (await r.json()) as { totais?: Record<string, number> };
-    return r.ok && totais ? { em: new Date().toISOString(), totais } : null;
+    const { totals } = (await r.json()) as { totals?: Record<string, number> };
+    return r.ok && totals ? { em: new Date().toISOString(), totais: totals } : null;
   } catch { return null; }
 };
 let guardadas: ReturnType<typeof buscarCurtidas> | undefined;

@@ -43,3 +43,27 @@ export function lerDesenho(feito: { dados: string; aceite: boolean }, combinacoe
   try { dados = JSON.parse(feito.dados); } catch { throw new Error('não consegui ler os dados do desenho'); }
   return conferirDesenho(dados, combinacoes);
 }
+
+/** O mesmo desenho com os nomes em inglês da API. Nas conversas e nos arquivos ele continua como sempre foi. */
+const FORMAS = { traco: 'stroke', mancha: 'fill', ponto: 'dot', circulo: 'circle' } as const;
+export type FormaDaApi = { color?: NumeroCor } & ({ type: 'stroke' | 'fill'; d: string; width?: number } | { type: 'dot' | 'circle'; cx: number; cy: number; r: number });
+export interface DesenhoDaApi { combination: number; shapes: FormaDaApi[] }
+export const paraApi = ({ combinacao, formas }: Desenho): DesenhoDaApi => ({
+  combination: combinacao,
+  shapes: formas.map((f) => {
+    const color = f.cor && { color: f.cor };
+    if ('d' in f) return { type: FORMAS[f.tipo], ...color, d: f.d, ...(f.espessura !== undefined && { width: f.espessura }) };
+    return { type: FORMAS[f.tipo], ...color, cx: f.cx, cy: f.cy, r: f.r };
+  }),
+});
+/** Só troca os nomes: quem confere é `conferirDesenho`. */
+export function daApi(v: unknown): unknown {
+  const { combination, shapes } = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
+  return {
+    combinacao: combination,
+    formas: Array.isArray(shapes) ? shapes.map((s) => {
+      const { type, color, width, ...medidas } = (s && typeof s === 'object' ? s : {}) as Record<string, unknown>;
+      return { ...medidas, tipo: Object.entries(FORMAS).find(([, nome]) => nome === type)?.[0], cor: color, espessura: width };
+    }) : shapes,
+  };
+}

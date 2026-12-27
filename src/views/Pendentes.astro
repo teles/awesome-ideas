@@ -20,6 +20,8 @@ const estilos = Object.fromEntries(paletas.map((p) => [p.combinacao, estilo(mont
 </Base>
 <script>
   import { desenhosPendentes, entrar, ErroApi } from '../lib/cliente-api';
+  import { daApi, type Desenho } from '../lib/desenho';
+  import { doEndereco } from '../lib/filtros';
   import { desenhoEmSvg } from '../lib/prancheta';
 
   const lista = document.querySelector<HTMLElement>('[data-pendentes]')!;
@@ -27,19 +29,19 @@ const estilos = Object.fromEntries(paletas.map((p) => [p.combinacao, estilo(mont
   const botao = document.querySelector<HTMLElement>('[data-entrar-aqui]')!;
   const t = JSON.parse(lista.dataset.textos!);
   botao.addEventListener('click', () => entrar());
-  desenhosPendentes().then(({ revisa, desenhos }) => {
-    estado.textContent = desenhos.length ? (revisa ? t.comoAprovar : t.espera) : t.nenhum;
-    lista.append(...desenhos.map((d) => {
+  desenhosPendentes().then(({ reviewer, drawings }) => {
+    estado.textContent = drawings.length ? (reviewer ? t.comoAprovar : t.espera) : t.nenhum;
+    lista.append(...drawings.map((d) => {
       const li = document.querySelector('template')!.content.firstElementChild!.cloneNode(true) as HTMLElement;
       const escrever = (s: string, texto: string) => { li.querySelector(s)!.textContent = texto; };
-      li.querySelector('.card')!.setAttribute('style', t.estilos[d.desenho.combinacao]);
-      li.querySelector('.doodle')!.innerHTML = desenhoEmSvg(d.desenho.formas); // só formas já conferidas pela API
-      escrever('.nome', d.nome);
-      escrever('.card > p', d.texto);
-      escrever('.autor', `${t.por} ${d.autor}`);
-      escrever('.rodape', t.tipos[d.tipo ?? ''] ?? '');
-      li.querySelector(':scope > .suave')!.textContent = d.aprovado ? (d.ideiaNoAr ? t.publicando : t.esperaIdeia) : d.ideiaNoAr ? t.ideiaNoAr : t.analise;
-      Object.assign(li.querySelector(':scope > a')!, { href: d.url, textContent: `${t.conversa} #${d.numero}` });
+      li.querySelector('.card')!.setAttribute('style', t.estilos[d.drawing.combination]);
+      li.querySelector('.doodle')!.innerHTML = desenhoEmSvg((daApi(d.drawing) as Desenho).formas); // só formas já conferidas pela API
+      escrever('.nome', d.name);
+      escrever('.card > p', d.description);
+      escrever('.autor', `${t.por} ${d.author}`);
+      escrever('.rodape', t.tipos[doEndereco(d.type ?? '')] ?? '');
+      li.querySelector(':scope > .suave')!.textContent = d.approved ? (d.ideaPublished ? t.publicando : t.esperaIdeia) : d.ideaPublished ? t.ideiaNoAr : t.analise;
+      Object.assign(li.querySelector(':scope > a')!, { href: d.url, textContent: `${t.conversa} #${d.number}` });
       return li;
     }));
   }, (falha) => {

@@ -277,7 +277,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
   for (const b of document.querySelectorAll('[data-limpar-busca]')) b.addEventListener('click', () => { busca.value = ''; refiltrar(); busca.focus(); });
 
   votos().then((v) => {
-    totais = v.totais;
+    totais = v.totals;
     if (new FormData(form).get('ordem') === 'curtidas') mostrar();
   }).catch(() => { /* sem a contagem, "Mais curtidas" fica igual a "Mais recentes" */ });
   lerEndereco();

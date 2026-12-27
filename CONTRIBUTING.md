@@ -95,6 +95,8 @@ Todas as conversas ficam na categoria "Ideas", aberta a qualquer pessoa. Em `lis
 
 A API fica em `api/` e roda como Pages Function no mesmo endereço do site, em `/api`. Ela faz o login pelo GitHub App, guarda o acesso em um cookie cifrado que a página não consegue ler e repassa as ações ao GitHub. Não há banco de dados. O login dura 8 horas; depois, um clique entra de novo. Quem não entrou vê votos e comentários com até um minuto de atraso.
 
+Os campos, os valores e os erros da API são em inglês, com os mesmos nomes dos dados abertos (`name`, `description`, `type`, `pt-BR`). O formato está em `src/lib/participar.ts`. Ela serve só a este site e pode mudar sem aviso: para usar as ideias em outro lugar, prefira os [dados abertos](#dados-abertos).
+
 No `npm run dev`, o GitHub é simulado com o [MSW](https://mswjs.io): dá para entrar como `ana-teste` ou `bia-teste`, e nada sai da sua máquina. Os dados somem quando o servidor reinicia. Acrescente `?simulate=error` ou `?simulate=slow` ao endereço para ver essas situações. Os testes usam o mesmo simulador, em `ferramentas/github/simulado.ts`.
 
 ## Publicação

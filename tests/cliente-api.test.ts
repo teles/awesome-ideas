@@ -12,7 +12,7 @@ beforeEach(() => {
   vi.stubGlobal('location', { href: '', pathname: '/ideas/', search: '' });
   vi.stubGlobal('fetch', async (url: string, { method }: { method: string }) => {
     pedidos.push(`${method} ${url}`);
-    return Response.json(method === 'PUT' ? { total: 6, meu: true } : { totais: { meow: 5 }, meus: [] });
+    return Response.json(method === 'PUT' ? { total: 6, mine: true } : { totals: { meow: 5 }, mine: [], favorites: [] });
   });
   vi.useFakeTimers();
 });
@@ -30,7 +30,7 @@ it('mostra a própria curtida na página seguinte', async () => {
   const primeira = await pagina();
   await primeira.votos();
   await primeira.votar('meow', true);
-  expect(await (await pagina()).votos()).toMatchObject({ totais: { meow: 6 }, meus: ['meow'] });
+  expect(await (await pagina()).votos()).toMatchObject({ totals: { meow: 6 }, mine: ['meow'] });
 });
 it('pergunta de novo depois de entrar ou sair', async () => {
   await (await pagina()).votos();

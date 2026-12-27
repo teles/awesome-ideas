@@ -76,8 +76,8 @@ const pt = {
   },
   minhas: {
     titulo: 'Minhas ideias', entre: 'Entre para ver as ideias que você mandou.', carregando: 'Carregando suas ideias…', falhou: 'Não deu para carregar suas ideias.', nenhuma: 'Você ainda não mandou nenhuma', mandar: 'Mandar ideia',
-    estados: { analise: 'Em análise', aprovada: 'Aprovada', recusada: 'Não entrou' }, noAr: 'No ar', conversa: 'Ver ou editar no GitHub', maisNoAr: 'Você tem {n} ideias no ar. Aqui estão as {k} mais recentes.',
-    explica: { analise: 'Enviada em {data}. O Teles lê todas antes de publicar.', aprovada: 'Entra no site em alguns minutos.', recusada: 'Enviada em {data}.' }, recado: 'Recado:',
+    estados: { pending: 'Em análise', approved: 'Aprovada', declined: 'Não entrou' }, noAr: 'No ar', conversa: 'Ver ou editar no GitHub', maisNoAr: 'Você tem {n} ideias no ar. Aqui estão as {k} mais recentes.',
+    explica: { pending: 'Enviada em {data}. O Teles lê todas antes de publicar.', approved: 'Entra no site em alguns minutos.', declined: 'Enviada em {data}.' }, recado: 'Recado:',
   },
   paginas: 'Páginas', pagina: 'Página', faixa: '{de} a {ate} de {total} ideias',
   cores: 'Cores', wada: 'Combinação nº', livro: 'do dicionário de cores de Sanzo Wada',
@@ -141,8 +141,8 @@ const en: typeof pt = {
   },
   minhas: {
     titulo: 'My ideas', entre: 'Sign in to see the ideas you sent.', carregando: 'Loading your ideas…', falhou: 'Could not load your ideas.', nenhuma: 'You have not sent any yet', mandar: 'Send an idea',
-    estados: { analise: 'In review', aprovada: 'Approved', recusada: 'Not added' }, noAr: 'Live', conversa: 'See or edit on GitHub', maisNoAr: 'You have {n} ideas live. Here are the latest {k}.',
-    explica: { analise: 'Sent on {data}. Teles reads every one before it goes live.', aprovada: 'It goes live in a few minutes.', recusada: 'Sent on {data}.' }, recado: 'Note:',
+    estados: { pending: 'In review', approved: 'Approved', declined: 'Not added' }, noAr: 'Live', conversa: 'See or edit on GitHub', maisNoAr: 'You have {n} ideas live. Here are the latest {k}.',
+    explica: { pending: 'Sent on {data}. Teles reads every one before it goes live.', approved: 'It goes live in a few minutes.', declined: 'Sent on {data}.' }, recado: 'Note:',
   },
   paginas: 'Pages', pagina: 'Page', faixa: '{de} to {ate} of {total} ideas',
   cores: 'Colors', wada: 'Combination no.', livro: "from Sanzo Wada's color dictionary",

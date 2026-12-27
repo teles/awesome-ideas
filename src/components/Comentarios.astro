@@ -21,7 +21,7 @@ const encerrada = ideia.status === 'arquivada';
   {!encerrada && ideia.discussao && <p class="suave" id="acompanhar" data-explica>{c.comoAcompanhar}</p>}
   {encerrada ? <p class="suave">{c.encerrada}</p> : (
     <form data-comentar>
-      <div class="campo"><label for="comment">{c.seu}</label><textarea id="comment" name="texto" rows="3" required maxlength={LIMITES.comentario}></textarea></div>
+      <div class="campo"><label for="comment">{c.seu}</label><textarea id="comment" name="texto" rows="3" required maxlength={LIMITES.comment}></textarea></div>
       <button class="botao" data-enviar>{c.enviar}</button>
       <p class="suave">{c.publico}</p>
       <p class="erro" role="alert" data-erro></p>
@@ -52,10 +52,10 @@ const encerrada = ideia.status === 'arquivada';
     const montar = (c: Comentario, resposta = false): HTMLElement => {
       const li = area.querySelector('template')!.content.firstElementChild!.cloneNode(true) as HTMLElement;
       const foto = li.querySelector('img')!;
-      if (c.autor) foto.src = c.autor.avatar; else foto.remove();
-      li.querySelector('strong')!.textContent = c.autor?.login ?? t.apagada;
-      li.querySelector<HTMLElement>('[data-autor]')!.hidden = !c.autor || c.autor.login !== conversa?.autor;
-      const fixado = !resposta && conversa?.fixado === c.id;
+      if (c.author) foto.src = c.author.avatar; else foto.remove();
+      li.querySelector('strong')!.textContent = c.author?.login ?? t.apagada;
+      li.querySelector<HTMLElement>('[data-autor]')!.hidden = !c.author || c.author.login !== conversa?.author;
+      const fixado = !resposta && conversa?.pinned === c.id;
       li.toggleAttribute('data-fixado', fixado);
       if (fixado) li.querySelector('article')!.prepend(Object.assign(document.createElement('p'), { className: 'aviso-fixado', textContent: t.fixado }));
       const botaoFixar = li.querySelector<HTMLButtonElement>('[data-fixar]')!;
@@ -64,12 +64,12 @@ const encerrada = ideia.status === 'arquivada';
       botaoFixar.addEventListener('click', () => mudarFixado(botaoFixar, fixado ? null : c.id));
       li.querySelector('header a')!.setAttribute('href', c.url);
       const hora = li.querySelector('time')!;
-      hora.dateTime = c.data;
-      hora.textContent = data.format(new Date(c.data));
-      li.querySelector('article > p:last-child')!.append(...comLinks(c.texto).map((p) => p.link ? Object.assign(document.createElement('a'), { href: p.link, textContent: p.texto, rel: 'nofollow ugc noopener' }) : p.texto));
-      if (c.respostas.length) {
+      hora.dateTime = c.createdAt;
+      hora.textContent = data.format(new Date(c.createdAt));
+      li.querySelector('article > p:last-child')!.append(...comLinks(c.text).map((p) => p.link ? Object.assign(document.createElement('a'), { href: p.link, textContent: p.texto, rel: 'nofollow ugc noopener' }) : p.texto));
+      if (c.replies.length) {
         const respostas = document.createElement('ol');
-        respostas.append(...c.respostas.map((r) => montar(r, true)));
+        respostas.append(...c.replies.map((r) => montar(r, true)));
         li.append(respostas);
       }
       return li;
@@ -83,20 +83,20 @@ const encerrada = ideia.status === 'arquivada';
       area.querySelector('[data-explica]')!.textContent = sim ? t.acompanha : t.comoAcompanhar;
     };
     const conferirAcompanha = async () => {
-      if (await eu()) await lerConversa(id).then((lida) => mostrarAcompanha(lida.acompanha), () => {});
+      if (await eu()) await lerConversa(id).then((lida) => mostrarAcompanha(lida.following), () => {});
     };
     let foiAoGithub = false;
     for (const tipo of ['click', 'auxclick']) acompanhar?.addEventListener(tipo, () => { foiAoGithub = true; });
     document.addEventListener('visibilitychange', () => { if (foiAoGithub && !document.hidden) { foiAoGithub = false; conferirAcompanha(); } });
     /** O fixado vem primeiro; os outros seguem na ordem do GitHub. */
     const desenhar = () => {
-      const { comentarios, fixado } = conversa!;
-      lista.replaceChildren(...[...comentarios.filter((c) => c.id === fixado), ...comentarios.filter((c) => c.id !== fixado)].map((c) => montar(c)));
+      const { comments, pinned } = conversa!;
+      lista.replaceChildren(...[...comments.filter((c) => c.id === pinned), ...comments.filter((c) => c.id !== pinned)].map((c) => montar(c)));
     };
     const mudarFixado = async (botao: HTMLButtonElement, alvo: string | null) => {
       botao.disabled = true;
       try {
-        conversa!.fixado = (await fixar(id, alvo)).fixado;
+        conversa!.pinned = (await fixar(id, alvo)).pinned;
         desenhar();
         // A lista foi refeita: devolve o foco ao botão que a pessoa usou.
         lista.querySelector<HTMLButtonElement>(alvo ? '[data-fixado] [data-fixar]' : '[data-fixar]')?.focus();
@@ -111,10 +111,10 @@ const encerrada = ideia.status === 'arquivada';
       try {
         const [lida, pessoa] = await Promise.all([lerConversa(id), eu()]);
         conversa = lida;
-        souAutor = !!pessoa && pessoa.login === conversa.autor;
+        souAutor = !!pessoa && pessoa.login === conversa.author;
         desenhar();
-        mostrarAcompanha(conversa.acompanha);
-        estado.textContent = conversa.comentarios.length ? '' : form ? t.nenhum : t.nenhumEncerrada;
+        mostrarAcompanha(conversa.following);
+        estado.textContent = conversa.comments.length ? '' : form ? t.nenhum : t.nenhumEncerrada;
         noGithub.hidden = false;
         noGithub.querySelector('a')!.href = conversa.url;
       } catch {
@@ -150,7 +150,7 @@ const encerrada = ideia.status === 'arquivada';
         erro.textContent = '';
         try {
           const novo = await comentar(id, campo.value);
-          conversa?.comentarios.push(novo);
+          conversa?.comments.push(novo);
           lista.append(montar(novo));
           campo.value = '';
           estado.textContent = '';

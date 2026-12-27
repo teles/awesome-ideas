@@ -1,10 +1,11 @@
 import dados from '../src/data/ideias.json';
 import paletas from '../src/data/paletas.json';
 import { TIPOS } from '../src/lib/conversa';
-import { conferirDesenho } from '../src/lib/desenho';
+import { conferirDesenho, daApi } from '../src/lib/desenho';
+import { doEndereco, paraEndereco } from '../src/lib/filtros';
 import { lista } from '../src/lib/lista';
-import { LIMITES, type Envio, type Pessoa } from '../src/lib/participar';
-import { comentar, enviarIdeia, enviouDemais, favoritar, fixar, lerConversa, lerDesenhos, lerMinhas, lerVotos, votar, type Ideia } from './conversas';
+import { LIMITES, type Pessoa } from '../src/lib/participar';
+import { comentar, enviarIdeia, enviouDemais, favoritar, fixar, lerConversa, lerDesenhos, lerMinhas, lerVotos, votar, type EnvioConferido, type Ideia } from './conversas';
 import { ErroGithub, graphql, tokenDoApp, trocarCodigo, type ConfigGithub } from './github';
 import { passouDoLimite } from './limite';
 import { parecidasCom, type EnvIA } from './parecidas';
@@ -22,6 +23,8 @@ class Recusa extends Error {
 const ideias: Ideia[] = lista.map(({ slug, discussao, autor }) => ({ slug, discussao, autor, status: dados.find((d) => d.slug === slug)?.status ?? 'aberta' }));
 const combinacoes = paletas.map((p) => p.combinacao);
 const comDesenho = new Set(dados.map((d) => d.slug));
+/** Muda quando os campos mudam, para uma cópia antiga não chegar a uma página nova. */
+const FORMATO = 2;
 const ESPERA = 60; // segundos que votos e comentários ficam guardados para quem não entrou
 
 const json = (corpo: unknown, status = 200, extras: Record<string, string> = {}) => Response.json(corpo, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...extras } });
@@ -76,7 +79,7 @@ async function lerSessao(req: Request, env: Env) {
 async function ler<T>(req: Request, env: Env, sessao: Sessao | null, buscar: (token: string) => Promise<T>) {
   if (sessao) return json(await buscar(sessao.token));
   const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
-  const chave = new Request(new URL(new URL(req.url).pathname, req.url));
+  const chave = new Request(new URL(`${new URL(req.url).pathname}?v=${FORMATO}`, req.url));
   const guardada = await cache?.match(chave);
   if (guardada) return json(await guardada.json());
   const dados = await buscar(await tokenDoApp(env));
@@ -87,33 +90,36 @@ async function ler<T>(req: Request, env: Env, sessao: Sessao | null, buscar: (to
 
 const acharIdeia = (slug: string) => {
   const ideia = ideias.find((i) => i.slug === slug);
-  if (!ideia) throw new Recusa(404, 'ideia desconhecida');
+  if (!ideia) throw new Recusa(404, 'unknown idea');
   return ideia;
 };
-const aberta = (ideia: Ideia) => { if (ideia.status === 'arquivada') throw new Recusa(409, 'ideia arquivada'); return ideia; };
+const aberta = (ideia: Ideia) => { if (ideia.status === 'arquivada') throw new Recusa(409, 'archived idea'); return ideia; };
 async function lerCorpo(req: Request) {
   const corpo = await req.json().catch(() => null);
-  if (!corpo || typeof corpo !== 'object') throw new Recusa(400, 'pedido inválido');
+  if (!corpo || typeof corpo !== 'object') throw new Recusa(400, 'invalid request');
   return corpo as Record<string, unknown>;
 }
-function validarEnvio(corpo: Record<string, unknown>): Envio {
-  const campo = (nome: Exclude<keyof typeof LIMITES, 'comentario'>, obrigatorio = false) => {
+function validarEnvio(corpo: Record<string, unknown>): EnvioConferido {
+  const campo = (nome: Exclude<keyof typeof LIMITES, 'comment'>, obrigatorio = false) => {
     const v = typeof corpo[nome] === 'string' ? corpo[nome].replace(/\s+/g, ' ').trim() : '';
-    if ((obrigatorio && !v) || v.length > LIMITES[nome]) throw new Recusa(400, `campo inválido: ${nome}`);
+    if ((obrigatorio && !v) || v.length > LIMITES[nome]) throw new Recusa(400, `invalid field: ${nome}`);
     return v || undefined;
   };
-  const [link, cores, tipo] = [campo('link'), campo('cores'), String(corpo.tipo)];
-  if (link && !/^https?:\/\/\S+$/.test(link)) throw new Recusa(400, 'campo inválido: link');
-  if (cores && !paletas.some((p) => String(p.combinacao) === cores)) throw new Recusa(400, 'campo inválido: cores');
-  if (!Object.hasOwn(TIPOS, tipo)) throw new Recusa(400, 'campo inválido: tipo');
-  if (corpo.aceite !== true) throw new Recusa(400, 'falta aceitar a licença');
-  if (corpo.idioma !== 'pt' && corpo.idioma !== 'en') throw new Recusa(400, 'campo inválido: idioma');
-  let feito: Envio['feito'];
-  if (corpo.feito !== undefined) {
-    if (corpo.aceiteDesenho !== true) throw new Recusa(400, 'falta aceitar a licença do desenho');
-    try { feito = conferirDesenho(corpo.feito, combinacoes); } catch (e) { throw new Recusa(400, (e as Error).message); }
+  const [link, colors, type] = [campo('link'), campo('colors'), doEndereco(String(corpo.type))];
+  if (link && !/^https?:\/\/\S+$/.test(link)) throw new Recusa(400, 'invalid field: link');
+  if (colors && !paletas.some((p) => String(p.combinacao) === colors)) throw new Recusa(400, 'invalid field: colors');
+  if (!Object.hasOwn(TIPOS, type) || paraEndereco(type) !== corpo.type) throw new Recusa(400, 'invalid field: type');
+  if (corpo.acceptsLicense !== true) throw new Recusa(400, 'the license must be accepted');
+  if (corpo.language !== 'pt-BR' && corpo.language !== 'en') throw new Recusa(400, 'invalid field: language');
+  let feito: EnvioConferido['feito'];
+  if (corpo.drawing !== undefined) {
+    if (corpo.acceptsDrawingLicense !== true) throw new Recusa(400, 'the drawing license must be accepted');
+    try { feito = conferirDesenho(daApi(corpo.drawing), combinacoes); } catch { throw new Recusa(400, 'invalid field: drawing'); }
   }
-  return { idioma: corpo.idioma, feito, outroNome: campo('outroNome'), outroDescricao: campo('outroDescricao'), nome: campo('nome', true)!, descricao: campo('descricao', true)!, tipo, link, cores, desenho: campo('desenho'), autor: campo('autor'), aceite: true };
+  return {
+    language: corpo.language, name: campo('name', true)!, description: campo('description', true)!, otherName: campo('otherName'), otherDescription: campo('otherDescription'),
+    type, link, colors, drawingIdea: campo('drawingIdea'), feito, author: campo('author'), acceptsLicense: true,
+  };
 }
 
 async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Response> {
@@ -127,70 +133,70 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
   if (rota === 'GET comments/:ideia') { const ideia = acharIdeia(slug); return ler(req, env, sessao, (token) => lerConversa(token, repo, ideia, !!sessao)); }
 
   if (rota === 'GET mine') {
-    if (!sessao) throw new Recusa(401, 'entre com o GitHub');
+    if (!sessao) throw new Recusa(401, 'sign in with GitHub');
     return json(await lerMinhas(sessao.token, repo, sessao.eu.login, ideias));
   }
 
   if (rota === 'GET drawings') {
-    if (!sessao) throw new Recusa(401, 'entre com o GitHub');
+    if (!sessao) throw new Recusa(401, 'sign in with GitHub');
     return json(await lerDesenhos(sessao.token, repo, sessao.eu.login, ideias, comDesenho, combinacoes));
   }
 
   const escritas = ['POST logout', 'PUT likes/:ideia', 'PUT favorites/:ideia', 'POST comments/:ideia', 'PUT pins/:ideia', 'POST similar', 'POST ideas'];
-  if (!escritas.includes(rota)) throw new Recusa(404, 'não encontrado');
+  if (!escritas.includes(rota)) throw new Recusa(404, 'not found');
   // Outro site aberto no navegador não consegue agir em nome da pessoa.
-  if (req.headers.get('Origin') !== new URL(req.url).origin) throw new Recusa(403, 'origem não permitida');
+  if (req.headers.get('Origin') !== new URL(req.url).origin) throw new Recusa(403, 'origin not allowed');
   if (rota === 'POST logout') return json(null, 200, { 'Set-Cookie': cookie(req, 'sessao', '', 0) });
-  if (!sessao) throw new Recusa(401, 'entre com o GitHub');
+  if (!sessao) throw new Recusa(401, 'sign in with GitHub');
 
   if (rota === 'PUT likes/:ideia') {
     const ideia = aberta(acharIdeia(slug));
-    const { ativo } = await lerCorpo(req);
-    if (typeof ativo !== 'boolean') throw new Recusa(400, 'pedido inválido');
-    return json(await votar(sessao.token, repo, ideia, ativo));
+    const { active } = await lerCorpo(req);
+    if (typeof active !== 'boolean') throw new Recusa(400, 'invalid request');
+    return json(await votar(sessao.token, repo, ideia, active));
   }
   if (rota === 'PUT favorites/:ideia') { // vale também para as arquivadas
     const ideia = acharIdeia(slug);
-    const { ativo } = await lerCorpo(req);
-    if (typeof ativo !== 'boolean') throw new Recusa(400, 'pedido inválido');
-    return json(await favoritar(sessao.token, repo, ideia, ativo));
+    const { active } = await lerCorpo(req);
+    if (typeof active !== 'boolean') throw new Recusa(400, 'invalid request');
+    return json(await favoritar(sessao.token, repo, ideia, active));
   }
   if (rota === 'POST comments/:ideia') {
     const ideia = aberta(acharIdeia(slug));
-    const { texto } = await lerCorpo(req);
-    if (typeof texto !== 'string' || !texto.trim() || texto.length > LIMITES.comentario) throw new Recusa(400, 'campo inválido: texto');
-    if (passouDoLimite(sessao.eu.login, 'comentar')) throw new Recusa(429, 'espere um pouco');
-    return json(await comentar(sessao.token, repo, ideia, texto.trim()), 201);
+    const { text } = await lerCorpo(req);
+    if (typeof text !== 'string' || !text.trim() || text.length > LIMITES.comment) throw new Recusa(400, 'invalid field: text');
+    if (passouDoLimite(sessao.eu.login, 'comentar')) throw new Recusa(429, 'too many requests');
+    return json(await comentar(sessao.token, repo, ideia, text.trim()), 201);
   }
   if (rota === 'PUT pins/:ideia') {
     const ideia = aberta(acharIdeia(slug));
-    const { comentario } = await lerCorpo(req);
-    if (comentario !== null && typeof comentario !== 'string') throw new Recusa(400, 'pedido inválido');
-    const feito = await fixar(sessao.token, repo, ideia, sessao.eu.login, comentario);
-    if (!feito) throw new Recusa(403, 'só quem teve a ideia fixa um comentário dela');
+    const { comment } = await lerCorpo(req);
+    if (comment !== null && typeof comment !== 'string') throw new Recusa(400, 'invalid request');
+    const feito = await fixar(sessao.token, repo, ideia, sessao.eu.login, comment);
+    if (!feito) throw new Recusa(403, 'only the author of the idea can pin a comment on it');
     return json(feito);
   }
   if (rota === 'POST similar') {
-    const { nome, descricao } = await lerCorpo(req);
-    if (typeof nome !== 'string' || typeof descricao !== 'string' || !nome.trim() || !descricao.trim() || nome.length > LIMITES.nome || descricao.length > LIMITES.descricao) throw new Recusa(400, 'pedido inválido');
-    if (passouDoLimite(sessao.eu.login, 'similar')) throw new Recusa(429, 'espere um pouco');
-    return json({ parecidas: await parecidasCom(env, req.url, nome, descricao) });
+    const { name, description } = await lerCorpo(req);
+    if (typeof name !== 'string' || typeof description !== 'string' || !name.trim() || !description.trim() || name.length > LIMITES.name || description.length > LIMITES.description) throw new Recusa(400, 'invalid request');
+    if (passouDoLimite(sessao.eu.login, 'similar')) throw new Recusa(429, 'too many requests');
+    return json({ similar: await parecidasCom(env, req.url, name, description) });
   }
   const envio = validarEnvio(await lerCorpo(req));
-  if (await enviouDemais(sessao.token, repo, sessao.eu.login)) throw new Recusa(429, 'muitas ideias em um dia');
+  if (await enviouDemais(sessao.token, repo, sessao.eu.login)) throw new Recusa(429, 'too many ideas in one day');
   return json(await enviarIdeia(sessao.token, repo, envio), 201);
 }
 
 export async function responder(req: Request, env: Env): Promise<Response> {
-  if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET || !env.GITHUB_PRIVATE_KEY || !env.SESSAO_CHAVE) return json({ erro: 'o login ainda não foi configurado' }, 503);
+  if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET || !env.GITHUB_PRIVATE_KEY || !env.SESSAO_CHAVE) return json({ error: 'sign-in is not configured yet' }, 503);
   const sessao = await lerSessao(req, env);
   try {
     return await rotear(req, env, sessao);
   } catch (e) {
-    if (e instanceof Recusa) return json({ erro: e.message }, e.status);
+    if (e instanceof Recusa) return json({ error: e.message }, e.status);
     // O GitHub não aceita mais o token: a pessoa saiu ou removeu o acesso por lá.
-    if (e instanceof ErroGithub && e.status === 401 && sessao) return json({ erro: 'entre de novo' }, 401, { 'Set-Cookie': cookie(req, 'sessao', '', 0) });
+    if (e instanceof ErroGithub && e.status === 401 && sessao) return json({ error: 'sign in again' }, 401, { 'Set-Cookie': cookie(req, 'sessao', '', 0) });
     console.error(req.method, new URL(req.url).pathname, e);
-    return json({ erro: 'o GitHub não respondeu como esperado' }, e instanceof ErroGithub && [403, 429].includes(e.status) ? e.status : 502);
+    return json({ error: 'unexpected response from GitHub' }, e instanceof ErroGithub && [403, 429].includes(e.status) ? e.status : 502);
   }
 }

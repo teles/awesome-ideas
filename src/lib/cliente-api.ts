@@ -24,34 +24,34 @@ export const eu = umaVez(() => pedir<Pessoa | null>('me').then((p) => { lembrar(
 const VALIDADE = 60_000;
 type VotosGuardados = Votos & { em: number };
 export const votos = umaVez(async (): Promise<Votos> => {
-  const guardados = lembrado<VotosGuardados>('votos');
+  const guardados = lembrado<VotosGuardados>('curtidas');
   if (guardados && Date.now() - guardados.em < VALIDADE) return guardados;
   const v = await pedir<Votos>('likes');
-  lembrar('votos', { ...v, em: Date.now() });
+  lembrar('curtidas', { ...v, em: Date.now() });
   return v;
 });
 export const votar = async (id: string, ativo: boolean) => {
-  const v = await pedir<Voto>(`likes/${id}`, 'PUT', { ativo });
-  const { totais, meus, ...resto } = lembrado<VotosGuardados>('votos') ?? { totais: {}, meus: [], favoritas: [], em: 0 };
-  lembrar('votos', { ...resto, totais: { ...totais, [id]: v.total }, meus: [...meus.filter((m) => m !== id), ...(v.meu ? [id] : [])] });
+  const v = await pedir<Voto>(`likes/${id}`, 'PUT', { active: ativo });
+  const { totals, mine, ...resto } = lembrado<VotosGuardados>('curtidas') ?? { totals: {}, mine: [], favorites: [], em: 0 };
+  lembrar('curtidas', { ...resto, totals: { ...totals, [id]: v.total }, mine: [...mine.filter((m) => m !== id), ...(v.mine ? [id] : [])] });
   return v;
 };
 export const favoritar = async (id: string, ativo: boolean) => {
-  await pedir<{ favorita: boolean }>(`favorites/${id}`, 'PUT', { ativo });
-  const v = lembrado<VotosGuardados>('votos');
-  if (v) lembrar('votos', { ...v, favoritas: [...(v.favoritas ?? []).filter((f) => f !== id), ...(ativo ? [id] : [])] });
+  await pedir<{ favorite: boolean }>(`favorites/${id}`, 'PUT', { active: ativo });
+  const v = lembrado<VotosGuardados>('curtidas');
+  if (v) lembrar('curtidas', { ...v, favorites: [...v.favorites.filter((f) => f !== id), ...(ativo ? [id] : [])] });
 };
 export const lerConversa = (id: string) => pedir<Conversa>(`comments/${id}`);
-export const comentar = (id: string, texto: string) => pedir<Comentario>(`comments/${id}`, 'POST', { texto });
-export const fixar = (id: string, comentario: string | null) => pedir<{ fixado: string | null }>(`pins/${id}`, 'PUT', { comentario });
+export const comentar = (id: string, texto: string) => pedir<Comentario>(`comments/${id}`, 'POST', { text: texto });
+export const fixar = (id: string, comentario: string | null) => pedir<{ pinned: string | null }>(`pins/${id}`, 'PUT', { comment: comentario });
 export const desenhosPendentes = () => pedir<Pendentes>('drawings');
 export const minhas = () => pedir<Minhas>('mine');
-export const parecidasCom = (nome: string, descricao: string) => pedir<{ parecidas: string[] }>('similar', 'POST', { nome, descricao }).then((r) => r.parecidas);
+export const parecidasCom = (nome: string, descricao: string) => pedir<{ similar: string[] }>('similar', 'POST', { name: nome, description: descricao }).then((r) => r.similar);
 export const enviarIdeia = (envio: Envio) => pedir<{ url: string }>('ideas', 'POST', envio);
-export const sair = () => pedir<null>('logout', 'POST').then(() => { lembrar('conta', null); lembrar('votos', null); lembrar('favoritas', null); });
+export const sair = () => pedir<null>('logout', 'POST').then(() => { lembrar('conta', null); lembrar('curtidas', null); lembrar('favoritas', null); });
 
 /** Leva ao GitHub e volta para esta mesma página. `avisar` mostra, na volta, com que conta a pessoa entrou. */
-export const entrar = (avisar = true) => { if (avisar) guardar('entrou', true); lembrar('votos', null); location.href = `/api/login?return=${encodeURIComponent(location.pathname + location.search)}`; };
+export const entrar = (avisar = true) => { if (avisar) guardar('entrou', true); lembrar('curtidas', null); location.href = `/api/login?return=${encodeURIComponent(location.pathname + location.search)}`; };
 
 /** Guarda o que a pessoa estava fazendo, para continuar depois do login. */
 export const guardar = (chave: string, valor: unknown) => { try { sessionStorage.setItem(chave, JSON.stringify(valor)); } catch { /* sem armazenamento */ } };

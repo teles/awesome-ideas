@@ -17,14 +17,14 @@ beforeEach(() => {
   for (const [nome, v] of Object.entries({ localStorage: caixa, sessionStorage: caixa, location: { href: '', pathname: '/ideas/', search: '' }, dispatchEvent: () => true, document: { querySelector: () => recado } })) vi.stubGlobal(nome, v);
   vi.stubGlobal('fetch', async (url: string, { method, body }: { method: string; body?: string }) => {
     if (url === '/api/me') return Response.json(dentro ? { login: 'ana', avatar: '' } : null);
-    if (url === '/api/likes') return Response.json({ totais: {}, meus: [], favoritas: [...conta] });
+    if (url === '/api/likes') return Response.json({ totals: {}, mine: [], favorites: [...conta] });
     if (url === '/api/logout') return Response.json(null);
     pedidos.push(`${method} ${url} ${body}`);
     if (cair) return new Response('{}', { status: cair });
     const id = url.split('/').pop()!;
     if (id === 'apagada') return new Response('{}', { status: 404 });
-    conta[JSON.parse(body!).ativo ? 'add' : 'delete'](id);
-    return Response.json({ favorita: true });
+    conta[JSON.parse(body!).active ? 'add' : 'delete'](id);
+    return Response.json({ favorite: true });
   });
 });
 afterEach(() => vi.unstubAllGlobals());

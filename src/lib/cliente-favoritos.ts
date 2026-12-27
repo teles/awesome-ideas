@@ -65,7 +65,7 @@ async function salvar(id: string, textos: Textos, ativo: boolean) {
 export async function buscarDaConta(textos: Textos) {
   if (!(await eu())) return;
   try {
-    lembrar('favoritas', (await votos()).favoritas ?? []);
+    lembrar('favoritas', (await votos()).favorites);
     for (const [id, ativo] of mexidas) if (!ler(DAQUI).includes(id)) naConta(id, ativo);
     avisar(true);
   } catch { /* vale a cópia */ }

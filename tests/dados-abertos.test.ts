@@ -25,6 +25,11 @@ describe('dados abertos', () => {
     expect(completa(miau, site)._links.license?.title).toBe('CC0-1.0');
   });
   it('traz a ideia do dia com a data', () => expect(doDia(site, null, Date.UTC(2026, 11, 26))).toMatchObject({ date: '2026-12-26', _links: { self: { href: 'https://exemplo.dev/today.json' } } }));
+  it('lê a contagem da API do site', async () => {
+    vi.stubGlobal('fetch', async () => Response.json({ totals: { meow: 2 }, mine: [], favorites: [] }));
+    expect(await buscarCurtidas('https://exemplo.dev/api/likes')).toMatchObject({ totais: { meow: 2 } });
+    vi.unstubAllGlobals();
+  });
   it('publica sem as curtidas quando elas não respondem', async () => {
     vi.stubGlobal('fetch', async () => { throw new Error('fora do ar'); });
     expect(await buscarCurtidas('https://exemplo.dev/api/likes')).toBeNull();

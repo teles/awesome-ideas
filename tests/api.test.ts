@@ -103,13 +103,13 @@ describe('joinha', () => {
   it('conta um por pessoa, aparece para todos e pode ser desfeito', async () => {
     const [ana, bia] = [await comoAna(), navegador()];
     await bia.entrar('bia-teste');
-    const curtir = (n: typeof ana, ativo: boolean) => n.pedir('likes/meow', { method: 'PUT', corpo: { ativo } }).then((r) => r.json());
-    expect(await curtir(ana, true)).toEqual({ total: 1, meu: true });
-    expect(await curtir(ana, true)).toEqual({ total: 1, meu: true });
-    expect(await curtir(bia, true)).toEqual({ total: 2, meu: true });
-    expect(await (await ana.pedir('likes')).json()).toEqual({ totais: { meow: 2 }, meus: ['meow'], favoritas: [] });
-    expect(await (await navegador().pedir('likes')).json()).toEqual({ totais: { meow: 2 }, meus: [], favoritas: [] });
-    expect(await curtir(ana, false)).toEqual({ total: 1, meu: false });
+    const curtir = (n: typeof ana, ativo: boolean) => n.pedir('likes/meow', { method: 'PUT', corpo: { active: ativo } }).then((r) => r.json());
+    expect(await curtir(ana, true)).toEqual({ total: 1, mine: true });
+    expect(await curtir(ana, true)).toEqual({ total: 1, mine: true });
+    expect(await curtir(bia, true)).toEqual({ total: 2, mine: true });
+    expect(await (await ana.pedir('likes')).json()).toEqual({ totals: { meow: 2 }, mine: ['meow'], favorites: [] });
+    expect(await (await navegador().pedir('likes')).json()).toEqual({ totals: { meow: 2 }, mine: [], favorites: [] });
+    expect(await curtir(ana, false)).toEqual({ total: 1, mine: false });
   });
   it('guarda a cópia sem login só no servidor, nunca no navegador', async () => {
     const copias = new Map<string, Response>();
@@ -125,11 +125,11 @@ describe('joinha', () => {
   it('uma conversa apagada no GitHub não derruba as outras', async () => {
     const ana = await comoAna();
     github.conversas.splice(github.conversas.indexOf(github.de('emojilingo')), 1);
-    expect((await ana.pedir('likes/meow', { method: 'PUT', corpo: { ativo: true } })).status).toBe(200);
-    expect(await (await ana.pedir('likes')).json()).toEqual({ totais: { meow: 1 }, meus: ['meow'], favoritas: [] });
-    expect((await ana.pedir('likes/emojilingo', { method: 'PUT', corpo: { ativo: true } })).status).toBe(502);
+    expect((await ana.pedir('likes/meow', { method: 'PUT', corpo: { active: true } })).status).toBe(200);
+    expect(await (await ana.pedir('likes')).json()).toEqual({ totals: { meow: 1 }, mine: ['meow'], favorites: [] });
+    expect((await ana.pedir('likes/emojilingo', { method: 'PUT', corpo: { active: true } })).status).toBe(502);
   });
-  it.each([['nao-existe', { ativo: true }, 404], ['vuejs-styleguide', { ativo: true }, 409], ['pairmodoro', { ativo: true }, 200], ['meow', { ativo: 'sim' }, 400], ['meow', null, 400]])('%s com %j responde %i', async (ideia, corpo, status) => {
+  it.each([['nao-existe', { active: true }, 404], ['vuejs-styleguide', { active: true }, 409], ['pairmodoro', { active: true }, 200], ['meow', { active: 'sim' }, 400], ['meow', null, 400]])('%s com %j responde %i', async (ideia, corpo, status) => {
     expect((await (await comoAna()).pedir(`likes/${ideia}`, { method: 'PUT', corpo })).status).toBe(status);
   });
 });
@@ -138,40 +138,40 @@ describe('favoritas', () => {
   it('ficam na conta, separadas das curtidas e só para quem salvou', async () => {
     const [ana, bia] = [await comoAna(), navegador()];
     await bia.entrar('bia-teste');
-    const favoritar = async (ideia: string, ativo: unknown) => { const r = await ana.pedir(`favorites/${ideia}`, { method: 'PUT', corpo: { ativo } }); return r.ok ? r.json() : r.status; };
-    expect(await favoritar('meow', true)).toEqual({ favorita: true });
-    expect(await favoritar('vuejs-styleguide', true)).toEqual({ favorita: true }); // arquivada também
+    const favoritar = async (ideia: string, ativo: unknown) => { const r = await ana.pedir(`favorites/${ideia}`, { method: 'PUT', corpo: { active: ativo } }); return r.ok ? r.json() : r.status; };
+    expect(await favoritar('meow', true)).toEqual({ favorite: true });
+    expect(await favoritar('vuejs-styleguide', true)).toEqual({ favorite: true }); // arquivada também
     const daAna = await (await ana.pedir('likes')).json();
-    expect(daAna).toMatchObject({ totais: {}, meus: [] });
-    expect(daAna.favoritas.sort()).toEqual(['meow', 'vuejs-styleguide']);
-    for (const outra of [bia, navegador()]) expect((await (await outra.pedir('likes')).json()).favoritas).toEqual([]);
-    expect(await favoritar('meow', false)).toEqual({ favorita: false });
+    expect(daAna).toMatchObject({ totals: {}, mine: [] });
+    expect(daAna.favorites.sort()).toEqual(['meow', 'vuejs-styleguide']);
+    for (const outra of [bia, navegador()]) expect((await (await outra.pedir('likes')).json()).favorites).toEqual([]);
+    expect(await favoritar('meow', false)).toEqual({ favorite: false });
     expect([await favoritar('nao-existe', true), await favoritar('meow', 'sim')]).toEqual([404, 400]);
-    expect((await navegador().pedir('favorites/meow', { method: 'PUT', corpo: { ativo: true } })).status).toBe(401);
+    expect((await navegador().pedir('favorites/meow', { method: 'PUT', corpo: { active: true } })).status).toBe(401);
   });
 });
 
 describe('comentários', () => {
   it('publica como a pessoa e todos leem', async () => {
     const ana = await comoAna();
-    const r = await ana.pedir('comments/meow', { method: 'POST', corpo: { texto: '  <b>oi</b> ' } });
+    const r = await ana.pedir('comments/meow', { method: 'POST', corpo: { text: '  <b>oi</b> ' } });
     expect(r.status).toBe(201);
     const conversa = await (await navegador().pedir('comments/meow')).json();
-    expect(conversa).toMatchObject({ total: 1, comentarios: [{ texto: '<b>oi</b>', autor: { login: 'ana-teste' }, respostas: [] }] });
+    expect(conversa).toMatchObject({ total: 1, comments: [{ text: '<b>oi</b>', author: { login: 'ana-teste' }, replies: [] }] });
   });
   it('não mostra o que foi escondido no GitHub', async () => {
     const ana = await comoAna();
-    await ana.pedir('comments/meow', { method: 'POST', corpo: { texto: 'spam' } });
+    await ana.pedir('comments/meow', { method: 'POST', corpo: { text: 'spam' } });
     github.de('meow').notas[0].escondido = true;
-    expect((await (await ana.pedir('comments/meow')).json()).comentarios).toEqual([]);
+    expect((await (await ana.pedir('comments/meow')).json()).comments).toEqual([]);
   });
   it.each([['meow', '   ', 400], ['meow', 'a'.repeat(5001), 400], ['vuejs-styleguide', 'oi', 409], ['nao-existe', 'oi', 404]])('recusa em %s', async (ideia, texto, status) => {
-    expect((await (await comoAna()).pedir(`comments/${ideia}`, { method: 'POST', corpo: { texto } })).status).toBe(status);
+    expect((await (await comoAna()).pedir(`comments/${ideia}`, { method: 'POST', corpo: { text: texto } })).status).toBe(status);
   });
 });
 
 describe('mandar ideia', () => {
-  const envio = { idioma: 'pt', nome: 'Guarda-chuva\nfalante', descricao: 'Avisa que vai chover', tipo: 'dispositivo', autor: 'Ana', link: 'https://ana.dev', cores: '256', desenho: '', aceite: true };
+  const envio = { language: 'pt-BR', name: 'Guarda-chuva\nfalante', description: 'Avisa que vai chover', type: 'device', author: 'Ana', link: 'https://ana.dev', colors: '256', drawingIdea: '', acceptsLicense: true };
   it('cria a conversa em "Ideas" com a licença aceita', async () => {
     const r = await (await comoAna()).pedir('ideas', { method: 'POST', corpo: envio });
     expect(r.status).toBe(201);
@@ -184,10 +184,10 @@ describe('mandar ideia', () => {
     expect(nova.corpo).not.toMatch(/desenho|English/i);
   });
   it('quem manda em inglês pode incluir o português', async () => {
-    await (await comoAna()).pedir('ideas', { method: 'POST', corpo: { ...envio, idioma: 'en', nome: 'Meow', descricao: 'cats', outroNome: 'Miau', outroDescricao: 'gatos' } });
+    await (await comoAna()).pedir('ideas', { method: 'POST', corpo: { ...envio, language: 'en', name: 'Meow', description: 'cats', otherName: 'Miau', otherDescription: 'gatos' } });
     expect(github.conversas.at(-1)!.corpo).toMatch(/^### Português\n\n\*\*Miau\*\*\n\ngatos\n\n### English\n\n\*\*Meow\*\*\n\ncats/);
   });
-  it.each([{ nome: '' }, { idioma: 'fr' }, { descricao: 'a'.repeat(201) }, { tipo: 'outro' }, { link: 'javascript:alert(1)' }, { cores: '999' }, { aceite: false }])('recusa %j', async (troca) => {
+  it.each([{ name: '' }, { language: 'fr' }, { language: 'pt' }, { description: 'a'.repeat(201) }, { type: 'outro' }, { type: 'dispositivo' }, { link: 'javascript:alert(1)' }, { colors: '999' }, { acceptsLicense: false }])('recusa %j', async (troca) => {
     const antes = github.conversas.length;
     expect((await (await comoAna()).pedir('ideas', { method: 'POST', corpo: { ...envio, ...troca } })).status).toBe(400);
     expect(github.conversas.length).toBe(antes);
@@ -199,34 +199,34 @@ describe('autor da ideia', () => {
     github.de('pac-maps').autor = 'ana-teste';
     const [ana, bia] = [await comoAna(), navegador()];
     await bia.entrar('bia-teste');
-    const comentar = async (n: typeof ana, texto: string) => (await (await n.pedir('comments/pac-maps', { method: 'POST', corpo: { texto } })).json()).id as string;
-    const fixar = (n: typeof ana, comentario: unknown, ideia = 'pac-maps') => n.pedir(`pins/${ideia}`, { method: 'PUT', corpo: { comentario } });
+    const comentar = async (n: typeof ana, texto: string) => (await (await n.pedir('comments/pac-maps', { method: 'POST', corpo: { text: texto } })).json()).id as string;
+    const fixar = (n: typeof ana, comentario: unknown, ideia = 'pac-maps') => n.pedir(`pins/${ideia}`, { method: 'PUT', corpo: { comment: comentario } });
     const ler = async (ideia = 'pac-maps') => (await navegador().pedir(`comments/${ideia}`)).json();
     return { ana, bia, comentar, fixar, ler };
   };
   it('é quem abriu a conversa, ou o crédito da lista nas que o dono abriu', async () => {
     const { ler } = await abrir();
-    expect((await ler()).autor).toBe('ana-teste');
-    expect((await ler('meow')).autor).toBe('teles');
-    expect((await ler('food-maps')).autor).toBe('brpeccerini');
+    expect((await ler()).author).toBe('ana-teste');
+    expect((await ler('meow')).author).toBe('teles');
+    expect((await ler('food-maps')).author).toBe('brpeccerini');
   });
   it('fixa um comentário por vez, de qualquer pessoa, e solta', async () => {
     const { ana, bia, comentar, fixar, ler } = await abrir();
     const [um, dois] = [await comentar(bia, 'um'), await comentar(ana, 'dois')];
-    expect((await ler()).fixado).toBeNull();
-    expect(await (await fixar(ana, um)).json()).toEqual({ fixado: um });
+    expect((await ler()).pinned).toBeNull();
+    expect(await (await fixar(ana, um)).json()).toEqual({ pinned: um });
     await fixar(ana, dois);
-    expect((await ler()).fixado).toBe(dois);
+    expect((await ler()).pinned).toBe(dois);
     expect(github.de('pac-maps').notas.map((n) => n.foguetes.size)).toEqual([0, 1]);
     await fixar(ana, null);
-    expect((await ler()).fixado).toBeNull();
+    expect((await ler()).pinned).toBeNull();
   });
   it('ninguém mais fixa, nem com um foguete posto no GitHub', async () => {
     const { ana, bia, comentar, fixar, ler } = await abrir();
     const id = await comentar(bia, 'olha eu');
     expect((await fixar(bia, id)).status).toBe(403);
     github.de('pac-maps').notas[0].foguetes.set('bia-teste', Date.now());
-    expect((await ler()).fixado).toBeNull();
+    expect((await ler()).pinned).toBeNull();
     expect((await fixar(ana, 'DC_de_outra_conversa')).status).toBe(403);
     expect((await fixar(ana, 7)).status).toBe(400);
     expect((await fixar(ana, id, 'vuejs-styleguide')).status).toBe(409);
@@ -234,73 +234,73 @@ describe('autor da ideia', () => {
 });
 
 describe('minhas ideias', () => {
-  const envio = { idioma: 'pt', nome: 'Guarda-chuva falante', descricao: 'Avisa que vai chover', tipo: 'dispositivo', aceite: true };
+  const envio = { language: 'pt-BR', name: 'Guarda-chuva falante', description: 'Avisa que vai chover', type: 'device', acceptsLicense: true };
   const minhas = async (n: Awaited<ReturnType<typeof comoAna>>) => (await n.pedir('mine')).json();
   it('acompanha da análise até a resposta, sem mostrar as dos outros', async () => {
     const [ana, bia] = [await comoAna(), navegador()];
     await bia.entrar('bia-teste');
     await ana.pedir('ideas', { method: 'POST', corpo: envio });
-    expect(await minhas(ana)).toMatchObject({ publicadas: [], arquivadas: [], enviadas: [{ estado: 'analise', textos: { pt: { nome: 'Guarda-chuva falante', texto: 'Avisa que vai chover' } } }] });
-    expect(await minhas(bia)).toEqual({ publicadas: [], arquivadas: [], enviadas: [] });
+    expect(await minhas(ana)).toMatchObject({ published: [], archived: [], submitted: [{ status: 'pending', texts: { 'pt-BR': { name: 'Guarda-chuva falante', description: 'Avisa que vai chover' } } }] });
+    expect(await minhas(bia)).toEqual({ published: [], archived: [], submitted: [] });
     const conversa = github.conversas.at(-1)!;
     conversa.etiquetas.push('approved');
-    expect((await minhas(ana)).enviadas[0].estado).toBe('aprovada');
+    expect((await minhas(ana)).submitted[0].status).toBe('approved');
     conversa.fechada = true;
     const nota = (autor: string, texto: string) => ({ id: texto, autor, texto, data: '', foguetes: new Map(), respostas: [] });
     conversa.notas.push(nota('teles', 'Já existe'), nota('bia-teste', 'Poxa'));
-    expect((await minhas(ana)).enviadas[0]).toMatchObject({ estado: 'recusada', recado: 'Já existe' });
+    expect((await minhas(ana)).submitted[0]).toMatchObject({ status: 'declined', note: 'Já existe' });
   });
   it('junta as que estão no site: as que a pessoa abriu e as creditadas a ela', async () => {
     github.de('pac-maps').autor = 'ana-teste';
-    expect(await minhas(await comoAna())).toEqual({ publicadas: ['pac-maps'], arquivadas: [], enviadas: [] });
+    expect(await minhas(await comoAna())).toEqual({ published: ['pac-maps'], archived: [], submitted: [] });
     const [dono, outro] = [navegador(), navegador()];
     await dono.entrar('teles');
     await outro.entrar('BrPeccerini');
-    expect((await minhas(dono)).publicadas).toContain('meow');
-    expect((await minhas(dono)).publicadas).not.toContain('food-maps');
-    expect((await minhas(dono)).publicadas).not.toContain('vuejs-styleguide');
-    expect((await minhas(dono)).arquivadas).toContain('vuejs-styleguide');
-    expect((await minhas(outro)).publicadas).toEqual(['no-more-badges', 'food-maps']);
+    expect((await minhas(dono)).published).toContain('meow');
+    expect((await minhas(dono)).published).not.toContain('food-maps');
+    expect((await minhas(dono)).published).not.toContain('vuejs-styleguide');
+    expect((await minhas(dono)).archived).toContain('vuejs-styleguide');
+    expect((await minhas(outro)).published).toEqual(['no-more-badges', 'food-maps']);
   });
   it('exige login', async () => expect((await navegador().pedir('mine')).status).toBe(401));
 });
 
 describe('ideia repetida', () => {
-  const copia = { nome: 'Miau', descricao: 'Bookmarklet que troca imagens do site por fotos de gatinhos' };
+  const copia = { name: 'Miau', description: 'Bookmarklet que troca imagens do site por fotos de gatinhos' };
   const perguntar = (n: Awaited<ReturnType<typeof comoAna>>, corpo: unknown = copia) => n.pedir('similar', { method: 'POST', corpo });
   it('aponta a que já existe e fica quieta com uma nova', async () => {
     const ana = await comoAna();
-    expect((await (await perguntar(ana)).json()).parecidas[0]).toBe('meow');
-    expect(await (await perguntar(ana, { nome: 'Zzzz', descricao: 'wwww kkkk' })).json()).toEqual({ parecidas: [] });
+    expect((await (await perguntar(ana)).json()).similar[0]).toBe('meow');
+    expect(await (await perguntar(ana, { name: 'Zzzz', description: 'wwww kkkk' })).json()).toEqual({ similar: [] });
   });
   it('não sugere arquivadas', async () => {
-    const r = await perguntar(await comoAna(), { nome: 'Auxiliar de recomendação', descricao: 'Um quizz que te ajuda a escrever uma boa recomendacao para um colega de trabalho no linkedin' });
-    expect((await r.json()).parecidas).not.toContain('recommendation-helper');
+    const r = await perguntar(await comoAna(), { name: 'Auxiliar de recomendação', description: 'Um quizz que te ajuda a escrever uma boa recomendacao para um colega de trabalho no linkedin' });
+    expect((await r.json()).similar).not.toContain('recommendation-helper');
   });
   it('sem a IA ou sem os vetores, não avisa nem falha', async () => {
     const ana = await comoAna();
     const [ai, assets] = [vi.spyOn(env.AI!, 'run').mockRejectedValueOnce(new Error('cota')), vi.spyOn(env.ASSETS!, 'fetch')];
-    expect(await (await perguntar(ana)).json()).toEqual({ parecidas: [] });
+    expect(await (await perguntar(ana)).json()).toEqual({ similar: [] });
     esquecerBase();
     assets.mockResolvedValueOnce(new Response('<html>', { headers: { 'Content-Type': 'text/html' } }));
-    expect(await (await perguntar(ana)).json()).toEqual({ parecidas: [] });
+    expect(await (await perguntar(ana)).json()).toEqual({ similar: [] });
     expect(ai).toHaveBeenCalledOnce();
   });
   it('tem limite por pessoa e confere o texto', async () => {
     const ana = await comoAna();
-    for (const corpo of [{ nome: 'x' }, { ...copia, descricao: 'a'.repeat(201) }]) expect((await perguntar(ana, corpo)).status).toBe(400);
+    for (const corpo of [{ name: 'x' }, { ...copia, description: 'a'.repeat(201) }]) expect((await perguntar(ana, corpo)).status).toBe(400);
     for (let i = 0; i < 60; i++) await perguntar(ana);
     expect((await perguntar(ana)).status).toBe(429);
   });
   it('não mostra os avisos do robô junto dos comentários', async () => {
     github.de('meow').notas.push({ id: 'x', autor: 'github-actions', texto: 'parecidas', data: '', foguetes: new Map(), respostas: [] });
-    expect((await (await navegador().pedir('comments/meow')).json()).comentarios).toEqual([]);
+    expect((await (await navegador().pedir('comments/meow')).json()).comments).toEqual([]);
   });
 });
 
 describe('desenho', () => {
-  const formas = [{ tipo: 'mancha', cor: 2, d: 'M10 10C11 10 12 11 13 12Z' }, { tipo: 'traco', cor: 3, d: 'M10 10C11 10 12 11 13.5 12', espessura: 8 }, { tipo: 'ponto', cor: 1, cx: 20, cy: 30, r: 4 }];
-  const envio = { idioma: 'pt', nome: 'Com desenho', descricao: 'Um gato', tipo: 'app', aceite: true, feito: { combinacao: 286, formas }, aceiteDesenho: true };
+  const shapes = [{ type: 'fill', color: 2, d: 'M10 10C11 10 12 11 13 12Z' }, { type: 'stroke', color: 3, d: 'M10 10C11 10 12 11 13.5 12', width: 8 }, { type: 'dot', color: 1, cx: 20, cy: 30, r: 4 }];
+  const envio = { language: 'pt-BR', name: 'Com desenho', description: 'Um gato', type: 'app', acceptsLicense: true, drawing: { combination: 286, shapes }, acceptsDrawingLicense: true };
   const mandar = async (n: ReturnType<typeof navegador>, troca = {}) => (await n.pedir('ideas', { method: 'POST', corpo: { ...envio, ...troca } })).status;
   const ler = async (n: ReturnType<typeof navegador>) => (await n.pedir('drawings')).json();
   it('vai junto com a ideia, e só quem mandou e o dono veem', async () => {
@@ -310,16 +310,16 @@ describe('desenho', () => {
     expect(await mandar(ana)).toBe(201);
     const c = github.conversas.at(-1)!;
     expect(lerConversa(c.titulo, c.corpo)).toMatchObject({ aceite: true, feito: { aceite: true } });
-    expect(await ler(ana)).toMatchObject({ revisa: false, desenhos: [{ nome: 'Com desenho', autor: 'ana-teste', aprovado: false, ideiaNoAr: false, desenho: { combinacao: 286, formas } }] });
-    expect((await ler(dono))).toMatchObject({ revisa: true, desenhos: [{ numero: c.numero }] });
-    expect(await ler(bia)).toEqual({ revisa: false, desenhos: [] });
+    expect(await ler(ana)).toMatchObject({ reviewer: false, drawings: [{ name: 'Com desenho', author: 'ana-teste', type: 'app', approved: false, ideaPublished: false, drawing: { combination: 286, shapes } }] });
+    expect((await ler(dono))).toMatchObject({ reviewer: true, drawings: [{ number: c.numero }] });
+    expect(await ler(bia)).toEqual({ reviewer: false, drawings: [] });
     expect((await navegador().pedir('drawings')).status).toBe(401);
   });
   it('recusa sem o aceite, com cor ou forma desconhecida e com código', async () => {
     const ana = await comoAna();
     const antes = github.conversas.length;
-    const com = (...f: unknown[]) => ({ feito: { combinacao: 286, formas: f } });
-    for (const troca of [{ aceiteDesenho: false }, { feito: { combinacao: 1, formas } }, com(), com({ tipo: 'svg', d: 'x' }), com({ tipo: 'traco', d: 'M1 1C1 1 1 1 1 1"/><script>' }), com({ tipo: 'traco', d: formas[1].d, espessura: 99 }), com({ tipo: 'ponto', cx: 'a', cy: 1, r: 2 }), com({ ...formas[0], cor: 9 }), com(...Array(151).fill(formas[2]))])
+    const com = (...f: unknown[]) => ({ drawing: { combination: 286, shapes: f } });
+    for (const troca of [{ acceptsDrawingLicense: false }, { drawing: { combination: 1, shapes } }, com(), com({ type: 'svg', d: 'x' }), com({ type: 'stroke', d: 'M1 1C1 1 1 1 1 1"/><script>' }), com({ type: 'stroke', d: shapes[1].d, width: 99 }), com({ tipo: 'traco', d: shapes[1].d }), com({ type: 'dot', cx: 'a', cy: 1, r: 2 }), com({ ...shapes[0], color: 9 }), com(...Array(151).fill(shapes[2]))])
       expect(await mandar(ana, troca)).toBe(400);
     expect(github.conversas.length).toBe(antes);
   });
@@ -329,15 +329,15 @@ describe('desenho', () => {
     const c = github.conversas.at(-1)!;
     const bom = c.corpo;
     c.corpo = bom.replace('"tipo":"ponto"', '"tipo":"foto"');
-    expect((await ler(ana)).desenhos).toEqual([]);
+    expect((await ler(ana)).drawings).toEqual([]);
     c.corpo = bom;
     c.fechada = true;
-    expect((await ler(ana)).desenhos).toEqual([]);
+    expect((await ler(ana)).drawings).toEqual([]);
   });
 });
 
 describe('acompanhar', () => {
-  const ler = async (n: ReturnType<typeof navegador>) => (await (await n.pedir('comments/meow')).json()).acompanha;
+  const ler = async (n: ReturnType<typeof navegador>) => (await (await n.pedir('comments/meow')).json()).following;
   it('mostra a cada pessoa se ela recebe os avisos do GitHub', async () => {
     const [ana, bia] = [await comoAna(), navegador()];
     await bia.entrar('bia-teste');
@@ -347,17 +347,17 @@ describe('acompanhar', () => {
   });
   it('passa a acompanhar quem comenta', async () => {
     const ana = await comoAna();
-    await ana.pedir('comments/meow', { method: 'POST', corpo: { texto: 'oi' } });
+    await ana.pedir('comments/meow', { method: 'POST', corpo: { text: 'oi' } });
     expect(await ler(ana)).toBe(true);
   });
 });
 
 describe('limites', () => {
-  const envio = { idioma: 'pt', nome: 'Uma ideia', descricao: 'Mais uma', tipo: 'app', aceite: true };
+  const envio = { language: 'pt-BR', name: 'Uma ideia', description: 'Mais uma', type: 'app', acceptsLicense: true };
   it('segura muitos comentários seguidos, sem afetar outra pessoa', async () => {
     const [ana, bia] = [await comoAna(), navegador()];
     await bia.entrar('bia-teste');
-    const comentar = async (n: typeof ana) => (await n.pedir('comments/meow', { method: 'POST', corpo: { texto: 'oi' } })).status;
+    const comentar = async (n: typeof ana) => (await n.pedir('comments/meow', { method: 'POST', corpo: { text: 'oi' } })).status;
     for (let i = 0; i < 30; i++) expect(await comentar(ana)).toBe(201);
     expect(await comentar(ana)).toBe(429);
     expect(await comentar(bia)).toBe(201);
@@ -372,8 +372,25 @@ describe('limites', () => {
   });
 });
 
+describe('contrato', () => {
+  const PORTUGUES = /"(erro|totais|meus?|favoritas?|autor|data|textos?|nome|descricao|respostas|comentarios?|fixado|acompanha|publicadas|arquivadas|enviadas|estado|recado|parecidas|revisa|desenhos?|numero|tipo|cor|espessura|formas|combinacao|aprovad[oa]|pt)"/;
+  it('fala inglês em todas as respostas, inclusive nos erros', async () => {
+    const [ana, visita] = [await comoAna(), navegador()];
+    const shapes = [{ type: 'dot', color: 1, cx: 20, cy: 30, r: 4 }];
+    const respostas = [
+      await ana.pedir('ideas', { method: 'POST', corpo: { language: 'pt-BR', name: 'Dado', description: 'Rola', type: 'game', acceptsLicense: true, drawing: { combination: 286, shapes }, acceptsDrawingLicense: true } }),
+      await ana.pedir('comments/meow', { method: 'POST', corpo: { text: 'oi' } }), await ana.pedir('comments/meow'), await ana.pedir('likes/meow', { method: 'PUT', corpo: { active: true } }), await ana.pedir('favorites/meow', { method: 'PUT', corpo: { active: true } }),
+      await ana.pedir('likes'), await ana.pedir('me'), await ana.pedir('mine'), await ana.pedir('drawings'), await ana.pedir('similar', { method: 'POST', corpo: { name: 'Miau', description: 'gatos' } }), await visita.pedir('mine'), await visita.pedir('outra'),
+    ];
+    expect(respostas.map((r) => r.status)).toEqual([201, 201, 200, 200, 200, 200, 200, 200, 200, 200, 401, 404]);
+    for (const r of respostas) expect(await r.text()).not.toMatch(PORTUGUES);
+    expect(github.conversas.at(-1)!.corpo).toContain('"tipo":"ponto"'); // na conversa, o desenho continua no formato de sempre
+    expect((await (await ana.pedir('drawings')).json()).drawings[0].type).toBe('game');
+  });
+});
+
 describe('proteções', () => {
-  const escritas: [string, string, unknown][] = [['likes/meow', 'PUT', { ativo: true }], ['comments/meow', 'POST', { texto: 'oi' }], ['pins/meow', 'PUT', { comentario: null }], ['similar', 'POST', {}], ['ideas', 'POST', {}]];
+  const escritas: [string, string, unknown][] = [['likes/meow', 'PUT', { active: true }], ['comments/meow', 'POST', { text: 'oi' }], ['pins/meow', 'PUT', { comment: null }], ['similar', 'POST', {}], ['ideas', 'POST', {}]];
   it.each(escritas)('%s exige login e a origem do site', async (caminho, method, corpo) => {
     expect((await navegador().pedir(caminho, { method, corpo })).status).toBe(401);
     const ana = await comoAna();

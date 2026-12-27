@@ -55,7 +55,7 @@ const servidorLocal = {
         }
         const simular = !real && URL.parse(req.headers.referer ?? '')?.searchParams.get('simulate');
         if (simular === 'slow') await espera(3000);
-        if (simular === 'error' && !/\/api\/(me|login|callback|logout)$/.test(url.pathname)) { res.writeHead(502, { 'Content-Type': 'application/json' }); return res.end('{"erro":"erro simulado"}'); }
+        if (simular === 'error' && !/\/api\/(me|login|callback|logout)$/.test(url.pathname)) { res.writeHead(502, { 'Content-Type': 'application/json' }); return res.end('{"error":"simulated error"}'); }
         const { responder } = await importar('/api/index.ts');
         const corpo = ['GET', 'HEAD'].includes(req.method) ? {} : { body: Readable.toWeb(req), duplex: 'half' };
         const r = await responder(new Request(url, { method: req.method, headers: req.headers, ...corpo }), { ...env, ...(github && { GITHUB_AUTORIZAR: new URL('/__github', url).href }) });

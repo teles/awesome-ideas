@@ -36,7 +36,7 @@ const t = textos[idioma];
     mostrar(id, null, ativo);
     try {
       const v = await votar(id, ativo);
-      mostrar(id, v.total, v.meu);
+      mostrar(id, v.total, v.mine);
       if (voltouDoLogin) confirmar(botao.dataset.certo!);
     } catch (e) {
       mostrar(id, null, !ativo);
@@ -47,18 +47,18 @@ const t = textos[idioma];
   }
   for (const b of botoes) b.addEventListener('click', () => curtir(b, b.getAttribute('aria-pressed') !== 'true'));
 
-  const pintar = ({ totais, meus }: Votos) => {
-    for (const b of botoes) if (!mexidos.has(b.dataset.curtir!)) mostrar(b.dataset.curtir!, totais[b.dataset.curtir!] ?? 0, meus.includes(b.dataset.curtir!));
+  const pintar = ({ totals, mine }: Votos) => {
+    for (const b of botoes) if (!mexidos.has(b.dataset.curtir!)) mostrar(b.dataset.curtir!, totals[b.dataset.curtir!] ?? 0, mine.includes(b.dataset.curtir!));
   };
   const carregando = (sim: boolean) => { for (const b of botoes) b.toggleAttribute('data-carregando', sim); };
   const iniciar = async () => {
-    const ultimos = lembrado<Votos>('votos');
+    const ultimos = lembrado<Votos>('curtidas');
     if (ultimos) pintar(ultimos); else carregando(true);
     try {
       const recentes = await votos();
-      const { totais } = recentes;
+      const { totals } = recentes;
       pintar(recentes);
-      for (const s of encerradas) { const n = totais[s.dataset.curtidas!]; if (n) s.textContent = `${n} ${n === 1 ? s.dataset.uma : s.dataset.varias}`; }
+      for (const s of encerradas) { const n = totals[s.dataset.curtidas!]; if (n) s.textContent = `${n} ${n === 1 ? s.dataset.uma : s.dataset.varias}`; }
     } catch { /* sem a contagem, os botões continuam na página */ }
     carregando(false);
     // Voltou do login depois de clicar no joinha: conclui o que tinha começado.

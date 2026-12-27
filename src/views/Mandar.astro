@@ -24,11 +24,11 @@ const paleta = montarPaleta(padrao);
     <form data-envio data-idioma={idioma} data-entrar={m.entrar} data-enviando={m.enviando} data-falhou={m.falhou} data-demais={m.demais}>
       <h1 class="titulo">{m.titulo}</h1>
       <p class="intro">{m.texto}{totalDaLista < META && <strong>{m.meta.replace('{n}', String(totalDaLista)).replace('{meta}', String(META))}</strong>}</p>
-      <div class="campo"><label for="nome">{m.nome}</label><input id="nome" name="nome" required maxlength={LIMITES.nome} autocomplete="off" /></div>
-      <div class="campo"><label for="descricao">{m.faz}</label><textarea id="descricao" name="descricao" required maxlength={LIMITES.descricao} rows="3" aria-describedby="ajuda"></textarea><p id="ajuda">{m.ajuda}</p></div>
+      <div class="campo"><label for="nome">{m.nome}</label><input id="nome" name="nome" required maxlength={LIMITES.name} autocomplete="off" /></div>
+      <div class="campo"><label for="descricao">{m.faz}</label><textarea id="descricao" name="descricao" required maxlength={LIMITES.description} rows="3" aria-describedby="ajuda"></textarea><p id="ajuda">{m.ajuda}</p></div>
       <details class="outro"><summary>{m.outro}</summary>
-        <div class="campo"><label for="outroNome">{m.outroNome}</label><input id="outroNome" name="outroNome" maxlength={LIMITES.outroNome} autocomplete="off" lang={idioma === 'pt' ? 'en' : 'pt-BR'} /></div>
-        <div class="campo"><label for="outroDescricao">{m.outroFaz}</label><textarea id="outroDescricao" name="outroDescricao" maxlength={LIMITES.outroDescricao} rows="3" lang={idioma === 'pt' ? 'en' : 'pt-BR'} aria-describedby="ajuda-outro"></textarea><p id="ajuda-outro">{m.outroAjuda}</p></div>
+        <div class="campo"><label for="outroNome">{m.outroNome}</label><input id="outroNome" name="outroNome" maxlength={LIMITES.otherName} autocomplete="off" lang={idioma === 'pt' ? 'en' : 'pt-BR'} /></div>
+        <div class="campo"><label for="outroDescricao">{m.outroFaz}</label><textarea id="outroDescricao" name="outroDescricao" maxlength={LIMITES.otherDescription} rows="3" lang={idioma === 'pt' ? 'en' : 'pt-BR'} aria-describedby="ajuda-outro"></textarea><p id="ajuda-outro">{m.outroAjuda}</p></div>
       </details>
       <div class="filtros"><fieldset><legend>{t.tipo}</legend>
         {tipos.map((tipo, i) => <label><input type="radio" name="tipo" value={tipo} data-nome={t.tipos[tipo]} checked={i === 0} /><span>{t.tipos[tipo]}</span></label>)}
@@ -46,8 +46,8 @@ const paleta = montarPaleta(padrao);
         })}
       </fieldset>
       <Prancheta idioma={idioma} />
-      <div class="campo" data-descrever><label for="desenho">{m.imagina}</label><input id="desenho" name="desenho" maxlength={LIMITES.desenho} placeholder={m.exemplo} autocomplete="off" aria-describedby="rascunho" /><p id="rascunho">{m.rascunho}</p></div>
-      <div class="campo"><label for="autor">{m.autor}</label><input id="autor" name="autor" maxlength={LIMITES.autor} autocomplete="name" /></div>
+      <div class="campo" data-descrever><label for="desenho">{m.imagina}</label><input id="desenho" name="desenho" maxlength={LIMITES.drawingIdea} placeholder={m.exemplo} autocomplete="off" aria-describedby="rascunho" /><p id="rascunho">{m.rascunho}</p></div>
+      <div class="campo"><label for="autor">{m.autor}</label><input id="autor" name="autor" maxlength={LIMITES.author} autocomplete="name" /></div>
       <div class="campo"><label for="link">{m.link}</label><input id="link" name="link" type="url" maxlength={LIMITES.link} placeholder="https://" autocomplete="url" /></div>
       <label class="aceite"><input type="checkbox" name="aceite" required /> <span>{m.aceite} <a href={m.cc0}>CC0</a>{m.aceiteFim}</span></label>
       <div class="parecidas" data-parecidas tabindex="-1" data-uma={m.parecida} data-varias={m.parecidasTitulo} data-mesmo-assim={m.mesmoAssim} data-raiz={rotas.todas(idioma)} data-nova-aba={m.novaAba} role="region" aria-label={m.parecidasTitulo} hidden><h2 class="nome"></h2><ul></ul><p>{m.parecidaAjuda}</p></div>
@@ -73,6 +73,9 @@ const paleta = montarPaleta(padrao);
 </Base>
 <script>
   import { enviarIdeia, entrar, ErroApi, eu, guardar, parecidasCom, retomar } from '../lib/cliente-api';
+  import { paraApi } from '../lib/desenho';
+  import { paraEndereco } from '../lib/filtros';
+  import { linguaDe } from '../lib/participar';
   import { desenhoEmSvg, montarPrancheta } from '../lib/prancheta';
 
   const form = document.querySelector<HTMLFormElement>('[data-envio]')!;
@@ -125,7 +128,7 @@ const paleta = montarPaleta(padrao);
   }
   // Ideia repetida: avisa e deixa a pessoa decidir. Se a consulta falhar ou demorar, o envio segue.
   const parecidas = form.querySelector<HTMLElement>('[data-parecidas]')!;
-  const idioma = form.dataset.idioma as 'pt' | 'en';
+  const lingua = linguaDe(form.dataset.idioma as 'pt' | 'en');
   const chave = () => JSON.stringify([campo('nome'), campo('descricao')]);
   let [consultada, avisada] = ['', ''];
   let consulta: Promise<string[]> = Promise.resolve([]);
@@ -134,7 +137,6 @@ const paleta = montarPaleta(padrao);
     const r = await fetch(`/ideas/${slug}.json`);
     if (!r.ok) return null;
     const d = (await r.json()) as Dados;
-    const lingua = idioma === 'pt' ? 'pt-BR' : 'en';
     const li = document.createElement('li');
     const quadro = document.createElement('span');
     if (d.colors) { quadro.style.background = d.colors.background; quadro.append(Object.assign(new Image(), { src: `/drawings/${slug}.svg`, alt: '' })); }
@@ -178,7 +180,11 @@ const paleta = montarPaleta(padrao);
     }
     const formas = prancheta.formas();
     try {
-      await enviarIdeia({ idioma: form.dataset.idioma as 'pt' | 'en', outroNome: campo('outroNome'), outroDescricao: campo('outroDescricao'), nome: campo('nome'), descricao: campo('descricao'), tipo: campo('tipo'), autor: campo('autor'), link: campo('link'), cores: campo('cores'), desenho: formas.length ? '' : campo('desenho'), aceite: true, ...(formas.length && { feito: { combinacao: Number(cores().dataset.combinacao), formas }, aceiteDesenho: true }) });
+      await enviarIdeia({
+        language: lingua, name: campo('nome'), description: campo('descricao'), otherName: campo('outroNome'), otherDescription: campo('outroDescricao'), type: paraEndereco(campo('tipo')),
+        author: campo('autor'), link: campo('link'), colors: campo('cores'), drawingIdea: formas.length ? '' : campo('desenho'), acceptsLicense: true,
+        ...(formas.length && { drawing: paraApi({ combinacao: Number(cores().dataset.combinacao), formas }), acceptsDrawingLicense: true }),
+      });
       prancheta.tirar();
       form.hidden = true;
       recebida.hidden = false;

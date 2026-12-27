@@ -107,8 +107,8 @@ describe('joinha', () => {
     expect(await curtir(ana, true)).toEqual({ total: 1, meu: true });
     expect(await curtir(ana, true)).toEqual({ total: 1, meu: true });
     expect(await curtir(bia, true)).toEqual({ total: 2, meu: true });
-    expect(await (await ana.pedir('likes')).json()).toEqual({ totais: { meow: 2 }, meus: ['meow'] });
-    expect(await (await navegador().pedir('likes')).json()).toEqual({ totais: { meow: 2 }, meus: [] });
+    expect(await (await ana.pedir('likes')).json()).toEqual({ totais: { meow: 2 }, meus: ['meow'], favoritas: [] });
+    expect(await (await navegador().pedir('likes')).json()).toEqual({ totais: { meow: 2 }, meus: [], favoritas: [] });
     expect(await curtir(ana, false)).toEqual({ total: 1, meu: false });
   });
   it('guarda a cópia sem login só no servidor, nunca no navegador', async () => {
@@ -126,11 +126,28 @@ describe('joinha', () => {
     const ana = await comoAna();
     github.conversas.splice(github.conversas.indexOf(github.de('emojilingo')), 1);
     expect((await ana.pedir('likes/meow', { method: 'PUT', corpo: { ativo: true } })).status).toBe(200);
-    expect(await (await ana.pedir('likes')).json()).toEqual({ totais: { meow: 1 }, meus: ['meow'] });
+    expect(await (await ana.pedir('likes')).json()).toEqual({ totais: { meow: 1 }, meus: ['meow'], favoritas: [] });
     expect((await ana.pedir('likes/emojilingo', { method: 'PUT', corpo: { ativo: true } })).status).toBe(502);
   });
   it.each([['nao-existe', { ativo: true }, 404], ['vuejs-styleguide', { ativo: true }, 409], ['pairmodoro', { ativo: true }, 200], ['meow', { ativo: 'sim' }, 400], ['meow', null, 400]])('%s com %j responde %i', async (ideia, corpo, status) => {
     expect((await (await comoAna()).pedir(`likes/${ideia}`, { method: 'PUT', corpo })).status).toBe(status);
+  });
+});
+
+describe('favoritas', () => {
+  it('ficam na conta, separadas das curtidas e só para quem salvou', async () => {
+    const [ana, bia] = [await comoAna(), navegador()];
+    await bia.entrar('bia-teste');
+    const favoritar = async (ideia: string, ativo: unknown) => { const r = await ana.pedir(`favorites/${ideia}`, { method: 'PUT', corpo: { ativo } }); return r.ok ? r.json() : r.status; };
+    expect(await favoritar('meow', true)).toEqual({ favorita: true });
+    expect(await favoritar('vuejs-styleguide', true)).toEqual({ favorita: true }); // arquivada também
+    const daAna = await (await ana.pedir('likes')).json();
+    expect(daAna).toMatchObject({ totais: {}, meus: [] });
+    expect(daAna.favoritas.sort()).toEqual(['meow', 'vuejs-styleguide']);
+    for (const outra of [bia, navegador()]) expect((await (await outra.pedir('likes')).json()).favoritas).toEqual([]);
+    expect(await favoritar('meow', false)).toEqual({ favorita: false });
+    expect([await favoritar('nao-existe', true), await favoritar('meow', 'sim')]).toEqual([404, 400]);
+    expect((await navegador().pedir('favorites/meow', { method: 'PUT', corpo: { ativo: true } })).status).toBe(401);
   });
 });
 

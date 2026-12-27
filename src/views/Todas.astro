@@ -249,6 +249,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
     form.querySelector<HTMLElement>('[data-limpar-busca]')!.hidden = !busca.value;
     el('[data-vazio]').hidden = semFavoritas || lista.length > 0 || !!texto;
   };
+  addEventListener('favoritos', (e) => { if ((e as CustomEvent).detail.conta && new FormData(form).has('favoritas')) mostrar(); });
   const refiltrar = () => { pagina = 1; mostrar(); history.replaceState(null, '', endereco()); };
 
   nav.addEventListener('click', (e) => {

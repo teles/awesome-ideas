@@ -295,6 +295,13 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .vago { display: grid; place-items: center; align-content: center; gap: 4px; aspect-ratio: 5 / 4; margin-bottom: 28px; border: 2px dashed currentColor; border-radius: 20px; font-size: 1rem; }
 .vago .doodle { width: 110px; margin: 0; }
 
+.convite { position: fixed; inset: auto 20px 24px; z-index: 2; display: flex; align-items: center; gap: 10px 20px; width: fit-content; max-width: 760px; margin-inline: auto; padding: 18px 24px; border-radius: 28px; background: var(--pagina); box-shadow: 0 0 0 1.5px var(--borda-campo), 0 12px 40px #0004; }
+.convite p { flex: 1 1 320px; margin: 0; font-size: 1rem; }
+.convite strong { display: block; font-size: 1.125rem; }
+.convite .ligacao { white-space: nowrap; }
+/* O recado vai para o alto enquanto o convite ocupa a parte de baixo. */
+body:has(.convite:not([hidden])) .recado { inset: 24px 20px auto; }
+
 .prosa { max-width: 920px; margin-inline: auto; padding-bottom: 72px; }
 .prosa .abertura { margin-bottom: 48px; }
 .prosa .com-card { display: grid; grid-template-columns: 1fr 300px; align-items: center; gap: 48px; }
@@ -363,6 +370,7 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
   .dia .meta { padding-inline: 40px; text-wrap: balance; }
   .comentarios ol ol { padding-left: 24px; }
   .mandar { grid-template-columns: 1fr; }
+  .convite { flex-wrap: wrap; }
   .prosa .com-card { grid-template-columns: 1fr; gap: 28px; }
   .prosa .com-card .card { max-width: 300px; }
   .prancheta:modal { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; padding: max(12px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); background: var(--pagina); overscroll-behavior: contain;

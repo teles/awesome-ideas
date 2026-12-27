@@ -26,8 +26,14 @@ const t = textos[idioma];
     <button type="button" class="linha" data-sair hidden>{t.sair}</button>
   </div>
 </details>
+<div class="convite" data-convite-favoritas data-textos={JSON.stringify(t.salvarFavoritas)} role="region" aria-label={t.favoritas} hidden>
+  <p><strong></strong> {t.salvarFavoritas.nota}</p>
+  <button type="button" class="botao" data-salvar>{t.salvarFavoritas.salvar}</button>
+  <button type="button" class="ligacao" data-depois>{t.salvarFavoritas.depois}</button>
+</div>
 <script>
   import { avisarErro, confirmar, entrar, eu, guardar, lembrado, retomar, sair } from '../lib/cliente-api';
+  import { deixarParaDepois, paraSalvar, salvarNaConta } from '../lib/cliente-favoritos';
   import type { Pessoa } from '../lib/participar';
 
   const conta = document.querySelector<HTMLDetailsElement>('[data-conta]')!;
@@ -46,9 +52,25 @@ const t = textos[idioma];
     parte('[data-entrar]').hidden = !!pessoa;
     conta.toggleAttribute('data-dentro', !!pessoa);
   };
+  const convite = document.querySelector<HTMLElement>('[data-convite-favoritas]')!;
+  function convidar() {
+    const n = paraSalvar().length;
+    if (!n) return;
+    const m = JSON.parse(convite.dataset.textos!);
+    const [salvar, depois] = convite.querySelectorAll('button');
+    convite.querySelector('strong')!.textContent = n === 1 ? m.uma : m.varias.replace('{n}', n);
+    convite.hidden = false;
+    depois.addEventListener('click', () => { deixarParaDepois(); convite.hidden = true; });
+    salvar.addEventListener('click', async () => {
+      salvar.disabled = depois.disabled = true;
+      try { await salvarNaConta(); convite.hidden = true; confirmar(m.salvas); } catch { avisarErro(m.erro); }
+      salvar.disabled = depois.disabled = false;
+    });
+  }
   pintar(lembrado<Pessoa>('conta'));
   eu().then((pessoa) => {
     pintar(pessoa);
     if (pessoa && acabouDeEntrar) confirmar(conta.dataset.entrou!.replace('{nome}', pessoa.login));
+    if (pessoa) convidar();
   });
 </script>

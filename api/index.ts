@@ -4,7 +4,7 @@ import { TIPOS } from '../src/lib/conversa';
 import { conferirDesenho } from '../src/lib/desenho';
 import { lista } from '../src/lib/lista';
 import { LIMITES, type Envio, type Pessoa } from '../src/lib/participar';
-import { comentar, enviarIdeia, enviouDemais, fixar, lerConversa, lerDesenhos, lerMinhas, lerVotos, votar, type Ideia } from './conversas';
+import { comentar, enviarIdeia, enviouDemais, favoritar, fixar, lerConversa, lerDesenhos, lerMinhas, lerVotos, votar, type Ideia } from './conversas';
 import { ErroGithub, graphql, tokenDoApp, trocarCodigo, type ConfigGithub } from './github';
 import { passouDoLimite } from './limite';
 import { parecidasCom, type EnvIA } from './parecidas';
@@ -136,7 +136,7 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
     return json(await lerDesenhos(sessao.token, repo, sessao.eu.login, ideias, comDesenho, combinacoes));
   }
 
-  const escritas = ['POST logout', 'PUT likes/:ideia', 'POST comments/:ideia', 'PUT pins/:ideia', 'POST similar', 'POST ideas'];
+  const escritas = ['POST logout', 'PUT likes/:ideia', 'PUT favorites/:ideia', 'POST comments/:ideia', 'PUT pins/:ideia', 'POST similar', 'POST ideas'];
   if (!escritas.includes(rota)) throw new Recusa(404, 'não encontrado');
   // Outro site aberto no navegador não consegue agir em nome da pessoa.
   if (req.headers.get('Origin') !== new URL(req.url).origin) throw new Recusa(403, 'origem não permitida');
@@ -148,6 +148,12 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
     const { ativo } = await lerCorpo(req);
     if (typeof ativo !== 'boolean') throw new Recusa(400, 'pedido inválido');
     return json(await votar(sessao.token, repo, ideia, ativo));
+  }
+  if (rota === 'PUT favorites/:ideia') { // vale também para as arquivadas
+    const ideia = acharIdeia(slug);
+    const { ativo } = await lerCorpo(req);
+    if (typeof ativo !== 'boolean') throw new Recusa(400, 'pedido inválido');
+    return json(await favoritar(sessao.token, repo, ideia, ativo));
   }
   if (rota === 'POST comments/:ideia') {
     const ideia = aberta(acharIdeia(slug));

@@ -14,7 +14,7 @@ const umaVez = <T>(buscar: () => Promise<T>) => { let resposta: Promise<T> | und
 export function lembrado<T>(chave: string): T | null {
   try { return JSON.parse(localStorage.getItem(`ultimo:${chave}`) ?? 'null'); } catch { return null; }
 }
-function lembrar(chave: string, valor: unknown) {
+export function lembrar(chave: string, valor: unknown) {
   try { if (valor) localStorage.setItem(`ultimo:${chave}`, JSON.stringify(valor)); else localStorage.removeItem(`ultimo:${chave}`); } catch { /* sem armazenamento */ }
 }
 
@@ -32,9 +32,14 @@ export const votos = umaVez(async (): Promise<Votos> => {
 });
 export const votar = async (id: string, ativo: boolean) => {
   const v = await pedir<Voto>(`likes/${id}`, 'PUT', { ativo });
-  const { totais, meus, em } = lembrado<VotosGuardados>('votos') ?? { totais: {}, meus: [], em: 0 };
-  lembrar('votos', { em, totais: { ...totais, [id]: v.total }, meus: [...meus.filter((m) => m !== id), ...(v.meu ? [id] : [])] });
+  const { totais, meus, ...resto } = lembrado<VotosGuardados>('votos') ?? { totais: {}, meus: [], favoritas: [], em: 0 };
+  lembrar('votos', { ...resto, totais: { ...totais, [id]: v.total }, meus: [...meus.filter((m) => m !== id), ...(v.meu ? [id] : [])] });
   return v;
+};
+export const favoritar = async (id: string, ativo: boolean) => {
+  await pedir<{ favorita: boolean }>(`favorites/${id}`, 'PUT', { ativo });
+  const v = lembrado<VotosGuardados>('votos');
+  if (v) lembrar('votos', { ...v, favoritas: [...(v.favoritas ?? []).filter((f) => f !== id), ...(ativo ? [id] : [])] });
 };
 export const lerConversa = (id: string) => pedir<Conversa>(`comments/${id}`);
 export const comentar = (id: string, texto: string) => pedir<Comentario>(`comments/${id}`, 'POST', { texto });
@@ -43,7 +48,7 @@ export const desenhosPendentes = () => pedir<Pendentes>('drawings');
 export const minhas = () => pedir<Minhas>('mine');
 export const parecidasCom = (nome: string, descricao: string) => pedir<{ parecidas: string[] }>('similar', 'POST', { nome, descricao }).then((r) => r.parecidas);
 export const enviarIdeia = (envio: Envio) => pedir<{ url: string }>('ideas', 'POST', envio);
-export const sair = () => pedir<null>('logout', 'POST').then(() => { lembrar('conta', null); lembrar('votos', null); });
+export const sair = () => pedir<null>('logout', 'POST').then(() => { lembrar('conta', null); lembrar('votos', null); lembrar('favoritas', null); });
 
 /** Leva ao GitHub e volta para esta mesma página. `avisar` mostra, na volta, com que conta a pessoa entrou. */
 export const entrar = (avisar = true) => { if (avisar) guardar('entrou', true); lembrar('votos', null); location.href = `/api/login?return=${encodeURIComponent(location.pathname + location.search)}`; };

@@ -17,6 +17,7 @@ const votoDe = (grupos: Grupo[]): Voto => {
   const joinha = grupos.find((g) => g.content === 'THUMBS_UP');
   return { total: joinha?.reactors.totalCount ?? 0, meu: joinha?.viewerHasReacted ?? false };
 };
+const temCoracao = (grupos: Grupo[]) => !!grupos.find((g) => g.content === 'HEART')?.viewerHasReacted;
 const pessoa = (a: NoComentario['author']): Pessoa | null => a && { login: a.login, avatar: a.avatarUrl };
 // O que o dono do repositório escondeu no GitHub também não aparece aqui.
 const comentario = (c: NoComentario): Comentario => ({
@@ -61,22 +62,26 @@ async function achar(token: string, repo: string, ideia: Ideia) {
 }
 
 export async function lerVotos(token: string, repo: string, ideias: Ideia[]): Promise<Votos> {
-  const votos: Votos = { totais: {}, meus: [] };
+  const votos: Votos = { totais: {}, meus: [], favoritas: [] };
   for (const [slug, d] of await listar(token, repo, ideias)) {
     const { total, meu } = votoDe(d.reactionGroups);
     if (total) votos.totais[slug] = total;
     if (meu) votos.meus.push(slug);
+    if (temCoracao(d.reactionGroups)) votos.favoritas.push(slug);
   }
   return votos;
 }
 
-export async function votar(token: string, repo: string, ideia: Ideia, ativo: boolean): Promise<Voto> {
+async function reagir(token: string, repo: string, ideia: Ideia, reacao: 'THUMBS_UP' | 'HEART', ativo: boolean) {
   const id = await achar(token, repo, ideia);
   const acao = ativo ? 'addReaction' : 'removeReaction';
   const r = await graphql<Record<string, { subject: { reactionGroups: Grupo[] } }>>(token,
-    `mutation Votar($id: ID!) { ${acao}(input: { subjectId: $id, content: THUMBS_UP }) { subject { reactionGroups { content viewerHasReacted reactors { totalCount } } } } }`, { id });
-  return votoDe(r[acao].subject.reactionGroups);
+    `mutation Reagir($id: ID!) { ${acao}(input: { subjectId: $id, content: ${reacao} }) { subject { reactionGroups { content viewerHasReacted reactors { totalCount } } } } }`, { id });
+  return r[acao].subject.reactionGroups;
 }
+/** Curtir é um joinha na conversa; favoritar é um coração. */
+export const votar = async (token: string, repo: string, ideia: Ideia, ativo: boolean): Promise<Voto> => votoDe(await reagir(token, repo, ideia, 'THUMBS_UP', ativo));
+export const favoritar = async (token: string, repo: string, ideia: Ideia, ativo: boolean) => ({ favorita: temCoracao(await reagir(token, repo, ideia, 'HEART', ativo)) });
 
 const ROBO = 'github-actions';
 const mesmo = (a?: string | null, b?: string | null) => !!a && !!b && a.toLowerCase() === b.toLowerCase();

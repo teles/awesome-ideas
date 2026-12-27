@@ -2,7 +2,7 @@
 import type { Desenho } from './desenho';
 
 export interface Pessoa { login: string; avatar: string }
-export interface Votos { totais: Record<string, number>; meus: string[] }
+export interface Votos { totais: Record<string, number>; meus: string[]; favoritas: string[] }
 export interface Voto { total: number; meu: boolean }
 export interface Comentario { id: string; autor: Pessoa | null; data: string; texto: string; url: string; respostas: Comentario[] }
 /** `autor` é o login de quem teve a ideia; `fixado`, o comentário que essa pessoa pôs no topo; `acompanha`, se quem entrou recebe os avisos do GitHub. */

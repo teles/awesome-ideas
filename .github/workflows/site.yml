@@ -56,6 +56,8 @@ jobs:
       - run: npm run build
         env:
           CURTIDAS_URL: https://awesome-ideas.dev/api/likes # a contagem que vai nos dados abertos
+          ESTRELAS_URL: https://api.github.com/repos/${{ github.repository }} # a contagem do rodapé
+          GH_TOKEN: ${{ github.token }}
       - run: npx wrangler pages deploy --branch main
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

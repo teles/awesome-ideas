@@ -22,7 +22,7 @@ const outras = recentes.filter((i) => i.status === 'aberta' && i.id !== ideia.id
     <Doodle svg={ideia.doodle!} />
     <h1 class="nome">{texto.nome}</h1>
     <p class="descricao">{texto.descricao}</p>
-    <p class="autor">{t.ideiaDe} {ideia.autor.nome}</p>
+    <p class="autor">{t.ideiaDe} <a href={rotas.doAutor(idioma, ideia.autor)}>{ideia.autor.nome}</a></p>
     <div class="acoes"><Curtir ideia={ideia} idioma={idioma} comTexto /><a class="botao" href={rotas.ideia(idioma, ideia)}>{t.ver}</a></div>
     <Favorito ideia={ideia} idioma={idioma} />
   </article>

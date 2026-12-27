@@ -27,7 +27,7 @@ const proxima = recentes.slice(posicao + 1).find((i) => ativas.includes(i)) ?? a
       <p class="meta">{ideia.discussao ? `${t.numero}${ideia.discussao}, ${t.tipos[ideia.tipo].toLowerCase()}` : t.tipos[ideia.tipo]}</p>
       <h1 class="nome">{texto.nome}</h1>
       <p class="descricao">{texto.descricao}</p>
-      <p class="nota">{mesmaPessoa ? t.ideiaEDesenhoDe : t.ideiaDe} {ideia.autor.link ? <a href={ideia.autor.link} rel="nofollow ugc">{ideia.autor.nome}</a> : ideia.autor.nome}</p>
+      <p class="nota">{mesmaPessoa ? t.ideiaEDesenhoDe : t.ideiaDe} <a href={rotas.doAutor(idioma, ideia.autor)}>{ideia.autor.nome}</a></p>
       {desenhista && !mesmaPessoa && <p class="nota">{t.desenhoDe} {desenhista.link ? <a href={desenhista.link} rel="nofollow ugc">{desenhista.nome}</a> : desenhista.nome}</p>}
       {ideia.status === 'aberta' && ideia.tamanho && <p class="nota"><span class="tamanho"><Medida tamanho={ideia.tamanho} /><strong>{t.tamanhos[ideia.tamanho]}.</strong></span> {t.explicaTamanho[ideia.tamanho]}.</p>}
       {ideia.status === 'existe' && <p class="nota"><strong>{t.estados.existe}.</strong> {t.saiu}</p>}

@@ -124,6 +124,7 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .busca svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .busca > svg { position: absolute; top: 13px; left: 15px; z-index: 1; pointer-events: none; }
 .busca button { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.do-autor { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-block: -14px 18px; color: var(--suave); }
 .achou { margin-block: -6px 18px; color: var(--suave); font-size: 1rem; }
 .achou:empty { display: none; }
 .card mark { margin-inline: -.15em; padding-inline: .15em; border-radius: .25em; background: var(--texto); color: var(--fundo); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
@@ -208,6 +209,8 @@ main { flex: 1; width: 100%; padding-block: 32px 112px; }
 .card .nome a:focus-visible { outline: 0; }
 .card .nome a:focus-visible::after { outline: 3px solid var(--tinta); outline-offset: 4px; }
 .card .autor { margin-top: -18px; }
+/* Fica por cima do link do card inteiro. A folga aumenta a área do toque sem mudar o espaço. */
+.card .autor a { position: relative; z-index: 1; padding-block: 10px; }
 .dia .autor { margin: -12px 0 24px; }
 
 .favorito svg, .tema svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -392,6 +395,7 @@ body:has(.convite:not([hidden])) .recado { inset: 24px 20px auto; }
   .filtros legend { width: 100%; }
   .dia { padding-top: 28px; }
   .barra { margin-block: -16px 20px; }
+  .do-autor { margin-top: -10px; }
   .barra .titulo { flex-basis: 100%; font-size: 1.75rem; }
   .busca { flex-basis: 100%; }
   .barra .abrir, .menu.ordem > summary { min-height: 44px; }

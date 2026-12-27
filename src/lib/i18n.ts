@@ -1,5 +1,7 @@
+import { chaveDoAutor } from './autores';
 import type { Ordem } from './busca';
 import type { Idioma, Ideia, Status, Tamanho, Tipo } from './ideias';
+import type { Autor } from './lista';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -10,6 +12,7 @@ export const rotas = {
   conversa: (numero: number) => `https://github.com/teles/awesome-ideas/discussions/${numero}`,
   dia: inicio,
   todas: (l: Idioma) => `${inicio(l)}ideas/`,
+  doAutor: (l: Idioma, a: Autor) => `${rotas.todas(l)}?${new URLSearchParams({ author: chaveDoAutor(a) })}`,
   mandar: (l: Idioma) => `${inicio(l)}submit/`,
   semInternet: (l: Idioma) => `${inicio(l)}offline/`,
   manifesto: (l: Idioma) => `${inicio(l)}manifest.webmanifest`,
@@ -48,7 +51,7 @@ const pt = {
     uma: 'Salvar sua favorita na sua conta do GitHub?', varias: 'Salvar suas {n} favoritas na sua conta do GitHub?', nota: 'Você vê em qualquer aparelho, e outras pessoas podem ver o ❤️ no GitHub.', salvar: 'Salvar', depois: 'Agora não',
     salvas: 'Suas favoritas estão na sua conta.', publica: 'Salva na sua conta. O ❤️ fica público no GitHub.', erro: 'Não deu para salvar a favorita. Tente de novo.',
   },
-  por: 'por', ideiaDe: 'Ideia de', ideiaEDesenhoDe: 'Ideia e desenho de', desenhoDe: 'Desenho de', usarClaro: 'Usar tema claro', usarEscuro: 'Usar tema escuro', menuMandar: 'Mandar ideia',
+  por: 'por', ideiaDe: 'Ideia de', ideiasDe: 'Ideias de {nome}', ideiaEDesenhoDe: 'Ideia e desenho de', desenhoDe: 'Desenho de', usarClaro: 'Usar tema claro', usarEscuro: 'Usar tema escuro', menuMandar: 'Mandar ideia',
   origem: 'Uma lista com {n} ideias no GitHub, e contando.', lista: 'Ver a lista completa', enderecoLista: 'https://github.com/teles/awesome-ideas', feito: 'Um projeto de', assinar: 'Assinar por RSS', semInternet: { titulo: 'Você está sem internet', texto: 'As páginas que você já abriu continuam funcionando. Esta ainda não foi guardada.', tentar: 'Tentar de novo' }, linkSobre: 'Sobre', linkPrivacidade: 'Privacidade', verCodigo: 'Ver o código no GitHub', dados: 'Usar os dados', licencas: 'Textos e desenhos em CC0.', verLicencas: 'Ver licenças',
   mandar: {
     titulo: 'Mandar uma ideia', texto: 'Pode ser simples, estranha ou inútil. Se quiser, desenhe também.', meta: 'Já são {n} ideias. Ajude a chegar a {meta}!',
@@ -113,7 +116,7 @@ const en: typeof pt = {
     uma: 'Save your favorite to your GitHub account?', varias: 'Save your {n} favorites to your GitHub account?', nota: 'You’ll see them on any device, and other people can see the ❤️ on GitHub.', salvar: 'Save', depois: 'Not now',
     salvas: 'Your favorites are in your account.', publica: 'Saved to your account. The ❤️ is public on GitHub.', erro: 'Could not save the favorite. Try again.',
   },
-  por: 'by', ideiaDe: 'Idea by', ideiaEDesenhoDe: 'Idea and drawing by', desenhoDe: 'Drawing by', usarClaro: 'Use light theme', usarEscuro: 'Use dark theme', menuMandar: 'Send an idea',
+  por: 'by', ideiaDe: 'Idea by', ideiasDe: 'Ideas by {nome}', ideiaEDesenhoDe: 'Idea and drawing by', desenhoDe: 'Drawing by', usarClaro: 'Use light theme', usarEscuro: 'Use dark theme', menuMandar: 'Send an idea',
   origem: 'A list of {n} ideas on GitHub, and counting.', lista: 'See the full list', enderecoLista: 'https://github.com/teles/awesome-ideas/blob/main/README-en.md', feito: 'A project by', assinar: 'Subscribe via RSS', semInternet: { titulo: 'You are offline', texto: 'Pages you already opened still work. This one hasn’t been saved yet.', tentar: 'Try again' }, linkSobre: 'About', linkPrivacidade: 'Privacy', verCodigo: 'See the code on GitHub', dados: 'Use the data', licencas: 'Texts and drawings under CC0.', verLicencas: 'See licenses',
   mandar: {
     titulo: 'Send an idea', texto: 'It can be simple, odd or useless. Draw it too, if you like.', meta: '{n} ideas so far. Help us reach {meta}!',

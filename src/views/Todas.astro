@@ -5,6 +5,7 @@ import vazioSvg from '../doodles/extra/quadro-vazio.svg?raw';
 import submarinoSvg from '../doodles/extra/submarino.svg?raw';
 import Card from '../components/Card.astro';
 import Medida from '../components/Medida.astro';
+import { autoresDe, chaveDoAutor } from '../lib/autores';
 import { ORDENS } from '../lib/busca';
 import { recentes, TAMANHOS, temDesenho, type Idioma, type Status, type Tipo } from '../lib/ideias';
 import { rotas, textos } from '../lib/i18n';
@@ -18,7 +19,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
 ---
 <Base idioma={idioma} titulo={t.todas} atual="todas" alternativas={{ pt: rotas.todas('pt'), en: rotas.todas('en') }}>
   <div class="barra">
-    <h1 class="titulo">{t.todas}</h1>
+    <h1 class="titulo" data-titulo data-autores={JSON.stringify(autoresDe(recentes))} data-de={t.ideiasDe}>{t.todas}</h1>
     <form data-filtros>
       <div class="busca" role="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4C14.100 4 17 6.900 17 10.500C17 14.100 14.100 17 10.500 17C6.900 17 4 14.100 4 10.500C4 6.900 6.900 4 10.500 4ZM15.500 15.500L20.500 20.500" /></svg>
@@ -60,10 +61,11 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
       </details>
     </form>
   </div>
+  <p class="do-autor" data-do-autor hidden><a rel="nofollow ugc"></a> <button type="button" class="ligacao" data-tirar-autor>{t.verTodas}</button></p>
   <p class="achou" role="status" data-achou={JSON.stringify(t.busca.achou)}></p>
   <ul class="mural" tabindex="-1">
     {recentes.map((ideia) => (
-      <li data-id={ideia.id} data-outro={`${ideia.textos[outro].nome} ${ideia.textos[outro].descricao}`} data-desenho={ideia.doodle && ''} data-tipo={ideia.tipo} data-tamanho={ideia.tamanho} data-status={ideia.status} hidden={ideia.status === 'arquivada'}><Card ideia={ideia} idioma={idioma} /></li>
+      <li data-id={ideia.id} data-outro={`${ideia.textos[outro].nome} ${ideia.textos[outro].descricao}`} data-desenho={ideia.doodle && ''} data-autor={chaveDoAutor(ideia.autor)} data-tipo={ideia.tipo} data-tamanho={ideia.tamanho} data-status={ideia.status} hidden={ideia.status === 'arquivada'}><Card ideia={ideia} idioma={idioma} /></li>
     ))}
   </ul>
   <nav class="paginas" aria-label={t.paginas} data-paginas data-pagina={t.pagina} data-anterior={t.anterior} data-proxima={t.proxima} hidden></nav>
@@ -109,6 +111,10 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
   let totais: Record<string, number> = {};
   let pagina = 1;
   let semente = 0;
+  const titulo = el('[data-titulo]');
+  const [tituloDeTodas, tituloDaAba] = [titulo.textContent!, document.title];
+  const autores = new Map(Object.entries(JSON.parse(titulo.dataset.autores!) as Record<string, { nome: string; link?: string }>));
+  let autor = ''; // vem do nome clicado em um card, não de um campo
   const PARAMETROS: Record<string, string> = { tipo: 'type', tamanho: 'size', ordem: 'sort' };
 
   // O endereço guarda só o que difere do padrão.
@@ -118,6 +124,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
     if (dados.get('tipo')) q.set('type', paraEndereco(String(dados.get('tipo'))));
     if (dados.get('tamanho')) q.set('size', paraEndereco(String(dados.get('tamanho'))));
     if (campos.some((c) => c.name === 'status' && c.checked !== c.defaultChecked)) q.set('status', dados.getAll('status').map((s) => paraEndereco(String(s))).join('.'));
+    if (autor) q.set('author', autor);
     if (dados.has('favoritas')) q.set('favorites', '1');
     if (dados.has('desenho')) q.set('drawn', '1');
     if (busca.value.trim()) q.set('q', busca.value.trim());
@@ -130,6 +137,8 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
   const lerEndereco = () => {
     const q = new URLSearchParams(location.search);
     form.reset();
+    autor = q.get('author')?.toLowerCase() ?? '';
+    if (!autores.has(autor)) autor = '';
     semente = Math.trunc(Number(q.get('seed'))) || 1;
     for (const c of campos) {
       if (c === busca) c.value = q.get('q') ?? '';
@@ -204,7 +213,20 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
     ver.textContent = quantas > 1 ? textos.varias.replace('{n}', quantas) : quantas ? textos.uma : textos.nenhuma;
   };
 
+  const mostrarAutor = () => {
+    const quem = autores.get(autor);
+    const texto = quem ? titulo.dataset.de!.replace('{nome}', () => quem.nome) : tituloDeTodas;
+    if (titulo.textContent !== texto) titulo.textContent = texto;
+    document.title = tituloDaAba.replace(tituloDeTodas, () => texto);
+    const linha = el('[data-do-autor]');
+    linha.hidden = !quem;
+    const site = linha.querySelector('a')!;
+    site.hidden = !quem?.link;
+    if (quem?.link) Object.assign(site, { href: quem.link, textContent: quem.link.replace(/^https?:\/\/(www\.)?|\/$/g, '') });
+  };
+
   const mostrar = () => {
+    mostrarAutor();
     const dados = new FormData(form);
     const tipo = dados.get('tipo');
     const tamanho = dados.get('tamanho');
@@ -216,7 +238,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
     // Só pontuação ou emoji não acha nada, em vez de achar tudo.
     const bate = (p: string[]) => !texto || (buscadas.length > 0 && combina(p, buscadas));
     const lista = ordenar(cards.filter(({ li, palavras: p }) =>
-      (!dados.has('desenho') || 'desenho' in li.dataset) && (!tipo || li.dataset.tipo === tipo) && (!tamanho || li.dataset.tamanho === tamanho) && (salvas ? salvas.includes(li.dataset.id!) : status.includes(li.dataset.status!)) && bate(p)), String(dados.get('ordem')), { totais, semente, lingua: document.documentElement.lang });
+      (!autor || li.dataset.autor === autor) && (!dados.has('desenho') || 'desenho' in li.dataset) && (!tipo || li.dataset.tipo === tipo) && (!tamanho || li.dataset.tamanho === tamanho) && (salvas ? salvas.includes(li.dataset.id!) : status.includes(li.dataset.status!)) && bate(p)), String(dados.get('ordem')), { totais, semente, lingua: document.documentElement.lang });
 
     const total = totalDePaginas(lista.length);
     pagina = Math.min(pagina, total);
@@ -272,8 +294,10 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
   // Limpar os filtros guarda a busca e a ordem.
   for (const b of document.querySelectorAll('[data-limpar]')) b.addEventListener('click', () => {
     for (const c of campos) if (c !== busca && c.name !== 'ordem') c.checked = c.defaultChecked;
+    autor = '';
     refiltrar();
   });
+  el('[data-tirar-autor]').addEventListener('click', () => { autor = ''; refiltrar(); mural.focus({ preventScroll: true }); });
   for (const b of document.querySelectorAll('[data-limpar-busca]')) b.addEventListener('click', () => { busca.value = ''; refiltrar(); busca.focus(); });
 
   votos().then((v) => {

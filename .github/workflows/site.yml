@@ -1,4 +1,4 @@
-# Põe na lista as ideias aprovadas e no site os desenhos aprovados, junta tudo com o código da branch "site" e publica o site.
+# Põe na lista as ideias aprovadas, relê as que têm a etiqueta "update", põe no site os desenhos aprovados, junta tudo com o código da branch "site" e publica o site.
 name: Site
 on:
   push:
@@ -11,10 +11,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: write # guarda a lista, os READMEs e os desenhos aprovados
-  discussions: write # avisa na conversa que a ideia está no ar ou por que não entrou
+  discussions: write # avisa na conversa que a ideia está no ar, foi atualizada ou por que não entrou
 jobs:
   publicar:
-    if: github.event_name != 'discussion' || github.event.label.name == 'approved' || github.event.label.name == 'approved-drawing'
+    if: github.event_name != 'discussion' || github.event.label.name == 'approved' || github.event.label.name == 'approved-drawing' || github.event.label.name == 'update'
     concurrency: site
     runs-on: ubuntu-latest
     environment:
@@ -28,6 +28,9 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - run: npm run trava # para se alguém mudou ideias.json à mão
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: npm run lista
       - run: npm run aprovar
         env:
@@ -46,7 +49,7 @@ jobs:
           git push origin HEAD:main
       - name: Guardar os desenhos
         run: |
-          git add src/doodles src/data/ideias.json
+          git add src/doodles src/data
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Põe no site os desenhos aprovados'
           git push origin HEAD:site

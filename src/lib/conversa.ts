@@ -1,11 +1,12 @@
 /** O texto da conversa de uma ideia no GitHub: é igual para todas, venham do site, do formulário do GitHub ou da lista antiga. */
+import { escreverAssuntos, lerAssuntos } from './assuntos.ts';
 import { SITE } from './endereco.ts';
 
 export type IdiomaDaIdeia = 'pt' | 'en';
 export interface NomeETexto { nome: string; texto: string }
 export interface Credito { nome: string; link?: string }
 export interface DadosDaIdeia {
-  pt?: NomeETexto; en?: NomeETexto; tipo?: string; autor?: Credito; cores?: string; desenho?: string; aceite?: boolean;
+  pt?: NomeETexto; en?: NomeETexto; tipo?: string; assuntos?: string[]; autor?: Credito; cores?: string; desenho?: string; aceite?: boolean;
   /** O desenho feito no site: os dados em JSON e o aceite da licença dele. */
   feito?: { dados: string; aceite: boolean };
 }
@@ -14,7 +15,7 @@ export const TIPOS: Record<string, [pt: string, en: string]> = {
   app: ['App', 'App'], site: ['Site', 'Website'], bookmarklet: ['Bookmarklet', 'Bookmarklet'], extensao: ['Extensão', 'Extension'],
   jogo: ['Jogo', 'Game'], bot: ['Bot', 'Bot'], dispositivo: ['Dispositivo', 'Device'], ferramenta: ['Ferramenta', 'Tool'],
 };
-const TITULOS = { pt: 'Português', en: 'English', tipo: 'Tipo / Type', autor: 'Crédito / Credit', cores: 'Cores / Colors', desenho: 'Desenho / Drawing', feito: 'Desenho feito no site / Drawing made on the site', licenca: 'Licença / License' };
+const TITULOS = { pt: 'Português', en: 'English', tipo: 'Tipo / Type', assuntos: 'Assuntos / Topics', autor: 'Crédito / Credit', cores: 'Cores / Colors', desenho: 'Desenho / Drawing', feito: 'Desenho feito no site / Drawing made on the site', licenca: 'Licença / License' };
 const LICENCA = '- [x] O texto é meu e eu o libero em [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br). / I wrote this text and release it under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).';
 
 const DESENHOS = `${SITE}/pending-drawings/`;
@@ -24,8 +25,8 @@ const escreverFeito = ({ dados, aceite }: { dados: string; aceite: boolean }) =>
 export function escreverConversa(d: DadosDaIdeia) {
   const texto = (t?: NomeETexto) => t && `**${t.nome}**\n\n${t.texto}`;
   const tipo = d.tipo && TIPOS[d.tipo];
-  const partes: [string, string | false | undefined][] = [
-    [TITULOS.pt, texto(d.pt)], [TITULOS.en, texto(d.en)], [TITULOS.tipo, tipo && [...new Set(tipo)].join(' / ')],
+  const partes: [string, string | false | 0 | undefined][] = [
+    [TITULOS.pt, texto(d.pt)], [TITULOS.en, texto(d.en)], [TITULOS.tipo, tipo && [...new Set(tipo)].join(' / ')], [TITULOS.assuntos, d.assuntos?.length && escreverAssuntos(d.assuntos)],
     [TITULOS.autor, d.autor && (d.autor.link ? `[${d.autor.nome}](${d.autor.link})` : d.autor.nome)],
     [TITULOS.cores, d.cores], [TITULOS.desenho, d.desenho], [TITULOS.feito, d.feito && escreverFeito(d.feito)], [TITULOS.licenca, d.aceite && LICENCA],
   ];
@@ -41,8 +42,10 @@ function lerCredito(t = ''): Credito | undefined {
   return nome ? { nome, ...(link && { link }) } : undefined;
 }
 
+export const secaoDeAssuntos = (chaves: string[]) => `### ${TITULOS.assuntos}\n\n${escreverAssuntos(chaves)}`;
+
 /** Lê de volta o que `escreverConversa` e o formulário do GitHub escrevem. O título da conversa é o nome quando o texto não traz outro. */
-export function lerConversa(titulo: string, corpo: string): DadosDaIdeia {
+export function lerConversa(titulo: string, corpo: string): DadosDaIdeia & { desconhecidos: string[] } {
   const secoes = new Map(corpo.replace(/\r/g, '').split(/^### +/m).slice(1).map((s) => {
     const [cabeca, ...resto] = s.split('\n');
     const valor = resto.join('\n').trim();
@@ -58,6 +61,7 @@ export function lerConversa(titulo: string, corpo: string): DadosDaIdeia {
   const tipo = semAcento(secao('tipo') ?? '').split('/')[0].trim();
   return {
     pt: texto('pt'), en: texto('en'), autor: lerCredito(secao('autor')), cores: secao('cores'), desenho: secao('desenho'), aceite: /- \[x\]/i.test(secao('licenca') ?? ''),
+    ...lerAssuntos(secao('assuntos')),
     ...(dados && { feito: { dados, aceite: /^- \[x\]/im.test(feito!) } }),
     tipo: Object.keys(TIPOS).find((k) => TIPOS[k].some((n) => semAcento(n) === tipo)),
   };

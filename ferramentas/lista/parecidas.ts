@@ -1,4 +1,4 @@
-/** Calcula as ideias mais parecidas de cada ideia, pelo significado, e guarda em lista/parecidas.json. Só recalcula quando algum texto muda.
+/** Calcula as ideias mais parecidas de cada ideia, pelo significado e pelos assuntos, e guarda em lista/parecidas.json. Só recalcula quando algum texto ou assunto muda.
  *  Também põe em public/similar.bin os vetores que o formulário usa para avisar de ideia repetida. */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -10,12 +10,22 @@ import { lerIdeias } from './montar.ts';
 export interface Parecidas { versao: string; parecidas: Record<string, string[]> }
 /** Mais do que o site mostra, porque as arquivadas saem depois. */
 const QUANTAS = 8;
+/** Quanto um assunto em comum aproxima duas ideias. Com 0,2, cerca de 70% das parecidas pelo texto continuam entre as três primeiras. */
+export const PESO_DO_ASSUNTO = 0.2;
 
 const textosDe = (ideias: ItemDaLista[]) => (['pt', 'en'] as const).map((l) => ideias.map((i) => prepararTexto(i[l].nome, i[l].texto)));
-const versaoDe = (ideias: ItemDaLista[]) => createHash('sha256').update(JSON.stringify([MODELO, QUANTAS, ideias.map((i) => i.slug), textosDe(ideias)])).digest('hex').slice(0, 16);
+const versaoDe = (ideias: ItemDaLista[]) => createHash('sha256').update(JSON.stringify([MODELO, QUANTAS, PESO_DO_ASSUNTO, ideias.map((i) => [i.slug, i.assuntos ?? []]), textosDe(ideias)])).digest('hex').slice(0, 16);
 
 const normalizar = (v: number[]) => { const n = Math.hypot(...v) || 1; return v.map((x) => x / n); };
 export const semelhanca = (a: number[], b: number[]) => a.reduce((soma, x, i) => soma + x * b[i], 0);
+
+/** Dividir um assunto raro, como Pomodoro, diz mais do que dividir um comum, como Programação. */
+export function pontosPorAssunto(ideias: Pick<ItemDaLista, 'assuntos'>[]) {
+  const usos = new Map<string, number>();
+  for (const k of ideias.flatMap((i) => i.assuntos ?? [])) usos.set(k, (usos.get(k) ?? 0) + 1);
+  const raridade = (k: string) => Math.log(ideias.length / usos.get(k)!) / Math.log(ideias.length);
+  return (a: Pick<ItemDaLista, 'assuntos'>, b: Pick<ItemDaLista, 'assuntos'>) => (a.assuntos ?? []).filter((k) => b.assuntos?.includes(k)).reduce((soma, k) => soma + PESO_DO_ASSUNTO * raridade(k), 0);
+}
 
 /** Os vetores de cada idioma, na ordem da lista. */
 export async function vetoresDaLista(ideias: ItemDaLista[], vetorizar: Vetorizar): Promise<number[][][]> {
@@ -30,8 +40,9 @@ export async function vetoresDaLista(ideias: ItemDaLista[], vetorizar: Vetorizar
 
 export async function calcular(ideias: ItemDaLista[], vetorizar: Vetorizar): Promise<Parecidas> {
   const vetores = (await vetoresDaLista(ideias, vetorizar)).map((v) => v.map(normalizar));
+  const pontos = pontosPorAssunto(ideias);
   const parecidas = Object.fromEntries(ideias.map((ideia, i) => [ideia.slug, ideias
-    .map((outra, j) => ({ slug: outra.slug, nota: i === j ? -Infinity : vetores.reduce((soma, v) => soma + semelhanca(v[i], v[j]), 0) }))
+    .map((outra, j) => ({ slug: outra.slug, nota: i === j ? -Infinity : vetores.reduce((soma, v) => soma + semelhanca(v[i], v[j]), pontos(ideia, outra)) }))
     .filter((o) => o.slug !== ideia.slug).sort((a, b) => b.nota - a.nota).slice(0, QUANTAS).map((o) => o.slug)]));
   return { versao: versaoDe(ideias), parecidas };
 }

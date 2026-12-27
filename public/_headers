@@ -13,6 +13,8 @@
 # Dados abertos: qualquer site pode ler.
 /ideas.json
   Access-Control-Allow-Origin: *
+/tags.json
+  Access-Control-Allow-Origin: *
 /today.json
   Access-Control-Allow-Origin: *
 /ideas/*

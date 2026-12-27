@@ -171,7 +171,7 @@ describe('comentários', () => {
 });
 
 describe('mandar ideia', () => {
-  const envio = { language: 'pt-BR', name: 'Guarda-chuva\nfalante', description: 'Avisa que vai chover', type: 'device', author: 'Ana', link: 'https://ana.dev', colors: '256', drawingIdea: '', acceptsLicense: true };
+  const envio = { language: 'pt-BR', name: 'Guarda-chuva\nfalante', description: 'Avisa que vai chover', type: 'device', author: 'Ana', link: 'https://ana.dev', colors: '256', drawingIdea: '', tags: ['food'], acceptsLicense: true };
   it('cria a conversa em "Ideas" com a licença aceita', async () => {
     const r = await (await comoAna()).pedir('ideas', { method: 'POST', corpo: envio });
     expect(r.status).toBe(201);
@@ -187,7 +187,7 @@ describe('mandar ideia', () => {
     await (await comoAna()).pedir('ideas', { method: 'POST', corpo: { ...envio, language: 'en', name: 'Meow', description: 'cats', otherName: 'Miau', otherDescription: 'gatos' } });
     expect(github.conversas.at(-1)!.corpo).toMatch(/^### Português\n\n\*\*Miau\*\*\n\ngatos\n\n### English\n\n\*\*Meow\*\*\n\ncats/);
   });
-  it.each([{ name: '' }, { language: 'fr' }, { language: 'pt' }, { description: 'a'.repeat(201) }, { type: 'outro' }, { type: 'dispositivo' }, { link: 'javascript:alert(1)' }, { colors: '999' }, { acceptsLicense: false }])('recusa %j', async (troca) => {
+  it.each([{ name: '' }, { language: 'fr' }, { language: 'pt' }, { description: 'a'.repeat(201) }, { type: 'outro' }, { type: 'dispositivo' }, { tags: ['viagem'] }, { tags: ['food', 'food'] }, { tags: ['food', 'jobs', 'music', 'games'] }, { tags: 'food' }, { tags: [['food']] }, { link: 'javascript:alert(1)' }, { colors: '999' }, { acceptsLicense: false }])('recusa %j', async (troca) => {
     const antes = github.conversas.length;
     expect((await (await comoAna()).pedir('ideas', { method: 'POST', corpo: { ...envio, ...troca } })).status).toBe(400);
     expect(github.conversas.length).toBe(antes);

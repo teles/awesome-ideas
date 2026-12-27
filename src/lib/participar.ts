@@ -16,7 +16,7 @@ export interface Enviada { url: string; createdAt: string; status: 'pending' | '
 export interface Minhas { published: string[]; archived: string[]; submitted: Enviada[] }
 /** `drawingIdea` descreve um desenho em palavras; `drawing` é o desenho feito no site. */
 export interface Envio {
-  language: Lingua; name: string; description: string; otherName?: string; otherDescription?: string; type: string; author?: string; link?: string; colors?: string;
+  language: Lingua; name: string; description: string; otherName?: string; otherDescription?: string; type: string; tags?: string[]; author?: string; link?: string; colors?: string;
   drawingIdea?: string; drawing?: DesenhoDaApi; acceptsLicense: boolean; acceptsDrawingLicense?: boolean;
 }
 /** Um desenho enviado que ainda não está no site. Só o Teles e quem o fez conseguem ver. */

@@ -5,14 +5,18 @@ import vazioSvg from '../doodles/extra/quadro-vazio.svg?raw';
 import submarinoSvg from '../doodles/extra/submarino.svg?raw';
 import Card from '../components/Card.astro';
 import Medida from '../components/Medida.astro';
+import { emOrdem, nomeDoAssunto } from '../lib/assuntos';
 import { autoresDe, chaveDoAutor } from '../lib/autores';
 import { ORDENS } from '../lib/busca';
-import { recentes, TAMANHOS, temDesenho, type Idioma, type Status, type Tipo } from '../lib/ideias';
+import { ativas, recentes, TAMANHOS, temDesenho, type Idioma, type Status, type Tipo } from '../lib/ideias';
 import { rotas, textos } from '../lib/i18n';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = textos[idioma];
 const tipos = (Object.keys(t.tipos) as Tipo[]).filter((tipo) => recentes.some((i) => i.tipo === tipo));
+const quantasPorAssunto = new Map<string, number>();
+for (const k of ativas.flatMap((i) => i.assuntos)) quantasPorAssunto.set(k, (quantasPorAssunto.get(k) ?? 0) + 1);
+const assuntos = emOrdem([...quantasPorAssunto.keys()], idioma);
 const estados: Status[] = ['aberta', 'existe', 'arquivada'];
 // Quem busca em inglês também acha a ideia na página em português, e vice-versa.
 const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
@@ -36,6 +40,14 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
             {tipos.map((tipo) => <label><input type="radio" name="tipo" value={tipo} /><span>{t.tipos[tipo]}</span></label>)}
           </fieldset>
         </details>
+        {assuntos.length > 0 && <details class="menu assunto" data-menu="assunto">
+          <summary class="pilula">{t.assunto}<span data-valor></span></summary>
+          <select aria-label={t.assunto} data-assunto-celular><option value="">{t.tudo}</option>{assuntos.map((k) => <option value={k}>{nomeDoAssunto(k, idioma)} ({quantasPorAssunto.get(k)})</option>)}</select>
+          <fieldset aria-label={t.assunto}>
+            <label><input type="radio" name="assunto" value="" checked /><span>{t.tudo}</span></label>
+            {assuntos.map((k) => <label><input type="radio" name="assunto" value={k} data-nome={nomeDoAssunto(k, idioma)} /><span>{nomeDoAssunto(k, idioma)} <small>{quantasPorAssunto.get(k)}</small></span></label>)}
+          </fieldset>
+        </details>}
         <details class="menu" data-menu="tamanho">
           <summary class="pilula">{t.tamanho}<span data-valor></span></summary>
           <fieldset aria-label={t.tamanho}>
@@ -65,7 +77,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
   <p class="achou" role="status" data-achou={JSON.stringify(t.busca.achou)}></p>
   <ul class="mural" tabindex="-1">
     {recentes.map((ideia) => (
-      <li data-id={ideia.id} data-outro={`${ideia.textos[outro].nome} ${ideia.textos[outro].descricao}`} data-desenho={ideia.doodle && ''} data-autor={chaveDoAutor(ideia.autor)} data-tipo={ideia.tipo} data-tamanho={ideia.tamanho} data-status={ideia.status} hidden={ideia.status === 'arquivada'}><Card ideia={ideia} idioma={idioma} /></li>
+      <li data-id={ideia.id} data-outro={`${ideia.textos[outro].nome} ${ideia.textos[outro].descricao} ${ideia.assuntos.map((k) => `${nomeDoAssunto(k, 'pt')} ${nomeDoAssunto(k, 'en')}`).join(' ')}`} data-assuntos={ideia.assuntos.join(' ')} data-desenho={ideia.doodle && ''} data-autor={chaveDoAutor(ideia.autor)} data-tipo={ideia.tipo} data-tamanho={ideia.tamanho} data-status={ideia.status} hidden={ideia.status === 'arquivada'}><Card ideia={ideia} idioma={idioma} /></li>
     ))}
   </ul>
   <nav class="paginas" aria-label={t.paginas} data-paginas data-pagina={t.pagina} data-anterior={t.anterior} data-proxima={t.proxima} hidden></nav>
@@ -115,7 +127,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
   const [tituloDeTodas, tituloDaAba] = [titulo.textContent!, document.title];
   const autores = new Map(Object.entries(JSON.parse(titulo.dataset.autores!) as Record<string, { nome: string; link?: string }>));
   let autor = ''; // vem do nome clicado em um card, não de um campo
-  const PARAMETROS: Record<string, string> = { tipo: 'type', tamanho: 'size', ordem: 'sort' };
+  const PARAMETROS: Record<string, string> = { tipo: 'type', tamanho: 'size', assunto: 'tag', ordem: 'sort' };
 
   // O endereço guarda só o que difere do padrão.
   const endereco = (destino = pagina) => {
@@ -124,6 +136,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
     if (dados.get('tipo')) q.set('type', paraEndereco(String(dados.get('tipo'))));
     if (dados.get('tamanho')) q.set('size', paraEndereco(String(dados.get('tamanho'))));
     if (campos.some((c) => c.name === 'status' && c.checked !== c.defaultChecked)) q.set('status', dados.getAll('status').map((s) => paraEndereco(String(s))).join('.'));
+    if (dados.get('assunto')) q.set('tag', String(dados.get('assunto')));
     if (autor) q.set('author', autor);
     if (dados.has('favoritas')) q.set('favorites', '1');
     if (dados.has('desenho')) q.set('drawn', '1');
@@ -192,8 +205,13 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
   gaveta.addEventListener('click', (e) => { if (e.target === gaveta && gaveta.open) gaveta.close(); });
   el('[data-fechar]').addEventListener('click', () => gaveta.close());
 
+  // No celular, os assuntos são uma lista de escolha, que repete as opções do menu.
+  const noCelular = document.querySelector<HTMLSelectElement>('[data-assunto-celular]');
+  noCelular?.addEventListener('change', () => { for (const c of campos) if (c.name === 'assunto') c.checked = c.value === noCelular.value; });
+
   const resumir = (quantas: number) => {
     let mudados = 0;
+    if (noCelular) noCelular.value = String(new FormData(form).get('assunto'));
     for (const m of menus) {
       const opcoes = [...m.querySelectorAll<HTMLInputElement>('input')];
       const mudou = opcoes.some((c) => c.checked !== c.defaultChecked);
@@ -230,6 +248,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
     const dados = new FormData(form);
     const tipo = dados.get('tipo');
     const tamanho = dados.get('tamanho');
+    const assunto = String(dados.get('assunto') ?? '');
     const status = dados.getAll('status');
     // As favoritas aparecem em qualquer status, para nenhuma sumir ao ser arquivada.
     const salvas = dados.has('favoritas') ? favoritos() : null;
@@ -238,7 +257,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
     // Só pontuação ou emoji não acha nada, em vez de achar tudo.
     const bate = (p: string[]) => !texto || (buscadas.length > 0 && combina(p, buscadas));
     const lista = ordenar(cards.filter(({ li, palavras: p }) =>
-      (!autor || li.dataset.autor === autor) && (!dados.has('desenho') || 'desenho' in li.dataset) && (!tipo || li.dataset.tipo === tipo) && (!tamanho || li.dataset.tamanho === tamanho) && (salvas ? salvas.includes(li.dataset.id!) : status.includes(li.dataset.status!)) && bate(p)), String(dados.get('ordem')), { totais, semente, lingua: document.documentElement.lang });
+      (!autor || li.dataset.autor === autor) && (!assunto || li.dataset.assuntos!.split(' ').includes(assunto)) && (!dados.has('desenho') || 'desenho' in li.dataset) && (!tipo || li.dataset.tipo === tipo) && (!tamanho || li.dataset.tamanho === tamanho) && (salvas ? salvas.includes(li.dataset.id!) : status.includes(li.dataset.status!)) && bate(p)), String(dados.get('ordem')), { totais, semente, lingua: document.documentElement.lang });
 
     const total = totalDePaginas(lista.length);
     pagina = Math.min(pagina, total);

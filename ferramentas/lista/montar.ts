@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { TIPOS } from '../../src/lib/conversa.ts';
+import { ASSUNTOS, MAXIMO_DE_ASSUNTOS } from '../../src/lib/assuntos.ts';
 import { SITE } from '../../src/lib/endereco.ts';
 import type { ItemDaLista } from '../../src/lib/lista.ts';
 
@@ -28,6 +29,8 @@ export function conferir(ideias: ItemDaLista[]) {
     for (const t of [i.pt?.nome, i.pt?.texto, i.en?.nome, i.en?.texto])
       if (typeof t !== 'string' || !t.trim() || t.includes('\n')) throw new Error(`${onde}: falta nome ou texto em um dos idiomas, ou há quebra de linha.`);
     if (!Object.hasOwn(TIPOS, i.tipo ?? '')) throw new Error(`${onde}: tipo desconhecido.`);
+    const assuntos = i.assuntos ?? [];
+    if (assuntos.length > MAXIMO_DE_ASSUNTOS || new Set(assuntos).size < assuntos.length || assuntos.some((k) => !Object.hasOwn(ASSUNTOS, k))) throw new Error(`${onde}: assunto desconhecido, repetido ou acima de ${MAXIMO_DE_ASSUNTOS}.`);
     if (i.discussao !== undefined && !(Number.isInteger(i.discussao) && i.discussao > 0)) throw new Error(`${onde}: número de conversa inválido.`);
     for (const chave of [i.slug, i.discussao]) {
       if (chave !== undefined && vistos.has(chave)) throw new Error(`${onde}: "${chave}" já é de outra ideia.`);

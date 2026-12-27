@@ -4,6 +4,7 @@ import { TIPOS } from '../src/lib/conversa';
 import { conferirDesenho, daApi } from '../src/lib/desenho';
 import { doEndereco, paraEndereco } from '../src/lib/filtros';
 import { lista } from '../src/lib/lista';
+import { ASSUNTOS, MAXIMO_DE_ASSUNTOS } from '../src/lib/assuntos';
 import { LIMITES, type Pessoa } from '../src/lib/participar';
 import { comentar, enviarIdeia, enviouDemais, favoritar, fixar, lerConversa, lerDesenhos, lerMinhas, lerVotos, votar, type EnvioConferido, type Ideia } from './conversas';
 import { ErroGithub, graphql, tokenDoApp, trocarCodigo, type ConfigGithub } from './github';
@@ -109,6 +110,8 @@ function validarEnvio(corpo: Record<string, unknown>): EnvioConferido {
   if (link && !/^https?:\/\/\S+$/.test(link)) throw new Recusa(400, 'invalid field: link');
   if (colors && !paletas.some((p) => String(p.combinacao) === colors)) throw new Recusa(400, 'invalid field: colors');
   if (!Object.hasOwn(TIPOS, type) || paraEndereco(type) !== corpo.type) throw new Recusa(400, 'invalid field: type');
+  const { tags = [] } = corpo;
+  if (!Array.isArray(tags) || tags.length > MAXIMO_DE_ASSUNTOS || new Set(tags).size < tags.length || !tags.every((k) => typeof k === 'string' && Object.hasOwn(ASSUNTOS, k))) throw new Recusa(400, 'invalid field: tags');
   if (corpo.acceptsLicense !== true) throw new Recusa(400, 'the license must be accepted');
   if (corpo.language !== 'pt-BR' && corpo.language !== 'en') throw new Recusa(400, 'invalid field: language');
   let feito: EnvioConferido['feito'];
@@ -118,7 +121,7 @@ function validarEnvio(corpo: Record<string, unknown>): EnvioConferido {
   }
   return {
     language: corpo.language, name: campo('name', true)!, description: campo('description', true)!, otherName: campo('otherName'), otherDescription: campo('otherDescription'),
-    type, link, colors, drawingIdea: campo('drawingIdea'), feito, author: campo('author'), acceptsLicense: true,
+    type, tags, link, colors, drawingIdea: campo('drawingIdea'), feito, author: campo('author'), acceptsLicense: true,
   };
 }
 

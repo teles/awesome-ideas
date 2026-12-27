@@ -141,6 +141,7 @@ A publicação gera arquivos JSON que qualquer pessoa ou site pode usar, sem cha
 
 - <https://awesome-ideas.dev/ideas.json>: todas as ideias, em resumo.
 - <https://awesome-ideas.dev/ideas/meow.json>: uma ideia completa.
+- <https://awesome-ideas.dev/tags.json>: os assuntos, com o nome nos dois idiomas. Nas ideias, `tags` traz só o `id` de cada um.
 - <https://awesome-ideas.dev/today.json>: a ideia do dia, trocada à 0h05 de São Paulo.
 - <https://awesome-ideas.dev/drawings/meow.svg>: o desenho, com as cores.
 
@@ -155,6 +156,12 @@ Todos os endereços são em inglês. A versão principal fica na raiz (`/ideas/m
 ### Trocar de domínio
 
 Atualize `site` em `astro.config.mjs` e a Callback URL do GitHub App. Quem estiver logado precisa entrar de novo.
+
+## Assuntos
+
+Cada ideia tem até três assuntos, de uma lista fechada em `src/lib/assuntos.ts`. Eles ficam na conversa, em `### Assuntos / Topics` (por exemplo, `Comida / Food, GitHub`), aparecem na página da ideia, viram filtro (`/ideas/?tag=food`) e aproximam as ideias parecidas. O robô ignora um assunto que não existe e avisa na conversa.
+
+Para criar um, acrescente a linha no arquivo e a opção em `.github/DISCUSSION_TEMPLATE/ideas.yml`, na `main`. Crie só quando houver pelo menos três ideias, e marque as que já combinam: sem isso, o filtro novo nasce vazio.
 
 ## Status
 

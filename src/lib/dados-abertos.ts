@@ -1,13 +1,14 @@
 /** Dados abertos: arquivos JSON prontos, com links em HAL (`_links` e `_embedded`), para outras pessoas usarem. */
+import { ASSUNTOS } from './assuntos';
 import { escolherDoDia, hojeEmSaoPaulo } from './dia';
 import { paraEndereco } from './filtros';
 import { rotas } from './i18n';
-import { desenhadas, parecidas, recentes, type Ideia } from './ideias';
+import { ativas, desenhadas, parecidas, recentes, type Ideia } from './ideias';
 
 const CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/';
 /** Textos enviados antes de a lista ter licença, à espera do ok de quem escreveu. Veja LICENCAS.md, na main. */
 export const FORA_DA_CC0 = ['project-16-00', 'extinction-project', 'youtube-player', 'hairdresser-project', 'delivery-tracking', 'no-more-badges', 'food-maps', 'noelfunding', 'dengue-map', 'telegram-developers-groups'];
-export const CAMINHOS = { todas: '/ideas.json', hoje: '/today.json', ideia: (i: Ideia) => `/ideas/${i.id}.json`, desenho: (i: Ideia) => `/drawings/${i.id}.svg` };
+export const CAMINHOS = { todas: '/ideas.json', assuntos: '/tags.json', hoje: '/today.json', ideia: (i: Ideia) => `/ideas/${i.id}.json`, desenho: (i: Ideia) => `/drawings/${i.id}.svg` };
 
 export interface Curtidas { em: string; totais: Record<string, number> }
 /** Foto das curtidas no momento da publicação. Sem ela, o resto dos dados sai do mesmo jeito. */
@@ -26,7 +27,7 @@ export function resumo(i: Ideia, site: URL) {
   const link = (caminho: string) => ({ href: new URL(caminho, site).href });
   return {
     id: i.discussao, slug: i.id, name: { en: i.textos.en.nome, 'pt-BR': i.textos.pt.nome }, description: { en: i.textos.en.descricao, 'pt-BR': i.textos.pt.descricao },
-    type: paraEndereco(i.tipo), status: paraEndereco(i.status), hasDrawing: !!i.doodle,
+    type: paraEndereco(i.tipo), tags: i.assuntos, status: paraEndereco(i.status), hasDrawing: !!i.doodle,
     _links: { self: link(CAMINHOS.ideia(i)), page: link(rotas.ideia('en', i)) },
   };
 }
@@ -59,10 +60,16 @@ export function completa(i: Ideia, site: URL, votos: Curtidas | null = null) {
 export const colecao = (site: URL) => ({
   total: recentes.length,
   _links: {
-    self: { href: new URL(CAMINHOS.todas, site).href }, today: { href: new URL(CAMINHOS.hoje, site).href },
+    self: { href: new URL(CAMINHOS.todas, site).href }, today: { href: new URL(CAMINHOS.hoje, site).href }, tags: { href: new URL(CAMINHOS.assuntos, site).href },
     about: { href: 'https://github.com/teles/awesome-ideas/blob/site/CONTRIBUTING.md#dados-abertos' }, license: { href: 'https://github.com/teles/awesome-ideas/blob/main/LICENCAS.md' },
   },
   _embedded: { ideas: recentes.map((i) => resumo(i, site)) },
+});
+
+/** Os nomes dos assuntos nos dois idiomas. `total` conta como o site: sem as arquivadas. */
+export const assuntos = (site: URL) => ({
+  _links: { self: { href: new URL(CAMINHOS.assuntos, site).href }, collection: { href: new URL(CAMINHOS.todas, site).href } },
+  tags: Object.entries(ASSUNTOS).map(([id, [pt, en]]) => ({ id, name: { en, 'pt-BR': pt }, total: ativas.filter((i) => i.assuntos.includes(id)).length, _links: { page: { href: new URL(rotas.doAssunto('en', id), site).href } } })),
 });
 
 export function doDia(site: URL, votos: Curtidas | null = null, hoje = hojeEmSaoPaulo()) {

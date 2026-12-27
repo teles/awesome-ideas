@@ -11,7 +11,7 @@ function ler(c: ConversaAprovada, dono: string) {
   const [pt, en] = [(d.pt ?? d.en)!, (d.en ?? d.pt)!];
   for (const t of [pt, en]) if (t.nome.length > 80 || t.texto.length > 500) throw new Error('o nome passa de 80 caracteres ou o texto passa de 500');
   const autor = d.autor ?? (c.author && c.author.login !== dono ? { nome: c.author.login, link: `https://github.com/${c.author.login}` } : undefined);
-  return { aceite: d.aceite, item: { tipo: d.tipo ?? adivinharTipo(`${pt.nome} ${pt.texto}`), pt, en, ...(autor && autor.link !== `https://github.com/${dono}` && { autor }) } };
+  return { aceite: d.aceite, item: { tipo: d.tipo ?? adivinharTipo(`${pt.nome} ${pt.texto}`), ...(d.assuntos?.length && { assuntos: d.assuntos }), pt, en, ...(autor && autor.link !== `https://github.com/${dono}` && { autor }) } };
 }
 
 /** Transforma uma conversa aprovada em um item da lista. */

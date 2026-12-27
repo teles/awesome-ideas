@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Doodle from '../components/Doodle.astro';
 import Prancheta from '../components/Prancheta.astro';
+import { ASSUNTOS, emOrdem, MAXIMO_DE_ASSUNTOS, nomeDoAssunto } from '../lib/assuntos';
 import { montarPaleta } from '../lib/cores';
 import { estilo } from '../lib/estilo';
 import { META, totalDaLista, type Idioma, type Tipo } from '../lib/ideias';
@@ -33,6 +34,13 @@ const paleta = montarPaleta(padrao);
       <div class="filtros"><fieldset><legend>{t.tipo}</legend>
         {tipos.map((tipo, i) => <label><input type="radio" name="tipo" value={tipo} data-nome={t.tipos[tipo]} checked={i === 0} /><span>{t.tipos[tipo]}</span></label>)}
       </fieldset></div>
+      <details class="outro assuntos-do-envio" data-assuntos data-maximo={MAXIMO_DE_ASSUNTOS} data-contagem={m.assuntos.contagem.replace('{max}', String(MAXIMO_DE_ASSUNTOS))}>
+        <summary>{m.assuntos.titulo} <span class="suave" aria-live="polite"></span></summary>
+        <p class="suave" id="ajuda-assuntos">{m.assuntos.ajuda.replace('{max}', String(MAXIMO_DE_ASSUNTOS))}</p>
+        <div class="filtros"><fieldset aria-label={t.assuntos} aria-describedby="ajuda-assuntos">
+          {emOrdem(Object.keys(ASSUNTOS), idioma).map((k) => <label class="assunto"><input type="checkbox" name="assuntos" value={k} /><span>{nomeDoAssunto(k, idioma)}</span></label>)}
+        </fieldset></div>
+      </details>
       <fieldset class="paletas"><legend>{m.cores}</legend>
         <label class="qualquer"><input type="radio" name="cores" value="" data-combinacao={padrao.combinacao} data-estilo={estilo(paleta)} checked /><span>{m.tantoFaz}</span></label>
         {escolhas.map((escolha) => {
@@ -91,7 +99,13 @@ const paleta = montarPaleta(padrao);
     previa.querySelector<HTMLElement>('.vago')!.hidden = !!formas.length;
     form.querySelector<HTMLElement>('[data-descrever]')!.hidden = !!formas.length; // quem desenhou não precisa descrever
   });
+  const assuntos = form.querySelector<HTMLDetailsElement>('[data-assuntos]')!;
+  const caixas = [...assuntos.querySelectorAll('input')];
+  const escolhidos = () => caixas.filter((c) => c.checked).map((c) => c.value);
   const atualizar = () => {
+    const quantos = escolhidos().length;
+    for (const c of caixas) c.disabled = !c.checked && quantos >= Number(assuntos.dataset.maximo);
+    assuntos.querySelector('summary span')!.textContent = quantos ? assuntos.dataset.contagem!.replace('{n}', String(quantos)) : '';
     alvo('nome').textContent = campo('nome') || padrao.nome;
     alvo('descricao').textContent = campo('descricao') || padrao.descricao;
     alvo('autor').textContent = campo('autor') && `${previa.dataset.por} ${campo('autor')}`;
@@ -117,6 +131,7 @@ const paleta = montarPaleta(padrao);
   const guardado = retomar<[string, string][]>('envio');
   if (guardado) {
     for (const [nome, valor] of guardado) {
+      if (nome === 'assuntos') { for (const c of caixas) if (c.value === valor) c.checked = assuntos.open = true; continue; }
       const alvo = form.elements.namedItem(nome);
       if (alvo instanceof HTMLInputElement && alvo.type === 'checkbox') alvo.checked = true;
       else if (alvo && 'value' in alvo) alvo.value = valor;
@@ -181,7 +196,7 @@ const paleta = montarPaleta(padrao);
     const formas = prancheta.formas();
     try {
       await enviarIdeia({
-        language: lingua, name: campo('nome'), description: campo('descricao'), otherName: campo('outroNome'), otherDescription: campo('outroDescricao'), type: paraEndereco(campo('tipo')),
+        language: lingua, name: campo('nome'), description: campo('descricao'), otherName: campo('outroNome'), otherDescription: campo('outroDescricao'), type: paraEndereco(campo('tipo')), tags: escolhidos(),
         author: campo('autor'), link: campo('link'), colors: campo('cores'), drawingIdea: formas.length ? '' : campo('desenho'), acceptsLicense: true,
         ...(formas.length && { drawing: paraApi({ combinacao: Number(cores().dataset.combinacao), formas }), acceptsDrawingLicense: true }),
       });

@@ -179,7 +179,7 @@ export function corpoDoEnvio(e: EnvioConferido) {
   const outro = e.otherDescription && { nome: e.otherName ?? e.name, texto: e.otherDescription };
   const [este, aquele] = e.language === 'pt-BR' ? (['pt', 'en'] as const) : (['en', 'pt'] as const);
   return escreverConversa({
-    [este]: { nome: e.name, texto: e.description }, ...(outro && { [aquele]: outro }), tipo: e.type, cores: e.colors, desenho: e.drawingIdea, feito: e.feito && { dados: JSON.stringify(e.feito), aceite: true },
+    [este]: { nome: e.name, texto: e.description }, ...(outro && { [aquele]: outro }), tipo: e.type, assuntos: e.tags, cores: e.colors, desenho: e.drawingIdea, feito: e.feito && { dados: JSON.stringify(e.feito), aceite: true },
     autor: e.author ? { nome: e.author, link: e.link } : undefined, aceite: true,
   });
 }

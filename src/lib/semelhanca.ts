@@ -37,7 +37,7 @@ export function decodificar(arquivo: ArrayBuffer): Base {
 }
 
 /** As ideias que passam do corte, da mais parecida para a menos, valendo o idioma em que cada uma ficou mais perto. */
-export function acharParecidas(consultas: number[][], { slugs, dims, numeros }: Base, { corte = CORTE, quantas = 3 } = {}): string[] {
+export function acharParecidas(consultas: number[][], { slugs, dims, numeros }: Base, { corte = CORTE, quantas = 3, folga = FOLGA } = {}): string[] {
   const notas = new Map<string, number>();
   for (const consulta of consultas) {
     if (consulta.length !== dims) throw new Error('vetor de outro tamanho');
@@ -50,5 +50,5 @@ export function acharParecidas(consultas: number[][], { slugs, dims, numeros }: 
     }
   }
   const melhor = Math.max(...notas.values());
-  return [...notas].filter(([, nota]) => nota >= corte && nota >= melhor - FOLGA).sort((a, b) => b[1] - a[1]).slice(0, quantas).map(([slug]) => slug);
+  return [...notas].filter(([, nota]) => nota >= corte && nota >= melhor - folga).sort((a, b) => b[1] - a[1]).slice(0, quantas).map(([slug]) => slug);
 }

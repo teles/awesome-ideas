@@ -39,7 +39,7 @@
     "resumo": { "pt": "Site onde funcionários podem reclamar do lugar em que trabalham", "en": "A site where employees can complain about the place they work" },
     "wada": { "combinacao": 149, "fundo": "Deep Slate Green", "traco": "Orange", "detalhe": "Olive Ocher" } },
   { "slug": "501-free-ideas", "tamanho": 2, "status": "existe",
-    "projeto": "https://awesome-ideas.pages.dev",
+    "projeto": "https://awesome-ideas.dev",
     "resumo": { "pt": "Um site com todas estas ideias, em inglês e português", "en": "A site with all these ideas, in English and Portuguese" },
     "wada": { "combinacao": 170, "fundo": "Red Violet", "traco": "Orange Yellow", "detalhe": "Rosolanc Purple" } },
   { "slug": "fresh-bread", "tamanho": 3, "status": "aberta",

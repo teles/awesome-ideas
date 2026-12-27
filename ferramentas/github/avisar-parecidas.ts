@@ -1,11 +1,11 @@
 /** Quando chega uma ideia nova, comenta na conversa quais ideias da lista se parecem com ela, antes de o Teles decidir. */
 import { lerConversa } from '../../src/lib/conversa.ts';
+import { SITE } from '../../src/lib/endereco.ts';
 import type { ItemDaLista } from '../../src/lib/lista.ts';
 import { acharParecidas, criarBase, prepararTexto, type Vetorizar } from '../../src/lib/semelhanca.ts';
 import { lerIdeias } from '../lista/montar.ts';
 import { pelaCloudflare, vetoresDaLista } from '../lista/parecidas.ts';
 
-const SITE = 'https://awesome-ideas.pages.dev';
 const MARCA = '<!-- parecidas -->';
 
 export async function montarAviso(titulo: string, corpo: string, ideias: ItemDaLista[], vetorizar: Vetorizar): Promise<string | null> {

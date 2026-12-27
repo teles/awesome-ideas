@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { decompress } from 'wawoff2';
+import { SITE } from './endereco';
 import { textos } from './i18n';
 import type { Ideia, Idioma } from './ideias';
 
@@ -60,4 +61,4 @@ export function imagemDaIdeia(i: Ideia, idioma: Idioma) {
 }
 /** Para as páginas que não são de uma ideia só. O desenho é o de uma ideia conhecida. */
 export const imagemDoSite = (idioma: Idioma, i: Ideia) =>
-  png(montar(MARCA, textos[idioma].sobre, 'awesome-ideas.pages.dev', i.paleta.fundo.hex, i.paleta.texto, i.paleta.texto, desenhoColorido(i)));
+  png(montar(MARCA, textos[idioma].sobre, new URL(SITE).host, i.paleta.fundo.hex, i.paleta.texto, i.paleta.texto, desenhoColorido(i)));

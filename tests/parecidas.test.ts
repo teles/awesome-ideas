@@ -68,7 +68,7 @@ describe('ideia repetida', () => {
   });
   it('comenta na conversa só quando há parecidas', async () => {
     const corpo = (nome: string, texto: string) => escreverConversa({ pt: { nome, texto }, tipo: 'app', aceite: true });
-    expect(await montarAviso('Gatos', corpo('Miau', 'Bookmarklet que troca imagens do site por fotos de gatinhos'), lista, vetorizar)).toContain('[Miau](https://awesome-ideas.pages.dev/pt-br/ideas/meow/) / [Meow]');
+    expect(await montarAviso('Gatos', corpo('Miau', 'Bookmarklet que troca imagens do site por fotos de gatinhos'), lista, vetorizar)).toContain('[Miau](https://awesome-ideas.dev/pt-br/ideas/meow/) / [Meow]');
     expect(await montarAviso('Xyz', corpo('Zzzz', 'wwww kkkk'), lista, vetorizar)).toBeNull();
     expect(await montarAviso('Xyz', 'sem o formato', lista, vetorizar)).toBeNull();
   });

@@ -99,14 +99,14 @@ No `npm run dev`, o GitHub é simulado com o [MSW](https://mswjs.io): dá para e
 
 ## Publicação
 
-O site fica na Cloudflare Pages, em <https://awesome-ideas.pages.dev>. O workflow `site.yml`, na `main`, junta as duas branches, monta os READMEs, põe na lista as ideias aprovadas, testa e publica. Ele roda quando uma ideia é aprovada, quando a lista muda, quando a `site` recebe um push e todo dia à 0h05 de São Paulo, para trocar a ideia do dia. O GitHub desliga agendamentos de repositórios públicos após 60 dias sem atividade; nesse caso, reative o workflow na aba Actions.
+O site fica na Cloudflare Pages, em <https://awesome-ideas.dev>. O endereço antigo, `awesome-ideas.pages.dev`, leva para lá por um redirecionamento da conta da Cloudflare; no código, o endereço fica só em `src/lib/endereco.ts`. O workflow `site.yml`, na `main`, junta as duas branches, monta os READMEs, põe na lista as ideias aprovadas, testa e publica. Ele roda quando uma ideia é aprovada, quando a lista muda, quando a `site` recebe um push e todo dia à 0h05 de São Paulo, para trocar a ideia do dia. O GitHub desliga agendamentos de repositórios públicos após 60 dias sem atividade; nesse caso, reative o workflow na aba Actions.
 
 ### Preparar pela primeira vez
 
 1. **Discussions:** ative nas configurações do repositório e crie a categoria "Ideas" (formato Open-ended discussion) e as etiquetas `approved` e `approved-drawing`.
 2. **GitHub App:** crie em <https://github.com/settings/apps/new>.
    - GitHub App name: `Awesome Ideas Site`. O nome `Awesome Ideas` já está em uso no GitHub.
-   - Callback URL: `https://awesome-ideas.pages.dev/api/callback`. Para testar com o GitHub de verdade, acrescente `http://localhost:4391/api/callback`.
+   - Callback URL: `https://awesome-ideas.dev/api/callback`. Para testar com o GitHub de verdade, acrescente `http://localhost:4391/api/callback`.
    - Desmarque Webhook > Active.
    - Repository permissions: só Discussions, com Read and write.
    - Where can this GitHub App be installed: Any account. Se ficar só na sua conta, o GitHub não deixa mais ninguém entrar no site.
@@ -128,10 +128,10 @@ Para usar o GitHub de verdade na sua máquina, ponha `GITHUB_CLIENT_ID` e os tr�
 
 A publicação gera arquivos JSON que qualquer pessoa ou site pode usar, sem chave. Eles saem da CDN da Cloudflare, sem passar pelo GitHub.
 
-- <https://awesome-ideas.pages.dev/ideas.json>: todas as ideias, em resumo.
-- <https://awesome-ideas.pages.dev/ideas/meow.json>: uma ideia completa.
-- <https://awesome-ideas.pages.dev/today.json>: a ideia do dia, trocada à 0h05 de São Paulo.
-- <https://awesome-ideas.pages.dev/drawings/meow.svg>: o desenho, com as cores.
+- <https://awesome-ideas.dev/ideas.json>: todas as ideias, em resumo.
+- <https://awesome-ideas.dev/ideas/meow.json>: uma ideia completa.
+- <https://awesome-ideas.dev/today.json>: a ideia do dia, trocada à 0h05 de São Paulo.
+- <https://awesome-ideas.dev/drawings/meow.svg>: o desenho, com as cores.
 
 O formato é [HAL](https://stateless.group/hal_specification.html): siga os endereços em `_links` (`self`, `next`, `prev`, `collection`, `page`, `related`, `discussion`, `drawing`) em vez de montá-los. `id` é o número da conversa no GitHub. `likes` é a contagem no momento da publicação, com a data em `countedAt`.
 

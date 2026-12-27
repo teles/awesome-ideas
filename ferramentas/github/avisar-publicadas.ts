@@ -1,9 +1,9 @@
 /** Depois de cada publicação, avisa na conversa que a ideia está no ar. O GitHub manda o aviso a quem a enviou.
  *  Pode ser repetido: quem já recebeu não recebe de novo, e quem ficou para trás recebe na próxima. */
+import { SITE } from '../../src/lib/endereco.ts';
 import type { ItemDaLista } from '../../src/lib/lista.ts';
 import { lerIdeias } from '../lista/montar.ts';
 
-const SITE = 'https://awesome-ideas.pages.dev';
 export const MARCA = '<!-- no-ar -->';
 /** As conversas anteriores a esta entraram antes de o aviso existir. */
 const PRIMEIRA = 319;

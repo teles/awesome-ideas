@@ -1,4 +1,6 @@
 /** O texto da conversa de uma ideia no GitHub: é igual para todas, venham do site, do formulário do GitHub ou da lista antiga. */
+import { SITE } from './endereco.ts';
+
 export type IdiomaDaIdeia = 'pt' | 'en';
 export interface NomeETexto { nome: string; texto: string }
 export interface Credito { nome: string; link?: string }
@@ -15,7 +17,7 @@ export const TIPOS: Record<string, [pt: string, en: string]> = {
 const TITULOS = { pt: 'Português', en: 'English', tipo: 'Tipo / Type', autor: 'Crédito / Credit', cores: 'Cores / Colors', desenho: 'Desenho / Drawing', feito: 'Desenho feito no site / Drawing made on the site', licenca: 'Licença / License' };
 const LICENCA = '- [x] O texto é meu e eu o libero em [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br). / I wrote this text and release it under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).';
 
-const DESENHOS = 'https://awesome-ideas.pages.dev/pending-drawings/';
+const DESENHOS = `${SITE}/pending-drawings/`;
 const escreverFeito = ({ dados, aceite }: { dados: string; aceite: boolean }) =>
   `[Ver o desenho / See the drawing](${DESENHOS})\n\n- [${aceite ? 'x' : ' '}] Eu fiz este desenho e o libero em CC0. / I made this drawing and release it under CC0.\n\n<details><summary>Dados do desenho / Drawing data</summary>\n\n\`\`\`json\n${dados}\n\`\`\`\n\n</details>`;
 

@@ -32,7 +32,7 @@ export function criarGithub({ vazio = false, repo = 'teles/awesome-ideas' } = {}
     de('meow').autor = de('rooster-alarm').autor = 'ana-teste';
     const enviada = (titulo: string, texto: string, resto: Partial<Conversa> = {}) => conversas.push({
       autor: 'ana-teste', etiquetas: [], id: `D_${conversas.length + 1}`, numero: 900 + conversas.length, categoria: 'C_ideias', titulo, corpo: `### Português\n\n**${titulo}**\n\n${texto}`, visitas: 0, votos: new Set(), coracoes: new Set(), acompanham: new Set(), notas: [], ...resto });
-    enviada('Troca fotos por gatos', 'Extensão que substitui todas as imagens de qualquer site por fotos de gatinhos.', { fechada: true, notas: [nota(repo.split('/')[0], 'Já temos uma parecida: Miau. https://awesome-ideas.pages.dev/pt-br/ideas/meow/')] });
+    enviada('Troca fotos por gatos', 'Extensão que substitui todas as imagens de qualquer site por fotos de gatinhos.', { fechada: true, notas: [nota(repo.split('/')[0], 'Já temos uma parecida: Miau. https://awesome-ideas.dev/pt-br/ideas/meow/')] });
     enviada('Despertador de plantas', 'Avisa no celular quando a terra do vaso secar e a planta precisar de água.');
   }
 

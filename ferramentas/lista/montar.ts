@@ -2,10 +2,13 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { TIPOS } from '../../src/lib/conversa.ts';
+import { SITE } from '../../src/lib/endereco.ts';
 import type { ItemDaLista } from '../../src/lib/lista.ts';
 
 export const ARQUIVOS = { pt: 'README.md', en: 'README-en.md' } as const;
-export const AVISO = '<!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.pages.dev/pt-br/submit/ -->';
+/** O começo do aviso acha a lista no README; o resto pode mudar, como o endereço do site. */
+const COMECO = '<!-- Montado a partir de ideias.json';
+export const AVISO = `${COMECO}: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: ${SITE}/pt-br/submit/ -->`;
 
 export function montarLinha(i: ItemDaLista, idioma: 'pt' | 'en', repo: string) {
   const { nome, texto } = i[idioma];
@@ -13,8 +16,8 @@ export function montarLinha(i: ItemDaLista, idioma: 'pt' | 'en', repo: string) {
 }
 
 export function montarReadme(atual: string, ideias: ItemDaLista[], idioma: 'pt' | 'en', repo = 'teles/awesome-ideas') {
-  if (!atual.includes(AVISO)) throw new Error('O README perdeu o aviso que marca o começo da lista.');
-  return `${atual.split(AVISO)[0]}${AVISO}\n\n${ideias.map((i) => montarLinha(i, idioma, repo)).join('\n')}\n`;
+  if (!atual.includes(COMECO)) throw new Error('O README perdeu o aviso que marca o começo da lista.');
+  return `${atual.split(COMECO)[0]}${AVISO}\n\n${ideias.map((i) => montarLinha(i, idioma, repo)).join('\n')}\n`;
 }
 
 export function conferir(ideias: ItemDaLista[]) {

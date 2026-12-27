@@ -11,7 +11,7 @@ import { responder, type Env } from '../api/index';
 import { iaSimulada } from '../ferramentas/github/ia-simulada';
 import { criarGithub } from '../ferramentas/github/simulado';
 
-const SITE = 'https://awesome-ideas.pages.dev';
+const SITE = 'https://awesome-ideas.dev';
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const env: Env = {
   ...iaSimulada(),

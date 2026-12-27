@@ -43,3 +43,9 @@ describe('aprovar uma conversa', () => {
   });
   it.each([['sem texto', 'oi'], ['sem licença', completa.replace('[x]', '[ ]')], ['texto enorme', completa.replace('gatos', 'a'.repeat(501))]])('recusa %s', (_, corpo) => expect(() => paraALista(conversa(corpo), [], 'teles')).toThrow());
 });
+
+it('acha a lista mesmo quando o aviso tem o endereço antigo do site', () => {
+  const antigo = AVISO.replace('awesome-ideas.dev', 'awesome-ideas.pages.dev');
+  expect(antigo).not.toBe(AVISO);
+  expect(montarReadme(`# Título\n\n${antigo}\n\n- velha\n`, [], 'pt', 'a/b')).toBe(`# Título\n\n${AVISO}\n\n\n`);
+});

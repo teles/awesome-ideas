@@ -6,6 +6,7 @@ See the ideas with drawings, search and filters at **[awesome-ideas.dev](https:/
 
 <!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.dev/pt-br/submit/ -->
 
+- [#322](https://github.com/teles/awesome-ideas/discussions/322) - Tiny Flags - A Tailwind plugin with the flags of every country in miniature, simplified and made only with CSS, no images or emojis
 - [#321](https://github.com/teles/awesome-ideas/discussions/321) - Open Discs - An open, JAMstack-style API built on Discogs open data
 - [#320](https://github.com/teles/awesome-ideas/discussions/320) - Name the color - A site where people pick a hex color and vote on the best name for it, comparing with names that already exist
 - [#319](https://github.com/teles/awesome-ideas/discussions/319) - Devotional Lock - An app that locks social media every X minutes and shows a Bible verse or a passage from Marcus Aurelius’ Meditations

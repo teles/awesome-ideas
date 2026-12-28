@@ -1,5 +1,22 @@
 [
   {
+    "slug": "tiny-flags",
+    "discussao": 322,
+    "tipo": "ferramenta",
+    "assuntos": [
+      "programming",
+      "images"
+    ],
+    "pt": {
+      "nome": "Bandeirinhas",
+      "texto": "Plugin de Tailwind com as bandeiras de todos os países em miniatura, simplificadas e feitas só com CSS, sem imagens nem emojis"
+    },
+    "en": {
+      "nome": "Tiny Flags",
+      "texto": "A Tailwind plugin with the flags of every country in miniature, simplified and made only with CSS, no images or emojis"
+    }
+  },
+  {
     "slug": "open-discs",
     "discussao": 321,
     "tipo": "ferramenta",

@@ -6,6 +6,7 @@ Veja as ideias com desenhos, busca e filtros em **[awesome-ideas.dev](https://aw
 
 <!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.dev/pt-br/submit/ -->
 
+- [#322](https://github.com/teles/awesome-ideas/discussions/322) - Bandeirinhas - Plugin de Tailwind com as bandeiras de todos os países em miniatura, simplificadas e feitas só com CSS, sem imagens nem emojis
 - [#321](https://github.com/teles/awesome-ideas/discussions/321) - Open Discs - API aberta, no estilo JAMstack, feita com os dados abertos do Discogs
 - [#320](https://github.com/teles/awesome-ideas/discussions/320) - Name the color - Site em que as pessoas escolhem uma cor em hexadecimal e votam no melhor nome para ela, comparando com os nomes que já existem
 - [#319](https://github.com/teles/awesome-ideas/discussions/319) - Bloqueio Devocional - Aplicativo que bloqueia redes sociais a cada X minutos e exibe um versículo da Bíblia ou trecho do Meditações, do Marco Aurélio

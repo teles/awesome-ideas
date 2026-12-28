@@ -8,7 +8,7 @@ interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = textos[idioma];
 const m = t.minhas;
-const paraOCliente = { ...m, idioma, status: { open: m.noAr, exists: t.estados.existe, archived: t.estados.arquivada }, curtida: t.curtida, curtidas: t.curtidas, denovo: t.conversa.denovo, raiz: rotas.todas(idioma) };
+const paraOCliente = { ...m, idioma, status: { open: m.noAr, built: t.estados.feita, exists: t.estados.existe, archived: t.estados.arquivada }, curtida: t.curtida, curtidas: t.curtidas, denovo: t.conversa.denovo, raiz: rotas.todas(idioma) };
 ---
 <Base idioma={idioma} titulo={m.titulo} alternativas={{ pt: rotas.minhas('pt'), en: rotas.minhas('en') }} privada>
   <div class="minhas"><h1 class="titulo">{m.titulo}</h1><a class="botao" href={rotas.mandar(idioma)} data-outra hidden>{t.mandar.outra}</a></div>

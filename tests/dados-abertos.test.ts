@@ -20,6 +20,11 @@ describe('dados abertos', () => {
     });
     expect(completa(miau, site)).not.toHaveProperty('likes');
   });
+  it('diz quem construiu a que saiu do papel', () => {
+    const feita = { ...miau, status: 'feita' as const, projeto: 'https://exemplo.dev/app', feitoPor: { nome: 'Ana', link: 'https://github.com/ana' } };
+    expect(completa(feita, site)).toMatchObject({ status: 'built', builder: { name: 'Ana', url: 'https://github.com/ana' }, _links: { project: { href: 'https://exemplo.dev/app' } } });
+    expect(completa(miau, site)).not.toHaveProperty('builder');
+  });
   it('não promete CC0 para os textos que ainda dependem do autor', () => {
     for (const i of recentes.filter((i) => FORA_DA_CC0.includes(i.id))) expect(completa(i, site)._links).not.toHaveProperty('license');
     expect(completa(miau, site)._links.license?.title).toBe('CC0-1.0');

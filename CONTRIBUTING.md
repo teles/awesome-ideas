@@ -58,7 +58,7 @@ Para recusar, comente o motivo e feche a conversa. Quem mandou acompanha tudo em
 
 Aberta quer dizer que a ideia está disponível ou em análise. Feche nos outros casos, com o motivo:
 
-- **Resolved:** a ideia já virou projeto (`existe`). Comente o link antes de fechar.
+- **Resolved:** a ideia já virou projeto (`feita` ou `existe`). Comente o link antes de fechar.
 - **Duplicate:** foi arquivada ou recusada por repetir outra.
 - **Outdated:** foi arquivada ou recusada por outro motivo.
 
@@ -195,7 +195,8 @@ Para criar um, acrescente a linha no arquivo e a opção em `.github/DISCUSSION_
 ## Status
 
 - `aberta`: entra no rodízio da ideia do dia, na ordem do arquivo. Com `estreia` (uma data, como `2026-12-28`), passa na frente e sai nesse dia; o robô escolhe o próximo dia livre para cada desenho aprovado. Não apague as datas que já passaram: a fila conta com elas para continuar de onde parou.
-- `existe`: informe o link em `projeto`.
+- `feita`: saiu do papel, ou seja, quem fez conheceu a ideia aqui ou é o próprio autor dela. Informe o link em `projeto` e quem construiu em `feitoPor` (`{ "nome": "Fulano", "link": "https://github.com/fulano" }`). Na API, `built` e `builder`.
+- `existe`: alguém fez algo assim por conta própria. Informe o link em `projeto`. Na dúvida entre as duas, use esta.
 - `arquivada`: informe `motivo` em português e inglês e deixe `wada` de fora. A ideia mantém a página, mas sai do total e das setas de anterior e próxima.
 
 ## Licenças

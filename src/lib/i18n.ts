@@ -33,7 +33,7 @@ const pt = {
   numero: 'Ideia #', ver: 'Ver ideia', anterior: 'Anterior', aleatoria: 'Aleatória', proxima: 'Próxima',
   tipo: 'Tipo', assunto: 'Assunto', assuntos: 'Assuntos', status: 'Mostrar', tudo: 'Tudo', filtrar: 'Filtros', limparTudo: 'Limpar', verN: { nenhuma: 'Nenhuma ideia', uma: 'Ver 1 ideia', varias: 'Ver {n} ideias' }, vazio: 'Nenhuma ideia com esses filtros.', limpar: 'Limpar filtros',
   compartilhar: 'Compartilhar', copiado: 'Link copiado.', naoCopiou: 'Não deu para copiar o link.', existe: 'Isso já existe? Avise',
-  projeto: 'Conhecer o projeto', saiu: 'Essa ideia saiu do papel.', parecidas: 'Ideias parecidas',
+  projeto: 'Conhecer o projeto', feitoPor: 'Feito por', jaFizeram: 'Alguém já fez algo assim.', verExistente: 'Ver o que existe', semTamanho: 'Ainda sem tamanho definido.', parecidas: 'Ideias parecidas',
   entrar: 'Entrar com GitHub', sair: 'Sair', conta: 'Conta, idioma e tema', curtir: 'Curtir', curtida: 'curtida', curtidas: 'curtidas', erroCurtir: 'Não deu para registrar. Tente de novo.', curtiu: 'Você curtiu {nome}.',
   entrou: 'Você entrou como {nome}.', voceSaiu: 'Você saiu da conta.', erroSair: 'Não deu para sair. Tente de novo.',
   naoAchou: { aba: 'Página não encontrada', titulo: 'Esta página ainda é só uma ideia', texto: 'Ela não existe ou mudou de lugar.', ver: 'Ver todas as ideias' },
@@ -91,8 +91,8 @@ const pt = {
   tamanho: 'Tamanho',
   tamanhos: { 1: 'Fim de semana', 2: 'Algumas semanas', 3: 'Projeto grande' } as Record<Tamanho, string>,
   explicaTamanho: { 1: 'Dá para ter a primeira versão em dois dias', 2: 'Tem mais telas, regras ou conteúdo', 3: 'Pede muita gente, aparelho ou dados raros' } as Record<Tamanho, string>,
-  estados: { aberta: 'Aberta', existe: 'Já existe', arquivada: 'Arquivada' } as Record<Status, string>,
-  filtros: { aberta: 'Abertas', existe: 'Já existem', arquivada: 'Arquivadas' } as Record<Status, string>,
+  estados: { aberta: 'Aberta', feita: 'Saiu do papel', existe: 'Já existe', arquivada: 'Arquivada' } as Record<Status, string>,
+  filtros: { aberta: 'Abertas', feita: 'Saíram do papel', existe: 'Já existem', arquivada: 'Arquivadas' } as Record<Status, string>,
 };
 const en: typeof pt = {
   site: 'Awesome Ideas', slogan: 'one free app idea a day', dia: 'Idea of the day', todas: 'All ideas',
@@ -100,7 +100,7 @@ const en: typeof pt = {
   numero: 'Idea #', ver: 'See idea', anterior: 'Previous', aleatoria: 'Random', proxima: 'Next',
   tipo: 'Type', assunto: 'Topic', assuntos: 'Topics', status: 'Show', tudo: 'All', filtrar: 'Filters', limparTudo: 'Clear', verN: { nenhuma: 'No ideas', uma: 'See 1 idea', varias: 'See {n} ideas' }, vazio: 'No ideas match these filters.', limpar: 'Clear filters',
   compartilhar: 'Share', copiado: 'Link copied.', naoCopiou: 'Could not copy the link.', existe: 'Does this already exist? Let us know',
-  projeto: 'Visit the project', saiu: 'This idea became real.', parecidas: 'Similar ideas',
+  projeto: 'Visit the project', feitoPor: 'Built by', jaFizeram: 'Someone has already made something like this.', verExistente: 'See what exists', semTamanho: 'No size set yet.', parecidas: 'Similar ideas',
   entrar: 'Sign in with GitHub', sair: 'Sign out', conta: 'Account, language and theme', curtir: 'Like', curtida: 'like', curtidas: 'likes', erroCurtir: 'That was not saved. Try again.', curtiu: 'You liked {nome}.',
   entrou: 'You are signed in as {nome}.', voceSaiu: 'You signed out.', erroSair: 'Could not sign out. Try again.',
   naoAchou: { aba: 'Page not found', titulo: 'This page is still just an idea', texto: 'It does not exist, or it moved.', ver: 'See all ideas' },
@@ -158,8 +158,8 @@ const en: typeof pt = {
   tamanho: 'Size',
   tamanhos: { 1: 'Weekend', 2: 'A few weeks', 3: 'Big project' },
   explicaTamanho: { 1: 'A first version takes about two days', 2: 'More screens, rules or content', 3: 'Needs a crowd, a device or rare data' },
-  estados: { aberta: 'Open', existe: 'Already exists', arquivada: 'Archived' },
-  filtros: { aberta: 'Open', existe: 'Already exist', arquivada: 'Archived' },
+  estados: { aberta: 'Open', feita: 'Built', existe: 'Already exists', arquivada: 'Archived' },
+  filtros: { aberta: 'Open', feita: 'Built', existe: 'Already exist', arquivada: 'Archived' },
 };
 export const textos = { pt, en };
 

@@ -99,7 +99,7 @@ describe('salvar', () => {
     salvar({ ...pedido, slug: antes.slug }, raiz);
     const depois = JSON.parse(json());
     expect(depois).toHaveLength(JSON.parse(original).length);
-    expect(depois.find((d: { slug: string }) => d.slug === 'pairmodoro')).toMatchObject({ status: 'existe', projeto: antes.projeto, wada: pedido.wada });
+    expect(depois.find((d: { slug: string }) => d.slug === 'pairmodoro')).toMatchObject({ status: antes.status, projeto: antes.projeto, feitoPor: antes.feitoPor, wada: pedido.wada });
   });
   it.each([
     ['sem desenho', { formas: [] }], ['sem contraste', { wada: { combinacao: 164, fundo: 'Orange Yellow', traco: 'Red Orange' } }],

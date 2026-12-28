@@ -1,0 +1,10 @@
+---
+import type { Status } from '../lib/ideias';
+interface Props { status: Status }
+const icones: Partial<Record<Status, string>> = {
+  feita: 'M12 3.500C17 3.300 20.600 7 20.500 12C20.400 17 17 20.600 12 20.500C7 20.400 3.400 17 3.500 12C3.600 7 7 3.700 12 3.500ZM8 12.500L11 15.500L16.500 9',
+  existe: 'M10 5L5 5L5 19L19 19L19 14M14 4L20 4L20 10M20 4L11 13',
+};
+const d = icones[Astro.props.status];
+---
+{d && <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>}

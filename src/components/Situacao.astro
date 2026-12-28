@@ -1,0 +1,23 @@
+---
+/** A situação da ideia e o que dá para fazer com ela, sempre no mesmo lugar da página. */
+import type { Ideia, Idioma } from '../lib/ideias';
+import { textos } from '../lib/i18n';
+import IconeDoStatus from './IconeDoStatus.astro';
+import Medida from './Medida.astro';
+interface Props { ideia: Ideia; idioma: Idioma }
+const { ideia, idioma } = Astro.props;
+const t = textos[idioma];
+const { status, tamanho, projeto, feitoPor } = ideia;
+---
+<div class:list={['situacao', status]}>
+  <div>
+    {status !== 'aberta' && <strong class="tamanho"><IconeDoStatus status={status} />{t.estados[status]}</strong>}
+    {status === 'aberta' && tamanho && <strong class="tamanho"><Medida tamanho={tamanho} />{t.tamanhos[tamanho]}</strong>}
+    {status === 'aberta' && <p>{tamanho ? `${t.explicaTamanho[tamanho]}.` : ideia.doodle ? t.semTamanho : t.semDesenho}</p>}
+    {status === 'feita' && feitoPor && <p>{t.feitoPor} {feitoPor.link ? <a href={feitoPor.link}>{feitoPor.nome}</a> : feitoPor.nome}</p>}
+    {status === 'existe' && <p>{t.jaFizeram}</p>}
+    {status === 'arquivada' && <p>{ideia.motivo?.[idioma]}</p>}
+  </div>
+  {status === 'aberta' && <a href="#comments" data-avisar>{t.existe}</a>}
+  {status !== 'aberta' && projeto && <a class:list={['botao', status !== 'feita' && 'leve']} href={projeto}>{status === 'feita' ? t.projeto : t.verExistente}</a>}
+</div>

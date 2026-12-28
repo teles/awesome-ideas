@@ -4,6 +4,7 @@ import { rotas, textos } from '../lib/i18n';
 import { estilo } from '../lib/estilo';
 import Doodle from './Doodle.astro';
 import Curtir from './Curtir.astro';
+import IconeDoStatus from './IconeDoStatus.astro';
 import Medida from './Medida.astro';
 import Favorito from './Favorito.astro';
 interface Props { ideia: Ideia; idioma: Idioma; nivel?: 'h2' | 'h3' }
@@ -20,6 +21,6 @@ const texto = ideia.textos[idioma];
     <span class="dados"><span>{t.tipos[ideia.tipo]}</span> {ideia.tamanho && <span class="tamanho"><Medida tamanho={ideia.tamanho} />{t.tamanhos[ideia.tamanho]}</span>}</span>
     <Curtir ideia={ideia} idioma={idioma} />
   </span>
-  {ideia.status !== 'aberta' && <span class="selo">{t.estados[ideia.status]}</span>}
+  {ideia.status !== 'aberta' && <span class:list={['selo', ideia.status]}><IconeDoStatus status={ideia.status} />{t.estados[ideia.status]}</span>}
   <Favorito ideia={ideia} idioma={idioma} />
 </article>

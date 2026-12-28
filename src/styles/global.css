@@ -191,8 +191,14 @@ body:has([data-recebida]:not([hidden])) .com-estrela { display: none; } /* ali o
 .medida .cheio { fill: currentColor; }
 .rodape { display: flex; align-items: center; gap: 8px 12px; min-height: 34px; margin-top: auto; font-size: 1rem; }
 .selo { position: absolute; top: 24px; left: 24px; font-size: 1rem; padding: 4px 14px; border-radius: 99px; background: #fffdf7; color: #1c1a17; font-weight: 600; }
+.card:has(.selo) .doodle { margin-block: 28px 4px; } /* o desenho desce sem mudar a altura do card */
+.selo:has(.icone) { display: flex; align-items: center; gap: 6px; }
+.selo .icone { width: 17px; height: 17px; }
+/* A que saiu do papel vem cheia e a que já existe, só com contorno. */
+.selo.feita { background: var(--texto); color: var(--fundo); }
+.selo.existe { background: none; color: var(--texto); box-shadow: inset 0 0 0 1.5px currentColor; }
 
-.ideia { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.ideia { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px clamp(32px, 6vw, 80px); align-items: center; }
 .ideia.simples { grid-template-columns: minmax(0, 44rem); }
 .quadro { box-shadow: var(--borda-card); display: grid; place-items: center; aspect-ratio: 1; padding: 12%; border-radius: var(--raio); background: var(--fundo); }
 .quadro .doodle { width: 100%; }
@@ -204,9 +210,26 @@ body:has([data-recebida]:not([hidden])) .com-estrela { display: none; } /* ali o
 .acoes:empty { display: none; }
 .acoes + .acoes { margin-top: 14px; }
 .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 30px; }
-.wada { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--linha); font-size: 1rem; }
+.situacao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 26px; padding: 16px 20px; border-radius: 22px; box-shadow: inset 0 0 0 1px var(--linha); }
+.situacao > div { flex: 1 1 12rem; }
+.situacao p { color: var(--suave); }
+.situacao p a { color: var(--tinta); }
+.situacao > a:not(.botao) { padding-block: 10px; }
+.situacao.feita { background: var(--campo); box-shadow: inset 0 0 0 1.5px var(--borda-campo); }
+.icone { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ficha { container-type: inline-size; }
+.ficha .acoes { gap: 12px; margin-top: 20px; }
+.acoes [data-curtidas]:empty { display: none; }
+.compartilhar { display: inline-flex; align-items: center; min-height: 48px; gap: 10px; }
+/* Sem espaço para as três em uma linha, compartilhar fica só com o desenho. O nome continua para quem usa leitor de tela. */
+@container (max-width: 31rem) {
+  .ficha .acoes .botao { padding-inline: 18px; }
+  .situacao .botao { flex: 1 0 auto; text-align: center; }
+  .compartilhar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+.wada { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding-top: 22px; border-top: 1px solid var(--linha); font-size: 1rem; }
 .wada h2 { font: 600 1rem/1.4 var(--leitura); }
-.wada ul { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-block: 12px; }
+.wada ul { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .wada li { display: flex; align-items: center; gap: 10px; }
 .wada > p { color: var(--suave); }
 .amostra { width: 28px; height: 28px; border-radius: 8px; }

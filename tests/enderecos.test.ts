@@ -5,7 +5,7 @@ import { autoresDe, chaveDoAutor } from '../src/lib/autores';
 import { rotas, textos } from '../src/lib/i18n';
 import { TIPOS } from '../src/lib/conversa';
 import { existsSync, readFileSync } from 'node:fs';
-import { recentes as ideias, TAMANHOS } from '../src/lib/ideias';
+import { ESTADOS, recentes as ideias, TAMANHOS } from '../src/lib/ideias';
 
 it('cada tipo de ideia tem nome nos dois idiomas, no filtro e no formulário do GitHub', () => {
   const tipos = Object.keys(TIPOS).sort();
@@ -26,7 +26,7 @@ describe('endereços', () => {
     expect([rotas.ideia('en', miau), rotas.ideia('pt', miau)]).toEqual(['/ideas/meow/', '/pt-br/ideas/meow/']);
   });
   it('traduz os filtros na ida e na volta', () => {
-    const valores = ['app', 'site', 'bookmarklet', 'extensao', 'jogo', 'bot', 'dispositivo', 'ferramenta', 'aberta', 'existe', 'arquivada', ...ORDENS, ...TAMANHOS.map(String)];
+    const valores = ['app', 'site', 'bookmarklet', 'extensao', 'jogo', 'bot', 'dispositivo', 'ferramenta', ...ESTADOS, ...ORDENS, ...TAMANHOS.map(String)];
     expect(new Set(valores.map(paraEndereco)).size).toBe(valores.length);
     for (const v of valores) expect(doEndereco(paraEndereco(v))).toBe(v);
   });

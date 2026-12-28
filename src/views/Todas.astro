@@ -8,7 +8,7 @@ import Medida from '../components/Medida.astro';
 import { emOrdem, nomeDoAssunto } from '../lib/assuntos';
 import { autoresDe, chaveDoAutor } from '../lib/autores';
 import { ORDENS } from '../lib/busca';
-import { ativas, recentes, TAMANHOS, temDesenho, type Idioma, type Status, type Tipo } from '../lib/ideias';
+import { ativas, ESTADOS, recentes, TAMANHOS, temDesenho, type Idioma, type Tipo } from '../lib/ideias';
 import { rotas, textos } from '../lib/i18n';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
@@ -17,7 +17,8 @@ const tipos = (Object.keys(t.tipos) as Tipo[]).filter((tipo) => recentes.some((i
 const quantasPorAssunto = new Map<string, number>();
 for (const k of ativas.flatMap((i) => i.assuntos)) quantasPorAssunto.set(k, (quantasPorAssunto.get(k) ?? 0) + 1);
 const assuntos = emOrdem([...quantasPorAssunto.keys()], idioma);
-const estados: Status[] = ['aberta', 'existe', 'arquivada'];
+// Uma situação sem nenhuma ideia não vira opção.
+const estados = ESTADOS.filter((s) => recentes.some((i) => i.status === s));
 // Quem busca em inglês também acha a ideia na página em português, e vice-versa.
 const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
 ---
@@ -166,6 +167,9 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
       else if (c.name === 'desenho') c.checked = q.has('drawn');
       else if (c.type === 'radio' && doEndereco(q.get(PARAMETROS[c.name]) ?? '') === c.value) c.checked = true;
     }
+    // Um link antigo pode pedir só uma situação que hoje não tem nenhuma ideia.
+    const situacoes = campos.filter((c) => c.name === 'status');
+    if (!situacoes.some((c) => c.checked)) for (const c of situacoes) c.checked = c.defaultChecked;
     pagina = Math.max(1, Math.trunc(Number(q.get('page'))) || 1);
   };
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import paletas from '../src/data/paletas.json';
 import { contraste, montarPaleta } from '../src/lib/cores';
 import { escolherDoDia, hojeEmSaoPaulo, proximaEstreia } from '../src/lib/dia';
-import { desenhadas as ideias, noMural, parecidas, recentes, TAMANHOS, temDesenho, totalDaLista } from '../src/lib/ideias';
+import { desenhadas as ideias, ESTADOS, noMural, parecidas, recentes, TAMANHOS, temDesenho, totalDaLista } from '../src/lib/ideias';
 import { paginasVisiveis, totalDePaginas } from '../src/lib/paginacao';
 import arquivoDasParecidas from '../lista/parecidas.json';
 
@@ -18,7 +18,11 @@ describe('dados', () => {
     if (i.status === 'arquivada') expect(i.motivo?.pt && i.motivo.en).toBeTruthy();
     // O tamanho é escolhido depois: o desenho aprovado pelo robô chega sem ele.
     if (i.tamanho !== undefined) expect(TAMANHOS).toContain(i.tamanho);
-    expect(['aberta', 'existe', 'arquivada']).toContain(i.status);
+    expect(ESTADOS).toContain(i.status);
+    // Quem saiu do papel mostra onde está e quem fez. As duas coisas só fazem sentido juntas.
+    if (i.status === 'feita') expect(i.projeto && i.feitoPor?.nome).toBeTruthy(); else expect(i.feitoPor).toBeUndefined();
+    if (i.status === 'existe') expect(i.projeto).toBeTruthy();
+    if (i.projeto) expect(i.projeto).toMatch(/^https:\/\//);
     if (i.estreia !== undefined) expect(i.estreia).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(i.paleta.combinacao === null).toBe(i.status === 'arquivada');
   });

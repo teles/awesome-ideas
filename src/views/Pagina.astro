@@ -3,10 +3,10 @@ import { nomeDoAssunto } from '../lib/assuntos';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Comentarios from '../components/Comentarios.astro';
-import Medida from '../components/Medida.astro';
 import Favorito from '../components/Favorito.astro';
 import Curtir from '../components/Curtir.astro';
 import Doodle from '../components/Doodle.astro';
+import Situacao from '../components/Situacao.astro';
 import { ativas, parecidas, recentes, type Ideia, type Idioma } from '../lib/ideias';
 import { rotas, textos } from '../lib/i18n';
 import { estilo } from '../lib/estilo';
@@ -31,28 +31,23 @@ const proxima = recentes.slice(posicao + 1).find((i) => ativas.includes(i)) ?? a
       <p class="nota">{mesmaPessoa ? t.ideiaEDesenhoDe : t.ideiaDe} <a href={rotas.doAutor(idioma, ideia.autor)}>{ideia.autor.nome}</a></p>
       {desenhista && !mesmaPessoa && <p class="nota">{t.desenhoDe} {desenhista.link ? <a href={desenhista.link} rel="nofollow ugc">{desenhista.nome}</a> : desenhista.nome}</p>}
       {ideia.assuntos.length > 0 && <ul class="assuntos" aria-label={t.assuntos}>{ideia.assuntos.map((k) => <li><a href={rotas.doAssunto(idioma, k)}>{nomeDoAssunto(k, idioma)}</a></li>)}</ul>}
-      {ideia.status === 'aberta' && ideia.tamanho && <p class="nota"><span class="tamanho"><Medida tamanho={ideia.tamanho} /><strong>{t.tamanhos[ideia.tamanho]}.</strong></span> {t.explicaTamanho[ideia.tamanho]}.</p>}
-      {ideia.status === 'existe' && <p class="nota"><strong>{t.estados.existe}.</strong> {t.saiu}</p>}
-      {ideia.status === 'arquivada' && <p class="nota"><strong>{t.estados.arquivada}.</strong> {ideia.motivo?.[idioma]}</p>}
-      <div class="acoes"><Curtir ideia={ideia} idioma={idioma} comTexto /><Favorito ideia={ideia} idioma={idioma} comTexto /></div>
-      {!ideia.doodle && <p class="nota">{t.semDesenho}</p>}
-      <p class="acoes">
-        {ideia.projeto && <a class="botao" href={ideia.projeto}>{t.projeto}</a>}
-        <button type="button" class="ligacao" data-compartilhar data-copiado={t.copiado} data-erro={t.naoCopiou}>{t.compartilhar}</button>
-        {ideia.status === 'aberta' && <a href="#comments" data-avisar>{t.existe}</a>}
-      </p>
-      {paleta.combinacao && (
-        <div class="wada">
-          <h2>{t.cores}</h2>
-          <ul>
-            {[paleta.fundo, paleta.traco, paleta.detalhe, paleta.detalhe2].filter((c) => !!c).map((c) => (
-              <li><span class="amostra" style={`background:${c.hex}`}></span><span lang="en">{c.nome}</span></li>
-            ))}
-          </ul>
-          <p>{t.wada} {paleta.combinacao} {t.livro}</p>
-        </div>
-      )}
+      <Situacao ideia={ideia} idioma={idioma} />
+      <div class="acoes">
+        <Curtir ideia={ideia} idioma={idioma} comTexto /><Favorito ideia={ideia} idioma={idioma} comTexto />
+        <button type="button" class="botao leve compartilhar" data-compartilhar data-copiado={t.copiado} data-erro={t.naoCopiou}><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 13L15.500 17M15.500 7L8.500 11M6 9.500C7.500 9.500 8.500 10.500 8.500 12C8.500 13.500 7.500 14.500 6 14.500C4.500 14.500 3.500 13.500 3.500 12C3.500 10.500 4.500 9.500 6 9.500ZM18 3.500C19.500 3.500 20.500 4.500 20.500 6C20.500 7.500 19.500 8.500 18 8.500C16.500 8.500 15.500 7.500 15.500 6C15.500 4.500 16.500 3.500 18 3.500ZM18 15.500C19.500 15.500 20.500 16.500 20.500 18C20.500 19.500 19.500 20.500 18 20.500C16.500 20.500 15.500 19.500 15.500 18C15.500 16.500 16.500 15.500 18 15.500Z" /></svg><span>{t.compartilhar}</span></button>
+      </div>
     </div>
+    {paleta.combinacao && (
+      <div class="wada">
+        <h2>{t.cores}</h2>
+        <ul>
+          {[paleta.fundo, paleta.traco, paleta.detalhe, paleta.detalhe2].filter((c) => !!c).map((c) => (
+            <li><span class="amostra" style={`background:${c.hex}`}></span><span lang="en">{c.nome}</span></li>
+          ))}
+        </ul>
+        <p>{t.wada} {paleta.combinacao} {t.livro}</p>
+      </div>
+    )}
   </article>
   <nav class="abaixo" aria-label={t.vizinhas}><a rel="prev" href={rotas.ideia(idioma, anterior)}>{t.anterior}</a> <a rel="next" href={rotas.ideia(idioma, proxima)}>{t.proxima}</a></nav>
   <Comentarios ideia={ideia} idioma={idioma} />

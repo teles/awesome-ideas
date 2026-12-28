@@ -798,5 +798,8 @@
     "resumo": { "pt": "Escolha uma cor em hexadecimal e vote no melhor nome para ela", "en": "Pick a hex color and vote on the best name for it" },
     "wada": { "combinacao": 271, "fundo": "Cobalt Green", "traco": "Deep Slate Green", "detalhe": "Pomegranite Purple" } },
   { "slug": "open-discs", "tamanho": 2, "status": "aberta", "estreia": "2026-12-29",
-    "wada": { "combinacao": 303, "fundo": "Naples Yellow", "traco": "Deep Slate Olive", "detalhe": "Peach Red" } }
+    "wada": { "combinacao": 303, "fundo": "Naples Yellow", "traco": "Deep Slate Olive", "detalhe": "Peach Red" } },
+  { "slug": "tiny-flags", "tamanho": 2, "status": "aberta", "estreia": "2026-12-30",
+    "resumo": { "pt": "Bandeiras de todos os países em miniatura, feitas só com CSS", "en": "The flags of every country in miniature, made only with CSS" },
+    "wada": { "combinacao": 286, "fundo": "Orange Yellow", "traco": "Violet Blue", "detalhe": "Burnt Sienna", "detalhe2": "Peacock Blue" } }
 ]

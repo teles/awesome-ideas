@@ -31,9 +31,10 @@ export const sobre: Record<Idioma, Pagina> = {
 
 export const privacidade: Record<Idioma, Pagina> = {
   pt: {
-    titulo: 'Privacidade', abertura: 'O site não tem anúncios, não mede sua navegação e não tem banco de dados próprio.', data: 'Atualizada em 26 de dezembro de 2026',
+    titulo: 'Privacidade', abertura: 'O site não tem anúncios, não segue você por outros sites e não tem banco de dados próprio.', data: 'Atualizada em 28 de dezembro de 2026',
     partes: [
       { titulo: 'Só para ler', texto: ['Você não precisa de conta, e o site não cria cookies. A Cloudflare, que hospeda o site, recebe os dados técnicos de qualquer acesso, como o seu IP. As fotos de quem comenta vêm do GitHub, que também recebe esses dados quando elas carregam.'] },
+      { titulo: 'Contagem de visitas', texto: ['O site usa o Web Analytics da Cloudflare para saber quantas visitas recebe, quais páginas são mais lidas, de que site e de que país elas vêm, em que tipo de aparelho e se carregam rápido. Ele não usa cookies, e o Teles só vê os totais, não quem visitou.'] },
       { titulo: 'Quando você entra com o GitHub', texto: ['O site recebe seu nome de usuário, sua foto e uma autorização para agir por você só nas conversas deste projeto. Ele não recebe sua senha nem pede seu e-mail. Isso fica em um cookie cifrado, que vale por 8 horas ou até você sair.'] },
       { titulo: 'O que fica público', texto: ['Curtidas, comentários, ideias e desenhos ficam no GitHub, ligados à sua conta. As favoritas também, se você entrou: cada uma é um ❤️ na conversa da ideia. O nome e o link que você põe no crédito aparecem no site, na lista e nos dados abertos.'] },
       { titulo: 'O que fica no seu navegador', texto: ['Favoritas de quem não entrou, uma cópia das que estão na conta, tema claro ou escuro, rascunhos, cópias temporárias que deixam o site mais rápido e as páginas que você já abriu, para funcionarem sem internet. Limpar os dados do navegador apaga tudo isso.'] },
@@ -43,9 +44,10 @@ export const privacidade: Record<Idioma, Pagina> = {
     ],
   },
   en: {
-    titulo: 'Privacy', abertura: 'This site has no ads, does not track your browsing and has no database of its own.', data: 'Updated on December 26, 2026',
+    titulo: 'Privacy', abertura: 'This site has no ads, does not follow you across other sites and has no database of its own.', data: 'Updated on December 28, 2026',
     partes: [
       { titulo: 'Just reading', texto: ['You don’t need an account, and the site sets no cookies. Cloudflare, which hosts the site, receives the technical data of every visit, such as your IP address. Commenters’ photos come from GitHub, which also receives that data when they load.'] },
+      { titulo: 'Counting visits', texto: ['The site uses Cloudflare Web Analytics to learn how many visits it gets, which pages are read most, which site and country they come from, on what kind of device, and whether pages load fast. It uses no cookies, and Teles only sees totals, not who visited.'] },
       { titulo: 'When you sign in with GitHub', texto: ['The site receives your username, your photo and permission to act for you only in this project’s conversations. It never receives your password and doesn’t ask for your email. This stays in an encrypted cookie that lasts 8 hours or until you sign out.'] },
       { titulo: 'What is public', texto: ['Likes, comments, ideas and drawings live on GitHub, tied to your account. So do your favorites, if you signed in: each one is a ❤️ on the idea’s conversation. The name and link you enter for credit appear on the site, in the list and in the open data.'] },
       { titulo: 'What stays in your browser', texto: ['Favorites you saved without signing in, a copy of the ones in your account, light or dark theme, drafts, temporary copies that make the site faster and the pages you already opened, so they work offline. Clearing your browser data erases all of it.'] },

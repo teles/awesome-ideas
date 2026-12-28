@@ -800,6 +800,6 @@
   { "slug": "open-discs", "tamanho": 2, "status": "aberta", "estreia": "2026-12-29",
     "wada": { "combinacao": 303, "fundo": "Naples Yellow", "traco": "Deep Slate Olive", "detalhe": "Peach Red" } },
   { "slug": "tiny-flags", "tamanho": 2, "status": "aberta", "estreia": "2026-12-30",
-    "resumo": { "pt": "Bandeiras de todos os países em miniatura, feitas só com CSS", "en": "The flags of every country in miniature, made only with CSS" },
+    "resumo": { "pt": "Plugin de Tailwind com as bandeiras de todos os países em miniatura, só com CSS", "en": "A Tailwind plugin with the flags of every country in miniature, using only CSS" },
     "wada": { "combinacao": 286, "fundo": "Orange Yellow", "traco": "Violet Blue", "detalhe": "Burnt Sienna", "detalhe2": "Peacock Blue" } }
 ]

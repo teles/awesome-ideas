@@ -4,7 +4,8 @@ import { buscarCurtidas, colecao, completa, doDia, FORA_DA_CC0 } from '../src/li
 import { recentes } from '../src/lib/ideias';
 
 const site = new URL('https://exemplo.dev');
-const miau = recentes.find((i) => i.id === 'meow')!;
+/** Uma ideia de exemplo: o texto das ideias da lista pode mudar, e o teste não pode parar a publicação por isso. */
+const miau = { ...recentes.find((i) => i.doodle && i.status === 'aberta')!, id: 'meow', tipo: 'bookmarklet' as const, tamanho: 1 as const, textos: { pt: { nome: 'Miau', descricao: 'gatos' }, en: { nome: 'Meow', descricao: 'cats' } } };
 
 describe('dados abertos', () => {
   it('dá para percorrer todas só pelos links', () => {
@@ -21,7 +22,7 @@ describe('dados abertos', () => {
     expect(completa(miau, site)).not.toHaveProperty('likes');
   });
   it('não promete CC0 para os textos que ainda dependem do autor', () => {
-    for (const id of FORA_DA_CC0) expect(completa(recentes.find((i) => i.id === id)!, site)._links).not.toHaveProperty('license');
+    for (const i of recentes.filter((i) => FORA_DA_CC0.includes(i.id))) expect(completa(i, site)._links).not.toHaveProperty('license');
     expect(completa(miau, site)._links.license?.title).toBe('CC0-1.0');
   });
   it('traz a ideia do dia com a data', () => expect(doDia(site, null, Date.UTC(2026, 11, 26))).toMatchObject({ date: '2026-12-26', _links: { self: { href: 'https://exemplo.dev/today.json' } } }));

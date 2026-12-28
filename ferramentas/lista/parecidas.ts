@@ -59,17 +59,34 @@ export async function atualizar(vetorizar: Vetorizar, pasta = 'lista'): Promise<
     writeFileSync(arquivo, `{\n  "versao": "${versao}",\n  "parecidas": {\n${linhas.join(',\n')}\n  }\n}\n`);
     return 'nova';
   } catch (e) {
-    console.warn(`Não deu para recalcular as parecidas: ${(e as Error).message}`);
+    console.log(`::warning::Não deu para recalcular as parecidas: ${(e as Error).message}`);
     return 'falhou';
   }
 }
 
+/** Na mesma execução, o mesmo texto não vai duas vezes à IA: a lista inteira é usada para as parecidas e para o aviso de repetida. */
+export function comMemoria(vetorizar: Vetorizar): Vetorizar {
+  const feitos = new Map<string, number[]>();
+  return async (textos) => {
+    const novos = [...new Set(textos.filter((t) => !feitos.has(t)))];
+    const vetores = novos.length ? await vetorizar(novos) : [];
+    if (vetores.length !== novos.length) throw new Error(`A IA devolveu ${vetores.length} vetores para ${novos.length} textos.`);
+    novos.forEach((t, i) => feitos.set(t, vetores[i]));
+    return textos.map((t) => feitos.get(t)!);
+  };
+}
+
+/** Milissegundos antes de tentar de novo. Os testes zeram. */
+export const tempos = { espera: 3000 };
 export const pelaCloudflare = (conta: string, chave: string): Vetorizar => async (textos) => {
   const vetores: number[][] = [];
   for (let i = 0; i < textos.length; i += 50) {
-    const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${conta}/ai/run/${MODELO}`, {
+    const pedir = () => fetch(`https://api.cloudflare.com/client/v4/accounts/${conta}/ai/run/${MODELO}`, {
       method: 'POST', headers: { Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ text: textos.slice(i, i + 50) }), signal: AbortSignal.timeout(60_000),
     });
+    let r = await pedir();
+    // Ocupada ou com um erro passageiro: espera um pouco e tenta mais uma vez.
+    if (r.status === 429 || r.status >= 500) { await new Promise((ok) => setTimeout(ok, tempos.espera)); r = await pedir(); }
     if (!r.ok) throw new Error(`a Cloudflare respondeu ${r.status}`);
     vetores.push(...((await r.json()) as { result: { data: number[][] } }).result.data);
   }
@@ -81,13 +98,13 @@ export async function guardarVetores(vetorizar: Vetorizar, pasta = 'lista', dest
   try {
     const ideias = lerIdeias(pasta);
     writeFileSync(destino, codificar(criarBase(ideias.map((i) => i.slug), await vetoresDaLista(ideias, vetorizar))));
-  } catch (e) { console.warn(`O aviso de ideia repetida fica desligado até a próxima publicação: ${(e as Error).message}`); }
+  } catch (e) { console.log(`::warning::O aviso de ideia repetida fica desligado até a próxima publicação: ${(e as Error).message}`); }
 }
 
 if (import.meta.main) {
   const { CLOUDFLARE_ACCOUNT_ID: conta, CLOUDFLARE_API_TOKEN: chave } = process.env;
   if (!conta || !chave) throw new Error('Faltam CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_API_TOKEN.');
-  const vetorizar = pelaCloudflare(conta, chave);
+  const vetorizar = comMemoria(pelaCloudflare(conta, chave));
   console.log(`Ideias parecidas: ${await atualizar(vetorizar)}.`);
   await guardarVetores(vetorizar);
 }

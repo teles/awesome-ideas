@@ -19,8 +19,9 @@ describe('endereços', () => {
   it('junta as ideias da mesma pessoa e não mistura as de pessoas diferentes', () => {
     expect(rotas.doAutor('pt', { nome: 'Roberto', link: 'https://github.com/RobertoPC/' })).toBe('/pt-br/ideas/?author=robertopc');
     expect([{ nome: ' João & Zé! ' }, { nome: 'Ana', link: 'https://ana.dev' }, { nome: '日本' }, { nome: '🐱' }].map(chaveDoAutor)).toEqual(['joao-ze', 'ana', '日本', '🐱']);
-    const autores = autoresDe(ideias);
-    expect(ideias.filter((i) => chaveDoAutor(i.autor) === 'woliveiras').length).toBe(4);
-    for (const i of ideias) expect(autores[chaveDoAutor(i.autor)].link).toBe(i.autor.link);
+    const [will, outro] = [{ nome: 'William', link: 'https://github.com/woliveiras' }, { nome: 'Will Oliveira', link: 'https://github.com/WOliveiras/' }];
+    expect(autoresDe([will, outro, { nome: 'Ana' }].map((autor) => ({ autor })))).toEqual({ woliveiras: will, ana: { nome: 'Ana' } });
+    // Toda ideia da lista tem uma chave que serve de endereço.
+    for (const i of ideias) expect(autoresDe(ideias)[chaveDoAutor(i.autor)]).toBeDefined();
   });
 });

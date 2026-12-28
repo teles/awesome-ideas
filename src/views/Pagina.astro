@@ -54,7 +54,7 @@ const proxima = recentes.slice(posicao + 1).find((i) => ativas.includes(i)) ?? a
       )}
     </div>
   </article>
-  <nav class="abaixo"><a rel="prev" href={rotas.ideia(idioma, anterior)}>{t.anterior}</a> <a rel="next" href={rotas.ideia(idioma, proxima)}>{t.proxima}</a></nav>
+  <nav class="abaixo" aria-label={t.vizinhas}><a rel="prev" href={rotas.ideia(idioma, anterior)}>{t.anterior}</a> <a rel="next" href={rotas.ideia(idioma, proxima)}>{t.proxima}</a></nav>
   <Comentarios ideia={ideia} idioma={idioma} />
   <section>
     <h2 class="titulo menor">{t.parecidas}</h2>

@@ -199,7 +199,7 @@ const paleta = montarPaleta(padrao);
     try {
       await enviarIdeia({
         language: lingua, name: campo('nome'), description: campo('descricao'), otherName: campo('outroNome'), otherDescription: campo('outroDescricao'), type: paraEndereco(campo('tipo')), tags: escolhidos(),
-        author: campo('autor'), link: campo('link'), colors: campo('cores'), drawingIdea: formas.length ? '' : campo('desenho'), acceptsLicense: true,
+        author: campo('autor'), link: campo('link'), colors: campo('cores'), drawingIdea: formas.length ? '' : campo('desenho'), acceptsLicense: form.querySelector<HTMLInputElement>('[name=aceite]')!.checked,
         ...(formas.length && { drawing: paraApi({ combinacao: Number(cores().dataset.combinacao), formas }), acceptsDrawingLicense: true }),
       });
       prancheta.tirar();

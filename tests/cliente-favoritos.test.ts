@@ -6,15 +6,16 @@ let conta: Set<string>;
 let dentro: boolean;
 let cair: number | null;
 const textos = { erro: 'erro', publica: 'publica' };
-const recado = { toggleAttribute() {}, textContent: '' };
+/** O aviso da página, com o botão de fechar que os erros ganham. */
+const recado = { toggleAttribute() {}, textContent: '', dataset: { fechar: 'Fechar' }, botoes: [] as { clicar?: () => void }[], append(...partes: unknown[]) { this.botoes.push(...partes.filter((p) => typeof p === 'object') as { clicar?: () => void }[]); } };
 const pagina = async () => { vi.resetModules(); return import('../src/lib/cliente-favoritos'); };
 const daqui = () => JSON.parse(guardado.get('favoritos') ?? '[]');
 
 beforeEach(() => {
   [guardado, pedidos, conta, dentro, cair] = [new Map(), [], new Set(), false, null];
-  recado.textContent = '';
+  [recado.textContent, recado.botoes] = ['', []];
   const caixa = { getItem: (k: string) => guardado.get(k) ?? null, setItem: (k: string, v: string) => guardado.set(k, v), removeItem: (k: string) => guardado.delete(k) };
-  for (const [nome, v] of Object.entries({ localStorage: caixa, sessionStorage: caixa, location: { href: '', pathname: '/ideas/', search: '' }, dispatchEvent: () => true, document: { querySelector: () => recado } })) vi.stubGlobal(nome, v);
+  for (const [nome, v] of Object.entries({ localStorage: caixa, sessionStorage: caixa, location: { href: '', pathname: '/ideas/', search: '' }, dispatchEvent: () => true, document: { querySelector: () => recado, createElement: () => { const botao: { clicar?: () => void; addEventListener(_: string, clicar: () => void): void } = { addEventListener(_, clicar) { botao.clicar = clicar; } }; return botao; } } })) vi.stubGlobal(nome, v);
   vi.stubGlobal('fetch', async (url: string, { method, body }: { method: string; body?: string }) => {
     if (url === '/api/me') return Response.json(dentro ? { login: 'ana', avatar: '' } : null);
     if (url === '/api/likes') return Response.json({ totals: {}, mine: [], favorites: [...conta] });
@@ -57,6 +58,11 @@ it('se a conta falhar, volta como estava', async () => {
   const f = await pagina();
   await f.alternarFavorito('meow', textos);
   expect([f.favoritos(), recado.textContent]).toEqual([[], 'erro']);
+  // O erro não some sozinho: fica até a pessoa fechar.
+  await new Promise((ok) => setTimeout(ok, 20));
+  expect(recado.textContent).toBe('erro');
+  recado.botoes[0].clicar!();
+  expect(recado.textContent).toBe('');
 });
 it('quando o login vence, as da conta continuam aparecendo; ao sair, somem', async () => {
   dentro = true;

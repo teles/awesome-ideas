@@ -1,9 +1,11 @@
 # Site do Awesome Ideas
 
-O repositório tem duas branches que não se misturam:
+O trabalho acontece em duas branches que não se misturam:
 
 - `main`: a lista de ideias, em `ideias.json`, e os READMEs montados a partir dela.
 - `site`: este código. Abra os PRs do site para ela.
+
+As outras branches são antigas e ficam como estão. Não apague a `redirecionamento`: é ela que o GitHub Pages publica no endereço antigo (`teles.dev.br/awesome-ideas`), para levar quem chega lá ao site novo. A `gh-pages` guarda o site de 2020.
 
 O site mostra todas as ideias da lista. As que têm desenho também estão em `src/data/apresentacao.json`, com as cores, o resumo do card e a situação; as outras aparecem em um card só com texto. Para trabalhar nele, deixe a `main` aberta na pasta `lista/`:
 
@@ -15,6 +17,8 @@ npm install
 npm run dev
 ```
 
+Precisa do Node 22 (a versão exata está em `engines`, no `package.json`). Antes de abrir um PR, rode `npm test`, `npm run check` e `npm run build`: o CI roda os três.
+
 ## Como uma ideia entra na lista
 
 1. Alguém manda a ideia pela página "Mandar ideia" do site ou abre uma conversa na categoria "Ideas" das Discussions.
@@ -22,7 +26,18 @@ npm run dev
 3. O workflow `site.yml` copia a ideia para a lista, refaz os READMEs e publica o site. O número da conversa é o número da ideia em todo lugar.
 4. Com o site publicado, o robô comenta na conversa que a ideia está no ar, e o GitHub avisa quem a mandou.
 
-Não há outro caminho, nem para as ideias do Teles. Se faltar o texto ou a licença, o robô tira a etiqueta e explica o motivo na conversa. Quem não preencheu o crédito é creditado pelo nome no GitHub, e o idioma que faltar repete o outro.
+Não há outro caminho, nem para as ideias do Teles. Se faltar o texto ou a licença, o robô tira a etiqueta e explica o motivo na conversa, nas duas línguas. Uma conversa com problema não segura as outras. Quem não preencheu o crédito é creditado pelo nome no GitHub, e o idioma que faltar repete o outro.
+
+### O que o robô recusa
+
+O robô publica o que está escrito na conversa, então ele só aceita o que quem aprova consegue ver no GitHub (`conferirCorpo`, em `src/lib/conversa.ts`, e `ferramentas/github/aprovacao.ts`):
+
+- **Texto escondido:** comentários (`<!-- -->`), marcação HTML, como `<details>` ou `<qualquer coisa>`, referências de link, caracteres invisíveis e seções repetidas.
+- **Texto que mudou depois da etiqueta:** a publicação recebe do GitHub a conversa como estava quando a etiqueta foi posta e compara com a de agora. Se quem mandou editou nesse meio-tempo, a etiqueta sai e o robô pede uma nova conferência.
+- **Texto que não dá para confirmar:** quando a publicação não rodou na hora da etiqueta (várias aprovações seguidas, por exemplo) e a última edição não foi do Teles, o robô espera a publicação daquela etiqueta. Se ela não vier até a da madrugada, a etiqueta sai. Basta conferir o texto e pôr a etiqueta de novo.
+- **Crédito que o site não consegue guardar:** colchetes no nome de quem tem link, ou dois links.
+
+Nada disso vale para as conversas abertas e editadas só pelo Teles.
 
 ### Corrigir uma ideia que já está na lista
 
@@ -35,7 +50,9 @@ Sem a etiqueta, editar a conversa não muda nada, para ninguém alterar o site s
 
 Se alguém mudar `ideias.json` à mão, a publicação para e explica o que fazer (`ferramentas/lista/trava.ts`). Para o que não tem etiqueta, como tirar uma ideia, ponha `[manual]` na mensagem do commit. Tirar a etiqueta `approved` não tira a ideia da lista.
 
-Para recusar, comente o motivo e feche a conversa. Quem mandou acompanha tudo em `/my-ideas/`: **Em análise** (aberta, sem etiqueta), **No ar** (na lista) ou **Não entrou** (fechada), com o último comentário do Teles ou do robô como recado.
+Para tirar uma ideia que tem desenho, a ordem importa: primeiro apague o registro dela em `src/data/apresentacao.json` e o arquivo em `src/doodles/`, na `site`; só depois tire a linha de `ideias.json`, na `main`. Ao contrário, o site não constrói, porque sobra um desenho sem ideia. Prefira arquivar: a página e os links continuam valendo.
+
+Para recusar, comente o motivo e feche a conversa. Quem mandou acompanha tudo em `/my-ideas/`: **Em análise** (aberta, sem etiqueta), **Aprovada** (com a etiqueta, nos minutos até a publicação), **No ar** (na lista) ou **Não entrou** (fechada), com o último comentário do Teles ou do robô como recado.
 
 ### Quando fechar uma conversa
 
@@ -106,13 +123,13 @@ O código está em `ferramentas/desenhar/` e não entra no site publicado.
 Tudo fica nas Discussions do repositório, em nome de quem fez. A curtida é um 👍 na conversa e a favorita é um ❤️. Sem login, as favoritas ficam só no navegador, e o site pergunta antes de levá-las para a conta.
 
 - **Joinha:** é a reação 👍 na conversa da ideia, uma por conta.
-- **Cache:** quem não entrou recebe uma cópia de até um minuto, guardada na Cloudflare. A contagem de curtidas também vale por um minuto no navegador. No `npm run dev:github` não há a cópia da Cloudflare.
+- **Cache:** quem não entrou recebe uma cópia guardada na Cloudflare: de até um minuto para as curtidas e de até dez para os comentários. Um comentário novo apaga a cópia da ideia dele. Se o GitHub falhar, vale a última resposta boa, por até um dia. Todas as visitas sem login dividem uma só cota do GitHub, e é isso que a cópia protege. A contagem de curtidas também vale por um minuto no navegador. No `npm run dev:github` não há a cópia da Cloudflare.
 - **Comentários:** ficam na mesma conversa. Quem quer responder a um comentário específico usa o link para o GitHub. O que for escondido por lá some do site.
 - **Mandar ideia:** cria uma conversa na categoria "Ideas", no mesmo formato de todas as outras (`src/lib/conversa.ts`).
 
 Todas as conversas ficam na categoria "Ideas", aberta a qualquer pessoa. Em `lista/ideias.json`, `discussao` diz qual é a conversa de cada ideia, e o site lê dela só as curtidas e os comentários.
 
-A API fica em `api/` e roda como Pages Function no mesmo endereço do site, em `/api`. Ela faz o login pelo GitHub App, guarda o acesso em um cookie cifrado que a página não consegue ler e repassa as ações ao GitHub. Não há banco de dados. O login dura 8 horas; depois, um clique entra de novo. Quem não entrou vê votos e comentários com até um minuto de atraso.
+A API fica em `api/` e roda como Pages Function no mesmo endereço do site, em `/api`. Ela faz o login pelo GitHub App, guarda o acesso em um cookie cifrado que a página não consegue ler e repassa as ações ao GitHub. Não há banco de dados. O login dura 8 horas; depois, um clique entra de novo. Quem não entrou vê os votos com até um minuto de atraso e os comentários com até dez.
 
 Os campos, os valores e os erros da API são em inglês, com os mesmos nomes dos dados abertos (`name`, `description`, `type`, `pt-BR`). O formato está em `src/lib/participar.ts`. Ela serve só a este site e pode mudar sem aviso: para usar as ideias em outro lugar, prefira os [dados abertos](#dados-abertos).
 
@@ -133,7 +150,7 @@ O site fica na Cloudflare Pages, em <https://awesome-ideas.dev>. O endereço ant
    - Where can this GitHub App be installed: Any account. Se ficar só na sua conta, o GitHub não deixa mais ninguém entrar no site.
    - Depois de criar, gere um client secret e uma private key, e instale o app só neste repositório.
 3. **Cloudflare:** crie o projeto com `npx wrangler pages project create awesome-ideas --production-branch main`. Ponha o Client ID em `wrangler.jsonc` e, em Settings > Variables and Secrets do projeto, cadastre como segredos `GITHUB_CLIENT_SECRET`, `GITHUB_PRIVATE_KEY` (o conteúdo do arquivo `.pem`) e `SESSAO_CHAVE` (um texto longo e aleatório, como o de `openssl rand -base64 32`).
-4. **GitHub Actions:** nos segredos do repositório, cadastre `CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN`, com a permissão Cloudflare Pages > Edit.
+4. **GitHub Actions:** nos segredos do repositório, cadastre `CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN`, com as permissões Cloudflare Pages > Edit e Workers AI > Read. A segunda é a das ideias parecidas: sem ela, a publicação segue, mas avisa que não recalculou.
 
 Para usar o GitHub de verdade na sua máquina, ponha `GITHUB_CLIENT_ID` e os três segredos em um arquivo `.dev.vars` e rode `npm run dev:github`. O arquivo é ignorado pelo Git. Atenção: nesse modo, votos e comentários são públicos de verdade.
 
@@ -165,7 +182,7 @@ Todos os endereços são em inglês. A versão principal fica na raiz (`/ideas/m
 
 ### Trocar de domínio
 
-Atualize `site` em `astro.config.mjs` e a Callback URL do GitHub App. Quem estiver logado precisa entrar de novo.
+O endereço está em três lugares: `src/lib/endereco.ts` (o site, os robôs e o aviso no começo da lista dos READMEs saem dele), o workflow `site.yml`, na `main` (`environment.url` e `CURTIDAS_URL`), e a Callback URL do GitHub App. Quem estiver logado precisa entrar de novo.
 
 ## Assuntos
 
@@ -175,7 +192,7 @@ Para criar um, acrescente a linha no arquivo e a opção em `.github/DISCUSSION_
 
 ## Status
 
-- `aberta`: entra no rodízio da ideia do dia, na ordem do arquivo. Com `estreia` (uma data, como `2026-12-28`), passa na frente e sai nesse dia; o robô escolhe o próximo dia livre para cada desenho aprovado.
+- `aberta`: entra no rodízio da ideia do dia, na ordem do arquivo. Com `estreia` (uma data, como `2026-12-28`), passa na frente e sai nesse dia; o robô escolhe o próximo dia livre para cada desenho aprovado. Não apague as datas que já passaram: a fila conta com elas para continuar de onde parou.
 - `existe`: informe o link em `projeto`.
 - `arquivada`: informe `motivo` em português e inglês e deixe `wada` de fora. A ideia mantém a página, mas sai do total e das setas de anterior e próxima.
 

@@ -57,7 +57,7 @@ const tituloFinal = titulo ? `${titulo} | ${t.site}` : `${t.site}: ${t.slogan}`;
     <a class="pular" href="#conteudo">{t.pular}</a>
     <header class="topo">
       <a class="marca" lang="en" href={rotas.dia(idioma)}>{t.site}</a>
-      <nav>
+      <nav aria-label={t.menu}>
         <a href={rotas.dia(idioma)} aria-current={atual === 'dia' ? 'page' : undefined}>{t.dia}</a>
         <a href={rotas.todas(idioma)} aria-current={atual === 'todas' ? 'page' : undefined}>{t.todas}</a>
         <a href={rotas.mandar(idioma)} aria-current={atual === 'mandar' ? 'page' : undefined}>{t.menuMandar}</a>
@@ -65,12 +65,12 @@ const tituloFinal = titulo ? `${titulo} | ${t.site}` : `${t.site}: ${t.slogan}`;
       <Conta idioma={idioma} alternativas={alternativas} />
     </header>
     <main id="conteudo"><slot /></main>
-    <p class="recado" role="status" data-recado></p>
+    <p class="recado" role="status" data-recado data-fechar={t.fechar}></p>
     <footer class="pe">
       <p class="com-estrela"><Estrela idioma={idioma} /></p>
       <p>{t.origem.replace('{n}', String(totalDaLista))} <a href={t.enderecoLista}>{t.lista}</a></p>
-      <p>{t.licencas} <a href="https://github.com/teles/awesome-ideas/blob/main/LICENCAS.md">{t.verLicencas}</a></p>
-      <p>{t.feito} <a href="https://github.com/teles">Teles</a>. <a href={rotas.feed(idioma)}>{t.assinar}</a>. <a href="https://github.com/teles/awesome-ideas/blob/site/CONTRIBUTING.md#dados-abertos">{t.dados}</a></p>
+      <p>{t.licencas} <a href="https://github.com/teles/awesome-ideas/blob/main/LICENCAS.md" hreflang="pt-BR">{t.verLicencas}</a></p>
+      <p>{t.feito} <a href="https://github.com/teles">Teles</a>. <a href={rotas.feed(idioma)}>{t.assinar}</a>. <a href="https://github.com/teles/awesome-ideas/blob/site/CONTRIBUTING.md#dados-abertos" hreflang="pt-BR">{t.dados}</a></p>
       <p><a href={rotas.sobre(idioma)}>{t.linkSobre}</a>. <a href={rotas.privacidade(idioma)}>{t.linkPrivacidade}</a>. <a href={alternativas[outro]} lang={outro === 'pt' ? 'pt-BR' : 'en'} hreflang={outro === 'pt' ? 'pt-BR' : 'en'}>{outro === 'pt' ? 'Ver em português' : 'See in English'}</a></p>
     </footer>
   </body>

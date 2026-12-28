@@ -1,6 +1,7 @@
 /** O texto da conversa de uma ideia no GitHub: é igual para todas, venham do site, do formulário do GitHub ou da lista antiga. */
 import { escreverAssuntos, lerAssuntos } from './assuntos.ts';
 import { SITE } from './endereco.ts';
+import { Motivo } from './motivo.ts';
 
 export type IdiomaDaIdeia = 'pt' | 'en';
 export interface NomeETexto { nome: string; texto: string }
@@ -50,22 +51,26 @@ const DESENHO_GUARDADO = /<details><summary>Dados do desenho \/ Drawing data<\/s
 /** Letras que não aparecem na tela ou que mudam a ordem do que se lê. O "junta" dos emojis (U+200D) fica de fora. */
 const INVISIVEIS = /[\u200B\u200E\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/;
 
-/** Quem aprova lê a conversa como o GitHub a mostra, e o robô publica o que está escrito. Aqui o robô recusa o que o GitHub esconderia.
+/** Quem aprova lê a conversa como o GitHub a mostra, e o robô publica o que está escrito. Aqui o robô acha o que o GitHub esconderia.
  *  Devolve o motivo, ou null se a conversa pode ser lida com segurança. */
-export function conferirCorpo(corpo: string): string | null {
+export function conferirCorpo(corpo: string): Motivo | null {
   const texto = corpo.replace(/\r/g, '');
   // O único bloco recolhido que vale é o do desenho, que o próprio site escreve.
   const visivel = texto.replace(DESENHO_GUARDADO, '');
-  if (visivel.includes('<!--')) return 'o texto tem um comentário escondido (`<!-- -->`)';
-  if (/<\/?[a-zA-Z][^>\n]*>/.test(visivel)) return 'o texto tem marcação HTML, que o GitHub não mostra como está escrita';
-  if (/^ {0,3}\[[^\]\n]+\]:/m.test(visivel)) return 'o texto tem uma referência de link, que o GitHub esconde';
-  if (INVISIVEIS.test(visivel)) return 'o texto tem caracteres invisíveis';
-  const titulos = [...texto.matchAll(SECAO)].map((t) => semAcento(t[1]));
-  const repetido = titulos.find((t, n) => titulos.indexOf(t) !== n);
-  return repetido ? `a seção "${repetido}" aparece mais de uma vez` : null;
+  if (visivel.includes('<!--')) return new Motivo('o texto tem um comentário escondido (`<!-- -->`)', 'the text has a hidden comment (`<!-- -->`)');
+  const marca = visivel.match(/<\/?[a-zA-Z][^>\n]*>/)?.[0];
+  if (marca) return new Motivo(`o texto tem \`${marca.replaceAll('`', '')}\`, que o GitHub lê como marcação e não mostra`, `the text has \`${marca.replaceAll('`', '')}\`, which GitHub reads as markup and does not show`);
+  if (/^ {0,3}\[[^\]\n]+\]:/m.test(visivel)) return new Motivo('o texto tem uma referência de link, que o GitHub esconde', 'the text has a link reference, which GitHub hides');
+  if (INVISIVEIS.test(visivel)) return new Motivo('o texto tem caracteres invisíveis', 'the text has invisible characters');
+  const titulos = [...texto.matchAll(SECAO)].map((t) => t[1].trim());
+  const repetido = titulos.find((t, n) => titulos.findIndex((outro) => semAcento(outro) === semAcento(t)) !== n);
+  return repetido ? new Motivo(`a seção "${repetido}" aparece mais de uma vez`, `the "${repetido}" section appears more than once`) : null;
 }
 
 export const secaoDeAssuntos = (chaves: string[]) => `### ${TITULOS.assuntos}\n\n${escreverAssuntos(chaves)}`;
+
+/** O formulário do GitHub não põe o nome no texto: nesse caso ele vem do título, que muda sem deixar registro de edição. */
+export const usaOTitulo = (corpo: string) => { const { pt, en } = lerConversa('\u0000', corpo); return [pt, en].some((t) => t?.nome === '\u0000'); };
 
 /** Lê de volta o que `escreverConversa` e o formulário do GitHub escrevem. O título da conversa é o nome quando o texto não traz outro. */
 export function lerConversa(titulo: string, corpo: string): DadosDaIdeia & { desconhecidos: string[] } {

@@ -9,6 +9,8 @@ import { lerIdeias } from '../lista/montar.ts';
 import { pelaCloudflare, vetoresDaLista } from '../lista/parecidas.ts';
 
 const MARCA = '<!-- parecidas -->';
+/** O nome de uma ideia vai dentro de um link: sem isto, ele poderia fechar o link, abrir outro ou chamar alguém. */
+const semMarcacao = (t: string) => t.replace(/[\\[\]()*_`<>@#|~!]/g, (c) => (c === '@' || c === '<' ? '' : `\\${c}`));
 
 /** Os assuntos que mais aparecem nas ideias vizinhas. Na lista atual, 6 em cada 10 sugestões com três votos acertam: é uma ajuda, não uma decisão. */
 export function sugerirAssuntos(vizinhas: ItemDaLista[], votos = 3): string[] {
@@ -24,7 +26,7 @@ export async function montarAviso(titulo: string, corpo: string, ideias: ItemDaL
   const [consultas, base] = [await vetorizar(textos), criarBase(ideias.map((i) => i.slug), await vetoresDaLista(ideias, vetorizar))];
   const slugs = acharParecidas(consultas, base);
   const sugeridos = assuntos?.length ? [] : sugerirAssuntos(acharParecidas(consultas, base, { corte: -1, folga: Infinity, quantas: 8 }).map((s) => ideias.find((i) => i.slug === s)!));
-  const linhas = slugs.map((slug) => ideias.find((i) => i.slug === slug)!).map((i) => `- [${i.pt.nome}](${SITE}/pt-br/ideas/${i.slug}/)${i.en.nome === i.pt.nome ? '' : ` / [${i.en.nome}](${SITE}/ideas/${i.slug}/)`}`);
+  const linhas = slugs.map((slug) => ideias.find((i) => i.slug === slug)!).map((i) => `- [${semMarcacao(i.pt.nome)}](${SITE}/pt-br/ideas/${i.slug}/)${i.en.nome === i.pt.nome ? '' : ` / [${semMarcacao(i.en.nome)}](${SITE}/ideas/${i.slug}/)`}`);
   // O que a pessoa escreveu vai como código, para não virar link nem chamar ninguém.
   const partes = [
     slugs.length && `Estas ideias da lista se parecem com esta: / These ideas on the list look similar:\n\n${linhas.join('\n')}`,
@@ -44,9 +46,9 @@ if (import.meta.main) {
     if (!data || errors?.length) throw new Error(errors?.[0].message ?? `GitHub respondeu ${r.status}`);
     return data;
   };
-  const { repository: { discussion: d } } = await pedir('query($dono: String!, $nome: String!, $numero: Int!) { repository(owner: $dono, name: $nome) { discussion(number: $numero) { id title body category { slug } comments(first: 50) { nodes { body } } } } }', { dono, nome, numero: Number(NUMERO) });
+  const { repository: { discussion: d } } = await pedir('query($dono: String!, $nome: String!, $numero: Int!) { repository(owner: $dono, name: $nome) { discussion(number: $numero) { id title body category { slug } comments(first: 50) { nodes { body author { login } } } } } }', { dono, nome, numero: Number(NUMERO) });
   const ideias = lerIdeias();
-  const pular = d.category.slug !== 'ideas' || ideias.some((i) => i.discussao === Number(NUMERO)) || d.comments.nodes.some((c: { body: string }) => c.body.startsWith(MARCA));
+  const pular = d.category.slug !== 'ideas' || ideias.some((i) => i.discussao === Number(NUMERO)) || d.comments.nodes.some((c: { body: string; author: { login: string } | null }) => c.author?.login === 'github-actions' && c.body.startsWith(MARCA));
   const aviso = pular ? null : await montarAviso(d.title, d.body, ideias, pelaCloudflare(CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN));
   if (aviso) await pedir('mutation($id: ID!, $texto: String!) { addDiscussionComment(input: { discussionId: $id, body: $texto }) { clientMutationId } }', { id: d.id, texto: aviso });
   console.log(aviso ? `#${NUMERO}: comentei as parecidas.` : `#${NUMERO}: nada a comentar.`);

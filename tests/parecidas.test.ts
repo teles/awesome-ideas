@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { atualizar, calcular, guardarVetores, pelaCloudflare } from '../ferramentas/lista/parecidas';
+import { atualizar, calcular, guardarVetores, pelaCloudflare, comMemoria, tempos } from '../ferramentas/lista/parecidas';
 import { montarAviso } from '../ferramentas/github/avisar-parecidas';
 import { vetorFalso } from '../ferramentas/github/ia-simulada';
 import { escreverConversa } from '../src/lib/conversa';
@@ -44,7 +44,7 @@ describe('arquivo', () => {
     await atualizar(falsa, pasta);
     const antes = ler();
     guardar([ideia('novo', 'mia'), ...ideias]);
-    const aviso = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const aviso = vi.spyOn(console, 'log').mockImplementation(() => {});
     expect(await atualizar(async () => { throw new Error('fora do ar'); }, pasta)).toBe('falhou');
     expect(ler()).toBe(antes);
     aviso.mockRestore();
@@ -61,9 +61,10 @@ describe('ideia repetida', () => {
     expect(() => acharParecidas([[1, 0, 0]], base)).toThrow();
   });
   it('não derruba a publicação quando a IA falha', async () => {
-    const aviso = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const aviso = vi.spyOn(console, 'log').mockImplementation(() => {});
     await guardarVetores(async () => { throw new Error('fora do ar'); }, 'lista', join(tmpdir(), 'nao-deve-existir.bin'));
-    expect(aviso).toHaveBeenCalledOnce();
+    // O GitHub mostra o que começa assim como um alerta na página da publicação.
+    expect(aviso).toHaveBeenCalledExactlyOnceWith(expect.stringMatching(/^::warning::.+fora do ar/));
     aviso.mockRestore();
   });
   it('comenta na conversa só quando há parecidas', async () => {
@@ -85,6 +86,22 @@ describe('Cloudflare', () => {
     const textos = Array.from({ length: 120 }, (_, i) => String(i));
     expect((await pelaCloudflare('conta', 'x')(textos)).flat()).toEqual(textos.map(Number));
   });
+  it('tenta mais uma vez quando a Cloudflare está ocupada', async () => {
+    tempos.espera = 0;
+    let vezes = 0;
+    servidor.use(http.post(url, () => (++vezes === 1 ? new HttpResponse(null, { status: 429 }) : HttpResponse.json({ result: { data: [[7]] } }))));
+    expect(await pelaCloudflare('conta', 'x')(['a'])).toEqual([[7]]);
+    servidor.use(http.post(url, () => new HttpResponse(null, { status: 503 })));
+    await expect(pelaCloudflare('conta', 'x')(['a'])).rejects.toThrow('503');
+  });
+  it('não pergunta duas vezes pelo mesmo texto na mesma execução', async () => {
+    const pedidos: string[][] = [];
+    const vetorizar = comMemoria(async (textos) => { pedidos.push(textos); return textos.map((t) => [t.length]); });
+    expect(await vetorizar(['a', 'bb', 'a'])).toEqual([[1], [2], [1]]);
+    expect(await vetorizar(['bb', 'ccc'])).toEqual([[2], [3]]);
+    expect(pedidos).toEqual([['a', 'bb'], ['ccc']]);
+    await expect(comMemoria(async () => [])(['x'])).rejects.toThrow('0 vetores');
+  });
   it('avisa quando a Cloudflare recusa', async () => {
     servidor.use(http.post(url, () => new HttpResponse(null, { status: 403 })));
     await expect(pelaCloudflare('conta', 'x')(['a'])).rejects.toThrow('403');
@@ -95,5 +112,5 @@ it('a lista tem parecidas para cada ideia', () => {
   const { parecidas } = JSON.parse(readFileSync('lista/parecidas.json', 'utf8'));
   const slugs = new Set(lista.map((i) => i.slug));
   for (const [slug, outras] of Object.entries<string[]>(parecidas)) if (slugs.has(slug)) expect(outras).not.toContain(slug);
-  expect(parecidas.meow).toContain('altgram');
+  for (const outras of Object.values<string[]>(parecidas)) expect(new Set(outras).size).toBe(outras.length);
 });

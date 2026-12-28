@@ -74,14 +74,15 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
       </details>
     </form>
   </div>
-  <p class="achou" role="status" data-achou={JSON.stringify(t.busca.achou)}></p>
+  <p class="oculto" role="status" data-anuncio data-contagem={JSON.stringify(t.contagem)}></p>
+  <p class="achou" data-achou={JSON.stringify(t.busca.achou)}></p>
   <ul class="mural" tabindex="-1">
     {recentes.map((ideia) => (
       <li data-id={ideia.id} data-outro={`${ideia.textos[outro].nome} ${ideia.textos[outro].descricao} ${ideia.assuntos.map((k) => `${nomeDoAssunto(k, 'pt')} ${nomeDoAssunto(k, 'en')}`).join(' ')}`} data-assuntos={ideia.assuntos.join(' ')} data-desenho={ideia.doodle && ''} data-autor={chaveDoAutor(ideia.autor)} data-tipo={ideia.tipo} data-tamanho={ideia.tamanho} data-status={ideia.status} hidden={ideia.status === 'arquivada'}><Card ideia={ideia} idioma={idioma} /></li>
     ))}
   </ul>
   <nav class="paginas" aria-label={t.paginas} data-paginas data-pagina={t.pagina} data-anterior={t.anterior} data-proxima={t.proxima} hidden></nav>
-  <p class="faixa" role="status" data-faixa={t.faixa}></p>
+  <p class="faixa" data-faixa={t.faixa}></p>
   <div class="sem-favoritas" data-nada data-textos={JSON.stringify([t.busca.nada, t.busca.nadaFiltros])} hidden>
     <Doodle svg={submarinoSvg} />
     <h2 class="titulo" data-nada-titulo></h2>
@@ -95,7 +96,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
     <p>{t.comoFavoritar}</p>
     <button type="button" class="botao" data-limpar>{t.verTodas}</button>
   </div>
-  <p class="vazio" role="status"><span data-vazio hidden>{t.vazio} <button type="button" data-limpar>{t.limpar}</button></span></p>
+  <p class="vazio"><span data-vazio hidden>{t.vazio} <button type="button" data-limpar>{t.limpar}</button></span></p>
 </Base>
 <script>
   import { favoritos } from '../lib/cliente-favoritos';
@@ -112,6 +113,8 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
   const itens = [...mural.querySelectorAll<HTMLElement>(':scope > li[data-id]')];
   const busca = form.querySelector<HTMLInputElement>('[name=q]')!;
   const achou = el('[data-achou]');
+  const anuncio = el('[data-anuncio]');
+  let jaMostrou = false; // o que já está na tela ao abrir a página não precisa ser anunciado
   const nada = el('[data-nada]');
   const cards = itens.map((li) => {
     const nome = li.querySelector<HTMLElement>('.nome a')!;
@@ -193,7 +196,8 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
   const celular = matchMedia('(max-width: 760px)');
   const naGaveta = (menu: HTMLElement) => celular.matches && gaveta.contains(menu);
   const fecharMenus = (menos?: HTMLElement) => { for (const m of menus) if (m !== menos && !naGaveta(m)) m.open = false; };
-  const arrumar = () => { if (gaveta.open) gaveta.close(); for (const m of menus) m.open = naGaveta(m); };
+  // Na gaveta os menus ficam sempre abertos, e o título deles deixa de ser um botão: sai da ordem do Tab.
+  const arrumar = () => { if (gaveta.open) gaveta.close(); for (const m of menus) { m.open = naGaveta(m); m.querySelector('summary')!.tabIndex = naGaveta(m) ? -1 : 0; } };
   arrumar();
   celular.addEventListener('change', arrumar);
   for (const m of menus) {
@@ -294,6 +298,12 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
     }
     form.querySelector<HTMLElement>('[data-limpar-busca]')!.hidden = !busca.value;
     el('[data-vazio]').hidden = semFavoritas || lista.length > 0 || !!texto;
+    // Um aviso só, para leitores de tela, a cada mudança: quantas ideias ficaram ou por que não ficou nenhuma.
+    const contagem = JSON.parse(anuncio.dataset.contagem!);
+    const dito = semFavoritas ? el('[data-sem-favoritas] h2').textContent! : !lista.length ? (texto ? el('[data-nada-titulo]').textContent! : el('[data-vazio]').firstChild!.textContent!.trim())
+      : achou.textContent || (lista.length === 1 ? contagem.uma : contagem.varias.replace('{n}', String(lista.length)));
+    if (jaMostrou && anuncio.textContent !== dito) anuncio.textContent = dito;
+    jaMostrou = true;
     const { search } = new URL(endereco(), location.href);
     for (const a of idiomas) a.search = search;
   };

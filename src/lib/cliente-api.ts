@@ -69,7 +69,11 @@ function mostrarRecado(texto: string, deuCerto: boolean) {
   clearTimeout(sumir);
   alvo.toggleAttribute('data-certo', deuCerto);
   alvo.textContent = texto;
-  sumir = setTimeout(() => { alvo.textContent = ''; }, deuCerto ? 4000 : 6000);
+  if (deuCerto) { sumir = setTimeout(() => { alvo.textContent = ''; }, 4000); return; }
+  // Um erro fica até a pessoa fechar: quem lê devagar ou usa leitor de tela não o perde.
+  const fechar = Object.assign(document.createElement('button'), { type: 'button', textContent: '×', ariaLabel: alvo.dataset.fechar ?? '' });
+  fechar.addEventListener('click', () => { alvo.textContent = ''; });
+  alvo.append(' ', fechar);
 }
 /** Avisa que deu certo. Só para o que a pessoa não veria mudar na própria tela. */
 export const confirmar = (texto: string) => mostrarRecado(texto, true);

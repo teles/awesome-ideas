@@ -29,7 +29,7 @@ export const rotas = {
 
 const pt = {
   site: 'Awesome Ideas', slogan: 'uma ideia de app por dia, de graça', dia: 'Ideia do dia', todas: 'Todas as ideias',
-  sobre: 'Uma ideia de aplicativo por dia, de graça. Pode pegar.', pular: 'Pular para o conteúdo',
+  sobre: 'Uma ideia de aplicativo por dia, de graça. Pode pegar.', pular: 'Pular para o conteúdo', menu: 'Menu principal', fechar: 'Fechar aviso', vizinhas: 'Outras ideias', contagem: { uma: '1 ideia', varias: '{n} ideias' },
   numero: 'Ideia #', ver: 'Ver ideia', anterior: 'Anterior', aleatoria: 'Aleatória', proxima: 'Próxima',
   tipo: 'Tipo', assunto: 'Assunto', assuntos: 'Assuntos', status: 'Mostrar', tudo: 'Tudo', filtrar: 'Filtros', limparTudo: 'Limpar', verN: { nenhuma: 'Nenhuma ideia', uma: 'Ver 1 ideia', varias: 'Ver {n} ideias' }, vazio: 'Nenhuma ideia com esses filtros.', limpar: 'Limpar filtros',
   compartilhar: 'Compartilhar', copiado: 'Link copiado.', naoCopiou: 'Não deu para copiar o link.', existe: 'Isso já existe? Avise',
@@ -96,7 +96,7 @@ const pt = {
 };
 const en: typeof pt = {
   site: 'Awesome Ideas', slogan: 'one free app idea a day', dia: 'Idea of the day', todas: 'All ideas',
-  sobre: 'One app idea a day, for free. Go ahead and take it.', pular: 'Skip to content',
+  sobre: 'One app idea a day, for free. Go ahead and take it.', pular: 'Skip to content', menu: 'Main menu', fechar: 'Dismiss', vizinhas: 'Other ideas', contagem: { uma: '1 idea', varias: '{n} ideas' },
   numero: 'Idea #', ver: 'See idea', anterior: 'Previous', aleatoria: 'Random', proxima: 'Next',
   tipo: 'Type', assunto: 'Topic', assuntos: 'Topics', status: 'Show', tudo: 'All', filtrar: 'Filters', limparTudo: 'Clear', verN: { nenhuma: 'No ideas', uma: 'See 1 idea', varias: 'See {n} ideas' }, vazio: 'No ideas match these filters.', limpar: 'Clear filters',
   compartilhar: 'Share', copiado: 'Link copied.', naoCopiou: 'Could not copy the link.', existe: 'Does this already exist? Let us know',
@@ -128,7 +128,7 @@ const en: typeof pt = {
     outro: 'Also send it in Portuguese (optional)', outroNome: 'Name in Portuguese', outroFaz: 'What it does, in Portuguese', outroAjuda: 'Without it, the English text is used in both languages.',
     autor: 'Your name, for credit (optional)', link: 'Your link (optional)', desenho: 'The drawing goes here',
     assuntos: { titulo: 'Topics (optional)', ajuda: 'Helps people find similar ideas. Pick up to {max}.', contagem: '{n} of {max}' },
-    cores: 'Card colors (optional)', tantoFaz: 'You choose',
+    cores: 'Card colors (optional)', tantoFaz: 'No preference',
     imagina: 'How do you picture the drawing? (optional)', exemplo: 'A rooster yelling at the sun',
     rascunho: 'One sentence is enough.',
     prancheta: {

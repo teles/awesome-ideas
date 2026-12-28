@@ -13,7 +13,8 @@ export const MARCA = '<!-- no-ar -->';
 /** As conversas anteriores a esta entraram antes de o aviso existir. */
 const PRIMEIRA = 319;
 
-export const paraAvisar = (ideias: ItemDaLista[]) => ideias.filter((i) => (i.discussao ?? 0) >= PRIMEIRA).slice(0, 20);
+/** As mais novas. Cabem todas as que uma publicação consegue aprovar de uma vez, e a pergunta ao GitHub é uma só. */
+export const paraAvisar = (ideias: ItemDaLista[]) => ideias.filter((i) => (i.discussao ?? 0) >= PRIMEIRA).slice(0, 50);
 const semMarcacao = (t: string) => t.replace(/[\\[\]*_`<>@#]/g, (c) => (c === '@' || c === '<' ? '' : `\\${c}`));
 export const montarRecado = ({ slug, pt, en }: ItemDaLista) =>
   `${MARCA}\nSua ideia está no ar: [${semMarcacao(pt.nome)}](${SITE}/pt-br/ideas/${slug}/). Obrigado!\n\nYour idea is live: [${semMarcacao(en.nome)}](${SITE}/ideas/${slug}/). Thank you!`;
@@ -27,10 +28,16 @@ export function montarAtualizada({ slug, pt }: ItemDaLista, resumo?: { pt?: stri
 if (import.meta.main) {
   const { dono, nome, pedir } = conectar();
   const ideias = lerIdeias();
-  for (const ideia of paraAvisar(ideias)) {
+  const novas = paraAvisar(ideias);
+  type Lida = { id: string; comments: { nodes: { body: string; author: { login: string } | null }[] } } | null;
+  let lidas: Record<string, Lida> = {};
+  try {
+    if (novas.length) lidas = (await pedir(`query($dono: String!, $nome: String!) { repository(owner: $dono, name: $nome) { ${novas.map((i) => `d${i.discussao}: discussion(number: ${i.discussao}) { id comments(first: 100) { nodes { body author { login } } } }`).join(' ')} } }`, { dono, nome })).repository;
+  } catch (e) { console.log(`::warning::não deu para ler as conversas das ideias novas: ${(e as Error).message}`); }
+  for (const ideia of novas) {
+    const d = lidas[`d${ideia.discussao}`];
+    if (!d || d.comments.nodes.some((c) => c.author?.login === 'github-actions' && c.body.startsWith(MARCA))) continue;
     try {
-      const { repository: { discussion: d } } = await pedir('query($dono: String!, $nome: String!, $numero: Int!) { repository(owner: $dono, name: $nome) { discussion(number: $numero) { id comments(first: 100) { nodes { body author { login } } } } } }', { dono, nome, numero: ideia.discussao });
-      if (d.comments.nodes.some((c: { body: string; author: { login: string } | null }) => c.author?.login === 'github-actions' && c.body.startsWith(MARCA))) continue;
       await pedir('mutation($id: ID!, $texto: String!) { addDiscussionComment(input: { discussionId: $id, body: $texto }) { clientMutationId } }', { id: d.id, texto: montarRecado(ideia) });
       console.log(`#${ideia.discussao}: avisei que está no ar.`);
     } catch (e) { console.log(`::warning::#${ideia.discussao}: não deu para avisar: ${(e as Error).message}`); }
@@ -39,9 +46,11 @@ if (import.meta.main) {
   const resumos = JSON.parse(readFileSync('src/data/apresentacao.json', 'utf8')) as Registro[];
   for (const c of (await lerConversas(pedir, dono, nome)).filter((c) => tem(c, 'update'))) {
     const ideia = ideias.find((i) => i.discussao === c.number);
-    // Mudou de novo durante a publicação: fica com a etiqueta e entra na próxima.
-    if (!ideia || !isDeepStrictEqual(atualizada(c, ideia, dono), ideia)) continue;
-    await tirarEtiqueta(pedir, c, 'update', montarAtualizada(ideia, resumos.find((r) => r.slug === ideia.slug)?.resumo));
-    console.log(`#${c.number}: avisei que foi atualizada.`);
+    try {
+      // Mudou de novo durante a publicação: fica com a etiqueta, e a próxima publicação decide.
+      if (!ideia || !isDeepStrictEqual(atualizada(c, ideia, dono), ideia)) continue;
+      await tirarEtiqueta(pedir, c, 'update', montarAtualizada(ideia, resumos.find((r) => r.slug === ideia.slug)?.resumo));
+      console.log(`#${c.number}: avisei que foi atualizada.`);
+    } catch (e) { console.log(`::warning::#${c.number}: não deu para avisar da atualização: ${(e as Error).message}`); }
   }
 }

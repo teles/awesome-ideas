@@ -21,7 +21,8 @@ const encerrada = ideia.status === 'arquivada';
   {!encerrada && ideia.discussao && <p class="suave" id="acompanhar" data-explica>{c.comoAcompanhar}</p>}
   {encerrada ? <p class="suave">{c.encerrada}</p> : (
     <form data-comentar>
-      <div class="campo"><label for="comment">{c.seu}</label><textarea id="comment" name="texto" rows="3" required maxlength={LIMITES.comment}></textarea></div>
+      <div class="campo"><label for="comment">{c.seu}</label><textarea id="comment" name="texto" rows="3" required maxlength={LIMITES.comment} aria-autocomplete="list" aria-controls="people"></textarea>
+        <ul class="pessoas" id="people" role="listbox" aria-label={c.pessoas} data-pessoas hidden></ul></div>
       <button class="botao" data-enviar>{c.enviar}</button>
       <p class="suave">{c.publico}</p>
       <p class="erro" role="alert" data-erro></p>
@@ -30,11 +31,11 @@ const encerrada = ideia.status === 'arquivada';
   <p class="suave" role="status" data-estado>{c.carregando}</p>
   <ol data-lista></ol>
   <p class="suave" data-no-github hidden><a class="ligacao">{c.noGithub}</a></p>
-  <template><li><article><header><img alt="" width="40" height="40" loading="lazy" /><strong></strong><a><time></time></a><span class="marca-autor" data-autor hidden>{c.autor}</span><button type="button" class="fixar" data-fixar hidden></button></header><p></p></article></li></template>
+  <template><li><article><header><img alt="" width="40" height="40" loading="lazy" /><strong></strong><a><time></time></a><span class="marca-autor" data-autor hidden>{c.autor}</span><button type="button" class="fixar" data-fixar hidden></button></header><p data-texto></p><button type="button" class="responder" data-responder hidden>{c.responder}</button></article></li></template>
 </section>
 <script>
   import { avisarErro, comentar, confirmar, entrar, ErroApi, eu, fixar, guardar, lerConversa, retomar } from '../lib/cliente-api';
-  import { comLinks, type Comentario, type Conversa } from '../lib/participar';
+  import { comPessoas, nomeEmCurso, quemEstaNaConversa, type Comentario, type Conversa, type Pessoa } from '../lib/participar';
 
   const area = document.querySelector<HTMLElement>('[data-comentarios]');
   if (area) {
@@ -49,6 +50,9 @@ const encerrada = ideia.status === 'arquivada';
     // Tudo entra como texto: nada do que alguém escreve vira HTML aqui.
     let conversa: Conversa | null = null;
     let souAutor = false;
+    let logada: Pessoa | null = null;
+    let logins: string[] = [];
+    let responder: ((login: string) => void) | undefined;
     const montar = (c: Comentario, resposta = false): HTMLElement => {
       const li = area.querySelector('template')!.content.firstElementChild!.cloneNode(true) as HTMLElement;
       const foto = li.querySelector('img')!;
@@ -66,7 +70,14 @@ const encerrada = ideia.status === 'arquivada';
       const hora = li.querySelector('time')!;
       hora.dateTime = c.createdAt;
       hora.textContent = data.format(new Date(c.createdAt));
-      li.querySelector('article > p:last-child')!.append(...comLinks(c.text).map((p) => p.link ? Object.assign(document.createElement('a'), { href: p.link, textContent: p.texto, rel: 'nofollow ugc noopener' }) : p.texto));
+      li.querySelector('[data-texto]')!.append(...comPessoas(c.text, logins).map((p) => p.link ? Object.assign(document.createElement('a'), { href: p.link, textContent: p.texto, rel: 'nofollow ugc noopener' }) : p.texto));
+      const botaoResponder = li.querySelector<HTMLButtonElement>('[data-responder]')!;
+      const quem = c.author?.login;
+      if (quem && responder && quem !== logada?.login) {
+        botaoResponder.hidden = false;
+        botaoResponder.setAttribute('aria-label', t.responderA.replace('{nome}', quem));
+        botaoResponder.addEventListener('click', () => responder!(quem));
+      }
       if (c.replies.length) {
         const respostas = document.createElement('ol');
         respostas.append(...c.replies.map((r) => montar(r, true)));
@@ -91,6 +102,7 @@ const encerrada = ideia.status === 'arquivada';
     /** O fixado vem primeiro; os outros seguem na ordem do GitHub. */
     const desenhar = () => {
       const { comments, pinned } = conversa!;
+      logins = quemEstaNaConversa(conversa!).map((p) => p.login);
       lista.replaceChildren(...[...comments.filter((c) => c.id === pinned), ...comments.filter((c) => c.id !== pinned)].map((c) => montar(c)));
     };
     const mudarFixado = async (botao: HTMLButtonElement, alvo: string | null) => {
@@ -111,6 +123,7 @@ const encerrada = ideia.status === 'arquivada';
       try {
         const [lida, pessoa] = await Promise.all([lerConversa(id), eu()]);
         conversa = lida;
+        logada = pessoa;
         souAutor = !!pessoa && pessoa.login === conversa.author;
         desenhar();
         mostrarAcompanha(conversa.following);
@@ -123,8 +136,6 @@ const encerrada = ideia.status === 'arquivada';
         estado.replaceChildren(`${t.falhou} `, denovo);
       }
     };
-    carregar();
-
     if (form) {
       const campo = form.querySelector('textarea')!;
       const botao = form.querySelector<HTMLButtonElement>('[data-enviar]')!;
@@ -135,10 +146,65 @@ const encerrada = ideia.status === 'arquivada';
       const pedirLogin = () => { guardar(chave, campo.value); entrar(); };
       eu().then((pessoa) => { if (!pessoa) botao.textContent = t.entrar; });
 
+      const mostrarForm = () => form.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      responder = (login) => {
+        const antes = campo.value.trimEnd();
+        if (!antes.split(/\s+/).includes(`@${login}`)) campo.value = `${antes && `${antes} `}@${login} `;
+        mostrarForm();
+        campo.focus({ preventScroll: true });
+        campo.setSelectionRange(campo.value.length, campo.value.length);
+      };
+
+      // As pessoas da conversa, ao escrever @. Vêm do que a página já carregou, sem outra consulta.
+      const pessoas = form.querySelector<HTMLElement>('[data-pessoas]')!;
+      let marcada = 0;
+      const marcar = (n: number) => {
+        marcada = (n + pessoas.children.length) % pessoas.children.length;
+        [...pessoas.children].forEach((li, i) => li.setAttribute('aria-selected', String(i === marcada)));
+        campo.setAttribute('aria-activedescendant', pessoas.children[marcada].id);
+        pessoas.children[marcada].scrollIntoView({ block: 'nearest' });
+      };
+      const fechar = () => { pessoas.hidden = true; campo.removeAttribute('aria-activedescendant'); };
+      const escolher = (login: string) => {
+        const nome = nomeEmCurso(campo.value, campo.selectionStart);
+        if (nome) campo.setRangeText(`@${login} `, nome.inicio, campo.selectionStart, 'end');
+        fechar();
+      };
+      const sugerir = () => {
+        const nome = conversa && campo.selectionStart === campo.selectionEnd && nomeEmCurso(campo.value, campo.selectionStart);
+        const letras = nome ? nome.letras.toLowerCase() : '';
+        const achadas = nome ? quemEstaNaConversa(conversa!, logada?.login).filter((p) => p.login.toLowerCase().startsWith(letras)).slice(0, 5) : [];
+        if (!achadas.length) return fechar();
+        pessoas.replaceChildren(...achadas.map((p, i) => {
+          const li = Object.assign(document.createElement('li'), { id: `person-${i}`, role: 'option' });
+          const foto = Object.assign(document.createElement(p.avatar ? 'img' : 'span'), { className: 'foto' });
+          if (foto instanceof HTMLImageElement) Object.assign(foto, { src: p.avatar, alt: '' });
+          li.append(foto, p.login);
+          // O campo não pode perder o foco antes do clique.
+          li.addEventListener('pointerdown', (e) => e.preventDefault());
+          li.addEventListener('click', () => { escolher(p.login); campo.focus(); });
+          return li;
+        }));
+        pessoas.hidden = false;
+        marcar(0);
+      };
+      campo.addEventListener('input', sugerir);
+      campo.addEventListener('click', sugerir);
+      campo.addEventListener('blur', fechar);
+      campo.addEventListener('keydown', (e) => {
+        if (pessoas.hidden || e.isComposing) return;
+        if (e.key === 'ArrowDown') marcar(marcada + 1);
+        else if (e.key === 'ArrowUp') marcar(marcada - 1);
+        else if (e.key === 'Enter' || (e.key === 'Tab' && !e.shiftKey)) escolher(pessoas.children[marcada].textContent!);
+        else if (e.key === 'Escape') fechar();
+        else { if (e.key.startsWith('Arrow') || e.key === 'Home' || e.key === 'End') fechar(); return; }
+        e.preventDefault();
+      });
+
       document.querySelector('[data-avisar]')?.addEventListener('click', (e) => {
         e.preventDefault();
         if (!campo.value.trim()) campo.value = t.jaExiste;
-        form.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        mostrarForm();
         campo.focus({ preventScroll: true });
         campo.setSelectionRange(campo.value.length, campo.value.length);
       });
@@ -151,6 +217,7 @@ const encerrada = ideia.status === 'arquivada';
         try {
           const novo = await comentar(id, campo.value);
           conversa?.comments.push(novo);
+          if (conversa) logins = quemEstaNaConversa(conversa).map((p) => p.login);
           lista.append(montar(novo));
           campo.value = '';
           estado.textContent = '';
@@ -163,5 +230,6 @@ const encerrada = ideia.status === 'arquivada';
         } finally { botao.disabled = false; }
       });
     }
+    carregar();
   }
 </script>

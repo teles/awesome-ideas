@@ -29,3 +29,34 @@ export const LIMITES = { name: 60, description: 200, otherName: 60, otherDescrip
 export function comLinks(texto: string): { texto: string; link?: string }[] {
   return texto.split(/(https?:\/\/[^\s<>"]*[^\s<>".,;:!?)\]}'])/).map((parte, i) => (i % 2 ? { texto: parte, link: parte } : { texto: parte })).filter((p) => p.texto);
 }
+
+const mesmo = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+const MENCAO = /(?<![\w@/.-])@([a-z\d](?:[a-z\d-]*[a-z\d])?)(?![\w/-])/gi;
+/** Como `comLinks`, e o @nome de quem está na conversa leva ao perfil. Os outros ficam como texto: `@media` ou um pacote do npm não são pessoas. */
+export function comPessoas(texto: string, logins: string[]): { texto: string; link?: string }[] {
+  return comLinks(texto).flatMap((parte) => {
+    if (parte.link) return [parte];
+    const pedacos: { texto: string; link?: string }[] = [];
+    let fim = 0;
+    for (const achado of parte.texto.matchAll(MENCAO)) {
+      const login = logins.find((l) => mesmo(l, achado[1]));
+      if (!login) continue;
+      pedacos.push({ texto: parte.texto.slice(fim, achado.index) }, { texto: achado[0], link: `https://github.com/${login}` });
+      fim = achado.index + achado[0].length;
+    }
+    return [...pedacos, { texto: parte.texto.slice(fim) }].filter((p) => p.texto);
+  });
+}
+
+/** O @nome que está sendo escrito logo antes do cursor: onde começa e as letras que já tem. */
+export function nomeEmCurso(texto: string, cursor: number): { inicio: number; letras: string } | null {
+  const letras = texto.slice(0, cursor).match(/(?<![\w@/.-])@([a-z\d-]*)$/i)?.[1];
+  return letras === undefined || /^[\w-]/.test(texto.slice(cursor)) ? null : { inicio: cursor - letras.length - 1, letras };
+}
+
+/** Quem dá para chamar numa conversa: quem teve a ideia e quem comentou, sem repetir e sem a própria pessoa. */
+export function quemEstaNaConversa({ author, comments }: Pick<Conversa, 'author' | 'comments'>, eu?: string): { login: string; avatar?: string }[] {
+  const pessoas = comments.flatMap((c) => [c, ...c.replies]).flatMap((c) => c.author ?? []);
+  const autor = author ? [pessoas.find((p) => mesmo(p.login, author)) ?? { login: author }] : [];
+  return [...autor, ...pessoas].filter((p, i, todas) => !(eu && mesmo(p.login, eu)) && todas.findIndex((outra) => mesmo(outra.login, p.login)) === i);
+}

@@ -8,6 +8,9 @@ const LIMITE_TEXTO = 24_000;
 const N = '-?\\d{1,3}(?:\\.\\d)?';
 /** Exatamente o que `tracar` escreve. */
 const CAMINHO = new RegExp(`^M${N} ${N}(?:C${N}(?: ${N}){5})+Z?$`);
+/** O quadro é de 200 por 160. As curvas podem passar um pouco da borda, mas não cobrir o resto da página. */
+const FOLGA = 20;
+const dentroDoQuadro = (d: string) => d.match(/-?\d+(?:\.\d)?/g)!.every((n, i) => Number(n) >= -FOLGA && Number(n) <= (i % 2 ? 160 : 200) + FOLGA);
 export const cabe = (formas: Forma[]) => formas.length <= LIMITE_FORMAS && JSON.stringify(formas).length <= LIMITE_TEXTO;
 
 function conferirForma(v: unknown): Forma {
@@ -21,6 +24,7 @@ function conferirForma(v: unknown): Forma {
   if (f.tipo === 'ponto') return { tipo: 'ponto', ...cor, cx: numero(f.cx, 0, 200), cy: numero(f.cy, 0, 160), r: numero(f.r, 1, 20) };
   if (f.tipo !== 'traco' && f.tipo !== 'mancha') throw new Error('o desenho tem uma forma desconhecida');
   if (typeof f.d !== 'string' || f.d.length > LIMITE_TEXTO || !CAMINHO.test(f.d)) throw new Error('o desenho tem um traço inválido');
+  if (!dentroDoQuadro(f.d)) throw new Error('o desenho sai do quadro');
   return { tipo: f.tipo, ...cor, d: f.d, ...(f.tipo === 'traco' && f.espessura !== undefined && { espessura: numero(f.espessura, 1, 20) }) };
 }
 /** Refaz a lista só com o que conhece. Lança um erro, com o motivo, se algo não servir. */

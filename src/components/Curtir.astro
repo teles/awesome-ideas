@@ -20,8 +20,11 @@ const t = textos[idioma];
 
   const botoes = [...document.querySelectorAll<HTMLButtonElement>('[data-curtir]')];
   const encerradas = [...document.querySelectorAll<HTMLElement>('[data-curtidas]')];
+  // Um índice por ideia: sem ele, pintar a lista inteira custaria o quadrado do número de cards.
+  const porIdeia = new Map<string, HTMLButtonElement[]>();
+  for (const b of botoes) porIdeia.set(b.dataset.curtir!, [...(porIdeia.get(b.dataset.curtir!) ?? []), b]);
   const mostrar = (id: string, total: number | null, meu: boolean) => {
-    for (const b of botoes.filter((x) => x.dataset.curtir === id)) {
+    for (const b of porIdeia.get(id) ?? []) {
       b.setAttribute('aria-pressed', String(meu));
       if (total !== null) b.querySelector('[data-total]')!.textContent = total ? String(total) : '';
     }
@@ -48,7 +51,8 @@ const t = textos[idioma];
   for (const b of botoes) b.addEventListener('click', () => curtir(b, b.getAttribute('aria-pressed') !== 'true'));
 
   const pintar = ({ totals, mine }: Votos) => {
-    for (const b of botoes) if (!mexidos.has(b.dataset.curtir!)) mostrar(b.dataset.curtir!, totals[b.dataset.curtir!] ?? 0, mine.includes(b.dataset.curtir!));
+    const minhas = new Set(mine);
+    for (const id of porIdeia.keys()) if (!mexidos.has(id)) mostrar(id, totals[id] ?? 0, minhas.has(id));
   };
   const carregando = (sim: boolean) => { for (const b of botoes) b.toggleAttribute('data-carregando', sim); };
   const iniciar = async () => {

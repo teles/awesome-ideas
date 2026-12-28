@@ -24,6 +24,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
 <Base idioma={idioma} titulo={t.todas} atual="todas" alternativas={{ pt: rotas.todas('pt'), en: rotas.todas('en') }}>
   <div class="barra">
     <h1 class="titulo" data-titulo data-autores={JSON.stringify(autoresDe(recentes))} data-de={t.ideiasDe}>{t.todas}</h1>
+    <p class="do-autor" data-do-autor hidden><a rel="nofollow ugc"></a> <button type="button" class="ligacao" data-tirar-autor>{t.verTodas}</button></p>
     <form data-filtros>
       <div class="busca" role="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4C14.100 4 17 6.900 17 10.500C17 14.100 14.100 17 10.500 17C6.900 17 4 14.100 4 10.500C4 6.900 6.900 4 10.500 4ZM15.500 15.500L20.500 20.500" /></svg>
@@ -63,7 +64,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
         </details>
         <label class="so-favoritas"><input type="checkbox" name="favoritas" /><span class="pilula"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C6.500 16 3 12.500 3 8.700 3 6 5 4 7.500 4 9.400 4 11 5 12 6.700 13 5 14.600 4 16.500 4 19 4 21 6 21 8.700 21 12.500 17.500 16 12 20z" /></svg>{t.favoritas}</span></label>
         {!recentes.every(temDesenho) && <label class="so-favoritas"><input type="checkbox" name="desenho" /><span class="pilula">{t.comDesenho}</span></label>}
-        <button type="button" class="botao ver" data-fechar data-textos={JSON.stringify(t.verN)}></button>
+        <div class="ver"><button type="button" class="botao" data-fechar data-textos={JSON.stringify(t.verN)}></button></div>
       </dialog>
       <details class="menu ordem" data-menu="ordem">
         <summary class="pilula"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L8 19M4 15L8 19L12 15M16 19L16 5M12 9L16 5L20 9" /></svg><span class="rotulo">{t.ordem}:</span><b data-valor>{t.ordens.recentes}</b></summary>
@@ -73,7 +74,6 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
       </details>
     </form>
   </div>
-  <p class="do-autor" data-do-autor hidden><a rel="nofollow ugc"></a> <button type="button" class="ligacao" data-tirar-autor>{t.verTodas}</button></p>
   <p class="achou" role="status" data-achou={JSON.stringify(t.busca.achou)}></p>
   <ul class="mural" tabindex="-1">
     {recentes.map((ideia) => (
@@ -123,6 +123,9 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
   let totais: Record<string, number> = {};
   let pagina = 1;
   let semente = 0;
+  const novaSemente = () => 1 + Math.floor(Math.random() * 99999);
+  // Trocar de idioma leva os filtros junto.
+  const idiomas = [...document.querySelectorAll<HTMLAnchorElement>('.idiomas a, .pe a[hreflang]')];
   const titulo = el('[data-titulo]');
   const [tituloDeTodas, tituloDaAba] = [titulo.textContent!, document.title];
   const autores = new Map(Object.entries(JSON.parse(titulo.dataset.autores!) as Record<string, { nome: string; link?: string }>));
@@ -152,7 +155,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
     form.reset();
     autor = q.get('author')?.toLowerCase() ?? '';
     if (!autores.has(autor)) autor = '';
-    semente = Math.trunc(Number(q.get('seed'))) || 1;
+    semente = Math.trunc(Number(q.get('seed'))) || novaSemente();
     for (const c of campos) {
       if (c === busca) c.value = q.get('q') ?? '';
       else if (c.name === 'status' && q.has('status')) c.checked = q.get('status')!.split('.').map(doEndereco).includes(c.value);
@@ -198,6 +201,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
     // Com o mouse, escolher fecha o menu. Pelo teclado ele fica aberto, para as setas percorrerem as opções.
     m.addEventListener('click', (e) => { if (e.detail && (e.target as HTMLInputElement).type === 'radio' && !naGaveta(m)) m.open = false; });
     m.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.open && !naGaveta(m)) { m.open = false; m.querySelector('summary')!.focus(); } });
+    m.addEventListener('focusout', (e) => { if (e.relatedTarget && !m.contains(e.relatedTarget as Node) && !naGaveta(m)) m.open = false; });
   }
   document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('[data-menu]')) fecharMenus(); });
   el('[data-abrir]').addEventListener('click', () => { gaveta.removeAttribute('role'); gaveta.showModal(); });
@@ -249,6 +253,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
     const tipo = dados.get('tipo');
     const tamanho = dados.get('tamanho');
     const assunto = String(dados.get('assunto') ?? '');
+    if (assunto) document.title = `${campos.find((c) => c.name === 'assunto' && c.checked)!.dataset.nome}: ${document.title}`;
     const status = dados.getAll('status');
     // As favoritas aparecem em qualquer status, para nenhuma sumir ao ser arquivada.
     const salvas = dados.has('favoritas') ? favoritos() : null;
@@ -289,6 +294,8 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
     }
     form.querySelector<HTMLElement>('[data-limpar-busca]')!.hidden = !busca.value;
     el('[data-vazio]').hidden = semFavoritas || lista.length > 0 || !!texto;
+    const { search } = new URL(endereco(), location.href);
+    for (const a of idiomas) a.search = search;
   };
   addEventListener('favoritos', (e) => { if ((e as CustomEvent).detail.conta && new FormData(form).has('favoritas')) mostrar(); });
   const refiltrar = () => { pagina = 1; mostrar(); history.replaceState(null, '', endereco()); };
@@ -309,7 +316,7 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
   let espera = 0;
   busca.addEventListener('input', () => { clearTimeout(espera); espera = window.setTimeout(refiltrar, 150); });
   form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(espera); refiltrar(); if (celular.matches) busca.blur(); });
-  form.querySelector('[name=ordem][value=acaso]')!.addEventListener('click', () => { semente = 1 + Math.floor(Math.random() * 99999); refiltrar(); });
+  form.querySelector('[name=ordem][value=acaso]')!.addEventListener('click', () => { semente = novaSemente(); refiltrar(); });
   // Limpar os filtros guarda a busca e a ordem.
   for (const b of document.querySelectorAll('[data-limpar]')) b.addEventListener('click', () => {
     for (const c of campos) if (c !== busca && c.name !== 'ordem') c.checked = c.defaultChecked;
@@ -325,4 +332,6 @@ const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
   }).catch(() => { /* sem a contagem, "Mais curtidas" fica igual a "Mais recentes" */ });
   lerEndereco();
   mostrar();
+  // Quem chega por um link sem a semente recebe uma, e ela fica no endereço para o botão voltar não embaralhar de novo.
+  if (new FormData(form).get('ordem') === 'acaso' && !new URLSearchParams(location.search).has('seed')) history.replaceState(null, '', endereco());
 </script>

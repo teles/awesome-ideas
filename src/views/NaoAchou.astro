@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { rotas, textos } from '../lib/i18n';
+import type { Idioma } from '../lib/ideias';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+// Quem errou o endereço pode ter caído no idioma errado: a segunda linha fala o outro.
+const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
+const [t, o] = [textos[idioma].naoAchou, textos[outro].naoAchou];
+---
+<Base idioma={idioma} titulo={t.aba} alternativas={{ pt: rotas.dia('pt'), en: rotas.dia('en') }} privada>
+  <h1 class="titulo">{t.titulo}</h1>
+  <p class="intro">{t.texto} <a href={rotas.todas(idioma)}>{t.ver}</a></p>
+  <p lang={outro === 'pt' ? 'pt-BR' : 'en'}>{o.texto} <a href={rotas.todas(outro)}>{o.ver}</a></p>
+</Base>

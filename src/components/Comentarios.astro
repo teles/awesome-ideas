@@ -29,7 +29,7 @@ const encerrada = ideia.status === 'arquivada';
   )}
   <p class="suave" role="status" data-estado>{c.carregando}</p>
   <ol data-lista></ol>
-  <p class="suave" data-no-github hidden><a>{c.noGithub}</a></p>
+  <p class="suave" data-no-github hidden><a class="ligacao">{c.noGithub}</a></p>
   <template><li><article><header><img alt="" width="40" height="40" loading="lazy" /><strong></strong><a><time></time></a><span class="marca-autor" data-autor hidden>{c.autor}</span><button type="button" class="fixar" data-fixar hidden></button></header><p></p></article></li></template>
 </section>
 <script>

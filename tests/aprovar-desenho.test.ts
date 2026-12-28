@@ -16,6 +16,10 @@ const conversa = (f: Forma[] = formas, extra = {}, login = 'ana') => ({
 });
 describe('aprovar um desenho', () => {
   it('aceita o que a caneta do site escreve', () => expect(conferirFormas(formas)).toEqual(formas));
+  it.each(['M10 10C500 10 20 20 30 30', 'M10 10C10 -30 20 20 30 30', 'M-21 10C10 10 20 20 30 30', 'M10 10C10 10 20 20 30 181'])('recusa um traço que sai do quadro: %s', (d) => {
+    expect(() => conferirFormas([{ tipo: 'traco', d }])).toThrow('sai do quadro');
+  });
+  it('aceita uma curva que passa pouco da borda', () => expect(() => conferirFormas([{ tipo: 'mancha', d: 'M0 0C-12.5 -8 210 170 200 160Z' }])).not.toThrow());
   it('vira o SVG e o registro, com o crédito de quem desenhou', () => {
     const { registro, svg } = paraOSite(conversa(), 'cat', 'teles', paletas);
     expect(lerFormas(svg)).toEqual(formas);

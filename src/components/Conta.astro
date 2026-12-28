@@ -41,6 +41,8 @@ const t = textos[idioma];
   parte('[data-entrar]').addEventListener('click', () => entrar());
   parte('[data-sair]').addEventListener('click', () => sair().then(() => { guardar('saiu', true); location.reload(); }, () => avisarErro(conta.dataset.erroSair!)));
   document.addEventListener('click', (e) => { if (!conta.contains(e.target as Node)) conta.open = false; });
+  // Pelo teclado, sair do menu fecha o menu. O clique fora já é tratado acima.
+  conta.addEventListener('focusout', (e) => { if (e.relatedTarget && !conta.contains(e.relatedTarget as Node)) conta.open = false; });
   conta.addEventListener('keydown', (e) => { if (e.key === 'Escape' && conta.open) { conta.open = false; parte('summary').focus(); } });
   if (retomar('saiu')) confirmar(conta.dataset.saiu!);
   const acabouDeEntrar = retomar('entrou');

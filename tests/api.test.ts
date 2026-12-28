@@ -74,7 +74,7 @@ describe('login', () => {
     expect(sessao).toMatch(/HttpOnly; SameSite=Lax; Max-Age=28800; Secure$/);
     expect(sessao).not.toMatch(/ghu_|ana/);
   });
-  it.each(['https://outro.site/', '//outro.site/', '/\\outro.site', '/api/logout', 'javascript:alert(1)'])('não volta para %s', async (destino) => {
+  it.each(['https://outro.site/', '//outro.site/', '/\\outro.site', '/.//outro.site/', '/%2e//outro.site/', '/.\\/outro.site', `${SITE}//outro.site/`, '/api/logout', 'javascript:alert(1)'])('não volta para %s', async (destino) => {
     expect((await navegador().entrar('ana-teste', destino)).headers.get('Location')).toBe('/');
   });
   it('recusa estado trocado, desistência e cookie adulterado', async () => {
@@ -90,6 +90,14 @@ describe('login', () => {
     const n = navegador();
     await n.irAoGithub();
     n.cookies.set('__Host-sessao', n.cookies.get('__Host-entrada')!);
+    expect(await (await n.pedir('me')).json()).toBeNull();
+  });
+  it('não termina uma entrada que ficou mais de dez minutos parada', async () => {
+    const n = navegador();
+    const tela = await n.irAoGithub();
+    const code = github.autorizar('ana-teste', tela.searchParams.get('code_challenge')!);
+    vi.useFakeTimers({ now: Date.now() + 601_000, toFake: ['Date'] });
+    await n.pedir(`callback?code=${code}&state=${tela.searchParams.get('state')}`);
     expect(await (await n.pedir('me')).json()).toBeNull();
   });
   it('vence em 8 horas', async () => {
@@ -111,16 +119,44 @@ describe('joinha', () => {
     expect(await (await navegador().pedir('likes')).json()).toEqual({ totals: { meow: 2 }, mine: [], favorites: [] });
     expect(await curtir(ana, false)).toEqual({ total: 1, mine: false });
   });
-  it('guarda a cópia sem login só no servidor, nunca no navegador', async () => {
+  describe('cópias para quem não entrou', () => {
     const copias = new Map<string, Response>();
-    vi.stubGlobal('caches', { default: { match: async (r: Request) => copias.get(r.url)?.clone(), put: async (r: Request, v: Response) => { copias.set(r.url, v); } } });
-    try {
+    const validade = () => [...copias].map(([endereco, r]) => [endereco.replace(SITE, ''), r.headers.get('Cache-Control')]);
+    const githubCaiu = () => servidor.use(http.post('https://api.github.com/graphql', () => HttpResponse.json({ message: 'fora do ar' }, { status: 502 })));
+    beforeEach(() => {
+      copias.clear();
+      vi.stubGlobal('caches', { default: { match: async (r: Request) => copias.get(r.url)?.clone(), put: async (r: Request, v: Response) => { copias.set(r.url, v); }, delete: async (r: Request) => copias.delete(r.url) } });
+    });
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('ficam só no servidor, nunca no navegador', async () => {
       const visita = navegador();
       const [primeira, segunda] = [await visita.pedir('likes'), await visita.pedir('likes')];
-      expect([...copias.values()].map((r) => r.headers.get('Cache-Control'))).toEqual(['public, max-age=60']);
+      expect(validade()).toEqual([['/api/likes?v=2', 'public, max-age=60'], ['/api/likes?v=2&reserva', 'public, max-age=86400']]);
       for (const r of [primeira, segunda]) expect(r.headers.get('Cache-Control')).toBe('no-store');
       expect(await segunda.json()).toEqual(await primeira.json());
-    } finally { vi.unstubAllGlobals(); }
+    });
+    it('uma barra ou uma pergunta a mais no endereço não cria outra cópia', async () => {
+      for (const caminho of ['comments/meow', 'comments/meow/', 'comments/meow?x=1', 'comments/meow/?y=2']) expect((await navegador().pedir(caminho)).status).toBe(200);
+      expect(validade()).toEqual([['/api/comments/meow?v=2', 'public, max-age=600'], ['/api/comments/meow?v=2&reserva', 'public, max-age=86400']]);
+    });
+    it('um comentário novo aparece logo para quem não entrou', async () => {
+      const ler = async () => (await (await navegador().pedir('comments/meow')).json()).comments.length;
+      expect(await ler()).toBe(0);
+      await (await comoAna()).pedir('comments/meow', { method: 'POST', corpo: { text: 'oi' } });
+      expect(await ler()).toBe(1);
+    });
+    it('com o GitHub fora do ar, mostra a última resposta que deu certo', async () => {
+      const antes = await (await navegador().pedir('likes')).json();
+      copias.delete(`${SITE}/api/likes?v=2`);
+      githubCaiu();
+      const depois = await navegador().pedir('likes');
+      expect([depois.status, await depois.json()]).toEqual([200, antes]);
+    });
+    it('sem resposta guardada, o erro aparece', async () => {
+      githubCaiu();
+      expect((await navegador().pedir('likes')).status).toBe(502);
+    });
   });
   it('uma conversa apagada no GitHub não derruba as outras', async () => {
     const ana = await comoAna();

@@ -5,6 +5,7 @@ import { TIPOS } from '../../src/lib/conversa.ts';
 import { ASSUNTOS, MAXIMO_DE_ASSUNTOS } from '../../src/lib/assuntos.ts';
 import { SITE } from '../../src/lib/endereco.ts';
 import type { ItemDaLista } from '../../src/lib/lista.ts';
+import { reservado } from '../desenhar/lista.ts';
 
 export const ARQUIVOS = { pt: 'README.md', en: 'README-en.md' } as const;
 /** O começo do aviso acha a lista no README; o resto pode mudar, como o endereço do site. */
@@ -25,7 +26,7 @@ export function conferir(ideias: ItemDaLista[]) {
   const vistos = new Set<string | number>();
   for (const i of ideias) {
     const onde = `Ideia "${i.pt?.nome ?? i.slug}"`;
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(i.slug ?? '')) throw new Error(`${onde}: slug inválido.`);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(i.slug ?? '') || reservado(i.slug)) throw new Error(`${onde}: slug inválido.`);
     for (const t of [i.pt?.nome, i.pt?.texto, i.en?.nome, i.en?.texto])
       if (typeof t !== 'string' || !t.trim() || t.includes('\n')) throw new Error(`${onde}: falta nome ou texto em um dos idiomas, ou há quebra de linha.`);
     if (!Object.hasOwn(TIPOS, i.tipo ?? '')) throw new Error(`${onde}: tipo desconhecido.`);

@@ -59,6 +59,6 @@ export const noMural = [...recentes.filter(temDesenho), ...recentes.filter((i) =
 const [calculadas = {}] = Object.values(import.meta.glob<Record<string, string[]>>('../../lista/parecidas.json', { import: 'parecidas', eager: true }));
 export function parecidas(ideia: Ideia, quantidade = 3) {
   const outras = noMural.filter((i) => i.id !== ideia.id && i.status !== 'arquivada');
-  const proximas = (calculadas[ideia.id] ?? []).flatMap((slug) => outras.find((i) => i.id === slug) ?? []);
+  const proximas = (Object.hasOwn(calculadas, ideia.id) ? calculadas[ideia.id] : []).flatMap((slug) => outras.find((i) => i.id === slug) ?? []);
   return [...new Set([...proximas, ...outras.filter((i) => i.tipo === ideia.tipo), ...outras])].slice(0, quantidade);
 }

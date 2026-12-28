@@ -34,19 +34,42 @@ export function escreverConversa(d: DadosDaIdeia) {
 }
 
 const semAcento = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+/** O GitHub aceita até três espaços antes do título. */
+const SECAO = /^ {0,3}### +(.*)$/gm;
 const umaLinha = (t: string) => t.replace(/\s+/g, ' ').trim();
 
+/** O crédito é uma linha curta. O corte evita gastar tempo com um texto enorme posto ali de propósito. */
 function lerCredito(t = ''): Credito | undefined {
+  t = t.slice(0, 400);
   const link = t.match(/https?:\/\/[^\s)<>"]+/)?.[0];
   const nome = umaLinha(t.match(/^\[([^\]]+)\]\(/)?.[1] ?? t.replace(link ?? '', '').replace(/[\s,;:|<>()-]+$/, ''));
   return nome ? { nome, ...(link && { link }) } : undefined;
+}
+
+const DESENHO_GUARDADO = /<details><summary>Dados do desenho \/ Drawing data<\/summary>\n\n```json\n.*\n```\n\n<\/details>/;
+/** Letras que não aparecem na tela ou que mudam a ordem do que se lê. O "junta" dos emojis (U+200D) fica de fora. */
+const INVISIVEIS = /[\u200B\u200E\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/;
+
+/** Quem aprova lê a conversa como o GitHub a mostra, e o robô publica o que está escrito. Aqui o robô recusa o que o GitHub esconderia.
+ *  Devolve o motivo, ou null se a conversa pode ser lida com segurança. */
+export function conferirCorpo(corpo: string): string | null {
+  const texto = corpo.replace(/\r/g, '');
+  // O único bloco recolhido que vale é o do desenho, que o próprio site escreve.
+  const visivel = texto.replace(DESENHO_GUARDADO, '');
+  if (visivel.includes('<!--')) return 'o texto tem um comentário escondido (`<!-- -->`)';
+  if (/<\/?[a-zA-Z][^>\n]*>/.test(visivel)) return 'o texto tem marcação HTML, que o GitHub não mostra como está escrita';
+  if (/^ {0,3}\[[^\]\n]+\]:/m.test(visivel)) return 'o texto tem uma referência de link, que o GitHub esconde';
+  if (INVISIVEIS.test(visivel)) return 'o texto tem caracteres invisíveis';
+  const titulos = [...texto.matchAll(SECAO)].map((t) => semAcento(t[1]));
+  const repetido = titulos.find((t, n) => titulos.indexOf(t) !== n);
+  return repetido ? `a seção "${repetido}" aparece mais de uma vez` : null;
 }
 
 export const secaoDeAssuntos = (chaves: string[]) => `### ${TITULOS.assuntos}\n\n${escreverAssuntos(chaves)}`;
 
 /** Lê de volta o que `escreverConversa` e o formulário do GitHub escrevem. O título da conversa é o nome quando o texto não traz outro. */
 export function lerConversa(titulo: string, corpo: string): DadosDaIdeia & { desconhecidos: string[] } {
-  const secoes = new Map(corpo.replace(/\r/g, '').split(/^### +/m).slice(1).map((s) => {
+  const secoes = new Map(corpo.replace(/\r/g, '').split(/^ {0,3}### +/m).slice(1).map((s) => {
     const [cabeca, ...resto] = s.split('\n');
     const valor = resto.join('\n').trim();
     return [semAcento(cabeca), valor === '_No response_' ? '' : valor];

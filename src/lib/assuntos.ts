@@ -43,7 +43,7 @@ const simples = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLower
 /** Aceita o nome em qualquer um dos idiomas ou a chave. O que não existe volta à parte, para o robô avisar. */
 export function lerAssuntos(texto = ''): { assuntos: string[]; desconhecidos: string[] } {
   const [assuntos, desconhecidos] = [new Set<string>(), new Set<string>()];
-  for (const parte of texto.split(/[,;\n]/).map((p) => p.replace(/^\s*[-*]\s+/, '').trim()).filter(Boolean)) {
+  for (const parte of texto.slice(0, 1000).split(/[,;\n]/).map((p) => p.replace(/^\s*[-*]\s+/, '').trim()).filter(Boolean)) {
     const nomes = parte.split('/').map(simples);
     const chave = Object.keys(ASSUNTOS).find((k) => [k, ...ASSUNTOS[k]].some((n) => nomes.includes(simples(n))));
     if (chave) assuntos.add(chave); else desconhecidos.add(parte);

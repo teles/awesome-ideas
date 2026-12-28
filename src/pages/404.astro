@@ -1,9 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import { rotas } from '../lib/i18n';
+import NaoAchou from '../views/NaoAchou.astro';
 ---
-<Base idioma="en" titulo="Page not found" alternativas={{ pt: rotas.dia('pt'), en: rotas.dia('en') }}>
-  <h1 class="titulo">This page is still just an idea</h1>
-  <p class="intro">It does not exist, or it moved. <a href={rotas.todas('en')}>See all ideas</a></p>
-  <p lang="pt-BR">Esta página não existe ou mudou de lugar. <a href={rotas.todas('pt')}>Ver todas as ideias</a></p>
-</Base>
+<NaoAchou idioma="en" />

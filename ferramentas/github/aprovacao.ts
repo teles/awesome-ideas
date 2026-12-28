@@ -1,6 +1,6 @@
 import { lerConversa } from '../../src/lib/conversa.ts';
 import type { ItemDaLista } from '../../src/lib/lista.ts';
-import { adivinharTipo, criarSlug } from '../desenhar/lista.ts';
+import { adivinharTipo, criarSlug, reservado } from '../desenhar/lista.ts';
 
 export interface ConversaAprovada { number: number; title: string; body: string; author: { login: string } | null }
 
@@ -19,7 +19,7 @@ export function paraALista(c: ConversaAprovada, ideias: ItemDaLista[], dono: str
   const { aceite, item } = ler(c, dono);
   if (!aceite) throw new Error('a licença CC0 não está marcada');
   const base = criarSlug(item.en.nome) || `idea-${c.number}`;
-  return { slug: ideias.some((i) => i.slug === base) ? `${base}-${c.number}` : base, discussao: c.number, ...item };
+  return { slug: ideias.some((i) => i.slug === base) || reservado(base) ? `${base}-${c.number}` : base, discussao: c.number, ...item };
 }
 
 /** Relê a conversa de uma ideia que já está na lista. O endereço não muda, nem se o nome mudar, para os links continuarem valendo.

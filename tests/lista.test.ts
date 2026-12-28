@@ -22,7 +22,7 @@ describe('lista', () => {
   });
   it.each([
     ['endereço repetido', [miau, { ...nova, slug: 'meow' }]], ['conversa repetida', [miau, { ...nova, discussao: 32 }]],
-    ['texto faltando', [{ ...nova, en: { nome: 'New', texto: ' ' } }]], ['quebra de linha', [{ ...nova, pt: { nome: 'Nova', texto: 'a\nb' } }]], ['tipo desconhecido', [{ ...nova, tipo: 'outro' }]], ['slug com acento', [{ ...nova, slug: 'nó' }]],
+    ['endereço que o JavaScript já usa', [{ ...nova, slug: 'constructor' }]], ['texto faltando', [{ ...nova, en: { nome: 'New', texto: ' ' } }]], ['quebra de linha', [{ ...nova, pt: { nome: 'Nova', texto: 'a\nb' } }]], ['tipo desconhecido', [{ ...nova, tipo: 'outro' }]], ['slug com acento', [{ ...nova, slug: 'nó' }]],
   ])('recusa %s', (_, ideias) => expect(() => conferir(ideias)).toThrow());
 });
 
@@ -35,12 +35,19 @@ describe('aprovar uma conversa', () => {
   it('vira um item da lista, com o crédito', () => {
     expect(paraALista(conversa(completa), [], 'teles')).toEqual({ slug: 'meow', discussao: 400, tipo: 'bookmarklet', pt: miau.pt, en: miau.en, autor: { nome: 'Ana', link: 'https://ana.dev' } });
     expect(paraALista(conversa(completa), [miau], 'teles').slug).toBe('meow-400');
+    expect(paraALista(conversa(completa.replaceAll('Meow', 'Constructor')), [], 'teles').slug).toBe('constructor-400');
   });
   it('entende o formulário do GitHub, com um idioma só e sem crédito', () => {
     const doGithub = '### Português\n\ngatos na\ntela\n\n### English\n\n_No response_\n\n### Tipo / Type\n\nJogo / Game\n\n### Crédito / Credit\n\n_No response_\n\n### Licença / License\n\n- [X] ok';
     const texto = { nome: 'Miau', texto: 'gatos na tela' };
     expect(paraALista(conversa(doGithub), [], 'teles')).toEqual({ slug: 'miau', discussao: 400, tipo: 'jogo', pt: texto, en: texto, autor: { nome: 'ana', link: 'https://github.com/ana' } });
     expect(paraALista(conversa(doGithub, 'teles'), [], 'teles')).not.toHaveProperty('autor');
+  });
+  it('lê um crédito enorme sem demorar', () => {
+    const antes = performance.now();
+    const { autor } = lerConversa('Miau', completa.replace('[Ana](https://ana.dev)', `Ana${' -'.repeat(200_000)}x`));
+    expect(performance.now() - antes).toBeLessThan(500);
+    expect(autor!.nome.length).toBeLessThanOrEqual(400);
   });
   it.each([['sem texto', 'oi'], ['sem licença', completa.replace('[x]', '[ ]')], ['texto enorme', completa.replace('gatos', 'a'.repeat(501))]])('recusa %s', (_, corpo) => expect(() => paraALista(conversa(corpo), [], 'teles')).toThrow());
 });

@@ -26,7 +26,12 @@ const combinacoes = paletas.map((p) => p.combinacao);
 const comDesenho = new Set(dados.map((d) => d.slug));
 /** Muda quando os campos mudam, para uma cópia antiga não chegar a uma página nova. */
 const FORMATO = 2;
-const ESPERA = 60; // segundos que votos e comentários ficam guardados para quem não entrou
+/** Segundos que as respostas ficam guardadas para quem não entrou. Cada resposta nova gasta a cota do site no GitHub, que é uma só para todos. */
+const ESPERA = { votos: 60, comentarios: 600 };
+/** Se o GitHub recusar, vale a última resposta que deu certo, por até um dia. */
+const RESERVA = 86_400;
+/** Segundos para ir ao GitHub e voltar do login. */
+const ENTRADA = 600;
 
 const json = (corpo: unknown, status = 200, extras: Record<string, string> = {}) => Response.json(corpo, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...extras } });
 function voltarPara(destino: string, cookies: string[]) {
@@ -38,7 +43,8 @@ function voltarPara(destino: string, cookies: string[]) {
 function caminhoSeguro(req: Request, destino: string | null) {
   try {
     const url = new URL(destino ?? '/', req.url);
-    if (url.origin === new URL(req.url).origin && !url.pathname.startsWith('/api')) return url.pathname + url.search + url.hash;
+    // "//outro.site" também leva para fora: o navegador lê as duas barras como o começo de outro endereço.
+    if (url.origin === new URL(req.url).origin && !url.pathname.startsWith('/api') && !url.pathname.startsWith('//')) return url.pathname + url.search + url.hash;
   } catch { /* endereço inválido */ }
   return '/';
 }
@@ -51,12 +57,14 @@ async function entrar(req: Request, env: Env) {
     code_challenge: base64url(await sha256(verificador)), code_challenge_method: 'S256',
   }).toString();
   const voltar = caminhoSeguro(req, new URL(req.url).searchParams.get('return'));
-  return voltarPara(url.href, [cookie(req, 'entrada', await fechar({ estado, verificador, voltar }, env.SESSAO_CHAVE, 'entrada'), 600)]);
+  return voltarPara(url.href, [cookie(req, 'entrada', await fechar({ estado, verificador, voltar, expira: Date.now() + ENTRADA * 1000 }, env.SESSAO_CHAVE, 'entrada'), ENTRADA)]);
 }
 
 async function voltar(req: Request, env: Env) {
   const q = new URL(req.url).searchParams;
-  const entrada = await abrir<{ estado: string; verificador: string; voltar: string }>(lerCookie(req, 'entrada'), env.SESSAO_CHAVE, 'entrada');
+  const lida = await abrir<{ estado: string; verificador: string; voltar: string; expira?: number }>(lerCookie(req, 'entrada'), env.SESSAO_CHAVE, 'entrada');
+  // O navegador apaga o cookie em dez minutos, mas uma cópia guardada não pode valer para sempre.
+  const entrada = lida && (lida.expira ?? 0) > Date.now() ? lida : null;
   const limpar = cookie(req, 'entrada', '', 0);
   const code = q.get('code');
   // Desistiu na tela do GitHub, demorou demais ou o pedido não saiu daqui: volta sem entrar.
@@ -77,17 +85,31 @@ async function lerSessao(req: Request, env: Env) {
   return s && s.expira > Date.now() ? s : null;
 }
 /** Quem entrou vê o estado atual, com o próprio voto. Os demais recebem uma cópia de até um minuto. */
-async function ler<T>(req: Request, env: Env, sessao: Sessao | null, buscar: (token: string) => Promise<T>) {
+const copias = () => (globalThis as { caches?: { default?: Cache } }).caches?.default;
+/** A cópia é guardada pelo nome da rota, e não pelo endereço que veio: assim uma barra a mais não cria outra cópia. */
+const chaveDaCopia = (req: Request, nome: string, reserva = false) => new Request(new URL(`/api/${nome}?v=${FORMATO}${reserva ? '&reserva' : ''}`, req.url));
+
+async function ler<T>(req: Request, env: Env, sessao: Sessao | null, nome: string, espera: number, buscar: (token: string) => Promise<T>) {
   if (sessao) return json(await buscar(sessao.token));
-  const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
-  const chave = new Request(new URL(`${new URL(req.url).pathname}?v=${FORMATO}`, req.url));
-  const guardada = await cache?.match(chave);
+  const cache = copias();
+  const guardada = await cache?.match(chaveDaCopia(req, nome));
   if (guardada) return json(await guardada.json());
-  const dados = await buscar(await tokenDoApp(env));
-  // Só o servidor guarda a cópia. No navegador, ela reapareceria depois de a pessoa entrar e curtir.
-  await cache?.put(chave, json(dados, 200, { 'Cache-Control': `public, max-age=${ESPERA}` }));
+  let dados: T;
+  try {
+    dados = await buscar(await tokenDoApp(env));
+  } catch (e) {
+    const antiga = await cache?.match(chaveDaCopia(req, nome, true));
+    if (!antiga) throw e;
+    console.error('github, com a resposta antiga', e);
+    return json(await antiga.json());
+  }
+  // Só o servidor guarda as cópias. No navegador, elas reapareceriam depois de a pessoa entrar e curtir.
+  const guardar = (reserva: boolean, segundos: number) => cache?.put(chaveDaCopia(req, nome, reserva), json(dados, 200, { 'Cache-Control': `public, max-age=${segundos}` }));
+  await Promise.all([guardar(false, espera), guardar(true, RESERVA)]);
   return json(dados);
 }
+/** Depois de um comentário novo, quem não entrou não espera a cópia vencer. Só vale para o servidor que atendeu. */
+const esquecerCopia = async (req: Request, nome: string) => { await copias()?.delete(chaveDaCopia(req, nome)); };
 
 const acharIdeia = (slug: string) => {
   const ideia = ideias.find((i) => i.slug === slug);
@@ -132,8 +154,8 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
   if (rota === 'GET login') return entrar(req, env);
   if (rota === 'GET callback') return voltar(req, env);
   if (rota === 'GET me') return json(sessao?.eu ?? (null as Pessoa | null));
-  if (rota === 'GET likes') return ler(req, env, sessao, (token) => lerVotos(token, repo, ideias));
-  if (rota === 'GET comments/:ideia') { const ideia = acharIdeia(slug); return ler(req, env, sessao, (token) => lerConversa(token, repo, ideia, !!sessao)); }
+  if (rota === 'GET likes') return ler(req, env, sessao, 'likes', ESPERA.votos, (token) => lerVotos(token, repo, ideias));
+  if (rota === 'GET comments/:ideia') { const ideia = acharIdeia(slug); return ler(req, env, sessao, `comments/${ideia.slug}`, ESPERA.comentarios, (token) => lerConversa(token, repo, ideia, !!sessao)); }
 
   if (rota === 'GET mine') {
     if (!sessao) throw new Recusa(401, 'sign in with GitHub');
@@ -169,7 +191,9 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
     const { text } = await lerCorpo(req);
     if (typeof text !== 'string' || !text.trim() || text.length > LIMITES.comment) throw new Recusa(400, 'invalid field: text');
     if (passouDoLimite(sessao.eu.login, 'comentar')) throw new Recusa(429, 'too many requests');
-    return json(await comentar(sessao.token, repo, ideia, text.trim()), 201);
+    const feito = await comentar(sessao.token, repo, ideia, text.trim());
+    await esquecerCopia(req, `comments/${ideia.slug}`);
+    return json(feito, 201);
   }
   if (rota === 'PUT pins/:ideia') {
     const ideia = aberta(acharIdeia(slug));
@@ -177,6 +201,7 @@ async function rotear(req: Request, env: Env, sessao: Sessao | null): Promise<Re
     if (comment !== null && typeof comment !== 'string') throw new Recusa(400, 'invalid request');
     const feito = await fixar(sessao.token, repo, ideia, sessao.eu.login, comment);
     if (!feito) throw new Recusa(403, 'only the author of the idea can pin a comment on it');
+    await esquecerCopia(req, `comments/${ideia.slug}`);
     return json(feito);
   }
   if (rota === 'POST similar') {

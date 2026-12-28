@@ -1,5 +1,7 @@
 # App ideas :bulb:
 
+See the ideas with drawings, search and filters at **[awesome-ideas.dev](https://awesome-ideas.dev/)**.
+
 [Leia esta lista em português](README.md)
 
 <!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.dev/pt-br/submit/ -->

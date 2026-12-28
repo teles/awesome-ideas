@@ -9,6 +9,8 @@ permissions:
 jobs:
   avisar:
     if: github.event.discussion.category.slug == 'ideas'
+    # Uma por vez: muitas conversas abertas de uma só vez não gastam a cota da IA, e a mais nova na fila é a que roda.
+    concurrency: parecidas
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

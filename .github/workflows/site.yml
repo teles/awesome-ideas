@@ -40,6 +40,13 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - run: npm test
+      - run: npm run check
+      # O site é construído antes de a lista e os desenhos serem guardados: se algo novo quebrar a construção, nada fica gravado pela metade.
+      - run: npm run build
+        env:
+          CURTIDAS_URL: https://awesome-ideas.dev/api/likes # a contagem que vai nos dados abertos
+          ESTRELAS_URL: https://api.github.com/repos/${{ github.repository }} # a contagem do rodapé
+          GH_TOKEN: ${{ github.token }}
       - name: Guardar a lista
         working-directory: lista
         run: |
@@ -52,12 +59,8 @@ jobs:
           git add src/doodles src/data
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Põe no site os desenhos aprovados'
-          git push origin HEAD:site
-      - run: npm run build
-        env:
-          CURTIDAS_URL: https://awesome-ideas.dev/api/likes # a contagem que vai nos dados abertos
-          ESTRELAS_URL: https://api.github.com/repos/${{ github.repository }} # a contagem do rodapé
-          GH_TOKEN: ${{ github.token }}
+          # Se alguém enviou código para a branch nesse meio-tempo, põe os desenhos por cima e tenta de novo.
+          git push origin HEAD:site || { git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' pull --rebase origin site && git push origin HEAD:site; }
       - run: npx wrangler pages deploy --branch main
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

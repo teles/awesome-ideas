@@ -1,5 +1,22 @@
 [
   {
+    "slug": "same-or-opposite",
+    "discussao": 323,
+    "tipo": "site",
+    "assuntos": [
+      "relationships",
+      "social-media"
+    ],
+    "pt": {
+      "nome": "Igual ou Oposto",
+      "texto": "Site que faz um quiz rápido e coloca você para conversar com um desconhecido que respondeu tudo igual ou tudo diferente"
+    },
+    "en": {
+      "nome": "Same or Opposite",
+      "texto": "A site that gives you a quick quiz, then puts you in a chat with a stranger who answered everything the same or everything the opposite"
+    }
+  },
+  {
     "slug": "tiny-flags",
     "discussao": 322,
     "tipo": "ferramenta",

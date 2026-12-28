@@ -6,6 +6,9 @@ body:
       value: |
         No título, ponha só o nome da ideia. Descreva em português, em inglês ou nos dois.
         *Use only the idea name as the title. Describe it in Portuguese, English or both.*
+
+        Só não vale divulgar algo que você já fez. [Veja o que entra na lista](https://awesome-ideas.dev/pt-br/about/#rules).
+        *Just don’t promote something you already built. [See what gets on the list](https://awesome-ideas.dev/about/#rules).*
   - type: textarea
     id: pt
     attributes:

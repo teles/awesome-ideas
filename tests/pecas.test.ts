@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { PECAS } from '../ferramentas/desenhar/pecas';
-import { aumentar, espelhar, girar, mover, transformar, type Alca, type Peca } from '../ferramentas/desenhar/transformar';
+import { conferirFormas } from '../src/lib/desenho';
+import { PECAS } from '../src/lib/pecas';
+import { aumentar, canto, espelhar, girar, limites, mover, transformar, type Alca, type Peca } from '../src/lib/transformar';
 import { lerFormas, montarSvg, type Forma } from '../src/lib/formas';
 
 const caixa = { x: 10, y: 20, l: 40, a: 20 };
@@ -39,16 +40,28 @@ describe('transformar', () => {
     for (const a of readdirSync('src/doodles').filter((f) => f.endsWith('.svg')))
       for (const f of lerFormas(readFileSync(`src/doodles/${a}`, 'utf8'))) expect(nums(transformar(f, mover(0, 0))), a).toEqual(nums(f));
   });
+  it('mede formas e acha o canto de cada alça', () => {
+    expect(limites([reta, { tipo: 'ponto', cx: 60, cy: 30, r: 5 }])).toEqual({ x: 10, y: 20, l: 55, a: 20 });
+    expect(limites([{ tipo: 'traco', d: 'M0 0C0 40 40 40 40 0' }]).a).toBeCloseTo(30);
+    expect((['no', 'n', 'ne', 'l', 'se', 's', 'so', 'o'] as const).map((a) => canto(caixa, a).join())).toEqual(['10,20', '30,20', '50,20', '50,30', '50,40', '30,40', '10,40', '10,30']);
+  });
   it('recusa comando que não sabe mover', () => expect(() => transformar({ tipo: 'traco', d: 'M1 1h5' }, mover(1, 1))).toThrow());
 });
 
 describe('peças prontas', () => {
-  const todas = Object.values(PECAS).flat();
+  const todas = PECAS.flatMap((g) => g.pecas);
   it('têm nomes únicos, cabem no quadro e podem ser salvas', () => {
-    expect(new Set(todas.map((p) => p.nome)).size).toBe(todas.length);
-    for (const { nome, formas } of todas) {
+    expect(new Set(todas.map((p) => p.id)).size).toBe(todas.length);
+    for (const { id: nome, formas } of todas) {
       expect(lerFormas(montarSvg(formas)), nome).toEqual(formas);
       for (const f of formas) for (const n of 'd' in f ? f.d.match(/[\d.]+/g)!.map(Number) : [f.cx, f.cy]) expect(n >= 3 && n <= 197, nome).toBe(true);
+    }
+  });
+  it('o formulário aceita todas, também depois de mexidas', () => {
+    for (const { id, formas } of todas) {
+      expect(conferirFormas(formas), id).toEqual(formas);
+      const mexidas = formas.map((f) => transformar(f, girar(limites(formas), [150, 80], [120, 110])));
+      expect(conferirFormas(mexidas), id).toEqual(mexidas);
     }
   });
   it('o grupo da ferramenta não vai para o arquivo', () => {

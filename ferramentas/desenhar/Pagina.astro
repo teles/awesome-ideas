@@ -5,7 +5,7 @@ import '../../src/styles/global.css';
 import './estilo.css';
 import { textos } from '../../src/lib/i18n';
 import { lerFormas, marcar } from '../../src/lib/formas';
-import { PECAS } from './pecas';
+import { PECAS, recorte } from '../../src/lib/pecas';
 import type { ItemDaLista } from '../../src/lib/lista';
 
 // Lê do disco, porque logo depois de salvar o Vite ainda não conhece o arquivo novo.
@@ -64,9 +64,9 @@ const grupos = [['Sem desenho', ideias.filter((i) => !i.noSite)], ['Já no site'
         </div>
         <div class="area">
           <div class="pecas" data-pecas aria-label="Peças prontas" role="group">
-            {Object.entries(PECAS).map(([grupo, pecas]) => (
-              <div><h2>{grupo}</h2><div class="doodle">{pecas.map(({ nome, formas }) => (
-                <button type="button" data-peca={nome} title={nome} aria-label={`Pôr no desenho: ${nome}`}><svg viewBox="0 0 200 160" aria-hidden="true" set:html={formas.map(marcar).join('')} /></button>
+            {PECAS.map(({ nome, pecas }) => (
+              <div><h2>{nome}</h2><div class="doodle">{pecas.map((p) => (
+                <button type="button" data-peca={p.id} title={p.nome.pt} aria-label={`Pôr no desenho: ${p.nome.pt}`}><svg viewBox={recorte(p)} aria-hidden="true" set:html={p.formas.map(marcar).join('')} /></button>
               ))}</div></div>
             ))}
           </div>
@@ -79,11 +79,11 @@ const grupos = [['Sem desenho', ideias.filter((i) => !i.noSite)], ['Já no site'
           <label data-ajuste="traco mancha">Suavizar <input type="range" min="0" max="10" value="4" data-suavidade /></label>
           <label data-ajuste="ponto" hidden>Tamanho do ponto <input type="range" min="2" max="20" step="0.5" value="4" data-raio /></label>
           <span class="acoes-mesa" data-ajuste="selecionar" hidden>
-            <button type="button" class="ligacao" data-duplicar>Duplicar</button>
-            <button type="button" class="ligacao" data-espelhar>Espelhar</button>
-            <button type="button" class="ligacao" data-frente>Pôr na frente</button>
-            <button type="button" class="ligacao" data-atras>Pôr atrás</button>
-            <button type="button" class="ligacao" data-apagar>Apagar</button>
+            <button type="button" class="ligacao" data-acao="duplicar">Duplicar</button>
+            <button type="button" class="ligacao" data-acao="espelhar">Espelhar</button>
+            <button type="button" class="ligacao" data-acao="frente">Pôr na frente</button>
+            <button type="button" class="ligacao" data-acao="atras">Pôr atrás</button>
+            <button type="button" class="ligacao" data-acao="apagar">Apagar</button>
           </span>
         </div>
         <p class="dica" data-ajuste="selecionar" hidden>Arraste para mover e puxe um canto para aumentar, um lado para esticar ou a bolinha para girar. Dois cliques escolhem só uma parte.</p>

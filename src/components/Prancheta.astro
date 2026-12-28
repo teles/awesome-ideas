@@ -1,12 +1,15 @@
 ---
 import type { Idioma } from '../lib/ideias';
 import { textos } from '../lib/i18n';
+import { marcar } from '../lib/formas';
+import { PECAS, recorte } from '../lib/pecas';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const m = textos[idioma].mandar;
 const p = m.prancheta;
-const icones = { traco: 'M4 17C8 6 11 6 12 12C13 18 17 16 20 7', mancha: 'M12 4C18 4 21 8 20 13C19 18 15 20 11 19C6 19 3 15 4 11C5 7 8 4 12 4Z', ponto: 'M12 9.500C13.500 9.500 14.500 10.500 14.500 12C14.500 13.500 13.500 14.500 12 14.500C10.500 14.500 9.500 13.500 9.500 12C9.500 10.500 10.500 9.500 12 9.500Z', borracha: 'M9 19L4 14L14 4L20 10L11 19ZM9 9L15 15M9 19L20 19' };
-const ferramentas = ['traco', 'mancha', 'ponto', 'borracha'] as const;
+const icones = { traco: 'M4 17C8 6 11 6 12 12C13 18 17 16 20 7', mancha: 'M12 4C18 4 21 8 20 13C19 18 15 20 11 19C6 19 3 15 4 11C5 7 8 4 12 4Z', ponto: 'M12 9.500C13.500 9.500 14.500 10.500 14.500 12C14.500 13.500 13.500 14.500 12 14.500C10.500 14.500 9.500 13.500 9.500 12C9.500 10.500 10.500 9.500 12 9.500Z', borracha: 'M9 19L4 14L14 4L20 10L11 19ZM9 9L15 15M9 19L20 19', mover: 'M12 3L12 21M3 12L21 12M9 6L12 3L15 6M9 18L12 21L15 18M6 9L3 12L6 15M18 9L21 12L18 15' };
+const retoques = { duplicar: 'M8 8L19 8L19 20L8 20ZM5 16L4 16L4 4L15 4L15 5', espelhar: 'M12 3L12 21M9 7L3 17L9 17ZM15 7L21 17L15 17Z', frente: 'M12 14L12 3M8 7L12 3L16 7M4 15L12 20L20 15', atras: 'M12 10L12 21M8 17L12 21L16 17M4 9L12 4L20 9', apagar: 'M5 7L19 7M9 7L10 4L14 4L15 7M7 7L8 20L16 20L17 7' } as const;
+const ferramentas = ['traco', 'mancha', 'ponto', 'borracha', 'mover'] as const;
 ---
 <fieldset class="desenhar" data-desenhar data-cheio={p.cheio}>
   <legend>{p.titulo}</legend>
@@ -24,8 +27,14 @@ const ferramentas = ['traco', 'mancha', 'ponto', 'borracha'] as const;
       <button type="button" data-desfazer aria-label={p.desfazer} title={p.desfazer}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9L8 13M4.500 9L14 9C18 9 20 11.500 20 14.500C20 17.500 18 19.500 14 19.500L10 19.500" /></svg></button>
       <button type="button" data-refazer aria-label={p.refazer} title={p.refazer}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5L20 9L16 13M19.500 9L10 9C6 9 4 11.500 4 14.500C4 17.500 6 19.500 10 19.500L14 19.500" /></svg></button>
     </div>
-    <div class="tela" data-tela><span class="doodle"><svg viewBox="0 0 200 160" role="img" aria-label={p.nome}><g data-formas></g><path data-rastro /></svg></span></div>
+    <div class="tela" data-tela tabindex="-1"><span class="doodle"><svg viewBox="0 0 200 160" role="img" aria-label={p.nome}><g data-formas></g><path data-rastro /><g data-selecao></g></svg></span></div>
+    <div class="fila-de-pecas doodle" role="group" aria-label={p.pecas}>
+      {PECAS.flatMap((g) => g.pecas).map((q) => <button type="button" data-peca={q.id} title={q.nome[idioma]} aria-label={q.nome[idioma]}><svg viewBox={recorte(q)} aria-hidden="true" set:html={q.formas.map(marcar).join('')} /></button>)}
+    </div>
     <label class="grossura">{p.tamanho} <input type="range" step="0.5" data-medida /></label>
+    <div class="historico retoques" role="group" aria-label={p.mover} hidden>
+      {(Object.keys(retoques) as (keyof typeof retoques)[]).map((a) => <button type="button" data-acao={a} aria-label={p[a]} title={p[a]}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={retoques[a]} /></svg></button>)}
+    </div>
     <button type="button" class="ligacao" data-limpar>{p.limpar}</button>
     <button type="button" class="botao so-largo" data-pronto>{p.pronto}</button>
     <p class="erro" role="status" data-recado-desenho></p>

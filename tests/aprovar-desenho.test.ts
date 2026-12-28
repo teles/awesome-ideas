@@ -16,6 +16,10 @@ const conversa = (f: Forma[] = formas, extra = {}, login = 'ana') => ({
 });
 describe('aprovar um desenho', () => {
   it('aceita o que a caneta do site escreve', () => expect(conferirFormas(formas)).toEqual(formas));
+  it('aceita retas e partes soltas, mas nada além de números', () => {
+    for (const d of ['M1 1L5 5', 'M1 1L5 5Z', 'M1 1L5 5M9 9C1 1 2 2 3 3L4 4Z']) expect(conferirFormas([{ tipo: 'traco', d }])).toEqual([{ tipo: 'traco', d }]);
+    for (const d of ['M1 1', 'M1 1Z', 'M1 1L5', 'L5 5', 'M1 1L5 5"/><script>', 'M1 1H5', 'M1 1A5 5 0 0 1 9 9', 'M1 1L5 5 ', 'M1 1L1e9 5']) expect(() => conferirFormas([{ tipo: 'traco', d }]), d).toThrow('traço inválido');
+  });
   it.each(['M10 10C500 10 20 20 30 30', 'M10 10C10 -30 20 20 30 30', 'M-21 10C10 10 20 20 30 30', 'M10 10C10 10 20 20 30 181'])('recusa um traço que sai do quadro: %s', (d) => {
     expect(() => conferirFormas([{ tipo: 'traco', d }])).toThrow('sai do quadro');
   });

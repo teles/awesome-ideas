@@ -66,7 +66,7 @@ const pt = {
     rascunho: 'Uma frase já ajuda.',
     prancheta: {
       titulo: 'Desenho (opcional)', abrir: 'Desenhar agora', semDesenho: 'Sem desenho, a ideia entra do mesmo jeito.', nome: 'Desenho', cancelar: 'Cancelar', pronto: 'Pronto',
-      ferramentas: 'Ferramenta', traco: 'Traço', mancha: 'Mancha', ponto: 'Ponto', borracha: 'Borracha', cores: 'Cor', cor: 'Cor', desfazer: 'Desfazer', refazer: 'Refazer', tamanho: 'Tamanho', limpar: 'Limpar',
+      ferramentas: 'Ferramenta', traco: 'Traço', mancha: 'Mancha', ponto: 'Ponto', borracha: 'Borracha', mover: 'Mover', pecas: 'Peças prontas', duplicar: 'Duplicar', espelhar: 'Espelhar', frente: 'Pôr na frente', atras: 'Pôr atrás', apagar: 'Apagar', cores: 'Cor', cor: 'Cor', desfazer: 'Desfazer', refazer: 'Refazer', tamanho: 'Tamanho', limpar: 'Limpar',
       mudar: 'Mudar desenho', tirar: 'Tirar desenho', aceite: 'Eu fiz este desenho e o libero em', credito: 'Seu nome aparece no crédito do desenho.', cheio: 'O desenho chegou ao limite. Apague algo para continuar.',
     },
     aceite: 'O texto é meu e eu o libero em', aceiteFim: ': qualquer pessoa pode usar, até para vender, sem pedir nem dar crédito.', cc0: 'https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br', enviar: 'Enviar ideia', entrar: 'Entrar com GitHub e enviar', enviando: 'Enviando…', falhou: 'Sua ideia não foi enviada. O texto continua aqui, tente de novo.',
@@ -133,7 +133,7 @@ const en: typeof pt = {
     rascunho: 'One sentence is enough.',
     prancheta: {
       titulo: 'Drawing (optional)', abrir: 'Draw it now', semDesenho: 'Without a drawing, your idea gets in just the same.', nome: 'Drawing', cancelar: 'Cancel', pronto: 'Done',
-      ferramentas: 'Tool', traco: 'Line', mancha: 'Blob', ponto: 'Dot', borracha: 'Eraser', cores: 'Color', cor: 'Color', desfazer: 'Undo', refazer: 'Redo', tamanho: 'Size', limpar: 'Clear',
+      ferramentas: 'Tool', traco: 'Line', mancha: 'Blob', ponto: 'Dot', borracha: 'Eraser', mover: 'Move', pecas: 'Ready-made shapes', duplicar: 'Duplicate', espelhar: 'Flip', frente: 'Bring to front', atras: 'Send to back', apagar: 'Delete', cores: 'Color', cor: 'Color', desfazer: 'Undo', refazer: 'Redo', tamanho: 'Size', limpar: 'Clear',
       mudar: 'Change drawing', tirar: 'Remove drawing', aceite: 'I made this drawing and release it under', credito: 'Your name appears in the drawing credit.', cheio: 'The drawing is full. Erase something to keep going.',
     },
     aceite: 'I wrote this text and release it under', aceiteFim: ': anyone can use it, even to sell, without asking or giving credit.', cc0: 'https://creativecommons.org/publicdomain/zero/1.0/', enviar: 'Send idea', entrar: 'Sign in with GitHub and send', enviando: 'Sending…', falhou: 'Your idea was not sent. The text is still here, try again.',

@@ -7,8 +7,8 @@ export const LIMITE_FORMAS = 150;
 const LIMITE_TEXTO = 24_000;
 
 const N = '-?\\d{1,3}(?:\\.\\d)?';
-/** Exatamente o que `tracar` escreve. */
-const CAMINHO = new RegExp(`^M${N} ${N}(?:C${N}(?: ${N}){5})+Z?$`);
+/** O que `tracar` escreve e o que as peças prontas têm: curvas e retas, em uma ou mais partes. */
+const CAMINHO = new RegExp(`^(?:M${N} ${N}(?:C${N}(?: ${N}){5}|L${N} ${N})+Z?)+$`);
 /** O quadro é de 200 por 160. As curvas podem passar um pouco da borda, mas não cobrir o resto da página. */
 const FOLGA = 20;
 const dentroDoQuadro = (d: string) => d.match(/-?\d+(?:\.\d)?/g)!.every((n, i) => Number(n) >= -FOLGA && Number(n) <= (i % 2 ? 160 : 200) + FOLGA);
@@ -28,6 +28,8 @@ function conferirForma(v: unknown): Forma {
   if (!dentroDoQuadro(f.d)) throw new Motivo('o desenho sai do quadro', 'the drawing goes outside the frame');
   return { tipo: f.tipo, ...cor, d: f.d, ...(f.tipo === 'traco' && f.espessura !== undefined && { espessura: numero(f.espessura, 1, 20) }) };
 }
+/** Se a forma passa na conferência. O formulário usa para não deixar montar o que depois seria recusado. */
+export const formaValida = (f: Forma) => { try { conferirForma(f); return true; } catch { return false; } };
 /** Refaz a lista só com o que conhece. Lança um erro, com o motivo, se algo não servir. */
 export function conferirFormas(v: unknown): Forma[] {
   if (!Array.isArray(v) || !v.length) throw new Motivo('o desenho está vazio', 'the drawing is empty');

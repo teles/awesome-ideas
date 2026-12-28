@@ -1,5 +1,6 @@
 /** Mover, aumentar, girar e espelhar formas. A espessura do traço não muda, para todas as partes do desenho terem o mesmo peso. */
-import type { Forma } from '../../src/lib/formas';
+import type { Forma } from './formas';
+import type { Ponto } from './traco';
 
 /** x' = a·x + c·y + e; y' = b·x + d·y + f, como no SVG. */
 export type Matriz = [a: number, b: number, c: number, d: number, e: number, f: number];
@@ -24,6 +25,31 @@ export function transformar<T extends Forma>(f: T, [a, b, c, d, e, g]: Matriz): 
   const [cx, cy] = levar(f.cx, f.cy);
   return { ...f, cx, cy, r: Math.min(20, Math.max(1, redondo(f.r * Math.sqrt(Math.abs(a * d - b * c))))) };
 }
+
+/** O espaço que as formas ocupam, sem precisar de uma tela. As curvas são medidas em alguns pontos. */
+export function limites(formas: Forma[]): Caixa {
+  const pontos: Ponto[] = [];
+  for (const f of formas) {
+    if (!('d' in f)) { pontos.push([f.cx - f.r, f.cy - f.r], [f.cx + f.r, f.cy + f.r]); continue; }
+    let de: Ponto = [0, 0];
+    for (const [, comando, numeros] of f.d.matchAll(/([MLC])([^MLCZ]*)/g)) {
+      const n = numeros.match(/-?[\d.]+/g)!.map(Number);
+      const p = n.flatMap((x, i): Ponto[] => (i % 2 ? [] : [[x, n[i + 1]]]));
+      if (comando === 'C') for (let i = 0; i < p.length; i += 3) {
+        const [a, b, c] = p.slice(i, i + 3);
+        for (let t = 0.1; t < 1; t += 0.1) pontos.push([0, 1].map((e) => (1 - t) ** 3 * de[e] + 3 * (1 - t) ** 2 * t * a[e] + 3 * (1 - t) * t * t * b[e] + t ** 3 * c[e]) as Ponto);
+        pontos.push(c);
+        de = c;
+      } else { pontos.push(...p); de = p.at(-1)!; }
+    }
+  }
+  const [xs, ys] = [pontos.map((p) => p[0]), pontos.map((p) => p[1])];
+  const [x, y] = [Math.min(...xs), Math.min(...ys)];
+  return { x, y, l: Math.max(...xs) - x, a: Math.max(...ys) - y };
+}
+
+/** O ponto da caixa que uma alça puxa. */
+export const canto = ({ x, y, l, a }: Caixa, alca: Alca): Ponto => [/o$/.test(alca) ? x : /[le]$/.test(alca) ? x + l : x + l / 2, /^n/.test(alca) ? y : /^s/.test(alca) ? y + a : y + a / 2];
 
 const MENOR = 5;
 /** Pelo canto, aumenta por igual. Pelo lado, só estica. O lado oposto fica parado. */

@@ -799,7 +799,9 @@
     "wada": { "combinacao": 271, "fundo": "Cobalt Green", "traco": "Deep Slate Green", "detalhe": "Pomegranite Purple" } },
   { "slug": "open-discs", "tamanho": 2, "status": "aberta", "estreia": "2026-12-29",
     "wada": { "combinacao": 303, "fundo": "Naples Yellow", "traco": "Deep Slate Olive", "detalhe": "Peach Red" } },
-  { "slug": "tiny-flags", "tamanho": 2, "status": "aberta", "estreia": "2026-12-30",
+  { "slug": "tiny-flags", "tamanho": 2, "status": "feita",
+    "projeto": "https://teles.dev.br/tailwindcss-tiny-flags/",
+    "feitoPor": { "nome": "Teles", "link": "https://github.com/teles" },
     "resumo": { "pt": "Plugin de Tailwind com as bandeiras de todos os países em miniatura, só com CSS", "en": "A Tailwind plugin with the flags of every country in miniature, using only CSS" },
     "wada": { "combinacao": 286, "fundo": "Orange Yellow", "traco": "Violet Blue", "detalhe": "Burnt Sienna", "detalhe2": "Peacock Blue" } }
 ]

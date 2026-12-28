@@ -492,7 +492,7 @@
     "resumo": { "pt": "Um tema de Jekyll com nota 100 no PageSpeed", "en": "A Jekyll theme that scores 100 on PageSpeed" },
     "wada": { "combinacao": 254, "fundo": "Sulpher Yellow", "traco": "Olive", "detalhe": "Laelia Pink" } },
   { "slug": "colorful-stripes", "tamanho": 1, "status": "aberta",
-    "resumo": { "pt": "Um mixin de Sass para fundos listrados", "en": "A Sass mixin for striped backgrounds" },
+    "resumo": { "pt": "Um plugin de Tailwind para fundos listrados, com quantas cores quiser", "en": "A Tailwind plugin for striped backgrounds, with as many colors as you like" },
     "wada": { "combinacao": 261, "fundo": "Pale Lemon Yellow", "traco": "Red", "detalhe": "Warm Gray" } },
   { "slug": "gridiota", "tamanho": 1, "status": "aberta",
     "resumo": { "pt": "Um sistema de grid para front end que você personaliza", "en": "A front-end grid system you can customize" },

@@ -368,6 +368,10 @@ body:has(.convite:not([hidden])) .recado { inset: 24px 20px auto; }
 .prosa section { max-width: 65ch; margin-top: 36px; }
 .prosa h2 { margin: 0 0 8px; font-size: 1.5rem; }
 .prosa section p { margin: 0 0 6px; text-wrap: pretty; }
+.prosa section[id] { scroll-margin-top: 32px; }
+.prosa ol { display: grid; gap: 14px; margin: 14px 0 0; padding-left: 1.5em; }
+.prosa li { padding-left: .25em; text-wrap: pretty; }
+.prosa li::marker { font-weight: 600; }
 .acoes-texto { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px; }
 
 .desenhar { min-width: 0; margin-bottom: 26px; }

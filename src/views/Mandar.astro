@@ -25,7 +25,7 @@ const paleta = montarPaleta(padrao);
   <div class="mandar">
     <form data-envio data-idioma={idioma} data-entrar={m.entrar} data-enviando={m.enviando} data-falhou={m.falhou} data-demais={m.demais}>
       <h1 class="titulo">{m.titulo}</h1>
-      <p class="intro">{m.texto}{totalDaLista < META && <strong>{m.meta.replace('{n}', String(totalDaLista)).replace('{meta}', String(META))}</strong>}</p>
+      <p class="intro">{m.texto} {m.regra} <a href={`${rotas.sobre(idioma)}#rules`}>{m.verRegras}</a>.{totalDaLista < META && <strong>{m.meta.replace('{n}', String(totalDaLista)).replace('{meta}', String(META))}</strong>}</p>
       <div class="campo"><label for="nome">{m.nome}</label><input id="nome" name="nome" required maxlength={LIMITES.name} autocomplete="off" /></div>
       <div class="campo"><label for="descricao">{m.faz}</label><textarea id="descricao" name="descricao" required maxlength={LIMITES.description} rows="3" aria-describedby="ajuda"></textarea><p id="ajuda">{m.ajuda}</p></div>
       <details class="outro"><summary>{m.outro}</summary>

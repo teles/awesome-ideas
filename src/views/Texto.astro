@@ -24,7 +24,7 @@ const p = (ehSobre ? sobre : privacidade)[idioma];
       </div>
       {ehSobre && <div class="card" style={estilo(montarPaleta(paletas[0]))} aria-hidden="true"><Doodle svg={lampada} /></div>}
     </div>
-    {p.partes.map((parte) => <section><h2 class="nome">{parte.titulo}</h2>{parte.texto.map((texto) => <p set:html={texto} />)}</section>)}
+    {p.partes.map((parte) => <section id={parte.id}><h2 class="nome">{parte.titulo}</h2>{parte.texto.map((texto) => <p set:html={texto} />)}{parte.lista && <ol>{parte.lista.map((item) => <li set:html={item} />)}</ol>}</section>)}
     {ehSobre && <p class="acoes-texto"><a class="botao" href={rotas.mandar(idioma)}>{t.menuMandar}</a><a class="botao leve" href="https://github.com/teles/awesome-ideas/tree/site">{t.verCodigo}</a></p>}
   </article>
 </Base>

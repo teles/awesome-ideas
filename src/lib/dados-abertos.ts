@@ -1,9 +1,9 @@
 /** Dados abertos: arquivos JSON prontos, com links em HAL (`_links` e `_embedded`), para outras pessoas usarem. */
 import { ASSUNTOS } from './assuntos';
-import { escolherDoDia, hojeEmSaoPaulo } from './dia';
+import { hojeEmSaoPaulo, porExtenso } from './dia';
 import { paraEndereco } from './filtros';
 import { rotas } from './i18n';
-import { ativas, desenhadas, parecidas, recentes, type Ideia } from './ideias';
+import { ativas, ideiaDoDia, parecidas, recentes, type Ideia } from './ideias';
 
 const CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/';
 /** Textos enviados antes de a lista ter licença, à espera do ok de quem escreveu. Veja LICENCAS.md, na main. */
@@ -73,7 +73,7 @@ export const assuntos = (site: URL) => ({
 });
 
 export function doDia(site: URL, votos: Curtidas | null = null, hoje = hojeEmSaoPaulo()) {
-  const ideia = completa(escolherDoDia(desenhadas.filter((i) => i.status === 'aberta'), hoje), site, votos);
-  return { date: new Date(hoje).toISOString().slice(0, 10), ...ideia, _links: { ...ideia._links, self: { href: new URL(CAMINHOS.hoje, site).href }, canonical: ideia._links.self } };
+  const ideia = completa(ideiaDoDia(hoje), site, votos);
+  return { date: porExtenso(hoje), ...ideia, _links: { ...ideia._links, self: { href: new URL(CAMINHOS.hoje, site).href }, canonical: ideia._links.self } };
 }
 export const json = (dados: unknown) => new Response(`${JSON.stringify(dados)}\n`, { headers: { 'Content-Type': 'application/json; charset=utf-8' } });

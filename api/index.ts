@@ -21,7 +21,8 @@ class Recusa extends Error {
   constructor(public status: number, mensagem: string) { super(mensagem); }
 }
 
-const ideias: Ideia[] = lista.map(({ slug, discussao, autor }) => ({ slug, discussao, autor, status: dados.find((d) => d.slug === slug)?.status ?? 'aberta' }));
+const situacoes = new Map(dados.map((d) => [d.slug, d.status]));
+const ideias: Ideia[] = lista.map(({ slug, discussao, autor }) => ({ slug, discussao, autor, status: situacoes.get(slug) ?? 'aberta' }));
 const combinacoes = paletas.map((p) => p.combinacao);
 const comDesenho = new Set(dados.map((d) => d.slug));
 /** Muda quando os campos mudam, para uma cópia antiga não chegar a uma página nova. */

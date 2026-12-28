@@ -3,18 +3,18 @@ import Base from '../layouts/Base.astro';
 import Favorito from '../components/Favorito.astro';
 import Curtir from '../components/Curtir.astro';
 import Doodle from '../components/Doodle.astro';
-import { desenhadas, recentes, type Idioma } from '../lib/ideias';
-import { escolherDoDia, hojeEmSaoPaulo } from '../lib/dia';
+import { ideiaDoDia, recentes, type Idioma } from '../lib/ideias';
+import { hojeEmSaoPaulo } from '../lib/dia';
 import { dataPorExtenso, rotas, textos } from '../lib/i18n';
 import { estilo } from '../lib/estilo';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = textos[idioma];
 const hoje = hojeEmSaoPaulo();
-const abertas = desenhadas.filter((i) => i.status === 'aberta');
-const ideia = escolherDoDia(abertas, hoje);
+const ideia = ideiaDoDia(hoje);
 const texto = ideia.textos[idioma];
-const outras = recentes.filter((i) => i.status === 'aberta' && i.id !== ideia.id).map((i) => rotas.ideia(idioma, i));
+// Só os endereços curtos vão para a página: o caminho completo de cada uma dobraria o tamanho dela.
+const outras = recentes.filter((i) => i.status === 'aberta' && i.id !== ideia.id);
 ---
 <Base idioma={idioma} atual="dia" alternativas={{ pt: rotas.dia('pt'), en: rotas.dia('en') }}>
   <article class="dia" style={estilo(ideia.paleta)}>
@@ -26,12 +26,12 @@ const outras = recentes.filter((i) => i.status === 'aberta' && i.id !== ideia.id
     <div class="acoes"><Curtir ideia={ideia} idioma={idioma} comTexto /><a class="botao" href={rotas.ideia(idioma, ideia)}>{t.ver}</a></div>
     <Favorito ideia={ideia} idioma={idioma} />
   </article>
-  <p class="abaixo"><a href={outras[0] ?? rotas.todas(idioma)} data-aleatoria={JSON.stringify(outras)}>{t.aleatoria}</a> <a href={rotas.todas(idioma)}>{t.todas}</a></p>
+  <p class="abaixo"><a href={outras[0] ? rotas.ideia(idioma, outras[0]) : rotas.todas(idioma)} data-aleatoria={outras.map((i) => i.id).join(' ')} data-todas={rotas.todas(idioma)}>{t.aleatoria}</a> <a href={rotas.todas(idioma)}>{t.todas}</a></p>
 </Base>
 <script>
   const link = document.querySelector<HTMLAnchorElement>('[data-aleatoria]');
   link?.addEventListener('click', () => {
-    const rotas: string[] = JSON.parse(link.dataset.aleatoria!);
-    if (rotas.length) link.href = rotas[Math.floor(Math.random() * rotas.length)];
+    const slugs = link.dataset.aleatoria!.split(' ').filter(Boolean);
+    if (slugs.length) link.href = `${link.dataset.todas}${slugs[Math.floor(Math.random() * slugs.length)]}/`;
   });
 </script>

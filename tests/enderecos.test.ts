@@ -2,8 +2,22 @@ import { describe, expect, it } from 'vitest';
 import { doEndereco, paraEndereco } from '../src/lib/filtros';
 import { ORDENS } from '../src/lib/busca';
 import { autoresDe, chaveDoAutor } from '../src/lib/autores';
-import { rotas } from '../src/lib/i18n';
+import { rotas, textos } from '../src/lib/i18n';
+import { TIPOS } from '../src/lib/conversa';
+import { existsSync, readFileSync } from 'node:fs';
 import { recentes as ideias, TAMANHOS } from '../src/lib/ideias';
+
+it('cada tipo de ideia tem nome nos dois idiomas, no filtro e no formulário do GitHub', () => {
+  const tipos = Object.keys(TIPOS).sort();
+  for (const idioma of ['pt', 'en'] as const) {
+    expect(Object.keys(textos[idioma].tipos).sort()).toEqual(tipos);
+    for (const k of tipos) expect(textos[idioma].tipos[k as keyof typeof textos.pt.tipos]).toBe(TIPOS[k][idioma === 'pt' ? 0 : 1]);
+  }
+  for (const k of tipos) expect(doEndereco(paraEndereco(k))).toBe(k);
+  if (!existsSync('lista/.github/DISCUSSION_TEMPLATE/ideas.yml')) return;
+  const [, opcoes] = readFileSync('lista/.github/DISCUSSION_TEMPLATE/ideas.yml', 'utf8').match(/label: Tipo \/ Type\s+options: \[(.+)\]/) ?? [];
+  expect(opcoes.split(', ').sort()).toEqual(Object.values(TIPOS).map((nomes) => [...new Set(nomes)].join(' / ')).sort());
+});
 
 describe('endereços', () => {
   it('usa o mesmo caminho em inglês nos dois idiomas', () => {

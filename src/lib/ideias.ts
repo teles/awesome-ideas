@@ -1,5 +1,6 @@
 import dados from '../data/apresentacao.json';
 import { montarPaleta, type EscolhaWada, type Paleta } from './cores';
+import { escolherDoDia, hojeEmSaoPaulo } from './dia';
 import { lista, type Autor } from './lista';
 
 export type Idioma = 'pt' | 'en';
@@ -52,7 +53,10 @@ export const totalDaLista = ativas.length;
 export const temDesenho = (i: Ideia) => !!i.doodle;
 /** As com desenho, na ordem em que foram desenhadas: é a fila da ideia do dia. Quem tem `estreia` passa na frente. */
 export const desenhadas = [...registros.keys()].map((slug) => recentes.find((i) => i.id === slug)!);
-/** O mural: primeiro as com desenho. */
+/** A fila da ideia do dia: só as abertas. É a mesma na página inicial, no RSS e nos dados abertos. */
+export const fila = desenhadas.filter((i) => i.status === 'aberta');
+export const ideiaDoDia = (dia = hojeEmSaoPaulo()) => escolherDoDia(fila, dia);
+/** Primeiro as com desenho: é a ordem em que as parecidas são procuradas. */
 export const noMural = [...recentes.filter(temDesenho), ...recentes.filter((i) => !temDesenho(i))];
 
 /** Calculadas na publicação por ferramentas/lista/parecidas.ts. Uma ideia que ainda não tem cálculo mostra outras do mesmo tipo. */

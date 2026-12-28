@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { buscarCurtidas, colecao, completa, doDia, FORA_DA_CC0 } from '../src/lib/dados-abertos';
 import { recentes } from '../src/lib/ideias';

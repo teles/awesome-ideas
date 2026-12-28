@@ -7,7 +7,7 @@ Veja as ideias com desenhos, busca e filtros em **[awesome-ideas.dev](https://aw
 <!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.dev/pt-br/submit/ -->
 
 - [#321](https://github.com/teles/awesome-ideas/discussions/321) - Open Discs - API aberta, no estilo JAMstack, feita com os dados abertos do Discogs
-- [#320](https://github.com/teles/awesome-ideas/discussions/320) - Cartório de Cores - Site em que as pessoas escolhem uma cor em hexadecimal e votam no melhor nome para ela, comparando com os nomes que já existem
+- [#320](https://github.com/teles/awesome-ideas/discussions/320) - Name the color - Site em que as pessoas escolhem uma cor em hexadecimal e votam no melhor nome para ela, comparando com os nomes que já existem
 - [#319](https://github.com/teles/awesome-ideas/discussions/319) - Bloqueio Devocional - Aplicativo que bloqueia redes sociais a cada X minutos e exibe um versículo da Bíblia ou trecho do Meditações, do Marco Aurélio
 - [#317](https://github.com/teles/awesome-ideas/discussions/317) - Monitoramento de entregas - Aplicativo com monitoramento dos entregadores para manter controle das entregas: cadastra a moto, a entrega e o horário em que saiu
 - [#316](https://github.com/teles/awesome-ideas/discussions/316) - Projeto para Cabeleireiro - Aplicativo para entrar em contato com o cabeleireiro e marcar horário, com chat, histórico de mensagens, alertas e agenda para o cliente e para o salão

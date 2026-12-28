@@ -25,11 +25,11 @@
       "languages"
     ],
     "pt": {
-      "nome": "Cartório de Cores",
+      "nome": "Name the color",
       "texto": "Site em que as pessoas escolhem uma cor em hexadecimal e votam no melhor nome para ela, comparando com os nomes que já existem"
     },
     "en": {
-      "nome": "Color Registry",
+      "nome": "Name the color",
       "texto": "A site where people pick a hex color and vote on the best name for it, comparing with names that already exist"
     }
   },

@@ -4380,11 +4380,11 @@
     ],
     "pt": {
       "nome": "Colorful Stripes",
-      "texto": "Mixin de sass para background em faixas"
+      "texto": "Plugin de Tailwind para fundos em faixas, com quantas cores você quiser"
     },
     "en": {
       "nome": "Colorful Stripes",
-      "texto": "A Sass mixin for striped backgrounds"
+      "texto": "A Tailwind plugin for striped backgrounds, with as many colors as you like"
     }
   },
   {

@@ -268,5 +268,5 @@
 - [#49](https://github.com/teles/awesome-ideas/discussions/49) - Guest posts - A site for bloggers looking for blogs to write guest posts for
 - [#48](https://github.com/teles/awesome-ideas/discussions/48) - Which Front End Am I - A site for questions and answers about front end
 - [#47](https://github.com/teles/awesome-ideas/discussions/47) - Front-end Jobs - A site for posting jobs for front-end developers
-- [#46](https://github.com/teles/awesome-ideas/discussions/46) - Colorful Stripes - A Sass mixin for striped backgrounds
+- [#46](https://github.com/teles/awesome-ideas/discussions/46) - Colorful Stripes - A Tailwind plugin for striped backgrounds, with as many colors as you like
 - [#45](https://github.com/teles/awesome-ideas/discussions/45) - Gridiota - A customizable front-end grid system

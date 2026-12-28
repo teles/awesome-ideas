@@ -1,9 +1,9 @@
 {
-  "versao": "b2b5f266418547f9",
+  "versao": "dddb915d6e9af2bf",
   "parecidas": {
     "open-discs": ["youtube-player","didie","daily-soundtrack","canivetejs","dicpedia","starhub","you-could-use-es6","schemapress"],
     "color-registry": ["pedigree","name-picker","mixed-characters","call-me-that","social-style","word-catcher","maybe-later","dicpedia"],
-    "devotional-lock": ["donate-to-play","mental-diet","nutrition-slack-bot","breathe","are-you-there","respect-my-adblocker","think-different","reading-comments"],
+    "devotional-lock": ["donate-to-play","mental-diet","nutrition-slack-bot","breathe","are-you-there","respect-my-adblocker","think-different","dont-push-the-button"],
     "delivery-tracking": ["maybe-later","nearest-police-station","air-fryer","hairdresser-project","card-holder","extinction-project","seen-on-a-blog","night-owl-watch"],
     "hairdresser-project": ["take-care-of-yourself-man","project-16-00","delivery-tracking","ten-ideas","maybe-later","occupied","remind-me-when","does-it-match"],
     "youtube-player": ["open-discs","song-poems","didie","a-site-called-recommend-here","reading-comments","think-different","daily-soundtrack","you-could-use-es6"],
@@ -87,7 +87,7 @@
     "the-great-counter": ["wait-a-moment","clocks-ticking","clicked","bigben","step-counter","vacation-countdown","reading-pace","zen-to-done-this"],
     "dev-stuff-or-pokemon": ["pokekarma","bombermon","pokenem","a-wild-pokemon-appears","dev-career","custom-dev-stickers","my-first-game","telegram-developers-groups"],
     "dont-push-the-button": ["clicked","zero-click-news","3-buttons","dryf-dont-repeat-your-form","word-catcher","mental-diet","think-different","remind-me-when"],
-    "wallpaper-for-ads": ["gridiota","shopper","color-registry","custom-dev-stickers","site-filters","social-imagery","front-end-jobs","boytcott"],
+    "wallpaper-for-ads": ["gridiota","color-registry","shopper","custom-dev-stickers","colorful-stripes","site-filters","social-imagery","front-end-jobs"],
     "slow-down": ["stay-alert","checkpoint","thinkbefore","piggy-bank","how-i-feel","clocks-ticking","theyre-hiring","breathe"],
     "fast-car": ["share-a-gif","word-catcher","call-me-that","project-16-00","share-my-notes","social-style","introvert-friendly","didie"],
     "pedigree": ["name-picker","pet-doctor","meow","color-registry","right-pronunciation","dicpedia","is-it-a-good-photo","learn-portuguese-with-emojis"],
@@ -104,7 +104,7 @@
     "what-would-my-idol-do": ["show-my-support","how-i-feel","call-me-that","share-my-notes","maybe-later","a-site-called-complain-over-there","a-site-called-recommend-here","remind-me-when"],
     "didie": ["sing-me-a-song","song-poems","dicpedia","daily-soundtrack","word-catcher","light-soul","open-discs","split-it"],
     "1-congressperson-a-day": ["renewal-meter","a-look-a-day","manifesta","daily-soundtrack","online-wall","cltools","legal-match","democratize"],
-    "call-me-that": ["a-site-called-recommend-here","manifesta","remind-me-when","just-say-no","color-registry","check-my-readme","a-site-called-complain-over-there","didie"],
+    "call-me-that": ["a-site-called-recommend-here","manifesta","remind-me-when","color-registry","just-say-no","check-my-readme","a-site-called-complain-over-there","didie"],
     "state-fighters": ["bombermon","heads-or-tails","legal-match","bombermaps","manifesta","life-quest","vereatinder","spoilers-only"],
     "word-catcher": ["the-fallacy-game","git-game","didie","pokenem","create-passwords","name-picker","life-quest","color-registry"],
     "the-fallacy-game": ["fallacy-hunters","word-catcher","git-game","pokenem","fad-hider","is-it-true","my-first-game","life-quest"],
@@ -124,7 +124,7 @@
     "think-different": ["fallacy-hunters","fad-hider","share-my-notes","a-site-called-recommend-here","show-my-support","mental-diet","clicked","miffledin"],
     "501-free-ideas": ["free-ideas","new-words","ten-ideas","get-courses","learn-portuguese-with-emojis","good-idea","create-passwords","shipping-buddies"],
     "travel-by-blogs": ["capture","be-a-local","guest-posts","link-builders","seen-on-a-blog","food-maps","step-counter","good-idea"],
-    "you-could-use-es6": ["review-my-code","quick-one","starhub","rss-git","personadevs","video-on-readme","git-resume","progressive-developers"],
+    "you-could-use-es6": ["review-my-code","quick-one","starhub","rss-git","personadevs","video-on-readme","git-resume","i18n-commits"],
     "sneaker-assistant": ["step-counter","clicked","how-i-feel","stay-alert","geoguessr-assistant","mental-diet","seen-on-a-blog","score-alert"],
     "sp-home-office": ["sampa-trunfo","street-names","newsstands","chef-salgados","introvert-friendly","15-bucks","cltools","food-maps"],
     "anti-consumerism-playlists": ["pomodoro-music","sing-me-a-song","daily-soundtrack","just-looking","thinkbefore","maybe-later","song-poems","youtube-player"],
@@ -148,7 +148,7 @@
     "create-passwords": ["a-site-called-recommend-here","word-catcher","share-a-gif","give-my-svg","mixed-characters","ten-ideas","hairdresser-project","you-could-use-es6"],
     "prerender-amp": ["front-end-jobs","mark-stories","i18n-commits","gridiota","awesome-repository","xml-transform","dryf-dont-repeat-your-form","give-my-svg"],
     "quick-one": ["starhub","you-could-use-es6","personadevs","git-resume","review-my-code","awesome-repository","progressive-developers","video-on-readme"],
-    "personadevs": ["progressive-developers","starhub","github-poster","quick-one","awesome-repository","review-my-code","github-bio-generator","git-resume"],
+    "personadevs": ["progressive-developers","starhub","github-poster","quick-one","awesome-repository","review-my-code","git-resume","github-bio-generator"],
     "government-plan-for-your-own-life": ["zen-to-done-this","be-a-local","the-game-of-adult-life","step-counter","travel-by-blogs","mental-diet","reclamenos","mobile-mental"],
     "i18n-commits": ["review-my-code","git-tomato","commit-light","you-could-use-es6","github-compare-export","progressive-developers","quick-one","check-my-readme"],
     "spoilers-only": ["random-website","chocolate-recipes","movie-magnifier","good-horoscope","links-of-the-week","filmz","mixed-characters","clicked"],
@@ -175,7 +175,7 @@
     "card-holder": ["delivery-tracking","piggy-bank","mobile-mental","maybe-later","time2pay","dengue-map","shopper","body-composition-history"],
     "vereatinder": ["legal-match","online-wall","tinderfy","camisetinder","talentinder","verify","progressive-developers","manifesta"],
     "bigben": ["clocks-ticking","reclamenos","the-great-counter","zen-to-done-this","step-counter","link-builders","how-i-feel","remind-me-when"],
-    "mobile-mental": ["mental-diet","capture","travel-by-blogs","3-buttons","text-only","markpad","lucid-dreaming","how-i-feel"],
+    "mobile-mental": ["mental-diet","capture","travel-by-blogs","text-only","3-buttons","markpad","lucid-dreaming","how-i-feel"],
     "life-quest": ["the-game-of-adult-life","git-game","pokenem","bombermaps","word-catcher","the-fallacy-game","my-first-game","pac-maps"],
     "dr-online": ["more-than-match","mbti-match","introvert-friendly","smartflower","pet-doctor","how-i-feel","split-it","mental-diet"],
     "slidegram": ["altgram","site-filters","social-imagery","share-a-gif","social-style","blockedgram","share-my-notes","mark-stories"],
@@ -265,7 +265,7 @@
     "guest-posts": ["travel-by-blogs","link-builders","schema-for-bloggers","seen-on-a-blog","good-idea","links-of-the-week","wordpress-to-pdf","front-end-jobs"],
     "which-front-end-am-i": ["front-end-jobs","gridiota","dev-papi-3","difference-between","prerender-amp","dev-career","a-site-called-recommend-here","homologue-me"],
     "front-end-jobs": ["which-front-end-am-i","dev-papi-3","dev-career","gridiota","theyre-hiring","difference-between","talentinder","guest-posts"],
-    "colorful-stripes": ["gridiota","camisetinder","social-style","site-filters","does-it-match","slidegram","capture","share-a-gif"],
-    "gridiota": ["custom-dev-stickers","which-front-end-am-i","front-end-jobs","schemapress","dev-papi-3","colorful-stripes","homologue-me","schema-for-bloggers"]
+    "colorful-stripes": ["gridiota","camisetinder","social-style","custom-dev-stickers","site-filters","color-registry","capture","slidegram"],
+    "gridiota": ["custom-dev-stickers","which-front-end-am-i","front-end-jobs","colorful-stripes","schemapress","dev-papi-3","homologue-me","schema-for-bloggers"]
   }
 }

@@ -18,7 +18,7 @@ it('o SVG para baixar tem fundo e não leva estilos nem classes', () => {
   }
 });
 it('o pedido do painel sai em uma linha, só com o que a pessoa escolheu', () => {
-  const t = { comando: '/awesome-doodles', exemplo: 'um podcast para dormir', semRosto: 'sem rosto', paleta: 'paleta' };
-  expect(montarPedido({ ideia: '', semRosto: false, paleta: '' }, t)).toBe('/awesome-doodles um podcast para dormir');
-  expect(montarPedido({ ideia: '  um app\n de receitas. ', semRosto: true, paleta: '303' }, t)).toBe('/awesome-doodles um app de receitas, sem rosto, paleta 303');
+  const t = { comando: '/awesome-doodles', exemplo: 'um podcast para dormir', paleta: 'paleta' };
+  expect(montarPedido({ ideia: '', paleta: '' }, t)).toBe('/awesome-doodles um podcast para dormir');
+  expect(montarPedido({ ideia: '  um app\n de receitas. ', paleta: '303' }, t)).toBe('/awesome-doodles um app de receitas, paleta 303');
 });

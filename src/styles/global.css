@@ -461,19 +461,15 @@ body:has(.convite:not([hidden])) .recado { inset: 24px 20px auto; }
 .painel [type=text] { width: 100%; padding: 13px 18px; border: 1.5px solid var(--borda-campo); border-radius: 18px; background: var(--campo); color: var(--tinta); font: inherit; }
 .painel [type=text]::placeholder { color: var(--suave); opacity: 1; }
 .painel fieldset { min-width: 0; margin-top: 14px; }
-.painel legend:not(.oculto) { margin-bottom: 8px; color: var(--suave); font-size: 1rem; }
+.painel legend { margin-bottom: 8px; color: var(--suave); font-size: 1rem; }
 .painel label:has([type=radio]) { position: relative; display: block; cursor: pointer; }
 .painel [type=radio] { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .painel :focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 5px; }
-.rosto-ou-nao { display: flex; gap: 8px; }
-.rosto-ou-nao span { display: block; padding: 9px 18px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--borda-campo); font-size: 1rem; }
-.rosto-ou-nao :checked + span { background: var(--tinta); color: var(--pagina); }
 .amostras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .amostras span:not(.doodle) { display: grid; width: 100%; place-items: center; aspect-ratio: 5 / 4; padding: 8px; border-radius: 16px; background: var(--fundo); }
 .amostras .doodle { width: 100%; }
 .amostras span.surpresa { padding: 4px; background: var(--campo); box-shadow: inset 0 0 0 1px var(--borda-campo); font: 700 1rem/1.15 var(--mao); text-align: center; }
 .amostras :checked + span { box-shadow: 0 0 0 2px var(--pagina), 0 0 0 4.5px var(--tinta); }
-.sem-rosto .rosto { display: none; }
 .painel output { display: block; margin-bottom: 12px; padding: 14px 18px; border-radius: 18px; background: var(--campo); box-shadow: inset 0 0 0 1px var(--borda-campo); overflow-wrap: anywhere; }
 .painel [data-copiar-pedido] { width: 100%; }
 .doodle-aberto { width: min(440px, 100% - 40px); max-height: calc(100dvh - 40px); margin: auto; padding: 20px 20px 24px; overflow-y: auto; border: 0; border-radius: var(--raio); background: var(--pagina); color: var(--tinta); box-shadow: var(--borda-card); }

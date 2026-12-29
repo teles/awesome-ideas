@@ -39,16 +39,13 @@ const PALETAS: [number, string, string, string][] = [
   </section>
 
   <dialog class="painel" id="painel" aria-labelledby="titulo-do-painel">
-    <form method="dialog" data-comando="/awesome-doodles" data-exemplo={t.exemplo} data-sem-rosto={t.pedidoSemRosto} data-paleta={t.pedidoPaleta}>
+    <form method="dialog" data-comando="/awesome-doodles" data-exemplo={t.exemplo} data-paleta={t.pedidoPaleta}>
       <header><h2 class="titulo" id="titulo-do-painel">{t.faca}</h2><button type="button" class="fechar" data-fechar aria-label={t.fechar}><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" /></svg></button></header>
       <p class="suave">{t.para}</p>
       <h3>1. {t.instale}</h3>
       <div class="comando"><code>npx skills add <span>teles/awesome-doodles</span></code><button type="button" class="botao leve" data-copiar-comando={COMANDO} data-copiado={t.copiado} data-erro={t.naoCopiou} aria-live="polite">{t.copiar}</button></div>
       <h3><label for="sua-ideia">2. {t.diga}</label></h3>
       <input type="text" id="sua-ideia" name="ideia" maxlength="200" placeholder={t.exemplo} autocomplete="off" />
-      <fieldset class="rosto-ou-nao"><legend class="oculto">{t.rosto}</legend>
-        <label><input type="radio" name="rosto" value="sim" checked /><span>{t.comRosto}</span></label><label><input type="radio" name="rosto" value="nao" /><span>{t.semRosto}</span></label>
-      </fieldset>
       <fieldset><legend>{t.cores}</legend><div class="amostras">
         <label><input type="radio" name="paleta" value="" checked /><span class="surpresa">{t.surpresa}</span></label>
         {PALETAS.map(([numero, fundo, traco, detalhe], n) => <label><input type="radio" name="paleta" value={numero} aria-label={t.nomesDasPaletas[n]} /><span style={`--fundo:${fundo};--traco:${traco};--detalhe:${detalhe}`}><Doodle svg={microfone} /></span></label>)}</div>
@@ -135,8 +132,7 @@ const PALETAS: [number, string, string, string][] = [
   const pedido = painel.querySelector<HTMLElement>('[data-pedido]')!;
   const escrever = () => {
     const d = new FormData(form);
-    form.classList.toggle('sem-rosto', d.get('rosto') === 'nao');
-    pedido.textContent = montarPedido({ ideia: String(d.get('ideia')), semRosto: d.get('rosto') === 'nao', paleta: String(d.get('paleta')) }, form.dataset as Record<'comando' | 'exemplo' | 'semRosto' | 'paleta', string>);
+    pedido.textContent = montarPedido({ ideia: String(d.get('ideia')), paleta: String(d.get('paleta')) }, form.dataset as Record<'comando' | 'exemplo' | 'paleta', string>);
   };
   function abrirPainel() {
     if (janela.open) janela.close();

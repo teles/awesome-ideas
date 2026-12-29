@@ -1,0 +1,170 @@
+---
+import Base from '../layouts/Base.astro';
+import Doodle from '../components/Doodle.astro';
+import microfone from '../doodles/extra/microfone.svg?raw';
+import { muralDeDoodles, PRIMEIROS } from '../lib/doodles';
+import type { Idioma } from '../lib/ideias';
+import { rotas, textos } from '../lib/i18n';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = textos[idioma].doodles;
+const GITHUB = 'https://github.com/teles/awesome-doodles';
+const COMANDO = 'npx skills add teles/awesome-doodles';
+const daSkill = import.meta.glob<string>('../doodles/skill/*.svg', { query: '?url', import: 'default', eager: true });
+/** Os números são os de palettes.json, da skill. */
+const PALETAS: [number, string, string, string][] = [
+  [147, '#b5decc', '#82241f', '#f27291'], [303, '#fbe6a0', '#253122', '#f15a30'], [314, '#4e1d4c', '#f37f94', '#1c4286'], [163, '#ffdd00', '#007190', '#b5decc'],
+  [343, '#064f6e', '#ebd3a2', '#635a3a'], [295, '#fdbf68', '#1e0e3f', '#006eb8'], [334, '#fdd4bd', '#007190', '#afd472'],
+];
+---
+<Base idioma={idioma} titulo={t.titulo} descricao={t.descricao.replace('{n}', String(muralDeDoodles.length))} alternativas={{ pt: rotas.doodles('pt'), en: rotas.doodles('en') }}>
+  <h1 class="titulo">{t.titulo}</h1>
+  <p class="sub-doodles">{t.abertura.replace('{n}', String(muralDeDoodles.length))} <a href={`${rotas.sobre(idioma)}#cc0`}>{t.cc0}</a></p>
+  <p class="acoes acoes-doodles"><button type="button" class="botao" data-abrir-painel>{t.faca}</button><a class="botao leve" href={GITHUB}>{t.github}</a></p>
+  <ul class="doodles" id="doodles">
+    {muralDeDoodles.map((i, n) => (
+      <li hidden={n >= PRIMEIROS}><a href={rotas.ideia(idioma, i)} data-doodle={i.id} style={`background:${i.paleta.fundo.hex}`}><img src={rotas.doodle(i)} alt={i.textos[idioma].nome} width="200" height="160" loading={n < 12 ? undefined : 'lazy'} decoding="async" /></a></li>
+    ))}
+  </ul>
+  <noscript><style is:inline>.doodles li[hidden] { display: block !important; } .ver-doodles, [data-abrir-painel] { display: none !important; }</style></noscript>
+  <p class="ver-doodles"><button type="button" class="botao leve" data-ver-todos>{t.verTodos}</button></p>
+
+  <section class="mudancas">
+    <div class="figura">{t.passos.map((passo, n) => <img src={daSkill[`../doodles/skill/regador-${n + 1}.svg`]} alt={passo.alt} width="200" height="160" hidden={n > 0} />)}</div>
+    <div>
+      <h2 class="titulo">{t.mudancas}</h2>
+      <ol>{t.passos.map((passo, n) => <li><button type="button" class="botao leve" data-passo={n} aria-pressed={n === 0 ? 'true' : 'false'}>{passo.pedido}</button></li>)}</ol>
+      <p class="suave">{t.aMao} <a href={rotas.mandar(idioma)}>{t.mandeSua}</a> {t.comDesenho}</p>
+    </div>
+  </section>
+
+  <dialog class="painel" id="painel" aria-labelledby="titulo-do-painel">
+    <form method="dialog" data-comando="/awesome-doodles" data-exemplo={t.exemplo} data-sem-rosto={t.pedidoSemRosto} data-paleta={t.pedidoPaleta}>
+      <header><h2 class="titulo" id="titulo-do-painel">{t.faca}</h2><button type="button" class="fechar" data-fechar aria-label={t.fechar}><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" /></svg></button></header>
+      <p class="suave">{t.para}</p>
+      <h3>1. {t.instale}</h3>
+      <div class="comando"><code>npx skills add <span>teles/awesome-doodles</span></code><button type="button" class="botao leve" data-copiar-comando={COMANDO} data-copiado={t.copiado} data-erro={t.naoCopiou} aria-live="polite">{t.copiar}</button></div>
+      <h3><label for="sua-ideia">2. {t.diga}</label></h3>
+      <input type="text" id="sua-ideia" name="ideia" maxlength="200" placeholder={t.exemplo} autocomplete="off" />
+      <fieldset class="rosto-ou-nao"><legend class="oculto">{t.rosto}</legend>
+        <label><input type="radio" name="rosto" value="sim" checked /><span>{t.comRosto}</span></label><label><input type="radio" name="rosto" value="nao" /><span>{t.semRosto}</span></label>
+      </fieldset>
+      <fieldset><legend>{t.cores}</legend><div class="amostras">
+        <label><input type="radio" name="paleta" value="" checked /><span class="surpresa">{t.surpresa}</span></label>
+        {PALETAS.map(([numero, fundo, traco, detalhe], n) => <label><input type="radio" name="paleta" value={numero} aria-label={t.nomesDasPaletas[n]} /><span style={`--fundo:${fundo};--traco:${traco};--detalhe:${detalhe}`}><Doodle svg={microfone} /></span></label>)}</div>
+      </fieldset>
+      <h3>3. {t.cole}</h3>
+      <output data-pedido for="sua-ideia"></output>
+      <button type="button" class="botao" data-copiar-pedido data-copiado={t.copiado} data-erro={t.naoCopiou} aria-live="polite">{t.copiarPedido}</button>
+    </form>
+  </dialog>
+
+  <dialog class="doodle-aberto" aria-labelledby="nome-do-doodle">
+    <button type="button" class="fechar" data-fechar aria-label={t.fechar}><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" /></svg></button>
+    <img alt="" width="200" height="160" />
+    <h2 class="nome" id="nome-do-doodle"></h2>
+    <p class="acoes"><a class="botao" data-baixar>{t.baixar}</a><button type="button" class="botao leve" data-copiar-svg data-copiado={t.copiado} data-erro={t.naoCopiou} aria-live="polite">{t.copiarSvg}</button></p>
+    <p><a data-ver-ideia>{t.verIdeia}</a></p>
+  </dialog>
+</Base>
+<script>
+  import { montarPedido } from '../lib/pedido';
+
+  /** O próprio botão avisa: o recado do site ficaria atrás da janela aberta. */
+  const rotulos = new Map<HTMLElement, { texto: string; volta?: number }>();
+  function rotular(botao: HTMLElement, texto?: string) {
+    const r = rotulos.get(botao) ?? { texto: botao.textContent! };
+    rotulos.set(botao, r);
+    clearTimeout(r.volta);
+    botao.textContent = texto ?? r.texto;
+    if (texto) r.volta = window.setTimeout(() => rotular(botao), 2500);
+  }
+  async function copiarDe(botao: HTMLElement, ler: () => string | Promise<string>) {
+    try { await navigator.clipboard.writeText(await ler()); rotular(botao, botao.dataset.copiado); } catch { rotular(botao, botao.dataset.erro); }
+  }
+  const limparEndereco = () => history.replaceState(null, '', location.pathname + location.search);
+  for (const d of document.querySelectorAll('dialog')) {
+    d.addEventListener('close', limparEndereco);
+    d.querySelector('[data-fechar]')!.addEventListener('click', () => d.close());
+    d.addEventListener('pointerdown', (e) => {
+      const { left, right, top, bottom } = d.getBoundingClientRect();
+      if (e.target === d && (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom)) d.close();
+    });
+  }
+
+  const lista = document.querySelector<HTMLElement>('#doodles')!;
+  const janela = document.querySelector<HTMLDialogElement>('.doodle-aberto')!;
+  const na = <T extends Element>(s: string) => janela.querySelector<T>(s)!;
+  const [imagem, nome, baixar, copiar, ideia] = [na<HTMLImageElement>('img'), na('h2'), na<HTMLAnchorElement>('[data-baixar]'), na<HTMLButtonElement>('[data-copiar-svg]'), na<HTMLAnchorElement>('[data-ver-ideia]')];
+
+  const mostrarTodos = () => {
+    for (const li of lista.querySelectorAll<HTMLElement>('li[hidden]')) li.hidden = false;
+    document.querySelector<HTMLElement>('.ver-doodles')!.hidden = true;
+  };
+  document.querySelector('[data-ver-todos]')!.addEventListener('click', () => {
+    const proximo = lista.querySelector('li[hidden] a') as HTMLElement | null;
+    mostrarTodos();
+    proximo?.focus({ preventScroll: true });
+  });
+
+  /** Cada desenho tem endereço próprio: /doodles/#meow. */
+  function abrir(id: string) {
+    const link = [...lista.querySelectorAll<HTMLAnchorElement>('[data-doodle]')].find((a) => a.dataset.doodle === id);
+    if (!link) return;
+    if (link.closest('li')!.hidden) mostrarTodos();
+    const miniatura = link.querySelector('img')!;
+    imagem.src = baixar.href = miniatura.src;
+    baixar.download = `${id}.svg`;
+    nome.textContent = miniatura.alt;
+    ideia.href = link.href;
+    rotular(copiar);
+    if (!janela.open) janela.showModal();
+    history.replaceState(null, '', `#${id}`);
+  }
+  const doEndereco = () => { const id = location.hash.slice(1); if (id === PAINEL) abrirPainel(); else if (id) abrir(id); };
+  lista.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>('[data-doodle]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    abrir(link.dataset.doodle!);
+  });
+
+  const PAINEL = 'make-your-own';
+  const painel = document.querySelector<HTMLDialogElement>('#painel')!;
+  const form = painel.querySelector('form')!;
+  const pedido = painel.querySelector<HTMLElement>('[data-pedido]')!;
+  const escrever = () => {
+    const d = new FormData(form);
+    form.classList.toggle('sem-rosto', d.get('rosto') === 'nao');
+    pedido.textContent = montarPedido({ ideia: String(d.get('ideia')), semRosto: d.get('rosto') === 'nao', paleta: String(d.get('paleta')) }, form.dataset as Record<'comando' | 'exemplo' | 'semRosto' | 'paleta', string>);
+  };
+  function abrirPainel() {
+    if (janela.open) janela.close();
+    escrever();
+    if (!painel.open) painel.showModal();
+    history.replaceState(null, '', `#${PAINEL}`);
+  }
+  form.addEventListener('input', escrever);
+  // Enter no campo não fecha o painel.
+  form.addEventListener('submit', (e) => e.preventDefault());
+  document.querySelector('[data-abrir-painel]')!.addEventListener('click', abrirPainel);
+  const doComando = painel.querySelector<HTMLElement>('[data-copiar-comando]')!;
+  doComando.addEventListener('click', () => copiarDe(doComando, () => doComando.dataset.copiarComando!));
+  const doPedido = painel.querySelector<HTMLElement>('[data-copiar-pedido]')!;
+  doPedido.addEventListener('click', () => copiarDe(doPedido, () => pedido.textContent!));
+
+  const passos = [...document.querySelectorAll<HTMLElement>('[data-passo]')];
+  const figuras = [...document.querySelectorAll<HTMLElement>('.mudancas .figura img')];
+  for (const passo of passos) passo.addEventListener('click', () => {
+    passos.forEach((p, n) => { p.setAttribute('aria-pressed', String(p === passo)); figuras[n].hidden = p !== passo; });
+  });
+
+  addEventListener('hashchange', doEndereco);
+  doEndereco();
+
+  copiar.addEventListener('click', () => copiarDe(copiar, async () => {
+    const resposta = await fetch(baixar.href);
+    if (!resposta.ok) throw new Error();
+    return resposta.text();
+  }));
+</script>

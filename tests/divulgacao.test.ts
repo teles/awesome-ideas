@@ -30,6 +30,6 @@ describe('RSS', () => {
 
 it('o mapa do site tem todas as páginas nos dois idiomas', () => {
   const mapa = montarMapa(site, recentes);
-  expect(mapa.match(/<url>/g)).toHaveLength((recentes.length + 5) * 2);
+  expect(mapa.match(/<url>/g)).toHaveLength((recentes.length + 6) * 2);
   expect(mapa).toContain('<loc>https://exemplo.dev/pt-br/ideas/meow/</loc>');
 });

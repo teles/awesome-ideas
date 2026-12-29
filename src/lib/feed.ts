@@ -24,7 +24,7 @@ export function montarFeed(idioma: Idioma, site: URL, dias = ultimosDias()) {
 }
 
 export function montarMapa(site: URL, ideias: Ideia[]) {
-  const paginas = [rotas.dia, rotas.todas, rotas.mandar, rotas.sobre, rotas.privacidade, ...ideias.map((i) => (l: Idioma) => rotas.ideia(l, i))];
+  const paginas = [rotas.dia, rotas.todas, rotas.mandar, rotas.sobre, rotas.privacidade, rotas.doodles, ...ideias.map((i) => (l: Idioma) => rotas.ideia(l, i))];
   const url = (caminho: string) => new URL(caminho, site).href;
   const linhas = paginas.flatMap((rota) => {
     const pares = `<xhtml:link rel="alternate" hreflang="en" href="${url(rota('en'))}"/><xhtml:link rel="alternate" hreflang="pt-BR" href="${url(rota('pt'))}"/><xhtml:link rel="alternate" hreflang="x-default" href="${url(rota('en'))}"/>`;

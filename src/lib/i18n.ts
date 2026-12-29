@@ -19,6 +19,9 @@ export const rotas = {
   manifesto: (l: Idioma) => `${inicio(l)}manifest.webmanifest`,
   sobre: (l: Idioma) => `${inicio(l)}about/`,
   privacidade: (l: Idioma) => `${inicio(l)}privacy/`,
+  doodles: (l: Idioma) => `${inicio(l)}doodles/`,
+  /** O arquivo é o mesmo nas duas línguas. */
+  doodle: (i: Ideia) => `${base}/doodles/${i.id}.svg`,
   ideia: (l: Idioma, i: Ideia) => `${rotas.todas(l)}${i.id}/`,
   imagem: (l: Idioma, i: Ideia) => `${rotas.todas(l)}${i.id}.png`,
   imagemDoSite: (l: Idioma) => `${inicio(l)}share.png`,
@@ -28,6 +31,12 @@ export const rotas = {
 };
 
 const pt = {
+  doodles: { titulo: 'Doodles', abertura: '{n} desenhos livres para usar onde quiser.', descricao: '{n} desenhos coloridos em SVG, livres para usar onde quiser.', cc0: 'O que é CC0', verTodos: 'Ver todos', faca: 'Faça o seu', github: 'Ver no GitHub', copiar: 'Copiar',
+    mudancas: 'Vá pedindo mudanças', passos: [{ pedido: '/awesome-doodles um app que lembra de regar as plantas', alt: 'Um regador sorrindo' }, { pedido: 'mostra que é um lembrete', alt: 'O mesmo regador, com um sino tocando' }, { pedido: 'faz ele piscar', alt: 'O regador com o sino, piscando um olho' }, { pedido: 'agora com cores de noite', alt: 'O regador piscando, azul e rosa em um fundo roxo' }],
+    aMao: 'Prefere desenhar à mão?', mandeSua: 'Mande uma ideia', comDesenho: 'com o seu desenho.',
+    para: 'Para agentes de IA que aceitam skills.', instale: 'Instale a skill, só uma vez', diga: 'Conte a sua ideia', exemplo: 'um podcast para dormir', rosto: 'Rosto', comRosto: 'Com rosto', semRosto: 'Sem rosto', pedidoSemRosto: 'sem rosto', cores: 'Cores', surpresa: 'Surpresa', pedidoPaleta: 'paleta',
+    nomesDasPaletas: ['Menta e rosa', 'Creme e laranja', 'Roxo e azul', 'Amarelo e menta', 'Azul e oliva', 'Damasco e azul', 'Pêssego e verde'], cole: 'Cole no seu agente', copiarPedido: 'Copiar pedido',
+    fechar: 'Fechar', baixar: 'Baixar SVG', copiarSvg: 'Copiar SVG', copiado: 'Copiado', naoCopiou: 'Não deu para copiar', verIdeia: 'Ver a ideia' },
   site: 'Awesome Ideas', slogan: 'uma ideia de app por dia, de graça', dia: 'Ideia do dia', todas: 'Todas as ideias',
   sobre: 'Uma ideia de aplicativo por dia, de graça. Pode pegar.', pular: 'Pular para o conteúdo', menu: 'Menu principal', fechar: 'Fechar aviso', vizinhas: 'Outras ideias', contagem: { uma: '1 ideia', varias: '{n} ideias' },
   numero: 'Ideia #', ver: 'Ver ideia', anterior: 'Anterior', aleatoria: 'Aleatória', proxima: 'Próxima',
@@ -95,6 +104,12 @@ const pt = {
   filtros: { aberta: 'Abertas', feita: 'Saíram do papel', existe: 'Já existem', arquivada: 'Arquivadas' } as Record<Status, string>,
 };
 const en: typeof pt = {
+  doodles: { titulo: 'Doodles', abertura: '{n} drawings, free to use anywhere.', descricao: '{n} colorful SVG drawings, free to use anywhere.', cc0: 'What CC0 means', verTodos: 'See all', faca: 'Make your own', github: 'See on GitHub', copiar: 'Copy',
+    mudancas: 'Keep asking for changes', passos: [{ pedido: '/awesome-doodles an app that reminds you to water your plants', alt: 'A smiling watering can' }, { pedido: 'show that it is a reminder', alt: 'The same watering can with a ringing bell' }, { pedido: 'make it wink', alt: 'The watering can with the bell, winking' }, { pedido: 'now in night colors', alt: 'The winking watering can, blue and pink on a purple background' }],
+    aMao: 'Rather draw by hand?', mandeSua: 'Send an idea', comDesenho: 'with your own drawing.',
+    para: 'For AI agents that support skills.', instale: 'Install the skill, just once', diga: 'Tell it your idea', exemplo: 'a podcast to fall asleep to', rosto: 'Face', comRosto: 'With a face', semRosto: 'No face', pedidoSemRosto: 'no face', cores: 'Colors', surpresa: 'Surprise me', pedidoPaleta: 'palette',
+    nomesDasPaletas: ['Mint and pink', 'Cream and orange', 'Purple and blue', 'Yellow and mint', 'Blue and olive', 'Apricot and blue', 'Peach and green'], cole: 'Paste it to your agent', copiarPedido: 'Copy request',
+    fechar: 'Close', baixar: 'Download SVG', copiarSvg: 'Copy SVG', copiado: 'Copied', naoCopiou: 'Could not copy', verIdeia: 'See the idea' },
   site: 'Awesome Ideas', slogan: 'one free app idea a day', dia: 'Idea of the day', todas: 'All ideas',
   sobre: 'One app idea a day, for free. Go ahead and take it.', pular: 'Skip to content', menu: 'Main menu', fechar: 'Dismiss', vizinhas: 'Other ideas', contagem: { uma: '1 idea', varias: '{n} ideas' },
   numero: 'Idea #', ver: 'See idea', anterior: 'Previous', aleatoria: 'Random', proxima: 'Next',

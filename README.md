@@ -6,6 +6,7 @@ Veja as ideias com desenhos, busca e filtros em **[awesome-ideas.dev](https://aw
 
 <!-- Montado a partir de ideias.json: o que for escrito daqui para baixo é refeito. Para mandar uma ideia: https://awesome-ideas.dev/pt-br/submit/ -->
 
+- [#324](https://github.com/teles/awesome-ideas/discussions/324) - Cada Coisa - App em que você fotografa os armários da cozinha e depois, com uma foto da louça limpa, qualquer pessoa descobre onde guardar cada peça
 - [#323](https://github.com/teles/awesome-ideas/discussions/323) - Igual ou Oposto - Site que faz um quiz rápido e coloca você para conversar com um desconhecido que respondeu tudo igual ou tudo diferente
 - [#322](https://github.com/teles/awesome-ideas/discussions/322) - Bandeirinhas - Plugin de Tailwind com as bandeiras de todos os países em miniatura, simplificadas e feitas só com CSS, sem imagens nem emojis
 - [#321](https://github.com/teles/awesome-ideas/discussions/321) - Open Discs - API aberta, no estilo JAMstack, feita com os dados abertos do Discogs

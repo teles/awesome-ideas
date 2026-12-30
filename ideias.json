@@ -1,5 +1,21 @@
 [
   {
+    "slug": "everything-in-its-place",
+    "discussao": 324,
+    "tipo": "app",
+    "assuntos": [
+      "home-and-family"
+    ],
+    "pt": {
+      "nome": "Cada Coisa",
+      "texto": "App em que você fotografa os armários da cozinha e depois, com uma foto da louça limpa, qualquer pessoa descobre onde guardar cada peça"
+    },
+    "en": {
+      "nome": "Everything in Its Place",
+      "texto": "An app where you photograph your kitchen cabinets, then snap the clean dishes so anyone can find out where each piece goes"
+    }
+  },
+  {
     "slug": "same-or-opposite",
     "discussao": 323,
     "tipo": "site",

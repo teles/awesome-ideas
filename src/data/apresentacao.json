@@ -806,5 +806,8 @@
     "wada": { "combinacao": 286, "fundo": "Orange Yellow", "traco": "Violet Blue", "detalhe": "Burnt Sienna", "detalhe2": "Peacock Blue" } },
   { "slug": "same-or-opposite", "tamanho": 3, "status": "aberta", "estreia": "2026-12-30",
     "resumo": { "pt": "Um quiz junta você com um desconhecido que respondeu tudo igual ou tudo diferente", "en": "A quiz pairs you with a stranger who answered everything the same or the opposite" },
-    "wada": { "combinacao": 295, "fundo": "Cream Yellow", "traco": "Dull Violet Black", "detalhe": "Blue", "detalhe2": "Yellow" } }
+    "wada": { "combinacao": 295, "fundo": "Cream Yellow", "traco": "Dull Violet Black", "detalhe": "Blue", "detalhe2": "Yellow" } },
+  { "slug": "everything-in-its-place", "tamanho": 2, "status": "aberta", "estreia": "2026-12-31",
+    "resumo": { "pt": "Tire uma foto da louça limpa e descubra em qual armário guardar cada peça", "en": "Snap the clean dishes and find out which cabinet each piece goes in" },
+    "wada": { "combinacao": 163, "fundo": "Apricot Yellow", "traco": "Antwarp Blue", "detalhe": "Turquoise Green" } }
 ]

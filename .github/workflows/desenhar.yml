@@ -1,0 +1,28 @@
+# Quando o dono põe a etiqueta "draw" em uma ideia, pede um rascunho de desenho à IA e o guarda na conversa. Nada vai para o site sem a etiqueta "approved-drawing".
+name: Desenhar
+run-name: '${{ github.event.label.name }} #${{ github.event.discussion.number }}' # o robô conta estas execuções para respeitar o limite por dia
+on:
+  discussion:
+    types: [labeled]
+permissions:
+  actions: read
+  contents: read
+  discussions: write
+jobs:
+  desenhar:
+    if: github.event.label.name == 'draw' && github.event.sender.login == github.repository_owner && github.event.discussion.category.slug == 'ideas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: site }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main, path: lista }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run rascunhar
+        env:
+          NUMERO: ${{ github.event.discussion.number }}
+          GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

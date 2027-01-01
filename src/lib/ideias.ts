@@ -22,12 +22,14 @@ interface Registro {
   feitoPor?: Autor;
   /** Quem fez o desenho, quando não foi o Teles. */
   desenhista?: Autor;
+  /** O desenho saiu do robô da etiqueta "draw". */
+  comIA?: boolean;
 }
 export interface Texto { nome: string; descricao: string }
 /** As que ainda não têm desenho vêm sem `doodle` e sem `tamanho`. As desenhadas no formulário também podem estar sem `tamanho`. */
 export interface Ideia {
   id: string; tipo: Tipo; tamanho?: Tamanho; status: Status; estreia?: string; projeto?: string; autor: Autor; discussao?: number;
-  assuntos: string[]; motivo?: Record<Idioma, string>; paleta: Paleta; doodle?: string; desenhista?: Autor; feitoPor?: Autor; textos: Record<Idioma, Texto>;
+  assuntos: string[]; motivo?: Record<Idioma, string>; paleta: Paleta; doodle?: string; desenhista?: Autor; comIA?: boolean; feitoPor?: Autor; textos: Record<Idioma, Texto>;
 }
 
 const TELES: Autor = { nome: 'Teles', link: 'https://github.com/teles' };
@@ -46,7 +48,7 @@ export const recentes: Ideia[] = lista.map((item) => {
   if (r && !doodle) throw new Error(`Falta o doodle src/doodles/${item.slug}.svg`);
   return {
     id: item.slug, tipo: item.tipo as Tipo, tamanho: r?.tamanho, status: r?.status ?? 'aberta', estreia: r?.estreia, projeto: r?.projeto, autor: item.autor ?? TELES, discussao: item.discussao, assuntos: item.assuntos ?? [], motivo: r?.motivo,
-    paleta: montarPaleta(r?.wada), doodle, desenhista: r?.desenhista, feitoPor: r?.feitoPor,
+    paleta: montarPaleta(r?.wada), doodle, desenhista: r?.desenhista, comIA: r?.comIA, feitoPor: r?.feitoPor,
     textos: { pt: { nome: item.pt.nome, descricao: r?.resumo?.pt ?? semLinks(item.pt.texto) }, en: { nome: item.en.nome, descricao: r?.resumo?.en ?? semLinks(item.en.texto) } },
   };
 });

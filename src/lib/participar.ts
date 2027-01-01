@@ -20,7 +20,7 @@ export interface Envio {
   drawingIdea?: string; drawing?: DesenhoDaApi; acceptsLicense: boolean; acceptsDrawingLicense?: boolean;
 }
 /** Um desenho enviado que ainda não está no site. Só o Teles e quem o fez conseguem ver. */
-export interface Pendente { number: number; url: string; name: string; description: string; type?: string; author: string; approved: boolean; ideaPublished: boolean; drawing: DesenhoDaApi }
+export interface Pendente { number: number; url: string; name: string; description: string; type?: string; author: string; approved: boolean; ideaPublished: boolean; madeWithAI?: true; drawing: DesenhoDaApi }
 export interface Pendentes { reviewer: boolean; drawings: Pendente[] }
 
 export const LIMITES = { name: 60, description: 200, otherName: 60, otherDescription: 200, drawingIdea: 140, author: 60, link: 200, colors: 3, comment: 5000 } as const;

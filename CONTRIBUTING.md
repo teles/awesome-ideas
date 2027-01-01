@@ -94,6 +94,17 @@ Quem manda uma ideia pode desenhar ali mesmo. O desenho vai na conversa como uma
 2. Ponha a etiqueta `approved-drawing` na conversa. A ideia também precisa da `approved`; com só ela, a ideia entra sem o desenho.
 3. O robô grava `src/doodles/<slug>.svg` e o registro em `src/data/apresentacao.json`, direto na branch `site`. Faça `git pull origin site` antes de mexer nela.
 
+### Pedir um rascunho à IA
+
+Ponha a etiqueta `draw` na conversa de uma ideia sem desenho. O robô (`ferramentas/github/rascunhar.ts`) manda o nome e o texto da ideia para a API do Claude, sorteia as cores entre as combinações menos usadas e guarda o rascunho na conversa. Ele aparece em `/pending-drawings/` e segue os passos 1 a 3. Para trocar o rascunho, ponha `draw` de novo.
+
+- Só o dono do repositório dispara: o workflow ignora a etiqueta posta por outra pessoa.
+- São no máximo 5 pedidos em 24 horas, contando os que falham, e uma resposta tem tamanho máximo.
+- O robô não desenha se a ideia já tem desenho no site ou se alguém mandou um.
+- Na página da ideia aparece "Desenho feito com IA", sem o nome de quem mandou a ideia.
+
+Ele usa o segredo `ANTHROPIC_API_KEY` do repositório. Crie a chave em um espaço só do projeto, com crédito pré-pago, sem recarga automática e com limite mensal. Sem crédito ou sem chave, o robô tira a etiqueta e avisa na conversa.
+
 Uma ideia que já tem desenho nunca é trocada por esse caminho. As combinações do formulário ficam em `src/data/paletas.json`, todas com quatro cores. Antes de tirar uma de lá, veja se nenhum desenho em análise a usa.
 
 ## Dar um desenho a uma ideia
@@ -143,7 +154,7 @@ O site fica na Cloudflare Pages, em <https://awesome-ideas.dev>. O endereço ant
 
 ### Preparar pela primeira vez
 
-1. **Discussions:** ative nas configurações do repositório e crie a categoria "Ideas" (formato Open-ended discussion) e as etiquetas `approved`, `approved-drawing` e `update`.
+1. **Discussions:** ative nas configurações do repositório e crie a categoria "Ideas" (formato Open-ended discussion) e as etiquetas `approved`, `approved-drawing`, `update` e `draw`.
 2. **GitHub App:** crie em <https://github.com/settings/apps/new>.
    - GitHub App name: `Awesome Ideas Site`. O nome `Awesome Ideas` já está em uso no GitHub.
    - Callback URL: `https://awesome-ideas.dev/api/callback`. Para testar com o GitHub de verdade, acrescente `http://localhost:4391/api/callback`.

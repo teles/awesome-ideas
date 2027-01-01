@@ -30,6 +30,7 @@ const proxima = recentes.slice(posicao + 1).find((i) => ativas.includes(i)) ?? a
       <p class="descricao">{texto.descricao}</p>
       <p class="nota">{mesmaPessoa ? t.ideiaEDesenhoDe : t.ideiaDe} <a href={rotas.doAutor(idioma, ideia.autor)}>{ideia.autor.nome}</a></p>
       {desenhista && !mesmaPessoa && <p class="nota">{t.desenhoDe} {desenhista.link ? <a href={desenhista.link} rel="nofollow ugc">{desenhista.nome}</a> : desenhista.nome}</p>}
+      {ideia.comIA && <p class="nota">{t.desenhoComIA}</p>}
       {ideia.assuntos.length > 0 && <ul class="assuntos" aria-label={t.assuntos}>{ideia.assuntos.map((k) => <li><a href={rotas.doAssunto(idioma, k)}>{nomeDoAssunto(k, idioma)}</a></li>)}</ul>}
       <Situacao ideia={ideia} idioma={idioma} />
       <div class="acoes">

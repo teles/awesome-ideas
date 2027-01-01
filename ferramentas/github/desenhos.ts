@@ -13,6 +13,6 @@ export function paraOSite(c: ConversaAprovada, slug: string, dono: string, palet
   const { combinacao, formas } = lerDesenho(feito, paletas.map((p) => p.combinacao));
   const { detalhe2, ...wada } = paletas.find((p) => p.combinacao === combinacao)!;
   const login = c.author?.login;
-  const desenhista = login === dono ? undefined : autor ?? (login ? { nome: login, link: `https://github.com/${login}` } : undefined);
-  return { registro: { slug, status: 'aberta', ...(desenhista && { desenhista }), wada: { ...wada, ...(formas.some((f) => corDe(f) === 3) && { detalhe2 }) } }, svg: montarSvg(formas) };
+  const desenhista = feito.ia || login === dono ? undefined : autor ?? (login ? { nome: login, link: `https://github.com/${login}` } : undefined);
+  return { registro: { slug, status: 'aberta', ...(desenhista && { desenhista }), ...(feito.ia && { comIA: true }), wada: { ...wada, ...(formas.some((f) => corDe(f) === 3) && { detalhe2 }) } }, svg: montarSvg(formas) };
 }

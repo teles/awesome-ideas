@@ -1,6 +1,6 @@
 export type Registro = Record<string, any>;
 
-const ORDEM = ['slug', 'tamanho', 'status', 'estreia', 'projeto', 'feitoPor', 'resumo', 'motivo', 'desenhista', 'wada'];
+const ORDEM = ['slug', 'tamanho', 'status', 'estreia', 'projeto', 'feitoPor', 'resumo', 'motivo', 'desenhista', 'comIA', 'wada'];
 
 const valor = (v: unknown): string =>
   v && typeof v === 'object' ? `{ ${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${valor(x)}`).join(', ')} }` : JSON.stringify(v);

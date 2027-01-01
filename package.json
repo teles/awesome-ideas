@@ -15,6 +15,7 @@
     "parecidas": "node ferramentas/lista/parecidas.ts",
     "aprovar": "node ferramentas/github/aprovar.ts",
     "avisar": "node ferramentas/github/avisar-publicadas.ts",
+    "rascunhar": "node ferramentas/github/rascunhar.ts",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run"
@@ -30,6 +31,7 @@
     "wawoff2": "^2.0.1"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@astrojs/check": "^0.9.12",
     "@types/node": "^22.20.8",
     "msw": "^3.0.13",

@@ -8,8 +8,8 @@ export interface NomeETexto { nome: string; texto: string }
 export interface Credito { nome: string; link?: string }
 export interface DadosDaIdeia {
   pt?: NomeETexto; en?: NomeETexto; tipo?: string; assuntos?: string[]; autor?: Credito; cores?: string; desenho?: string; aceite?: boolean;
-  /** O desenho feito no site: os dados em JSON e o aceite da licença dele. */
-  feito?: { dados: string; aceite: boolean };
+  /** O desenho feito no site: os dados em JSON e o aceite da licença dele. Com `ia`, é um rascunho do robô. */
+  feito?: { dados: string; aceite: boolean; ia?: true };
 }
 
 export const TIPOS: Record<string, [pt: string, en: string]> = {
@@ -20,8 +20,9 @@ const TITULOS = { pt: 'Português', en: 'English', tipo: 'Tipo / Type', assuntos
 const LICENCA = '- [x] O texto é meu e eu o libero em [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br). / I wrote this text and release it under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).';
 
 const DESENHOS = `${SITE}/pending-drawings/`;
-const escreverFeito = ({ dados, aceite }: { dados: string; aceite: boolean }) =>
-  `[Ver o desenho / See the drawing](${DESENHOS})\n\n- [${aceite ? 'x' : ' '}] Eu fiz este desenho e o libero em CC0. / I made this drawing and release it under CC0.\n\n<details><summary>Dados do desenho / Drawing data</summary>\n\n\`\`\`json\n${dados}\n\`\`\`\n\n</details>`;
+const POR_IA = 'Rascunho feito com IA, livre em CC0. / Draft made with AI, free under CC0.';
+const escreverFeito = ({ dados, aceite, ia }: NonNullable<DadosDaIdeia['feito']>) =>
+  `[Ver o desenho / See the drawing](${DESENHOS})\n\n- [${aceite ? 'x' : ' '}] ${ia ? POR_IA : 'Eu fiz este desenho e o libero em CC0. / I made this drawing and release it under CC0.'}\n\n<details><summary>Dados do desenho / Drawing data</summary>\n\n\`\`\`json\n${dados}\n\`\`\`\n\n</details>`;
 
 export function escreverConversa(d: DadosDaIdeia) {
   const texto = (t?: NomeETexto) => t && `**${t.nome}**\n\n${t.texto}`;
@@ -67,6 +68,12 @@ export function conferirCorpo(corpo: string): Motivo | null {
   return repetido ? new Motivo(`a seção "${repetido}" aparece mais de uma vez`, `the "${repetido}" section appears more than once`) : null;
 }
 
+/** Põe o rascunho da IA no fim da conversa, no lugar do anterior se houver. O resto do texto fica como a pessoa escreveu. */
+export function guardarRascunho(corpo: string, dados: string): string {
+  const secoes = corpo.replace(/\r/g, '').split(/(?=^ {0,3}### )/m).filter((s) => semAcento(s.split('\n')[0].replace(/^ {0,3}### +/, '')) !== semAcento(TITULOS.feito));
+  return `${secoes.join('').trimEnd()}\n\n### ${TITULOS.feito}\n\n${escreverFeito({ dados, aceite: true, ia: true })}`;
+}
+
 export const secaoDeAssuntos = (chaves: string[]) => `### ${TITULOS.assuntos}\n\n${escreverAssuntos(chaves)}`;
 
 /** O formulário do GitHub não põe o nome no texto: nesse caso ele vem do título, que muda sem deixar registro de edição. */
@@ -90,7 +97,7 @@ export function lerConversa(titulo: string, corpo: string): DadosDaIdeia & { des
   return {
     pt: texto('pt'), en: texto('en'), autor: lerCredito(secao('autor')), cores: secao('cores'), desenho: secao('desenho'), aceite: /- \[x\]/i.test(secao('licenca') ?? ''),
     ...lerAssuntos(secao('assuntos')),
-    ...(dados && { feito: { dados, aceite: /^- \[x\]/im.test(feito!) } }),
+    ...(dados && { feito: { dados, aceite: /^- \[x\]/im.test(feito!), ...(feito!.includes(POR_IA) && { ia: true as const }) } }),
     tipo: Object.keys(TIPOS).find((k) => TIPOS[k].some((n) => semAcento(n) === tipo)),
   };
 }

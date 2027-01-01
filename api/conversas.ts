@@ -160,7 +160,7 @@ export async function lerDesenhos(token: string, repo: string, eu: string, ideia
     if (!feito || (ideia && comDesenho.has(ideia.slug))) return [];
     try {
       return [{ number: d.number, url: d.url, name: (pt ?? en)?.nome ?? d.title, description: (pt ?? en)?.texto ?? '', ...(tipo && { type: paraEndereco(tipo) }), author: autor?.nome ?? d.author?.login ?? '',
-        approved: !!d.labels?.nodes.some((l) => l.name === 'approved-drawing'), ideaPublished: !!ideia, drawing: paraApi(lerDesenho(feito, combinacoes)) }];
+        approved: !!d.labels?.nodes.some((l) => l.name === 'approved-drawing'), ideaPublished: !!ideia, ...(feito.ia && { madeWithAI: true }), drawing: paraApi(lerDesenho(feito, combinacoes)) }];
     } catch { return []; }
   });
   return { reviewer, drawings };
